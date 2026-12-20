@@ -1,0 +1,330 @@
+{
+  "chromium": "161.0.8219.4",
+  "total": 14,
+  "defects": 7,
+  "scores": {
+    "A": {
+      "found": 0,
+      "false_alarms": 0,
+      "stable": true,
+      "eligible": false
+    },
+    "B": {
+      "found": 1,
+      "false_alarms": 0,
+      "stable": true,
+      "eligible": false
+    },
+    "C": {
+      "found": 2,
+      "false_alarms": 0,
+      "stable": true,
+      "eligible": true
+    }
+  },
+  "pilot": "C",
+  "runs": [
+    [
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      }
+    ],
+    [
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      }
+    ],
+    [
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      }
+    ]
+  ],
+  "cases": [
+    {
+      "id": "el01",
+      "title": "Ώρα αναχώρησης",
+      "width": 360,
+      "bad": true
+    },
+    {
+      "id": "el02",
+      "title": "Σημείο παραλαβής",
+      "width": 375,
+      "bad": false
+    },
+    {
+      "id": "el03",
+      "title": "Επιλογή διαδρομής",
+      "width": 390,
+      "bad": false
+    },
+    {
+      "id": "el04",
+      "title": "Κωδικός κράτησης",
+      "width": 412,
+      "bad": true
+    },
+    {
+      "id": "el05",
+      "title": "Ώρες λειτουργίας",
+      "width": 320,
+      "bad": true
+    },
+    {
+      "id": "el06",
+      "title": "Αλλαγή αποβάθρας",
+      "width": 393,
+      "bad": false
+    },
+    {
+      "id": "el07",
+      "title": "Επόμενη στάση",
+      "width": 360,
+      "bad": true
+    },
+    {
+      "id": "el08",
+      "title": "Προορισμός",
+      "width": 430,
+      "bad": false
+    },
+    {
+      "id": "el09",
+      "title": "Ημερομηνία επιστροφής",
+      "width": 375,
+      "bad": true
+    },
+    {
+      "id": "el10",
+      "title": "Στοιχεία επιβάτη",
+      "width": 390,
+      "bad": false
+    },
+    {
+      "id": "el11",
+      "title": "Πύλη επιβίβασης",
+      "width": 320,
+      "bad": true
+    },
+    {
+      "id": "el12",
+      "title": "Διαθεσιμότητα",
+      "width": 412,
+      "bad": false
+    },
+    {
+      "id": "el13",
+      "title": "Αριθμός θέσης",
+      "width": 393,
+      "bad": true
+    },
+    {
+      "id": "el14",
+      "title": "Σύνδεση με το μετρό",
+      "width": 360,
+      "bad": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Local and runtime state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+__pycache__/
+.venv/
+node_modules/
+.next/
+work/
+outputs/
+experiments/greek-text/*/screens/
+experiments/greek-text/*/results.json

@@ -1,0 +1,456 @@
+{
+  "chromium": "161.0.8219.4",
+  "total": 20,
+  "defects": 12,
+  "scores": {
+    "A": {
+      "found": 4,
+      "false_alarms": 0,
+      "stable": true,
+      "eligible": false
+    },
+    "B": {
+      "found": 8,
+      "false_alarms": 0,
+      "stable": true,
+      "eligible": true
+    },
+    "C": {
+      "found": 12,
+      "false_alarms": 0,
+      "stable": true,
+      "eligible": true
+    }
+  },
+  "pilot": "C",
+  "runs": [
+    [
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      }
+    ],
+    [
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      }
+    ],
+    [
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      {
+        "A": false,
+        "B": false,
+        "C": false
+      }
+    ]
+  ],
+  "cases": [
+    {
+      "id": "p01",
+      "title": "Σημείο παραλαβής",
+      "width": 360,
+      "bad": false
+    },
+    {
+      "id": "p02",
+      "title": "Επόμενη στάση",
+      "width": 320,
+      "bad": true
+    },
+    {
+      "id": "p03",
+      "title": "Αποστολή εγγράφων",
+      "width": 390,
+      "bad": true
+    },
+    {
+      "id": "p04",
+      "title": "Εγγραφή στο εργαστήριο",
+      "width": 412,
+      "bad": false
+    },
+    {
+      "id": "p05",
+      "title": "Προθεσμία υποβολής",
+      "width": 375,
+      "bad": true
+    },
+    {
+      "id": "p06",
+      "title": "Ωράριο βιβλιοθήκης",
+      "width": 360,
+      "bad": false
+    },
+    {
+      "id": "p07",
+      "title": "Στοιχεία κράτησης",
+      "width": 414,
+      "bad": true
+    },
+    {
+      "id": "p08",
+      "title": "Προορισμός",
+      "width": 375,
+      "bad": true
+    },
+    {
+      "id": "p09",
+      "title": "Αριθμός αναφοράς",
+      "width": 320,
+      "bad": false
+    },
+    {
+      "id": "p10",
+      "title": "Κόστος αποστολής",
+      "width": 390,
+      "bad": true
+    },
+    {
+      "id": "p11",
+      "title": "Κατάσταση λογαριασμού",
+      "width": 430,
+      "bad": false
+    },
+    {
+      "id": "p12",
+      "title": "Στοιχεία μέλους",
+      "width": 360,
+      "bad": true
+    },
+    {
+      "id": "p13",
+      "title": "Λεπτομέρειες παράδοσης",
+      "width": 393,
+      "bad": true
+    },
+    {
+      "id": "p14",
+      "title": "Ενημέρωση αίτησης",
+      "width": 320,
+      "bad": false
+    },
+    {
+      "id": "p15",
+      "title": "Ταξιδιωτικό έγγραφο",
+      "width": 384,
+      "bad": true
+    },
+    {
+      "id": "p16",
+      "title": "Παραλαβή εισιτηρίων",
+      "width": 360,
+      "bad": false
+    },
+    {
+      "id": "p17",
+      "title": "Επιβεβαίωση συμμετοχής",
+      "width": 412,
+      "bad": true
+    },
+    {
+      "id": "p18",
+      "title": "Κωδικός αποστολής",
+      "width": 340,
+      "bad": true
+    },
+    {
+      "id": "p19",
+      "title": "Διαθεσιμότητα",
+      "width": 390,
+      "bad": true
+    },
+    {
+      "id": "p20",
+      "title": "Οδηγίες πρόσβασης",
+      "width": 360,
+      "bad": false
+    }
+  ]
+}

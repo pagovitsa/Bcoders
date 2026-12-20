@@ -1,0 +1,142 @@
+[
+  {
+    "id": "p01",
+    "title": "Σημείο παραλαβής",
+    "width": 360,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Σημείο παραλαβής</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}</style><main><h1 data-qa-text>Σημείο παραλαβής</h1><section><p data-qa-text>Το δέμα σας είναι διαθέσιμο στο κατάστημα της οδού Αθηνάς 12.</p></section></main></html>"
+  },
+  {
+    "id": "p02",
+    "title": "Επόμενη στάση",
+    "width": 320,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Επόμενη στάση</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}p{white-space:nowrap;width:max-content}</style><main><h1 data-qa-text>Επόμενη στάση</h1><section><p data-qa-text>Σταθμός Υπεραστικών Λεωφορείων Θεσσαλονίκης</p></section></main></html>"
+  },
+  {
+    "id": "p03",
+    "title": "Αποστολή εγγράφων",
+    "width": 390,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Αποστολή εγγράφων</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}p{width:196px;white-space:nowrap;overflow:hidden}</style><main><h1 data-qa-text>Αποστολή εγγράφων</h1><section><p data-qa-text>Διεύθυνση ηλεκτρονικού ταχυδρομείου</p></section></main></html>"
+  },
+  {
+    "id": "p04",
+    "title": "Εγγραφή στο εργαστήριο",
+    "width": 412,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Εγγραφή στο εργαστήριο</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:224px}</style><main><h1 data-qa-text>Εγγραφή στο εργαστήριο</h1><section><p data-qa-text>Απομένουν 6 θέσεις</p></section></main></html>"
+  },
+  {
+    "id": "p05",
+    "title": "Προθεσμία υποβολής",
+    "width": 375,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Προθεσμία υποβολής</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}p{height:36px;overflow:hidden}</style><main><h1 data-qa-text>Προθεσμία υποβολής</h1><section><p data-qa-text>Η αίτηση κλείνει την Παρασκευή<br>στις έξι το απόγευμα.</p></section></main></html>"
+  },
+  {
+    "id": "p06",
+    "title": "Ωράριο βιβλιοθήκης",
+    "width": 360,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Ωράριο βιβλιοθήκης</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{max-height:88px;overflow:hidden}</style><main><h1 data-qa-text>Ωράριο βιβλιοθήκης</h1><section><p data-qa-text>Δευτέρα έως Παρασκευή<br>από τις 9 το πρωί έως τις 7 το βράδυ.</p></section></main></html>"
+  },
+  {
+    "id": "p07",
+    "title": "Στοιχεία κράτησης",
+    "width": 414,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Στοιχεία κράτησης</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{width:172px;overflow:hidden}p{width:320px}</style><main><h1 data-qa-text>Στοιχεία κράτησης</h1><section><p data-qa-text>Αναχώρηση από τον Πειραιά</p></section></main></html>"
+  },
+  {
+    "id": "p08",
+    "title": "Προορισμός",
+    "width": 375,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Προορισμός</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{position:relative}aside{position:absolute;left:124px;top:-4px;padding:4px 12px;color:#fff;background:#12675f;border-radius:4px}</style><main><section><p data-qa-text>Αεροδρόμιο Ηρακλείου</p><aside data-qa-text>Αλλαγή</aside></section></main></html>"
+  },
+  {
+    "id": "p09",
+    "title": "Αριθμός αναφοράς",
+    "width": 320,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Αριθμός αναφοράς</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}p{overflow-wrap:anywhere;letter-spacing:1px}</style><main><h1 data-qa-text>Αριθμός αναφοράς</h1><section><p data-qa-text>ΑΙΤΗΣΗ-ΠΡΟΓΡΑΜΜΑΤΟΣ-2026-066128</p></section></main></html>"
+  },
+  {
+    "id": "p10",
+    "title": "Κόστος αποστολής",
+    "width": 390,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Κόστος αποστολής</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{display:flex;width:448px;justify-content:flex-end;border-bottom:1px solid #d6e5e3}p{font-size:20px;font-weight:bold}</style><main><h1 data-qa-text>Κόστος αποστολής</h1><section><p data-qa-text>Σύνολο 124,50 €</p></section></main></html>"
+  },
+  {
+    "id": "p11",
+    "title": "Κατάσταση λογαριασμού",
+    "width": 430,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Κατάσταση λογαριασμού</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{display:flex;align-items:center;justify-content:space-between}aside{padding:4px 12px;color:#fff;background:#12675f;border-radius:4px}</style><main><section><p data-qa-text>Ενεργός</p><aside data-qa-text>Προβολή</aside></section></main></html>"
+  },
+  {
+    "id": "p12",
+    "title": "Στοιχεία μέλους",
+    "width": 360,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Στοιχεία μέλους</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}p{width:168px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}</style><main><h1 data-qa-text>Στοιχεία μέλους</h1><section><p data-qa-text>Αλεξάνδρα Παπαδοπούλου</p></section></main></html>"
+  },
+  {
+    "id": "p13",
+    "title": "Λεπτομέρειες παράδοσης",
+    "width": 393,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Λεπτομέρειες παράδοσης</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{max-height:40px;overflow:clip}</style><main><h1 data-qa-text>Λεπτομέρειες παράδοσης</h1><section><p data-qa-text>Η παράδοση θα γίνει την Τετάρτη<br>μεταξύ 10 και 12 το πρωί.</p></section></main></html>"
+  },
+  {
+    "id": "p14",
+    "title": "Ενημέρωση αίτησης",
+    "width": 320,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Ενημέρωση αίτησης</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{overflow:clip;padding:8px 12px;background:#edf7f6;border-left:4px solid #12675f}</style><main><h1 data-qa-text>Ενημέρωση αίτησης</h1><section><p data-qa-text>Η αίτησή σας εγκρίθηκε.</p></section></main></html>"
+  },
+  {
+    "id": "p15",
+    "title": "Ταξιδιωτικό έγγραφο",
+    "width": 384,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Ταξιδιωτικό έγγραφο</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{display:grid;grid-template-columns:232px 296px}p{grid-column:2}</style><main><h1 data-qa-text>Ταξιδιωτικό έγγραφο</h1><section><p data-qa-text>Αριθμός ταυτότητας ή διαβατηρίου</p></section></main></html>"
+  },
+  {
+    "id": "p16",
+    "title": "Παραλαβή εισιτηρίων",
+    "width": 360,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Παραλαβή εισιτηρίων</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{position:relative}aside{position:absolute;top:0;right:0;color:#12675f;font-weight:bold;background:white}</style><main><section><p data-qa-text>Πύλη 4, είσοδος Β</p><aside data-qa-text>Χάρτης</aside></section></main></html>"
+  },
+  {
+    "id": "p17",
+    "title": "Επιβεβαίωση συμμετοχής",
+    "width": 412,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Επιβεβαίωση συμμετοχής</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}p{max-width:284px;max-height:48px;overflow:hidden}</style><main><h1 data-qa-text>Επιβεβαίωση συμμετοχής</h1><section><p data-qa-text>Παρακαλούμε επιβεβαιώστε τη συμμετοχή σας μέχρι την Πέμπτη το μεσημέρι.</p></section></main></html>"
+  },
+  {
+    "id": "p18",
+    "title": "Κωδικός αποστολής",
+    "width": 340,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Κωδικός αποστολής</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}p{margin-left:224px;white-space:nowrap;width:fit-content;font-weight:bold}</style><main><h1 data-qa-text>Κωδικός αποστολής</h1><section><p data-qa-text>ΕΛ-4209-8172</p></section></main></html>"
+  },
+  {
+    "id": "p19",
+    "title": "Διαθεσιμότητα",
+    "width": 390,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Διαθεσιμότητα</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}section{position:relative}aside{position:absolute;left:64px;top:-8px;background:#e4f2ee;color:#12423b;padding:8px 16px;border-radius:4px}</style><main><section><p data-qa-text>Η κράτηση λήγει σε δέκα λεπτά.</p><aside data-qa-text>Σε αναμονή</aside></section></main></html>"
+  },
+  {
+    "id": "p20",
+    "title": "Οδηγίες πρόσβασης",
+    "width": 360,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Οδηγίες πρόσβασης</title><style>body{margin:0;padding:24px;color:#1b3348;background:white;font:18px/28px Arial,sans-serif}main{border-top:3px solid #12675f;padding-top:16px}h1{font:bold 20px/28px Arial,sans-serif;margin:0 0 8px}p{margin:0}aside{font-size:16px}p{height:64px;overflow:hidden}</style><main><h1 data-qa-text>Οδηγίες πρόσβασης</h1><section><p data-qa-text>Ακολουθήστε την πράσινη γραμμή<br>μέχρι την έξοδο 3.</p></section></main></html>"
+  }
+]

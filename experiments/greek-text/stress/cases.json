@@ -1,0 +1,100 @@
+[
+  {
+    "id": "el01",
+    "title": "Ώρα αναχώρησης",
+    "width": 360,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ώρα αναχώρησης</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{position:relative}p::after{content:'';position:absolute;inset:0 0 0 166px;pointer-events:none;background:white}</style><h1>Ώρα αναχώρησης</h1><p data-qa-text>Το πλοίο φεύγει στις 18:45.</p></html>"
+  },
+  {
+    "id": "el02",
+    "title": "Σημείο παραλαβής",
+    "width": 375,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Σημείο παραλαβής</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{width:190px;overflow:visible;white-space:nowrap}</style><h1>Σημείο παραλαβής</h1><p data-qa-text>Παραλαβή από την είσοδο Β.</p></html>"
+  },
+  {
+    "id": "el03",
+    "title": "Επιλογή διαδρομής",
+    "width": 390,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Επιλογή διαδρομής</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{clip-path:inset(0 56px 0 0)}</style><h1>Επιλογή διαδρομής</h1><p data-qa-text>Λάρισα προς Βόλο</p></html>"
+  },
+  {
+    "id": "el04",
+    "title": "Κωδικός κράτησης",
+    "width": 412,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Κωδικός κράτησης</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}strong{-webkit-text-fill-color:transparent}</style><h1>Κωδικός κράτησης</h1><p data-qa-text>Ο κωδικός σας είναι <strong>ΗΚ432</strong>.</p></html>"
+  },
+  {
+    "id": "el05",
+    "title": "Ώρες λειτουργίας",
+    "width": 320,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ώρες λειτουργίας</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}</style><h1>Ώρες λειτουργίας</h1><p data-qa-text>Το εκδοτήριο ανοίγει στις οκτώ το πρωί και κλείνει στις έξι το απόγευμα κάθε Σάββατο.</p></html>"
+  },
+  {
+    "id": "el06",
+    "title": "Αλλαγή αποβάθρας",
+    "width": 393,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Αλλαγή αποβάθρας</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{position:relative;isolation:isolate}p::before{content:'';position:absolute;inset:-4px -8px;background:#e6f4f0;z-index:-1}</style><h1>Αλλαγή αποβάθρας</h1><p data-qa-text>Νέα αποβάθρα για τη Νάξο<br><strong>Αποβάθρα 7</strong></p></html>"
+  },
+  {
+    "id": "el07",
+    "title": "Επόμενη στάση",
+    "width": 360,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Επόμενη στάση</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{transform:translateX(-96px)}</style><h1>Επόμενη στάση</h1><p data-qa-text>Επόμενη στάση η Καμάρα.</p></html>"
+  },
+  {
+    "id": "el08",
+    "title": "Προορισμός",
+    "width": 430,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Προορισμός</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{width:440px;transform:scale(.9);transform-origin:left top;font-size:20px}</style><h1>Προορισμός</h1><p data-qa-text>Αθήνα προς Θεσσαλονίκη</p></html>"
+  },
+  {
+    "id": "el09",
+    "title": "Ημερομηνία επιστροφής",
+    "width": 375,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Ημερομηνία επιστροφής</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{clip-path:inset(0 44% 0 0)}</style><h1>Ημερομηνία επιστροφής</h1><p data-qa-text>Κυριακή 17 Σεπτεμβρίου</p></html>"
+  },
+  {
+    "id": "el10",
+    "title": "Στοιχεία επιβάτη",
+    "width": 390,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Στοιχεία επιβάτη</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{position:relative}i{position:absolute;inset:0;background:transparent}</style><h1>Στοιχεία επιβάτη</h1><p data-qa-text>Ευαγγελία Νικολάου<i aria-hidden='true'></i></p></html>"
+  },
+  {
+    "id": "el11",
+    "title": "Πύλη επιβίβασης",
+    "width": 320,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Πύλη επιβίβασης</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{max-height:28px;contain:paint}</style><h1>Πύλη επιβίβασης</h1><p data-qa-text>Για την πτήση σας<br>πηγαίνετε στην πύλη 14.</p></html>"
+  },
+  {
+    "id": "el12",
+    "title": "Διαθεσιμότητα",
+    "width": 412,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Διαθεσιμότητα</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}</style><h1>Διαθεσιμότητα</h1><p data-qa-text>Απομένουν δύο θέσεις<br>στο πρωινό δρομολόγιο.</p></html>"
+  },
+  {
+    "id": "el13",
+    "title": "Αριθμός θέσης",
+    "width": 393,
+    "bad": true,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Αριθμός θέσης</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}p{mask-image:linear-gradient(to right,#000 38%,transparent 55%)}</style><h1>Αριθμός θέσης</h1><p data-qa-text>Σειρά καθισμάτων 12, θέση Γ</p></html>"
+  },
+  {
+    "id": "el14",
+    "title": "Σύνδεση με το μετρό",
+    "width": 360,
+    "bad": false,
+    "html": "<!doctype html><html lang='el'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Σύνδεση με το μετρό</title><style>body{margin:24px;color:#192e3c;background:white;font:18px/28px system-ui,sans-serif}h1{font-size:16px;color:#106256;padding-bottom:8px;border-bottom:1px solid #cddedb;margin:0 0 16px}p{margin:0}strong{background:#086a5a;background-clip:text;-webkit-text-fill-color:transparent}</style><h1>Σύνδεση με το μετρό</h1><p data-qa-text>Ακολουθήστε τη <strong>γραμμή 1</strong>.</p></html>"
+  }
+]
