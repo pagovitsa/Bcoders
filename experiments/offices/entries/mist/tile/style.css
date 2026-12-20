@@ -1,0 +1,166 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #162f51;
+  background:
+    radial-gradient(#8d601714 .7px, transparent .9px) 0 0 / 7px 11px,
+    radial-gradient(#9d754114 .8px, transparent 1px) 1px 5px / 17px 13px,
+    linear-gradient(118deg, #fffdf2, #f8f2e5 52%, #efe4d2);
+  min-height: 100vh;
+  font: 16px/1.4 Arial, sans-serif;
+}
+h1, h2, p { margin: 0 }
+h1, .panel-heading h2 { font-family: Georgia, "Times New Roman", serif }
+h1 { font-size: clamp(42px, 5vw, 66px); line-height: 1; letter-spacing: -.045em }
+h2 { font-size: 17px }
+button, select {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 5px;
+}
+button:disabled { color: #6a6b69; cursor: default }
+:focus-visible { outline: 3px solid #a4350c; outline-offset: 3px }
+.workshop { width: min(1160px, 92%); margin: auto; padding: 28px 0 40px }
+.masthead, .identity, .estimate, .panel-heading, .history, .dimensions-fields {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.masthead { justify-content: space-between; padding-bottom: 20px; border-bottom: 2px solid }
+.seal { width: 72px; height: auto }
+.eyebrow { font-size: 13px; font-weight: bold; letter-spacing: .12em; color: #974021 }
+.estimate {
+  color: #fffaf0;
+  background: #153875;
+  padding: 14px 20px;
+  justify-content: space-between;
+  box-shadow: 0 3px 0 #0b2148;
+}
+.estimate[aria-pressed=true], .estimate:hover { background: #0e5857; box-shadow: 0 3px 0 #063c3b }
+.storage-message { padding: 10px; background: #ffdfc7; color: #6a2711 }
+.tools, .panels, .materials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(22px, 4vw, 64px);
+}
+.tools { padding: 20px 0 18px; border-bottom: 1px solid #a79e86 }
+.inks, .modes { display: grid; margin-top: 9px; gap: 5px }
+.inks { grid-template-columns: repeat(4, auto) }
+.modes { grid-template-columns: repeat(3, auto) }
+.ink, .mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  gap: 9px;
+}
+.mode { border: 1px solid #aca58f }
+.ink:hover, .mode:hover, .history button:enabled:hover { background: #fffdf8 }
+.mode[aria-pressed=true] { background: #153875; color: #fffdf5; border-color: #153875 }
+.swatch {
+  display: inline-block;
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 3px #ffffff42, inset 0 -2px 4px #352a193d, 0 0 0 1px #342f2430;
+}
+.ink[aria-pressed=true] .swatch {
+  display: grid;
+  place-items: center;
+  outline: 2px solid #162f51;
+  outline-offset: 3px;
+}
+.ink[aria-pressed=true] .swatch::after {
+  content: "";
+  width: 6px;
+  height: 13px;
+  border: solid #081f3a;
+  border-width: 0 3px 3px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.ink:nth-child(2)[aria-pressed=true] .swatch::after { border-color: white }
+.panel-heading { margin: 16px 0 12px; font-size: 16px; font-weight: bold }
+.panel-heading h2 { font-size: 32px; line-height: 1.15; letter-spacing: -.025em }
+.panel-heading::before { content: ""; height: 1px; background: #b7ad98; flex: 1 }
+.panel-heading h2 { order: -1 }
+.board, .wall {
+  padding: 7px;
+  background: #eadfc9;
+  border: 1px solid #c8b99a;
+  box-shadow: inset 1px 2px 3px #fffef9, 0 3px 0 #ae9f83, 3px 9px 16px #67482129;
+}
+.board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) }
+.cell { display: block; border-radius: 0; cursor: crosshair }
+.cell svg, .wall svg { display: block; width: 100%; height: auto }
+.cell:focus-visible, .cell:hover {
+  position: relative;
+  outline: 3px solid #0e233e;
+  box-shadow: 0 0 0 6px white;
+  outline-offset: 0;
+}
+.cell:active { transform: scale(.95) }
+.history, .hint { margin-top: 22px }
+.history { gap: 7px }
+.history button { padding: 10px 12px; border: 1px solid #afa58d; min-height: 44px }
+.history button:first-child::before { content: "↶ "; font-size: 18px }
+.history button:nth-child(2)::before { content: "↷ "; font-size: 18px }
+.history button:last-child { margin-left: auto; border-color: transparent; text-decoration: underline }
+.hint { max-width: 55ch; font-size: 16px; line-height: 1.5 }
+.materials {
+  padding: 24px;
+  background: #fffcf3;
+  border-bottom: 1px solid;
+  font-variant-numeric: tabular-nums;
+}
+.dimensions h2 { font: bold 26px Georgia, serif }
+.dimensions-fields { margin: 15px 0; gap: 10px; align-items: flex-end }
+.dimensions-fields span { line-height: 44px }
+.dimensions-fields label { font-size: 14px; font-weight: 600 }
+select { display: block; width: 90px; height: 44px; margin-top: 3px; border: 1px solid; padding: 6px }
+.dimensions p { font-size: 15px; margin-top: 6px; max-width: 46ch }
+.quantities { border-collapse: collapse; text-align: right }
+.quantities th:first-child { text-align: left; white-space: nowrap }
+.quantities th, .quantities td { padding: 6px; border-bottom: 1px solid #d5cbb7 }
+.quantities .swatch { width: 18px; vertical-align: middle; margin-right: 8px }
+.quantities thead { font-size: 14px }
+.quantities tfoot { background: #153875; color: white; font-weight: bold }
+@media (max-width: 1100px) {
+  .ink, .mode { flex-direction: column; font-size: 14px; padding: 6px 0; gap: 7px }
+  .history button { padding: 8px; font-size: 14px }
+  .history button:first-child::before, .history button:nth-child(2)::before { content: none }
+}
+@media (max-width: 850px) {
+  .workshop { max-width: 560px; padding: 14px 0 24px }
+  .tools, .panels, .materials { grid-template-columns: minmax(0, 1fr); row-gap: 13px }
+  .identity { gap: 12px }
+  .seal { width: 50px }
+  .eyebrow { font-size: 11px }
+  .masthead { flex-wrap: wrap; gap: 12px; padding-bottom: 14px }
+  .estimate { width: 100%; min-height: 44px; padding: 9px 13px }
+  .tools { padding: 10px 0 12px; row-gap: 6px }
+  .tools h2 { font-size: 15px }
+  .modes, .inks { margin-top: 4px }
+  .ink, .mode { font-size: clamp(12px, 3.5vw, 15px) }
+  .ink .swatch { width: 28px }
+  .mode { flex-direction: row; gap: 4px; min-height: 44px }
+  .mode svg { width: 16px }
+  .panel-heading { margin: 10px 0 9px; font-size: 14px; gap: 12px }
+  .panel-heading h2 { font-size: 26px }
+  .board, .wall { padding: 4px }
+  .history, .hint { margin-top: 14px }
+  .history { gap: 4px }
+  .history button { padding: 5px; font-size: clamp(12px, 3.6vw, 15px) }
+  .materials { padding: 12px 6px }
+  .dimensions h2 { font-size: 21px }
+  .dimensions-fields { margin: 8px 0 }
+  .quantities { font-size: 14px }
+  .quantities thead { font-size: 13px }
+  .quantities th, .quantities td { padding: 5px 3px }
+  .quantities .swatch { width: 14px; margin-right: 5px }
+}
