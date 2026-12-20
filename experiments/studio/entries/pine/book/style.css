@@ -165,7 +165,8 @@ body {
 }
 .packing span { font: bold 1.6rem/1 var(--mono); color: var(--rust); }
 .materials { padding: 16px; background: #eae1c9; }
-.materials p + p, .materials strong + p { padding-top: 12px; }
+.packed { margin: 12px 0; padding: 12px; background: var(--ink); color: var(--paper); }
+.materials strong + p { padding-top: 12px; }
 .materials strong { font: bold 1.1rem/1.6 var(--mono); }
 .ledger { margin-top: 20px; }
 .ledger p { font-size: .94rem; padding-top: 4px; overflow-wrap: anywhere; }

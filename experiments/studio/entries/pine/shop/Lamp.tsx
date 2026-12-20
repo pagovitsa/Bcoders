@@ -245,7 +245,8 @@ export function Scale({ finishes }: { finishes: number[] }) {
           {designs.slice(start, start+3).map(({ name, cm }, i) =>
             <div key={name} style={{ textAlign: 'center', fontSize: 13, lineHeight: 1.5, overflowWrap: 'anywhere' }}>
               <Picture index={start+i} finish={finishes[start+i]} scale />
-              <strong>{name}</strong><br />{cm} εκ.
+              <strong>{name}</strong><br />{cm} εκ.<br />
+              {finishes[start+i] ? 'Μαύρο' : 'Φυσικό'}
             </div>)}
         </div>)}
     </div>

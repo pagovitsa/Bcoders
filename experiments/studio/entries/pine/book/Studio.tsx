@@ -108,12 +108,14 @@ export default function Studio() {
         </button>
         {packing && (
           <div className="materials" data-testid="benefit" aria-live="polite">
-            <p>Για κάθε άτομο ετοίμασε μία πλάκα χάραξης και τρία φύλλα χαρτί.</p>
-            <p>Τοπικές κρατήσεις και των δύο ημερών ({people(confirmed)})</p>
-            <strong>{supplies(confirmed)}</strong>
+            <p>Για κάθε άτομο ετοίμασε μία πλάκα χάραξης και τρία φύλλα χαρτιού.</p>
+            <div className="packed">
+              <p>Για τις καταχωρισμένες ομάδες και των δύο ημερών ({people(confirmed)})</p>
+              <strong>{supplies(confirmed)}</strong>
+            </div>
             {fits ? (
               <>
-                <p>Επιπλέον για νέα ομάδα ({selection})</p>
+                <p>Εκτίμηση για μία ακόμη ομάδα ({selection})</p>
                 <strong>{supplies(size)}</strong>
                 <p>Αν γίνει η νέα κράτηση, θα χρειαστείς συνολικά <b>{supplies(confirmed + size)}</b>.</p>
               </>

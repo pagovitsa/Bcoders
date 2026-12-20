@@ -137,6 +137,14 @@ body { background: var(--night); color: var(--bone); margin: 0; }
   color: var(--light);
 }
 
+@media (max-width: 859px) {
+  .perigee header { min-height: 60px; }
+  .perigee section { padding: 8px 0 16px; }
+  .perigee h1 { margin: 8px 0 12px; }
+  .caption { font-size: 15px; line-height: 1.45; }
+  .depth { margin-top: 12px; }
+  .actions { margin: 12px 0 4px; }
+}
 @media (max-width: 359px) {
   .series { font-size: 15px; justify-content: center; margin-inline: 4px; }
   .series::before { display: none; }

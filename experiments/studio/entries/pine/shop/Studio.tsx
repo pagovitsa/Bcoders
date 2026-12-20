@@ -13,7 +13,7 @@ function fold(text: string) {
 }
 
 function Masthead({ count, total }: Basket) {
-  return <header>
+  return <header lang="el">
     <div className="wrap between">
       <h1>
         <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -126,11 +126,12 @@ export default function Studio() {
 
   return <>
     <Masthead {...basket} />
-    <main className="wrap">
+    <main className="wrap" lang="el">
       {basket.warning && <p role="alert">{basket.warning}</p>}
       <div className="between collection">
         <h2 id="collection" tabIndex={-1}>Φωτιστικά<sup aria-live="polite">0{matches.length}</sup></h2>
-        <button className="compare" data-testid="bonus" aria-pressed={compare} onClick={() => setCompare(!compare)}>
+        <button className="compare" data-testid="bonus" aria-pressed={compare}
+          aria-expanded={compare} onClick={() => setCompare(!compare)}>
           <svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <path d="M0 18h22M3 18V8h5v10m5 0V2h5v16" />
           </svg>
