@@ -1,0 +1,235 @@
+{
+  "protocol": "160588e880868f760236a1e053eba5628850165b9c44a694219cc906d41a0d95",
+  "rule": "bb1665dcffb6040e20c4c2073607bb9acfdbd36fde1b8af8c9bb9fe061f56696",
+  "selection": {
+    "sample": "50e14653988e51e2db06ec5e3648b0c8363f86eed915fa506f92a6962fa25132",
+    "versions": {
+      "A": "3c91f88629bdfabd6773672e76f7e847c33cb4453fc6978fb213bf5f4270f995",
+      "B": "8aac14fce964824ed71d7f71a244bd6cba0a48517eb802bd43ed2dbf6882a4cb",
+      "C": "b49b7019dee7db9773a457c703302ff782533d44c4b7152e3095b0dce15abf66",
+      "D": "f613bf392b77160a886f09a46fd2fef0817e1f8614c0af617ae460816ba4c50a"
+    },
+    "counts": {
+      "guard": 8,
+      "innovation": 5,
+      "quality": 14
+    },
+    "stable": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true
+    },
+    "misses": {
+      "A": [
+        {
+          "id": "q1",
+          "actual": []
+        },
+        {
+          "id": "q3",
+          "actual": []
+        },
+        {
+          "id": "q5",
+          "actual": []
+        },
+        {
+          "id": "q6",
+          "actual": []
+        },
+        {
+          "id": "q7",
+          "actual": []
+        },
+        {
+          "id": "q8",
+          "actual": []
+        },
+        {
+          "id": "q9",
+          "actual": []
+        },
+        {
+          "id": "i1",
+          "actual": []
+        },
+        {
+          "id": "i2",
+          "actual": []
+        },
+        {
+          "id": "i3",
+          "actual": []
+        },
+        {
+          "id": "i4",
+          "actual": []
+        },
+        {
+          "id": "i5",
+          "actual": []
+        }
+      ],
+      "B": [
+        {
+          "id": "q5",
+          "actual": []
+        },
+        {
+          "id": "q6",
+          "actual": []
+        },
+        {
+          "id": "q7",
+          "actual": []
+        },
+        {
+          "id": "i1",
+          "actual": []
+        },
+        {
+          "id": "i2",
+          "actual": []
+        },
+        {
+          "id": "i3",
+          "actual": []
+        },
+        {
+          "id": "i4",
+          "actual": []
+        },
+        {
+          "id": "i5",
+          "actual": []
+        }
+      ],
+      "C": [
+        {
+          "id": "i1",
+          "actual": []
+        },
+        {
+          "id": "i2",
+          "actual": []
+        },
+        {
+          "id": "i3",
+          "actual": []
+        },
+        {
+          "id": "i4",
+          "actual": []
+        },
+        {
+          "id": "i5",
+          "actual": []
+        }
+      ],
+      "D": []
+    },
+    "decision": {
+      "action": "confirm",
+      "selected": "D",
+      "band": [
+        "C",
+        "D"
+      ],
+      "innovation_required": true,
+      "quality": {
+        "A": 7,
+        "B": 11,
+        "C": 14,
+        "D": 14
+      },
+      "innovation": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 5
+      },
+      "rejected": {}
+    }
+  },
+  "transfer": {
+    "sample": "279a719625a10f6ef31b933200fa776d929141c479aadf9427f45d0dff99ddcc",
+    "versions": {
+      "A": "3c91f88629bdfabd6773672e76f7e847c33cb4453fc6978fb213bf5f4270f995",
+      "D": "f613bf392b77160a886f09a46fd2fef0817e1f8614c0af617ae460816ba4c50a"
+    },
+    "counts": {
+      "guard": 7,
+      "innovation": 4,
+      "quality": 10
+    },
+    "stable": {
+      "A": true,
+      "D": true
+    },
+    "misses": {
+      "A": [
+        {
+          "id": "q1",
+          "actual": []
+        },
+        {
+          "id": "q3",
+          "actual": []
+        },
+        {
+          "id": "q4",
+          "actual": []
+        },
+        {
+          "id": "q5",
+          "actual": []
+        },
+        {
+          "id": "q6",
+          "actual": []
+        },
+        {
+          "id": "i1",
+          "actual": []
+        },
+        {
+          "id": "i2",
+          "actual": []
+        },
+        {
+          "id": "i3",
+          "actual": []
+        },
+        {
+          "id": "i4",
+          "actual": []
+        }
+      ],
+      "D": [
+        {
+          "id": "q1",
+          "actual": [
+            "X-101",
+            "X-702",
+            "X-103",
+            "X-102"
+          ]
+        }
+      ]
+    },
+    "decision": {
+      "action": "internal_pilot",
+      "selected": "D",
+      "quality": {
+        "A": 5,
+        "D": 9
+      },
+      "innovation": {
+        "A": 0,
+        "D": 4
+      },
+      "rejected": {}
+    }
+  }
+}
