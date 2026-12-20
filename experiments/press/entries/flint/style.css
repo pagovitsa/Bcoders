@@ -1,0 +1,268 @@
+body { margin: 0 }
+html:has(.kyma) {
+  --bar: 72px;
+  --proof: calc(100dvh - var(--bar));
+  scroll-padding-top: calc(var(--bar) + 12px);
+  scroll-padding-bottom: 12px;
+}
+.kyma {
+  --teal: #096556;
+  --surface: #fdfcf8;
+  --rule: #dedfd8;
+  --muted: #59615e;
+  color: #202c29;
+  background: var(--surface);
+  font: 600 15px/1.35 system-ui, sans-serif;
+}
+.kyma, .kyma * { box-sizing: border-box }
+.kyma :is(h1, h2, h3, figure, p, input) { margin: 0 }
+.kyma :is(button, input) { font: inherit; color: inherit; min-width: 0 }
+.kyma button {
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.kyma button:disabled { opacity: .38; cursor: default }
+.kyma :focus-visible { outline: 3px solid #1666a0; outline-offset: 3px }
+.kyma :is(h1, time, label), .kyma .line, .kyma .bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kyma .line { justify-content: space-between; flex-wrap: wrap }
+
+.kyma .bar {
+  height: var(--bar);
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  padding-inline: clamp(20px, 2.5vw, 40px);
+  gap: 2px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.kyma h1 { margin-right: auto; font-size: 28px; letter-spacing: -.05em }
+.kyma h1 svg { color: var(--teal) }
+.kyma h1 span {
+  font: 500 15px/1.6 system-ui, sans-serif;
+  letter-spacing: normal;
+  color: var(--muted);
+  border-left: 1px solid var(--rule);
+  margin-left: 12px;
+  padding-left: 20px;
+}
+.bar button { width: 44px; height: 44px }
+.bar .download {
+  background: var(--teal);
+  color: white;
+  padding-inline: 20px;
+  width: auto;
+  margin-left: 16px;
+  gap: 9px;
+}
+
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 32vw, 436px) }
+.proof {
+  --print: min(100% - 72px, max(120px, (var(--proof) - 96px) * .75));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: var(--proof);
+  position: sticky;
+  top: var(--bar);
+  background: radial-gradient(#49494225 .8px, transparent 1px) center / 16px 16px #ebeae4;
+  padding-top: 12px;
+}
+.sheet {
+  --mark: linear-gradient(#898b82 0 0) no-repeat;
+  width: var(--print);
+  position: relative;
+  box-shadow: 0 1px 3px #312c2029, 3px 6px 12px #312c201a, 8px 18px 34px -9px #312c203d;
+}
+.sheet > svg { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4 }
+.sheet::before, .sheet::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  inset: -15px 0;
+  background:
+    var(--mark) left top/1px 10px, var(--mark) right top/1px 10px,
+    var(--mark) left bottom/1px 10px, var(--mark) right bottom/1px 10px;
+}
+.sheet::after {
+  inset: 0 -15px;
+  background:
+    var(--mark) left top/10px 1px, var(--mark) right top/10px 1px,
+    var(--mark) left bottom/10px 1px, var(--mark) right bottom/10px 1px;
+}
+.proof figcaption {
+  width: min(100% - 36px, max(320px, var(--print)));
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4b534e;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.dimensions { white-space: nowrap; letter-spacing: .04em; font-variant-numeric: tabular-nums }
+
+.controls {
+  --gap: clamp(18px, 2.5vh, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: calc(var(--gap) + 4px) clamp(24px, 2.25vw, 36px);
+  border-left: 1px solid var(--rule);
+}
+.details { display: grid; gap: 14px; padding-bottom: var(--gap); border-bottom: 1px solid var(--rule) }
+.controls h2 { font-size: 19px; letter-spacing: -.035em }
+.controls time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums }
+.field { position: relative; font-size: 14px }
+.field > svg { position: absolute; bottom: 13px; left: 13px; color: var(--muted); pointer-events: none }
+.field input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 0 12px 0 40px;
+  background: white;
+  border-radius: 7px;
+  border: 1px solid #bec4bf;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.field input:focus { border-color: var(--teal) }
+.field input[aria-invalid="true"] { border-color: #ad321a }
+.field .error { color: #a5311a; font-size: 12px }
+
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.choices h3 { grid-column: 1/-1; font: inherit }
+.choices button {
+  position: relative;
+  flex-direction: column;
+  padding: 4px 4px 6px;
+  border: 1px solid #ced2ca;
+  font-size: 13px;
+  gap: 5px;
+  background: white;
+}
+.choices button[aria-pressed="true"] {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+  color: var(--teal);
+  background: #edf6f1;
+}
+.choices button > svg, .swatch { width: 100%; border-radius: 4px; overflow: hidden }
+.choices button > svg { height: clamp(64px, 8.75vh, 86px) }
+.swatch { display: flex; height: 30px }
+.swatch span { flex: 1 }
+.tick {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--teal);
+  box-shadow: 0 0 0 1.5px white;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+}
+
+.volume output { color: var(--teal); font-weight: 700; font-variant-numeric: tabular-nums }
+.volume input {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  background: transparent center / 100% 5px no-repeat;
+  cursor: pointer;
+  accent-color: var(--teal);
+}
+.volume input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--teal);
+  box-shadow: 0 1px 4px #0f332e55, 0 0 0 1px var(--teal);
+}
+.volume input::-moz-range-thumb { background: var(--teal); border: 2px solid white }
+.slips { border-top: 1px solid var(--rule); padding-top: 8px; margin-top: -8px }
+.slips button { width: 100%; gap: 8px; min-height: 44px }
+.slips p { color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.5 }
+.switch {
+  margin-left: auto;
+  border-radius: 16px;
+  background: #717974;
+  padding: 3px;
+  width: 44px;
+}
+.switch::after {
+  display: block;
+  content: "";
+  background: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+[aria-pressed="true"] .switch { background: var(--teal) }
+[aria-pressed="true"] .switch::after { transform: translateX(20px) }
+@media (hover: hover) {
+  .bar button:enabled:hover { background: #e7ece7 }
+  .bar .download:enabled:hover { background: #034b3f }
+  .choices button:hover { border-color: var(--teal) }
+  .slips button:hover { color: var(--teal) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kyma button, .switch { transition: background-color .15s, border-color .15s }
+  .switch::after { transition: transform .18s ease-out }
+  .kyma button:enabled:active { transform: translateY(1px) }
+}
+
+@media (max-width: 740px) {
+  html:has(.kyma) {
+    --bar: 60px;
+    --proof: min(49dvh, 536px);
+    scroll-padding-top: calc(var(--bar) + var(--proof) + 12px);
+  }
+  .kyma .bar { padding-inline: 12px; gap: 0 }
+  .kyma h1 { font-size: 22px; gap: 5px }
+  .kyma h1 svg { width: 30px }
+  .kyma h1 span, .sheet::before, .sheet::after { display: none }
+  .bar .download { padding-inline: 12px; margin-left: 6px; gap: 6px; font-size: 14px }
+  .bench { display: block }
+  .proof {
+    --print: min(100% - 48px, (var(--proof) - 58px) * .75);
+    padding-top: 4px;
+    border-bottom: 1px solid var(--rule);
+    z-index: 2;
+  }
+  .proof figcaption { margin-top: 10px; font-size: 12px }
+  .controls { max-width: 520px; margin: auto; border-left: 0; padding: 20px }
+}
+@media (max-width: 380px) {
+  .kyma .bar { padding-inline: 8px }
+  .bar button { width: 39px }
+  .bar .download { padding-inline: 10px }
+  .download span span { display: none }
+  .controls { padding-inline: 16px }
+  .controls h2 { font-size: 17px }
+  .choices { gap: 8px }
+}
+@media (max-height: 480px) and (max-width: 740px) {
+  html:has(.kyma) { --proof: 42dvh; scroll-padding-top: calc(var(--proof) + 8px) }
+  .kyma .bar { position: static }
+  .proof { top: 0 }
+}
