@@ -69,6 +69,7 @@ export default function Studio() {
   const [conflict, setConflict] = useState<{ id: number; message: string } | null>(null);
   const [notice, setNotice] = useState("");
   const store = useRef<Storage | null | undefined>(undefined);
+  const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (store.current !== undefined) return;
@@ -188,7 +189,7 @@ export default function Studio() {
         </section>
 
         <aside className="itinerary" aria-labelledby="plan">
-          <h2 id="plan" tabIndex={-1}>Η διαδρομή μου</h2>
+          <h2 id="plan" ref={heading} tabIndex={-1}>Η διαδρομή μου</h2>
           <div className="totals" aria-live="polite" aria-atomic="true">
             <span data-testid="count" data-value={ids.length}>
               <strong>{ids.length}</strong> {ids.length === 1 ? "συναυλία" : "συναυλίες"}
@@ -220,7 +221,7 @@ export default function Studio() {
                     </div>
                     <button type="button" className="drop" data-testid={"drop-" + id}
                       aria-label={"Αφαίρεση από τη διαδρομή · " + act.name}
-                      onClick={() => toggle(id)}>Αφαίρεση</button>
+                      onClick={() => { toggle(id); heading.current?.focus(); }}>Αφαίρεση</button>
                   </li>
                 );
               })}

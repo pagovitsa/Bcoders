@@ -206,3 +206,25 @@ body:has(.festival) { margin: 0; background: #faf3e0; }
   .festival .details { gap: .4em; font-size: 14px; }
   .festival .artist h3 { font-size: 20px; }
 }
+.festival .filters { flex-wrap: wrap; }
+.festival .artist, .festival .itinerary { overflow-wrap: anywhere; }
+.festival .routes { border-top: 2px dashed; padding-top: 8px; margin-top: 18px; }
+.festival .routes button {
+  background: var(--ink);
+  color: var(--lime);
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  font: bold 16px/1.3 Arial, sans-serif;
+  cursor: pointer;
+}
+.festival .routes :is(button.next, button[aria-pressed=true]) { color: var(--ink); background: transparent; }
+.festival .routes button:hover { background: var(--accent); color: white; }
+.festival .routes h3 { margin: 18px 0 0; font-size: 26px; letter-spacing: -.04em; }
+.festival .routes p { margin: 4px 0; }
+.festival .routes ul { list-style: none; padding: 0; border-top: 1px solid; margin: 14px 0; }
+.festival .routes li { display: flex; padding: 9px 0; gap: 14px; border-bottom: 1px solid; font-weight: bold; }
+.festival .routes strong { color: var(--accent); }
+.festival .routes small { display: block; font-size: 14px; font-weight: 400; }

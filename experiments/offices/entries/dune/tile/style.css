@@ -140,3 +140,41 @@ body:has(.studio) { margin: 0; }
   .studio .palette { margin-inline: -10px; }
   .studio .editor button { font-size: 11.5px; }
 }
+.studio .materials button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 9px 16px;
+  background: var(--accent);
+  color: white;
+  font: bold 20px/1.3 Georgia, serif;
+  border: none;
+  cursor: pointer;
+}
+.studio .materials button:hover { background: var(--ink); }
+.studio .materials button span { font: 26px/1.1 Arial, sans-serif; }
+.studio .materials section { padding: clamp(12px, 2vw, 22px); border: 1px solid var(--accent); background: #fffcf4; }
+.studio .materials p { margin: 0 0 14px; }
+.studio .measure, .studio .bill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.studio .materials input { accent-color: var(--accent); cursor: pointer; margin: 0; }
+.studio .materials input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.studio .measure input { display: block; width: 100%; height: 36px; }
+.studio .measure b { float: right; color: var(--accent); }
+.studio .bill { align-items: center; margin: 12px 0 16px; }
+.studio .bill svg { width: 100%; height: 172px; display: block; }
+.studio .bill h3 { margin: 0 0 8px; color: var(--accent); font: bold 25px/1.2 Georgia, serif; }
+.studio .bill .item { display: flex; padding: 6px 0; border-top: 1px solid var(--rule); align-items: center; gap: 7px; }
+.studio .item i { width: 16px; height: 16px; border: 1px solid #35130044; }
+.studio .item strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.studio .item small { color: #983a24; }
+.studio .spares { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.studio .spares input { width: 18px; height: 18px; flex: none; }
+@media (max-width: 1000px) {
+  .studio .bill { grid-template-columns: 1fr; }
+  .studio .bill svg { height: 142px; }
+}
+@media (max-width: 405px) {
+  .studio .ink { letter-spacing: -.025em; }
+  .studio .actions button { padding: 3px; }
+}

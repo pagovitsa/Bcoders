@@ -36,7 +36,7 @@ function insight(points: Point[]) {
     const article = day === 5 ? "το" : day === 0 ? "τη" : "την"
     return article + " " + label
   })
-  return "Η μεγαλύτερη αύξηση καταγράφηκε " + when.join(" και ") +
+  return "Στην επιλεγμένη περίοδο, η μεγαλύτερη αύξηση καταγράφηκε " + when.join(" και ") +
     " (+" + biggest + " επισκέπτες" + (leaders.length > 1 ? " ανά ημέρα" : "") + ")."
 }
 
