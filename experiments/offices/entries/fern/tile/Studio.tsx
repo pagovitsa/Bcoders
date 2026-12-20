@@ -82,8 +82,9 @@ function Wall({ board }: { board: number[] }) {
   )
 }
 
-function Order({ board }: { board: number[] }) {
+function Order({ board, visible }: { board: number[], visible: boolean }) {
   const [panels, setPanels] = useState(9)
+  if (!visible) return null
   const lines = palette.map(({ name, hex }, i) => {
     const units = panels * board.filter(color => color === i).length
     return { name, hex, units, order: units + Math.ceil(units / 10) }
@@ -133,6 +134,8 @@ export default function Studio() {
   const [past, setPast] = useState<number[][]>([])
   const [future, setFuture] = useState<number[][]>([])
   const [showOrder, setShowOrder] = useState(false)
+  const [target, setTarget] = useState<number | null>(null)
+  const affected = target === null ? [] : positions(target, mode)
 
   function commit(next: number[]) {
     if (next.every((color, i) => board[i] === color)) return
@@ -186,7 +189,7 @@ export default function Studio() {
         </button>
       </header>
       {warning && <p className="warning" role="status">{warning}</p>}
-      {showOrder && <Order board={board} />}
+      <Order board={board} visible={showOrder} />
       <div className="workspace">
         <section className="editor" aria-labelledby="editor-title">
           <div className="section-heading">
@@ -202,9 +205,13 @@ export default function Studio() {
               </button>
             ))}
           </div>
-          <div className="board" role="group" aria-label="Χρωμάτισε τις ψηφίδες">
+          <div className="board" role="group" aria-label="Χρωμάτισε τις ψηφίδες"
+            onPointerLeave={() => setTarget(null)} onBlur={() => setTarget(null)}>
             {board.map((color, i) => (
               <button key={i} data-testid={`cell-${i}`} data-value={color}
+                data-target={affected.includes(i)}
+                onPointerEnter={event => { if (event.pointerType === "mouse") setTarget(i) }}
+                onFocus={event => { if (event.currentTarget.matches(":focus-visible")) setTarget(i) }}
                 aria-label={`Σειρά ${Math.floor(i / 6) + 1}, στήλη ${i % 6 + 1}, ${palette[color].name}`}
                 onClick={() => paint(i)}>
                 <svg viewBox="0 0 100 100" aria-hidden="true" width="100%">
@@ -238,6 +245,11 @@ export default function Studio() {
               <Icon name="reset" /> Αρχικό σχέδιο
             </button>
           </div>
+          <p className="hint" role="status">{[
+            "Διάλεξε χρώμα και πάτησε την ψηφίδα που θέλεις να βάψεις.",
+            "Βάφεις ταυτόχρονα δύο συμμετρικές θέσεις στην ίδια σειρά.",
+            "Βάφεις τέσσερις θέσεις με περιστροφή ανά 90° γύρω από το κέντρο.",
+          ][mode]}</p>
         </section>
         <section className="wall" aria-labelledby="wall-title">
           <div className="section-heading">

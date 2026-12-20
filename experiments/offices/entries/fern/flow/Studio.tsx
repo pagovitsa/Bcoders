@@ -29,6 +29,10 @@ function signed(value: number, precision = 0) {
   return sign + Math.abs(value).toFixed(precision).replace(".", ",")
 }
 
+function museumName(name: string) {
+  return name === "Ναυτικό" ? "Ναυτικό Μουσείο" : "Μουσείο " + name
+}
+
 export default function Studio() {
   const [selection, save, warning] = useStored(initial, valid)
   const [mask, rangeIndex] = selection
@@ -47,10 +51,14 @@ export default function Studio() {
   const delta = prior ? Math.round(1000 * (total - prior) / prior) : "na"
   const peak = series.reduce((a, b) => b.current > a.current ? b : a)
   const ties = series.filter(d => d.id !== peak.id && d.current === peak.current)
-  const shifts = range.days.flatMap(id => active.map(m => ({
+  const increases = range.days.flatMap(id => active.map(m => ({
     id, museum: m.name, before: m.before[id], after: m.after[id],
     growth: m.after[id] - m.before[id],
-  }))).filter(s => s.growth > 0).sort((a, b) => b.growth - a.growth).slice(0, 2)
+  }))).filter(s => s.growth > 0).sort((a, b) => b.growth - a.growth)
+  const shifts = increases.slice(0, 2)
+  const priority = increases.find(s => s.id === detail.id)
+  const ceramics = mask & 4 ? range.days.reduce((sum, id) => sum + museums[2].after[id], 0) : 0
+  const fastest = series.reduce((a, b) => b.current - b.prior > a.current - a.prior ? b : a)
 
   return (
     <main className="paper">
@@ -98,8 +106,14 @@ export default function Studio() {
             <p className="scope">{active.map(m => m.name).join(" · ")} / {range.name}</p>
             <h2>Προτεραιότητες υποδοχής</h2>
             <p>{shifts.length
-              ? "Ενίσχυσε την είσοδο με ένα άτομο εκεί όπου αυξήθηκαν περισσότερο οι επισκέπτες σε σχέση με την ίδια ημέρα της περασμένης εβδομάδας."
+              ? "Δώσε προτεραιότητα στις μεγαλύτερες αυξήσεις σε σχέση με την ίδια ημέρα της περασμένης εβδομάδας. Έλεγξε τους χρόνους αναμονής πριν μετακινήσεις προσωπικό."
               : "Δεν σημειώθηκε αύξηση. Διατήρησε τις υπάρχουσες βάρδιες."}</p>
+            <p className="daily-priority" aria-live="polite">
+              <strong>{detail.name} · </strong>
+              {priority
+                ? `Μεγαλύτερη άνοδος στο ${museumName(priority.museum)} (${signed(priority.growth)}).`
+                : "Δεν αυξήθηκαν οι επισκέπτες σε κανένα επιλεγμένο μουσείο."}
+            </p>
           </div>
           <ol className="shifts">
             {shifts.map(s => (
@@ -107,6 +121,10 @@ export default function Studio() {
                 <h3>{s.museum} · {weekdays[s.id]}</h3>
                 <strong>{signed(s.growth)} επισκέπτες</strong>
                 <p>{s.before ? `Από ${s.before} σε ${s.after}` : `Από μηδενική κίνηση σε ${s.after}`}</p>
+                <button aria-pressed={s.id === detail.id} onClick={() => selectDay(s.id)}
+                  aria-label={`Επιλογή ημέρας στο γράφημα, ${weekdays[s.id]}`}>
+                  {s.id === detail.id ? "Επιλεγμένη ημέρα" : "Επιλογή ημέρας"}
+                </button>
               </li>
             ))}
           </ol>
@@ -168,6 +186,14 @@ export default function Studio() {
           </table>
         </section>
       </div>
+      <section className="reading">
+        <h2>Πίσω από την άνοδο</h2>
+        <p>Συνολικά <strong>{total - prior} επιπλέον επισκέπτες</strong> στις επιλεγμένες ημέρες.
+          {ceramics > 0 && prior > 0
+            ? ` Οι ${ceramics} προέρχονται από το Μουσείο Κεραμικής, που είχε μηδενική κίνηση την προηγούμενη εβδομάδα. Χωρίς αυτό, η μεταβολή θα ήταν ${signed(Math.round(1000 * (total - ceramics - prior) / prior) / 10, 1)}%.`
+            : ` Μέρα με τη μεγαλύτερη αύξηση ήταν ${fastest.id === 5 ? "το" : "η"} ${fastest.name}, με ${fastest.current} επισκέπτες έναντι ${fastest.prior} την προηγούμενη εβδομάδα.`}
+        </p>
+      </section>
     </main>
   )
 }

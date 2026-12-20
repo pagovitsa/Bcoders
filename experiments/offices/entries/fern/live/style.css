@@ -49,7 +49,8 @@ body { margin: 0; background: var(--night); color: #fffaff; }
 }
 .hero h1 {
   color: var(--lime);
-  font-size: 19cqw;
+  font-size: 17.5cqw;
+  white-space: nowrap;
   letter-spacing: -.075em;
   line-height: 1.16;
   margin: .005em 0 .16em;
@@ -177,6 +178,9 @@ body { margin: 0; background: var(--night); color: #fffaff; }
 .bonus[aria-pressed=true] { color: white; }
 .suggest .benefit { margin-top: 18px; }
 .benefit p, .benefit li { margin: 8px 0 12px; }
+.journey { margin: 14px 0; font-size: 14px; color: #45395d; }
+.hours { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; }
+.journey svg { display: block; width: 100%; margin: 4px 0 6px; font: bold 15px Arial, sans-serif; }
 .ticket::after {
   content: "";
   display: block;
@@ -213,7 +217,7 @@ body { margin: 0; background: var(--night); color: #fffaff; }
   .filters { gap: 4px; margin-top: 9px; }
   .filters button { flex: auto; padding: 0 1.4vw; font-size: clamp(13px, 3.65vw, 15px); }
   .schedule .rule { font-size: 14px; margin: 12px 0; }
-  .act { grid-template-columns: 28% minmax(0, 1fr) auto; gap: 7px; padding: 16px 0; }
+  .act { grid-template-columns: max(28%, 7.3em) minmax(0, 1fr) auto; gap: 7px; padding: 16px 0; font-size: clamp(13px, 3.75vw, 17px); }
   .time { font-size: clamp(13px, 3.75vw, 17px); }
   .stage, .genre { font-size: clamp(13px, 3.5vw, 15px); }
   .festival h3 { font-size: clamp(17px, 4.85vw, 22px); }

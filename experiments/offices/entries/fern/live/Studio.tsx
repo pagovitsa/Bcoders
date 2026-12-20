@@ -57,6 +57,46 @@ function longestPlan(picks: number[]) {
   return best
 }
 
+function Journey({ plan }: { plan: number[] }) {
+  const walks = plan.filter((id, i) => i > 0 && acts[id].stage !== acts[plan[i - 1]].stage)
+  const elapsed = acts[plan[plan.length - 1]].end - acts[plan[0]].start
+  const free = elapsed - duration(plan) - walks.length * 10
+  return (
+    <div className="journey">
+      <div className="hours" aria-hidden="true">
+        <span>18:00</span><span>19:00</span><span>20:00</span><span>21:00</span>
+      </div>
+      <svg viewBox="0 0 360 28" role="img"
+        aria-label={plan.map(id => `${acts[id].name}, ${interval(id)}`).join(". ")}>
+        <rect width="360" height="28" fill="#b3a5db" />
+        {plan.map(id => {
+          const act = acts[id]
+          const width = (act.end - act.start) * 2
+          return (
+            <g key={id} transform={`translate(${act.start * 2} 0)`} data-stage={act.stage}>
+              <rect width={width} height="28" fill="var(--night)" />
+              <text x={width / 2} y="19" textAnchor="middle" fill="var(--stage)">{stages[act.stage]}</text>
+            </g>
+          )
+        })}
+      </svg>
+      <span>{walks.length * 10}′ περπάτημα · {free}′ ελεύθερα ανάμεσα στις συναυλίες</span>
+    </div>
+  )
+}
+
+function Alternative({ picks }: { picks: number[] }) {
+  const best = longestPlan([])
+  const gain = duration(best) - duration(picks)
+  if (!gain) return <p>Έχεις ήδη τη μέγιστη δυνατή διάρκεια μουσικής για τη βραδιά.</p>
+  const names = (ids: number[]) => ids.map(id => `«${acts[id].name}»`).join(" και ")
+  return (
+    <p>Δεν χωρά άλλη συναυλία. Κερδίζεις {gain}′ μόνο αν αλλάξεις επιλογές.
+      Μια λύση είναι να βγάλεις {names(picks.filter(id => !best.includes(id)))}
+      {" "}και να προσθέσεις {names(best.filter(id => !picks.includes(id)))}.</p>
+  )
+}
+
 export default function Studio() {
   const [picks, save, warning] = useStored(initial, valid)
   const [filter, setFilter] = useState(-1)
@@ -163,6 +203,8 @@ export default function Studio() {
                   <li key={id} className="slot" data-testid={`slot-${id}`} data-stage={act.stage}>
                     {prev && <span className="transfer">
                       {prev.stage === act.stage ? "Ίδια σκηνή" : "10′ περπάτημα"}
+                      {act.start - prev.end > (prev.stage === act.stage ? 0 : 10) &&
+                        ` · ${act.start - prev.end - (prev.stage === act.stage ? 0 : 10)}′ διάλειμμα`}
                     </span>}
                     <div className="stop">
                       <div>
@@ -188,6 +230,7 @@ export default function Studio() {
                   <>
                     <h3>+{duration(additions)}′ μουσικής</h3>
                     <p>Η μεγαλύτερη διάρκεια από όλες τις σκηνές, κρατώντας κάθε επιλογή σου.</p>
+                    <Journey plan={best} />
                     <ul>
                       {additions.map(id => (
                         <li key={id}>
@@ -203,7 +246,8 @@ export default function Studio() {
                 ) : (
                   <>
                     <h3>Πλήρες πλάνο · {minutes}′ μουσικής</h3>
-                    <p>Δεν χωρά άλλη συναυλία. Αφαίρεσε μία για να δεις τι μπορεί να μπει στη θέση της.</p>
+                    <Journey plan={picks} />
+                    <Alternative picks={picks} />
                   </>
                 )}
               </section>

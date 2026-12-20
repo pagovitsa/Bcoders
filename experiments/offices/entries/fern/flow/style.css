@@ -152,6 +152,20 @@ tbody th { font-weight: 400; }
 .shifts li::before { counter-increment: rank; content: "0" counter(rank); color: var(--blue); }
 .shifts h3 { margin: 6px 0 12px; font-size: 22px; }
 .shifts strong { font-size: 22px; }
+.daily-priority { margin-top: 12px; color: #152883; }
+.shifts button {
+  margin-top: 6px;
+  padding: 0;
+  color: var(--blue);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.shifts button[aria-pressed=true] { color: var(--ink); text-decoration: none; }
+.shifts button[aria-pressed=true]::before { content: "✓ "; }
+.reading { display: flex; align-items: baseline; gap: 30px; padding: 18px 0; }
+.reading h2 { flex: none; font-size: 24px; color: #934007; }
+.reading p { max-width: 82ch; }
 @media (max-width: 1110px) {
   .paper { width: 94%; }
   .filters button { padding: 0 8px; }
@@ -164,6 +178,7 @@ tbody th { font-weight: 400; }
   .totals dt { font-size: 14px; }
 }
 @media (max-width: 930px) {
+  .reading { display: grid; gap: 10px; }
   .masthead { flex-wrap: wrap; }
   .staff-toggle { width: 100%; }
   .filters, .lead, .spread, .staffing { display: grid; grid-template-columns: minmax(0, 1fr); }
