@@ -35,6 +35,7 @@ function same(a: Draft, b: Draft) {
 }
 
 function saveSvg(svg: SVGSVGElement) {
+  // XMLSerializer supplies xmlns from the SVG namespace, including after a client render.
   const data = new XMLSerializer().serializeToString(svg)
   const url = URL.createObjectURL(new Blob([data], { type: "image/svg+xml" }))
   const link = document.createElement("a")

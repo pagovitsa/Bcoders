@@ -68,9 +68,9 @@ function Lettering({ lines, x, y, width, cap, headline, centered }: {
       fontFamily={headline ? serif : sans}
       fontWeight="bold"
       fontSize={size}
-      strokeWidth={size * (headline ? 0.022 : 0.009)}
+      strokeWidth={size * (headline ? 0.018 : 0.004)}
       strokeLinejoin="round"
-      letterSpacing={-size * (headline ? 0.045 : 0.028)}
+      letterSpacing={headline ? -size * 0.018 : 0}
       y={size * 0.28}
       textLength={single ? length(lines[0]) : undefined}
       lengthAdjust="spacingAndGlyphs"

@@ -38,7 +38,10 @@ function same(a: Draft, b: Draft) {
 }
 
 function saveSvg(svg: SVGSVGElement, flyers: boolean) {
-  const content = new XMLSerializer().serializeToString(svg);
+  // Let the serializer declare the SVG namespace once, even after a client render.
+  const copy = svg.cloneNode(true) as SVGSVGElement;
+  copy.removeAttribute("xmlns");
+  const content = new XMLSerializer().serializeToString(copy);
   const blob = new Blob([content], { type: "image/svg+xml" });
   const link = document.createElement("a");
   link.download = flyers ? "kyma-flyers.svg" : "kyma.svg";

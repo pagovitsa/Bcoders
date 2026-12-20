@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { useEditor, validText } from "./editor";
 import { Poster } from "./Poster";
 import { Scene, inks } from "./Scenes";
@@ -114,6 +114,7 @@ function Controls({ draft, change }: Editor) {
             <output htmlFor="intensity">{draft.intensity}</output>
           </div>
           <input type="range" id="intensity" data-testid="intensity" min={1} max={9} step={1}
+            style={{ "--progress": (draft.intensity - 1) / 8 } as CSSProperties}
             value={draft.intensity} onChange={event => change({ intensity: event.currentTarget.valueAsNumber })} />
         </div>
       </section>

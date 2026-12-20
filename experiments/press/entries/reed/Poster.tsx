@@ -35,7 +35,7 @@ function Name({ value, center, height, width, headline }: NameProps) {
   return (
     <text
       x="0" y={center + size * (tall ? 0.36 : 0.28)}
-      fontSize={size} letterSpacing={-size * 0.036}
+      fontSize={size} letterSpacing={headline ? -size * 0.036 : 0}
       textLength={advance} lengthAdjust="spacingAndGlyphs" xmlSpace="preserve"
       stroke="currentColor" strokeWidth={size * (headline ? 0.025 : 0.012)}
       strokeLinejoin="round"
@@ -155,14 +155,14 @@ export function Poster({ state, ref }: { state: Draft; ref: Ref<SVGSVGElement> }
         <Art art={art} intensity={intensity} paint={paint} />
       </svg>
       <g transform={`translate(360 ${titleY})`} color={titleInk} fill={titleInk}>
-        <rect x="-360" width="720" height={head} fill={venueInk} />
+        <rect x="-360" y="-2" width="720" height={head + 2} fill={venueInk} />
         <Band y={bonus ? 24 : 34} live={!record} compact={bonus} color={titleInk === ink ? accent : paper} />
         <g fontFamily={bird ? roman : grotesk}>
           <Name value={title} center={bonus ? 107 : 150} height={bonus ? 132 : 192} width={638} headline />
         </g>
       </g>
       <g transform={`translate(360 ${venueY})`} color={venueInk} fill={venueInk}>
-        <rect x="-360" width="720" height={bill} fill={titleInk} />
+        <rect x="-360" y="-2" width="720" height={bill + 2} fill={titleInk} />
         <Name value={venue} center={bonus ? 32 : 54} height={bonus ? 56 : 92} width={630} />
         <Band y={bonus ? 75 : 121} live={record} compact={bonus} color={venueInk === ink ? accent : paper} />
       </g>

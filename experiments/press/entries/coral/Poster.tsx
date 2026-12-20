@@ -117,7 +117,7 @@ export const Poster = memo(function Poster({ draft, ref }: { draft: Draft; ref: 
   const venue = printable(draft.venue)
   const footer = bonus ? 755 : 892
   return (
-    <svg ref={ref} data-testid="poster" xmlns="http://www.w3.org/2000/svg"
+    <svg ref={ref} data-testid="poster"
       width="720" height="960" viewBox="0 0 720 960" fill={p.ink}
       fontFamily="Arial, DejaVu Sans, sans-serif" fontWeight="900"
       role="img" aria-label={`Αφίσα συναυλίας · ${title} · ${date} · ${venue}`}>

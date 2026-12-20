@@ -127,13 +127,11 @@ function Inspector({ draft, patch }: Pick<DeskProps, "draft" | "patch">) {
         type="button"
         data-testid="bonus"
         aria-pressed={draft.bonus}
-        aria-labelledby="invitation-label"
-        aria-describedby="invitation-hint"
         onClick={() => patch({ bonus: !draft.bonus })}
       >
         <Icon name="tickets" />
         <span className="invitation-copy">
-          <strong id="invitation-label">Δύο προσκλήσεις</strong>
+          <strong>Δύο προσκλήσεις</strong>
           <span id="invitation-hint">Μπαίνουν στο κάτω μέρος της αφίσας για να τις κόψεις και να τις μοιράσεις.</span>
         </span>
         <span className="switch" aria-hidden="true" />

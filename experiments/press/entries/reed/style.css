@@ -176,6 +176,7 @@ body:has(.studio) { margin: 0; }
   box-shadow: 0 0 0 1.5px white;
 }
 .sample b svg { width: 18px; height: 18px; stroke-width: 3; }
+.sample > svg + b { top: auto; bottom: 5px; }
 .inspector output {
   background: #ecf1ff;
   color: var(--blue);
