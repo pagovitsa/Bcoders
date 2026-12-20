@@ -157,7 +157,8 @@ export function Press({slot, size}: {slot: number; size: number}) {
 
 const times = ["Σάβ. 12/6 · 10:00", "Σάβ. 12/6 · 14:00", "Κυρ. 13/6 · 10:00", "Κυρ. 13/6 · 14:00"];
 
-function groupsText(count: number) {
+function groupsText(count: number, size: number) {
+  if (size === 1) return count === 1 ? "1 άτομο" : `${count} άτομα`;
   return `${count} ${count === 1 ? "ομάδα" : "ομάδες"}`;
 }
 
@@ -167,6 +168,8 @@ export function Allocation({left, size}: {left: number[]; size: number}) {
   }));
   const total = rows.reduce((sum, row) => sum + row.groups, 0);
   const spare = rows.reduce((sum, row) => sum + row.rest, 0);
+  const smallestFit = Math.min(...left.filter(free => free >= size));
+  const suggested = left.indexOf(smallestFit);
 
   return (
     <section className="press-plan" data-testid="benefit" aria-label="Προβολή διαθέσιμων θέσεων">
@@ -197,8 +200,17 @@ export function Allocation({left, size}: {left: number[]; size: number}) {
       `}</style>
       <div>Εκτίμηση για {size === 1 ? "ατομικές συμμετοχές" : `ομάδες των ${size} ατόμων`}</div>
       <div aria-live="polite">
-        <strong>{total === 1 ? "Χωρά" : "Χωρούν"} ακόμη {groupsText(total)}</strong>
-        <div>{spare === 1 ? "Περισσεύει 1 θέση" : `Περισσεύουν ${spare} θέσεις`} συνολικά.</div>
+        <strong>{total > 0
+          ? `${total === 1 ? "Χωρά" : "Χωρούν"} ακόμη ${groupsText(total, size)}`
+          : "Δεν υπάρχει ώρα με αρκετές θέσεις."}</strong>
+        {size > 1 && <div>
+          {spare === 1 ? "Μένει 1 θέση" : `Μένουν ${spare} θέσεις`} εκτός ομάδων.
+        </div>}
+        {suggested >= 0 && <div>
+          <b>{times[suggested]}</b> · {smallestFit === size
+            ? "Με μία κράτηση συμπληρώνεται το τμήμα."
+            : "Εδώ μένουν τα λιγότερα κενά μετά από μία κράτηση."}
+        </div>}
       </div>
       <dl>
         {rows.map(({free, groups, rest}, index) => (
@@ -208,7 +220,7 @@ export function Allocation({left, size}: {left: number[]; size: number}) {
               {free === 1 ? "1 ελεύθερη θέση" : `${free} ελεύθερες θέσεις`}
             </dt>
             <dd>
-              <span>{groupsText(groups)} · υπόλοιπο {rest}</span>
+              <span>{groupsText(groups, size)}{size > 1 && ` · υπόλοιπο ${rest}`}</span>
               <span className="press-blocks" aria-hidden="true">
                 {free === 0 ? "—" : null}
                 {Array.from({length: groups}, (_, group) => (

@@ -293,6 +293,9 @@ export function Canvas({ work, depth, playing, guides }: Props) {
     data-testid="canvas" className="peri-sky" data-paused={!playing} role="img" aria-label={labels[work]}>
     <style>{motion}</style>
     <defs>
+      <clipPath id="peri-frame">
+        <rect width="1000" height="800" />
+      </clipPath>
       <linearGradient id="peri-veil">
         <stop stopColor={ink} />
         <stop offset=".1" stopColor={ink} stopOpacity="0" />
@@ -303,7 +306,9 @@ export function Canvas({ work, depth, playing, guides }: Props) {
     </defs>
     <rect width="1000" height="800" fill={ink} />
     {night}
-    <Piece t={depth / 100} guides={guides} />
+    <g clipPath="url(#peri-frame)">
+      <Piece t={depth / 100} guides={guides} />
+    </g>
     <rect width="1000" height="800" fill="url(#peri-veil)" />
     <rect width="1000" height="800" fill="url(#peri-fade)" />
   </svg>

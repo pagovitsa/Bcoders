@@ -73,9 +73,9 @@ body {
 .poster { padding-right: 6%; }
 .poster h1 {
   color: var(--blue);
-  font: 1000 clamp(104px, 12.5vw, 166px)/1 'Arial Black', Arial, sans-serif;
-  letter-spacing: -.078em;
-  -webkit-text-stroke: .028em;
+  font: 1000 clamp(100px, 12vw, 156px)/1 'Arial Black', Arial, sans-serif;
+  letter-spacing: -.015em;
+  -webkit-text-stroke: .02em;
   text-shadow: .014em .019em var(--stamp);
 }
 .poster p {
