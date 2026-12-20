@@ -1,0 +1,6 @@
+# Example for a trusted project's .codex/config.toml in the chosen Codex execution environment.
+# Merge with any existing [agents] table. Remove the legacy max_threads alias if present.
+# The primary thread does not use a slot. Every active spawned manager does.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 30
