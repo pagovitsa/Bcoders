@@ -13,7 +13,7 @@ h1, h2, p { margin: 0 }
 h1, .panel-heading h2 { font-family: Georgia, "Times New Roman", serif }
 h1 { font-size: clamp(42px, 5vw, 66px); line-height: 1; letter-spacing: -.045em }
 h2 { font-size: 17px }
-button, select {
+button {
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -98,8 +98,18 @@ button:disabled { color: #6a6b69; cursor: default }
 .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) }
 .cell { display: block; border-radius: 0; cursor: crosshair }
 .cell svg, .wall svg { display: block; width: 100%; height: auto }
+.cell[data-peer=true] { position: relative }
+.cell[data-peer=true]::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  outline: 2px dashed #162f51;
+  box-shadow: 0 0 0 2px white;
+  pointer-events: none;
+}
 .cell:focus-visible, .cell:hover {
   position: relative;
+  z-index: 1;
   outline: 3px solid #0e233e;
   box-shadow: 0 0 0 6px white;
   outline-offset: 0;
@@ -121,8 +131,10 @@ button:disabled { color: #6a6b69; cursor: default }
 .dimensions h2 { font: bold 26px Georgia, serif }
 .dimensions-fields { margin: 15px 0; gap: 10px; align-items: flex-end }
 .dimensions-fields span { line-height: 44px }
-.dimensions-fields label { font-size: 14px; font-weight: 600 }
-select { display: block; width: 90px; height: 44px; margin-top: 3px; border: 1px solid; padding: 6px }
+.dimension { display: grid; grid-template-columns: 39px 38px 39px; text-align: center; align-items: center }
+.dimension strong { grid-column: 1 / -1; margin-bottom: 4px; font-size: 14px }
+.dimension button { height: 44px; border: 1px solid; font-size: 20px }
+.dimension button:enabled:hover { background: #153875; color: white }
 .dimensions p { font-size: 15px; margin-top: 6px; max-width: 46ch }
 .quantities { border-collapse: collapse; text-align: right }
 .quantities th:first-child { text-align: left; white-space: nowrap }

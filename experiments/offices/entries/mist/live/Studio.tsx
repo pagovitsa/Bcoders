@@ -31,6 +31,13 @@ function changes(plan: number[]) {
   return plan.filter((id, i) => i > 0 && acts[id].stage !== acts[plan[i - 1]].stage).length
 }
 
+function interval(a: number, b: number) {
+  const transfer = acts[a].stage !== acts[b].stage
+  const free = acts[b].start - acts[a].end - (transfer ? walk : 0)
+  const movement = transfer ? `${walk}′ περπάτημα` : "Ίδια σκηνή"
+  return free ? `${movement} · ${free}′ ελεύθερα` : `${movement} · χωρίς περιθώριο`
+}
+
 function obstacle(plan: number[], candidate: number) {
   for (const id of plan) {
     const first = acts[Math.min(candidate, id)]
@@ -95,10 +102,10 @@ function Route({ plan, apply }: { plan: number[]; apply: (next: number[]) => voi
           const added = !plan.includes(id)
           return (
             <li key={id} className="route-stop" data-added={added} data-stage={act.stage}>
-              {index > 0 && acts[route[index - 1]].stage !== act.stage && (
-                <small className="route-walk">{walk}′ περπάτημα</small>
+              {index > 0 && (
+                <small className="route-walk">{interval(route[index - 1], id)}</small>
               )}
-              <span className="route-time">{clock(act.start)} · {stages[act.stage]}</span>
+              <span className="route-time">{clock(act.start)} – {clock(act.end)} · {stages[act.stage]}</span>
               <strong>{act.title}</strong>
               {added && <span className="route-new">Πρόταση</span>}
             </li>
@@ -121,6 +128,8 @@ export default function Studio() {
   const [conflict, setConflict] = useState<{ id: number; reason: string } | null>(null)
   const [open, setOpen] = useState(false)
   const ticket = useRef<HTMLElement>(null)
+  const bonus = useRef<HTMLButtonElement>(null)
+  const removals = useRef(new Map<number, HTMLButtonElement>())
   const minutes = duration(plan)
 
   function commit(next: number[]) {
@@ -135,8 +144,15 @@ export default function Studio() {
     commit([...plan, id].sort((a, b) => a - b))
   }
 
+  function remove(index: number) {
+    const neighbor = plan[index + 1] ?? plan[index - 1]
+    const target = removals.current.get(neighbor) ?? ticket.current
+    target?.focus({ preventScroll: true })
+    toggle(plan[index])
+  }
+
   return (
-    <main className="festival">
+    <main className="festival" lang="el">
       <header className="poster">
         <div className="poster-copy">
           <p className="poster-label">Φεστιβάλ στο λιμάνι</p>
@@ -233,19 +249,24 @@ export default function Studio() {
             <p className="ticket-empty">Πάτησε το + δίπλα σε μια εμφάνιση για να ξεκινήσεις.</p>
           ) : (
             <ol className="slots">
-              {plan.map(id => {
+              {plan.map((id, index) => {
                 const act = acts[id]
                 return (
                   <li className="slot" key={id} data-stage={act.stage} data-testid={`slot-${id}`}>
                     <div className="slot-copy">
+                      {index > 0 && <small className="transfer">{interval(plan[index - 1], id)}</small>}
                       <span className="slot-time">{clock(act.start)} – {clock(act.end)} · {stages[act.stage]}</span>
                       <strong>{act.title}</strong>
                     </div>
                     <button
                       className="drop"
                       data-testid={`drop-${id}`}
+                      ref={element => {
+                        if (element) removals.current.set(id, element)
+                        else removals.current.delete(id)
+                      }}
                       aria-label={`Αφαίρεση από το πλάνο · ${act.title}`}
-                      onClick={() => toggle(id)}
+                      onClick={() => remove(index)}
                     >×</button>
                   </li>
                 )
@@ -255,6 +276,7 @@ export default function Studio() {
           <div className="ticket-tools">
             <button
               className="bonus"
+              ref={bonus}
               data-testid="bonus"
               aria-pressed={open}
               aria-expanded={open}
@@ -262,7 +284,10 @@ export default function Studio() {
             >
               Γέμισε τη βραδιά <span aria-hidden="true">{open ? "−" : "+"}</span>
             </button>
-            {open && <Route plan={plan} apply={commit} />}
+            {open && <Route plan={plan} apply={route => {
+              commit(route)
+              bonus.current?.focus()
+            }} />}
           </div>
         </aside>
       </div>

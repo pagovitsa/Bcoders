@@ -168,7 +168,8 @@ h2 { font-size: clamp(1.7rem, 2.45vw, 2.1rem); line-height: 1.16; letter-spacing
   border: 2px solid var(--sea);
   border-radius: 50%;
 }
-.route-walk { display: block; padding: 5px 0; font-style: italic; color: #594728 }
+.route-walk, .transfer { display: block; padding: 5px 0; font-size: .82rem; color: #634a1f }
+.transfer { padding: 0 0 4px }
 .route-new { display: inline-block; font-size: .76rem; background: var(--coral); margin-left: 6px; padding: 1px 5px }
 .route-total { font-weight: bold; margin-top: 10px }
 .route-apply { margin-top: 12px; color: var(--sea); background: var(--coral) }

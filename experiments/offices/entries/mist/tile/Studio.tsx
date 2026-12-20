@@ -26,6 +26,14 @@ const modes = [
   ["Περιστροφή", "Τέσσερις θέσεις γύρω από το κέντρο, ανά 90°"],
 ]
 
+function stroke(index: number, mode: number) {
+  const row = Math.floor(index / 6)
+  const col = index % 6
+  if (mode === 1) return [index, 6 * row + 5 - col]
+  if (mode === 2) return [index, 6 * col + 5 - row, 35 - index, 6 * (5 - col) + row]
+  return [index]
+}
+
 function Stamp({ mode }: { mode: number }) {
   const marks = [1, 2, 4][mode]
   return (
@@ -42,32 +50,35 @@ function Swatch({ ink }: { ink: number }) {
   return <span aria-hidden="true" className="swatch" style={{ backgroundColor: colors[ink] }} />
 }
 
-function Materials({ cells }: { cells: number[] }) {
+function Dimension({ name, size, change }: { name: string, size: number, change: (n: number) => void }) {
+  return (
+    <div className="dimension" role="group" aria-label={name}>
+      <strong>{name}</strong>
+      <button aria-label={`${name} μείον μία επανάληψη`} disabled={size === 1} onClick={() => change(size - 1)}>−</button>
+      <output>{size}</output>
+      <button aria-label={`${name} συν μία επανάληψη`} disabled={size === 99} onClick={() => change(size + 1)}>+</button>
+    </div>
+  )
+}
+
+function Materials({ cells, open }: { cells: number[], open: boolean }) {
   const [width, setWidth] = useState(3)
   const [height, setHeight] = useState(3)
+  if (!open) return null
   const amounts = colors.map((_, ink) => {
     const pieces = cells.filter(cell => cell === ink).length * width * height
     return { pieces, order: pieces + Math.ceil(pieces / 10) }
   })
   const total = amounts.reduce((sum, amount) => sum + amount.order, 0)
-  const options = Array.from({ length: 99 }, (_, i) => <option key={i}>{i + 1}</option>)
 
   return (
     <section className="materials" data-testid="benefit" aria-label="Υπολογισμός υλικών">
       <div className="dimensions">
         <h2>Επαναλήψεις μοτίβου</h2>
         <div className="dimensions-fields">
-          <label>Πλάτος
-            <select value={width} onChange={event => setWidth(Number(event.target.value))}>
-              {options}
-            </select>
-          </label>
+          <Dimension name="Πλάτος" size={width} change={setWidth} />
           <span aria-hidden="true">×</span>
-          <label>Ύψος
-            <select value={height} onChange={event => setHeight(Number(event.target.value))}>
-              {options}
-            </select>
-          </label>
+          <Dimension name="Ύψος" size={height} change={setHeight} />
         </div>
         <p>Τοίχος {6 * width} × {6 * height} ψηφίδων.</p>
         <p>Για το απόθεμα στρογγυλοποιούμε προς τα πάνω κάθε χρώμα χωριστά.</p>
@@ -100,6 +111,8 @@ export default function Studio() {
   const [brush, setBrush] = useState(1)
   const [mode, setMode] = useState(0)
   const [cursor, setCursor] = useState(0)
+  const [target, setTarget] = useState<number | null>(null)
+  const preview = target === null ? [] : stroke(target, mode)
   const [showMaterials, setShowMaterials] = useState(false)
 
   function commit(next: number[]) {
@@ -110,16 +123,8 @@ export default function Studio() {
   }
 
   function paint(index: number) {
-    const row = Math.floor(index / 6)
-    const col = index % 6
     const next = cells.slice()
-    next[index] = brush
-    if (mode === 1) next[6 * row + 5 - col] = brush
-    if (mode === 2) {
-      next[6 * col + 5 - row] = brush
-      next[35 - index] = brush
-      next[6 * (5 - col) + row] = brush
-    }
+    for (const cell of stroke(index, mode)) next[cell] = brush
     commit(next)
   }
 
@@ -155,7 +160,7 @@ export default function Studio() {
   }
 
   return (
-    <main className="workshop">
+    <main className="workshop" lang="el">
       <header className="masthead">
         <div className="identity">
           <svg className="seal" aria-hidden="true" viewBox="0 0 48 48" width="56" height="56">
@@ -181,7 +186,7 @@ export default function Studio() {
         </button>
       </header>
       {message && <p className="storage-message" role="status">{message}</p>}
-      {showMaterials && <Materials cells={cells} />}
+      <Materials cells={cells} open={showMaterials} />
 
       <div className="tools">
         <div className="palette" role="group" aria-label="Χρώμα σμάλτου">
@@ -211,11 +216,14 @@ export default function Studio() {
       <div className="panels">
         <section className="editor">
           <div className="panel-heading"><h2>Μοτίβο</h2><span>6 × 6</span></div>
-          <div className="board" role="group" aria-label="Βάψε με πάτημα ή κινήσου με τα βέλη και πάτησε Enter">
+          <div className="board" role="group" aria-label="Βάψε με πάτημα ή κινήσου με τα βέλη και πάτησε το πλήκτρο διαστήματος">
             {cells.map((ink, index) => (
               <button className="cell" key={index} data-testid={`cell-${index}`} data-value={ink}
-                aria-label={`Σειρά ${Math.floor(index / 6) + 1}, στήλη ${index % 6} · ${names[ink]}`}
-                tabIndex={cursor === index ? 0 : -1} onFocus={() => setCursor(index)}
+                aria-label={`Σειρά ${Math.floor(index / 6) + 1}, στήλη ${index % 6 + 1} · ${names[ink]}`}
+                tabIndex={cursor === index ? 0 : -1}
+                data-peer={target !== index && preview.includes(index)}
+                onPointerEnter={() => setTarget(index)} onPointerLeave={() => setTarget(null)}
+                onFocus={() => { setCursor(index); setTarget(index) }} onBlur={() => setTarget(null)}
                 onKeyDown={event => move(event, index)} onClick={() => paint(index)}>
                 <Chip index={index} ink={ink} colors={colors} />
               </button>

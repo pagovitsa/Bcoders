@@ -48,6 +48,22 @@ function percentage(tenths: number) {
   return sign + (Math.abs(tenths) / 10).toFixed(1).replace(".", ",") + "%"
 }
 
+function movement(active: Venue[], day: number) {
+  const shifts = active.map(venue => ({
+    title: venue.title,
+    change: venue.now[day] - venue.then[day],
+  }))
+  const total = shifts.reduce((sum, item) => sum + item.change, 0)
+  const sign = (value: number) => value > 0 ? `+${value}` : String(value).replace("-", "−")
+  const delta = total === 0 ? "Ίδιο σύνολο" : `Διαφορά ${sign(total)}`
+  if (shifts.length === 1) return delta
+  const max = Math.max(...shifts.map(item => Math.abs(item.change)))
+  if (max === 0) return "Αμετάβλητη προσέλευση σε κάθε επιλεγμένο μουσείο"
+  const drivers = shifts.filter(item => Math.abs(item.change) === max)
+  const values = drivers.map(item => `${item.title} (${sign(item.change)})`)
+  return `${delta} · Μεγαλύτερη μεταβολή ανά χώρο — ${values.join(", ")}`
+}
+
 type ReceptionProps = { active: Venue[], days: number[], selected: number }
 
 function Reception({ active, days, selected }: ReceptionProps) {
@@ -59,6 +75,15 @@ function Reception({ active, days, selected }: ReceptionProps) {
 
   function advice(rows: typeof observations) {
     const largest = rows.reduce((a, b) => b.count > a.count ? b : a)
+    if (largest.count === 0) {
+      return (
+        <div className="advice">
+          <strong>{weekdays[largest.day]} · 0 επισκέπτες</strong>
+          <span>Καμία προσέλευση στους επιλεγμένους χώρους.</span>
+          <b className="within">Περιθώριο ανά μουσείο {limit}</b>
+        </div>
+      )
+    }
     const ties = rows.filter(row => row.count === largest.count).length
     const over = largest.count - limit
 
@@ -67,7 +92,9 @@ function Reception({ active, days, selected }: ReceptionProps) {
         <strong>{largest.title} · {weekdays[largest.day]}</strong>
         <span>{largest.count} επισκέπτες</span>
         <b className={over > 0 ? "excess" : "within"}>
-          {over > 0 ? `Υπέρβαση κατά ${over}` : `Χωρίς υπέρβαση · περιθώριο ${Math.abs(over)}`}
+          {over === 0 ? "Ακριβώς στο όριο" : over > 0
+            ? `Υπέρβαση κατά ${over}`
+            : `Χωρίς υπέρβαση · περιθώριο ${Math.abs(over)}`}
         </b>
         {ties > 1 && <small>Πρώτη από {ties} ισόπαλες μετρήσεις.</small>}
       </div>
@@ -222,6 +249,7 @@ export default function Studio() {
           <p>Αυτή την εβδομάδα <strong data-testid="now" data-value={now[selected]}>{now[selected]}</strong></p>
           <p>Την προηγούμενη <strong data-testid="then" data-value={then[selected]}>{then[selected]}</strong></p>
         </div>
+        <p className="movement" aria-live="polite">{movement(active, selected)}</p>
       </section>
       <Reception active={active} days={days} selected={selected} />
     </main>

@@ -91,7 +91,7 @@ dd {
 .daily {
   --axis: 36px;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   container-type: inline-size;
   border-top: 1px solid;
   padding-top: 20px;
@@ -145,6 +145,7 @@ dd {
 .detail h3, .detail strong { font: bold 26px var(--serif) }
 .detail strong { color: var(--teal); margin-left: 8px; vertical-align: middle }
 .detail p:last-child strong { color: var(--clay) }
+.movement { grid-column: 1 / -1; color: #355350; text-align: center; margin: -4px 0 16px; font-size: 15px }
 .question {
   width: 100%;
   padding: 13px 22px;
@@ -171,7 +172,7 @@ dd {
 @media (max-width: 940px) {
   .filters { justify-content: center }
   .estimate { grid-template-columns: 1fr }
-  .daily { grid-template-columns: 1fr }
+  .daily { grid-template-columns: minmax(0, 1fr) }
   .key { margin-top: 12px }
   .day-buttons button { flex-direction: column; gap: 0; font-size: 14px }
 }
@@ -195,6 +196,7 @@ dd {
   .detail { display: grid; grid-template-columns: 1fr 1fr; text-align: center; gap: 5px; font-size: 13px }
   .detail h3 { grid-column: 1 / -1; font-size: 23px }
   .detail strong { display: block; margin: 0; font-size: 22px }
+  .movement { font-size: 13px; margin-bottom: 12px }
   .question { font-size: 19px; padding: 12px }
   .estimate { padding: 14px }
   .recommendations { grid-template-columns: 1fr }
