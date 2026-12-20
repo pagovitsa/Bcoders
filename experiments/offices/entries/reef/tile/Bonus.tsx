@@ -1,0 +1,43 @@
+import { useState } from "react";
+
+type Props = { cells: number[]; brush: number; names: string[]; colors: string[] };
+
+export default function Bonus({ cells, brush, names, colors }: Props) {
+  const [open, setOpen] = useState(false);
+  const repeats = 3 * 3;
+  const total = cells.length * repeats;
+  const quantities = names.map((name, ink) => {
+    const unit = cells.filter(cell => cell === ink).length;
+    const count = unit * repeats;
+    return { name, ink, unit, count, packs: Math.ceil(count / 10) };
+  });
+  const packs = quantities.reduce((sum, item) => sum + item.packs, 0);
+  const active = quantities[brush];
+  return (
+    <section className="bonus-box">
+      <button type="button" className="bonus-trigger" data-testid="bonus"
+        aria-pressed={open} onClick={() => setOpen(!open)}>
+        Υπολόγισε υλικά για τον τοίχο
+      </button>
+      {open && (
+        <div className="bonus-body" data-testid="benefit" aria-live="polite">
+          <h3>{total} ψηφίδες για 9 μοτίβα</h3>
+          <p>Με το επιλεγμένο χρώμα «{active.name}» έχεις
+            <strong> {active.unit} </strong>ανά μοτίβο και <strong>{active.count}</strong> στον τοίχο.</p>
+          <p>Αν κάθε χρώμα πωλείται σε δεκάδες, πάρε <strong>{packs} πακέτα</strong>.</p>
+          <ul>
+            {quantities.map(({ name, ink, count, packs }) => (
+              <li key={ink}>
+                <strong style={{ borderInlineStart: `0.7em solid ${colors[ink]}`, paddingInlineStart: "0.5em" }}>
+                  {name}
+                </strong>
+                {" "}· {count} ψηφίδες · {packs} {packs === 1 ? "πακέτο" : "πακέτα"}
+              </li>
+            ))}
+          </ul>
+          <p>Θα περισσέψουν {packs * 10 - total} ψηφίδες, αν δεν έχεις απώλειες.</p>
+        </div>
+      )}
+    </section>
+  );
+}
