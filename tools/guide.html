@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bcoders • Οδηγός διοίκησης και τεκμηρίωσης</title>
+<style>
+:root{--ink:#172e35;--dim:#4b6061;--rule:#d1dad6;--teal:#086858;--sheet:#f6f7f2;--light:#e3f1e9;--warn:#923509;--nav:#102d34}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;color:var(--ink);background:var(--sheet);font:17px/1.64 "Segoe UI",Arial,sans-serif}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ca5d18;outline-offset:3px}
+nav{position:fixed;inset:0 auto 0 0;width:17rem;background:var(--nav);color:white;overflow:auto;padding:2rem 1.5rem;display:flex;flex-direction:column;gap:1.75rem}
+.logo{font-size:1.65rem;letter-spacing:-.05em;font-weight:700;line-height:1.2}.logo small,.kicker{display:block;color:#a8e7c2;font:600 .75rem/1.6 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.13em;margin:.5rem 0}
+nav a{display:flex;gap:.8rem;color:#deebe9;text-decoration:none;padding:.46rem .25rem;font-size:.925rem;line-height:1.45}nav a:hover,nav a.active{background:#234952;color:#fff}
+nav span{color:#92cdb5;font-family:monospace;font-size:.84rem}nav footer{margin-top:auto;border-top:1px solid #426069;padding-top:.8rem}
+main{margin-left:17rem;padding:2.5rem clamp(1.5rem,5vw,6rem) 8rem;max-width:90rem}
+main .kicker{color:var(--teal);margin:0 0 1.5rem}header{border-top:5px solid var(--ink);padding-top:1rem}
+h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.045em;max-width:21ch;margin:.4rem 0 1rem}
+h2{font-size:clamp(1.55rem,2.7vw,2.5rem);letter-spacing:-.035em;margin:4rem 0 1.5rem;border-top:2px solid var(--ink);padding-top:1.2rem}
+h3{margin:2.6rem 0 1rem;font-size:1.32rem;letter-spacing:-.02em}p,li{max-width:82ch}li+li{margin-top:.7rem}p,ul,ol{margin:.85rem 0}
+blockquote{background:var(--light);border-left:.25rem solid var(--teal);padding:.5rem 1.5rem;margin:1.5rem 0}
+code,pre{font: .88em/1.66 Consolas,monospace}code{overflow-wrap:anywhere;background:#e6ebe7;padding:.08rem .22rem}
+pre{overflow:auto;max-width:100%;background:#102d34;padding:1.2rem;color:#d9f7e7}pre code{font:inherit;background:none;padding:0}
+table{width:100%;border-spacing:0;border-top:1px solid var(--ink);font-size:.92rem;line-height:1.5;margin:1.45rem 0;background:white;table-layout:fixed}
+td,th{text-align:left;padding:.8rem;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--rule)}
+td:first-child{font-weight:600}th{background:#e2ece7}tr:hover td{background:#f1f8f2}td code{font-size:.86rem}
+table.role td:nth-child(3),table.role th:nth-child(3){width:23%}table.role td:nth-child(5),table.role th:nth-child(5){width:25%}
+table.role td:nth-child(2),table.role th:nth-child(2){width:16%}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0 2rem}.links a,button{padding:.5rem .85rem;font:600 .935rem/1.6 "Segoe UI",sans-serif;background:white;border:1px solid var(--teal);color:var(--teal);text-decoration:none;cursor:pointer}
+.links a:first-child,button:hover{background:var(--teal);color:white}
+.lab{border:1px solid var(--rule);padding:clamp(1rem,2vw,2rem);background:white;margin:1.4rem 0}
+.lab h2{margin:0 0 1rem;padding:0;border:0;font-size:1.55rem}.lab p{margin:.45rem 0}
+fieldset{display:flex;flex-wrap:wrap;gap:.7rem;border:0;padding:0;margin:1rem 0}legend{font-size:.9rem;font-weight:600;margin-bottom:.6rem}fieldset label{display:flex;gap:.4rem;align-items:center;font-size:.94rem;border:1px solid var(--rule);padding:.5rem .75rem;cursor:pointer}
+label:has(input:checked){border-color:var(--teal);background:var(--light);font-weight:600}input{accent-color:var(--teal);min-width:1rem;min-height:1rem}
+.bars{margin:1rem 0}.bar{display:grid;grid-template-columns:9rem 1fr 4rem;align-items:center;gap:1rem;font-size:.91rem;margin:.5rem 0}.bar strong{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:.8rem;background:#edf0ea}.track div{height:100%;background:#53877e}.bar:last-child .track div{background:#036553}
+#outcome{padding:1rem;margin-top:1rem;background:#f8ede3;color:#753200;font-size:1rem}#outcome.good{background:var(--light);color:#144d3d}
+details{margin-top:1rem}summary{cursor:pointer;color:var(--teal);font-weight:600}
+.case{display:flex;flex-wrap:wrap;align-items:start;gap:1rem;margin:1rem 0}.case>div{flex:1 1 17rem}
+img{max-width:100%;height:auto;max-height:210px;object-fit:cover;object-position:top left;border:1px solid var(--rule)}
+label.find{display:block;font-weight:600;margin:1.3rem 0 .4rem}input[type=search],select{width:100%;max-width:36rem;border:1px solid #657b7a;padding:.7rem;font:inherit;color:var(--ink);background:white}
+#count{display:block;margin:.4rem 0;color:var(--teal)}small{font-size:.88rem;color:var(--dim)}.cell-label{display:none}
+[hidden]{display:none!important}.tiny{color:var(--dim);font-size:.885rem}
+@media(max-width:1120px){nav{width:14rem;padding:1.5rem .9rem}main{margin-left:14rem;padding:1.75rem 1.5rem}td,th{padding:.6rem}}
+@media(max-width:900px){nav{position:static;width:auto;padding:1rem;gap:.6rem}nav .logo{font-size:1.25rem}nav .logo small,nav footer{display:none}
+nav .menu{display:flex;overflow-x:auto;gap:.85rem}nav a{white-space:nowrap}main{margin:0;max-width:100%;padding:1.3rem 1rem 4rem}}
+@media(max-width:760px){body{font-size:16px}table,tbody,tr,td{display:block;width:100%!important}thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}tr{padding:.75rem;border-bottom:1px solid var(--rule)}td{border:0;padding:.28rem .4rem}td:first-child{font-size:1.03rem}td .cell-label{display:block;color:var(--teal);font-size:.79rem;font-weight:600}h2{margin-top:3rem}.bar{grid-template-columns:6.5rem 1fr 3rem;gap:.6rem}ul,ol{padding-left:1.45rem}fieldset{gap:.42rem}fieldset label{width:100%}blockquote{padding:.4rem 1rem}}
+@media print{nav,.links,fieldset,details,input,label,button,#count{display:none}main{margin:0;padding:0}body{font-size:10pt;background:white}td,th{font-size:8pt}h2,h3{break-after:avoid}tr{break-inside:avoid}pre,td{white-space:pre-wrap}pre{background:white;color:black}}
+#mobile-nav{display:none}
+@media(max-width:900px){nav .menu{display:none}#mobile-nav{display:block;color:white;background:var(--nav);border:1px solid #799e9f;border-radius:0;font-size:1rem}}
+</style>
+</head>
+<body>
+<nav aria-label="Περιεχόμενα"><div class="logo">Bcoders<small>Εσωτερικό studio</small></div>
+<div class="menu"><a href="#start"><span>00</span>Σύνοψη</a>__MENU__</div>
+<select id="mobile-nav" aria-label="Μετάβαση σε ενότητα"></select>
+<footer><a href="https://github.com/pagovitsa/Bcoders" rel="noreferrer">Ιδιωτικό GitHub ↗</a></footer>
+</nav>
+<main id="start">
+<header><div class="kicker">Σχέδιο λειτουργίας &nbsp; / &nbsp; 20.12.2026</div>
+<h1>Πώς αποφασίζει ο General Manager</h1>
+<p>Ένα εσωτερικό studio για Next.js και Web Design. Ο Manager αναθέτει αυτόματα και τεκμηριώνει κάθε σημαντική επιλογή. Οι agents δουλεύουν σε απομονωμένα έργα, χωρίς επαφή με πελάτες.</p>
+<div class="links"><a href="#c08">Εικονικά PC</a><a href="#c10">51 ρόλοι και εργαλεία</a><a href="#c12">Σχέδιο υλοποίησης</a><a href="https://github.com/pagovitsa/Bcoders" rel="noreferrer">GitHub ↗</a></div>
+</header>
+<section class="lab" aria-labelledby="experiment"><div class="kicker">Πείραμα &nbsp; / &nbsp; 34 συνθετικές σελίδες</div>
+<h2 id="experiment">Πότε αρκεί ένας αυτόματος έλεγχος;</h2>
+<p>Μετρήσαμε πόσα προβλήματα ορατότητας ελληνικού κειμένου βρήκαν τρεις μέθοδοι στο Chromium. Άλλαξε το διαθέσιμο τεκμήριο για να δεις την απόφαση.</p>
+<fieldset id="mode"><legend>Τι γνωρίζει ο Manager;</legend>
+<label><input name="test" type="radio" value="0">Πρώτο δείγμα</label>
+<label><input name="test" type="radio" value="1" checked>Δοκιμή ορίων</label>
+<label><input name="test" type="radio" value="2">Αλλαγή έκδοσης</label></fieldset>
+<div class="bars" id="bars"></div>
+<p class="tiny" id="base"></p>
+<div id="outcome" role="status" aria-live="polite"></div>
+<details id="examples"><summary>Δες τα πραγματικά στιγμιότυπα</summary>
+<label class="find" for="specimen">Επιλογή σελίδας</label>
+<select id="specimen"></select>
+<div class="case"><img id="shot" alt=""><div><strong id="actual"></strong><p id="method"></p><small id="conditions"></small></div></div></details>
+<p class="tiny">Η αλλαγή έκδοσης είναι υποθετικό σενάριο. Όλες οι μετρήσεις στα δύο δείγματα είναι πραγματικές. <a href="#c06">Δες το πρωτόκολλο</a>.</p>
+</section>
+__ARTICLE__
+</main>
+<script>
+const data=__DATA__;
+const get=id=>document.getElementById(id);
+let dataset;
+function showImage(){
+ const i=Number(get('specimen').value), item=dataset.cases[i], flags=dataset.runs[0][i];
+ get('shot').src=item.src;
+ get('shot').alt='Απόδοση δείγματος «'+item.title+'». '+(item.bad?'Μέρος του κειμένου δεν φαίνεται.':'Το κείμενο είναι ορατό.');
+ get('actual').textContent=item.bad?'Υπάρχει πρόβλημα':'Σωστή απόδοση';
+ get('method').textContent='Σήμα από τους ελέγχους Α, Β, Γ κατά σειρά — '+Object.values(flags).map(v=>v?'ναι':'όχι').join(', ')+'.';
+ get('conditions').textContent=item.width+' CSS px · Chromium '+dataset.chromium;
+}
+function draw(){
+ const stage=Number(document.querySelector('input[name=test]:checked').value);
+ const report=get('outcome');
+ get('bars').replaceChildren(); get('examples').hidden=stage===2;
+ report.className='';
+ if(stage===2){
+  get('base').textContent='Υποθετική αλλαγή ανιχνευτή χωρίς νέα αξιολόγηση.';
+  report.textContent='Αναβολή απόφασης. Τα προηγούμενα αποτελέσματα αφορούν άλλη έκδοση. Ο Manager ζητά επανέλεγχο πριν επιτρέψει χρήση.';
+  return;
+ }
+ dataset=data[stage];
+ const labels=['Α · Σελίδα','Β · Στοιχείο','Γ · Γεωμετρία'];
+ Object.values(dataset.scores).forEach((m,i)=>{
+  const row=document.createElement('div');row.className='bar';
+  const label=document.createElement('span');label.textContent=labels[i];
+  const track=document.createElement('div');track.className='track';
+  const fill=document.createElement('div');fill.style.width=m.found/dataset.defects*100+'%';track.append(fill);
+  const number=document.createElement('strong');number.textContent=m.found+' / '+dataset.defects;
+  row.append(label,track,number);get('bars').append(row);
+ });
+ const stats=dataset.scores.C;
+ const misses=dataset.defects-stats.found;
+ get('base').textContent=dataset.total+' σελίδες · '+dataset.defects+' με πρόβλημα · '+stats.false_alarms+' ψευδείς συναγερμοί της Γ · 3 επαναλήψεις';
+ if(stage===0 && dataset.pilot==='C'){
+  report.className='good';report.textContent='Προκρίνεται η Γ για δεύτερη δοκιμή. Το αρχικό δείγμα δεν αρκεί για αυτόνομη έγκριση ή νέα μόνιμη ομάδα.';
+ } else if(misses || stats.false_alarms || !stats.stable){
+  report.textContent='Μόνο βοηθητική χρήση. Η Γ άφησε '+misses+' προβλήματα να περάσουν. Ο Manager ζητά δεύτερη μέθοδο επιβεβαίωσης και νέο ανεξάρτητο δείγμα.';
+ } else { report.textContent='Απαιτείται νέα αξιολόγηση του πεδίου χρήσης.'; }
+ get('specimen').replaceChildren(...dataset.cases.map((c,i)=>new Option((i+1)+' · '+c.title,i)));
+ get('specimen').value=stage===1?'10':'6';showImage();
+}
+get('mode').addEventListener('change',draw); get('specimen').addEventListener('change',showImage);draw();
+const rows=[...document.querySelectorAll('table.role tbody tr')];
+const strip=s=>s.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
+rows.forEach(r=>r.dataset.search=strip(r.textContent));
+function filter(){
+ const q=strip(get('search').value.trim());let count=0;
+ rows.forEach(r=>{r.hidden=!r.dataset.search.includes(q);if(!r.hidden)count++});
+ get('count').textContent=count+' από '+rows.length+' ρόλους'+(count?'':' · Δοκίμασε άλλο όρο');
+ document.querySelectorAll('table.role').forEach(t=>{t.hidden=!t.querySelector('tbody tr:not([hidden])')});
+}
+get('search').addEventListener('input',filter);filter();
+document.querySelectorAll('table').forEach(t=>{
+ const labels=[...t.querySelectorAll('th')].map(e=>e.textContent);
+ t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((cell,j)=>{
+  const tag=document.createElement('span'); tag.className='cell-label';tag.setAttribute('aria-hidden','true');tag.textContent=labels[j];cell.prepend(tag);
+ }));
+});
+const chapters=[...document.querySelectorAll('.menu a')];
+get('mobile-nav').replaceChildren(...chapters.map(a=>new Option(a.textContent.replace(/^(\d\d)/,'$1 · '),a.hash)));
+get('mobile-nav').onchange=e=>location.hash=e.target.value;
+function mark(){
+ const current=location.hash||'#start';
+ chapters.forEach(a=>a.classList.toggle('active',a.hash===current));
+ get('mobile-nav').value=current;
+}
+window.addEventListener('hashchange',mark);mark();
+</script>
+</body></html>
