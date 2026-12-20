@@ -1,0 +1,198 @@
+:root {
+  --paper: #f6f0dc;
+  --ink: #19243a;
+  --blue: #173aac;
+  --stamp: #df492b;
+}
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: radial-gradient(#523e2314 0.6px, transparent 0.9px);
+  background-size: 4px 5px;
+}
+.printshop {
+  color: var(--ink);
+  max-width: 1160px;
+  margin: auto;
+  padding: clamp(12px, 3vw, 36px);
+  font: 16px/1.35 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.printshop :is(h1, h2, p, ol) { margin: 0; }
+.printshop h2 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+.printshop button {
+  min-height: 44px;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.printshop button:disabled {
+  color: #585954;
+  cursor: not-allowed;
+  background: repeating-linear-gradient(-40deg, #19243a12 0 2px, transparent 2px 6px);
+}
+.printshop :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.edition, .size-title, .amount, .allocate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.edition {
+  border-block: 6px solid var(--ink);
+  border-bottom-width: 1px;
+  padding-block: 10px;
+  font-size: clamp(13px, 2vw, 16px);
+}
+.edition span { text-align: right; }
+.edition strong::before {
+  content: '';
+  display: inline-block;
+  width: .75em;
+  height: .75em;
+  margin-right: .5em;
+  background: var(--stamp);
+  border-radius: 50%;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  padding-block: 24px;
+}
+.poster { padding-right: 6%; }
+.poster h1 {
+  color: var(--blue);
+  font: 1000 clamp(104px, 12.5vw, 166px)/1 'Arial Black', Arial, sans-serif;
+  letter-spacing: -.078em;
+  -webkit-text-stroke: .028em;
+  text-shadow: .014em .019em var(--stamp);
+}
+.poster p {
+  font-weight: 700;
+  font-size: clamp(19px, 2.25vw, 30px);
+  letter-spacing: -.04em;
+  margin-top: 12px;
+}
+.woodcut svg { display: block; width: 100%; height: auto; }
+.planner {
+  border-left: 1.5px solid;
+  padding-left: 6%;
+  min-width: 0;
+}
+.sessions, .sizes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.sessions button, .sizes button { position: relative; }
+.sessions button {
+  padding: 10px 4px;
+  font-size: 15px;
+}
+.sessions strong {
+  display: block;
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+.sessions span:last-child { font-weight: 400; }
+.sessions button:disabled strong { text-decoration: line-through; }
+.planner :is(.sessions,.sizes) button[aria-pressed=true] {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--paper);
+}
+.planner :is(.sessions,.sizes) button[aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  inset: 9px 10px auto auto;
+  width: 5px;
+  height: 10px;
+  transform: rotate(45deg);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+}
+.size-title { margin-top: 20px; }
+.sizes { grid-template-columns: repeat(4, 1fr); }
+.sizes button { font-size: 22px; }
+.amount {
+  margin-top: 20px;
+  padding-block: 12px;
+  border-top: 3px solid;
+}
+.amount p, .availability { font-size: 14px; }
+.amount > strong {
+  white-space: nowrap;
+  font-size: clamp(26px, 3.2vw, 40px);
+  letter-spacing: -.045em;
+}
+.planner .reserve {
+  width: 100%;
+  padding: 12px;
+  font-size: 20px;
+  border-width: 2px;
+}
+.reserve:enabled {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 4px 4px var(--stamp);
+}
+.availability { padding-block: 12px; }
+.availability p, .register [role=status] { color: var(--blue); font-weight: bold; }
+.planner .allocate {
+  width: 100%;
+  border-width: 1px 0;
+  color: var(--blue);
+  padding: 0;
+}
+.allocate span { font-size: 24px; }
+.printshop button:enabled:hover { box-shadow: inset 0 -4px var(--stamp); }
+.register {
+  padding-block: 20px;
+  border-top: 5px solid;
+}
+.register p:not(:empty), .register ol { margin-top: 12px; padding: 0; }
+.register li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 3fr 1fr 1fr auto;
+  gap: 8px;
+  border-block-start: 1px solid;
+  padding-block: 12px;
+}
+.register button { padding-inline: 16px; }
+@media (max-width: 800px) {
+  .spread { display: block; padding-block: 12px 20px; }
+  .poster {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    align-items: center;
+    padding: 0 0 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid;
+  }
+  .poster h1 { font-size: clamp(50px, 17vw, 100px); }
+  .poster p { font-size: clamp(16px, 3.5vw, 24px); margin-top: 6px; }
+  .woodcut { max-width: 220px; justify-self: end; width: 100%; }
+  .planner { border: 0; padding: 0; }
+  .register li { grid-template-columns: 1fr auto; }
+  .register strong { grid-column: 1 / -1; }
+  .register button { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  .sessions button { font-size: 13px; padding-block: 8px; }
+  .edition { font-size: 12px; }
+  .planner :is(.sessions,.sizes) button[aria-pressed=true]::after { top: 5px; right: 7px; }
+}
