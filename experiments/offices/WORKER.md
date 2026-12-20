@@ -1,0 +1,3 @@
+# R04 · Work order
+
+Use Get-Content -Encoding utf8 to read COMMON.md, plans/CODE/N.md and any further inputs your assigned packet authorizes, relative to experiments/offices. Replace CODE and N by your assigned values. Implement the assignment via apply_patch in the designated files only. Every worker must write a brief Greek rationale, alternative and risk/test at plans/CODE/note-N.md. Maximum 320 readable nonempty source lines across all your files. No minification. All tests, checks, browsing and builds centrally through $ubuntu-vm by the runner. No other access, commands, git or delegation. Reply only ready or blocker.
