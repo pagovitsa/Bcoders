@@ -1,0 +1,348 @@
+{
+  "results": {
+    "live": {
+      "fern": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          4.0
+        ],
+        "design": 16.0,
+        "innovation": 7.0,
+        "score": 97.0
+      },
+      "reef": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          4.0,
+          3.0,
+          4.0
+        ],
+        "design": 14.0,
+        "innovation": 7.0,
+        "score": 92.5
+      },
+      "mist": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "design": 14.0,
+        "innovation": 8.0,
+        "score": 95.5
+      },
+      "moss": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          3.0,
+          2.0,
+          3.0
+        ],
+        "design": 13.0,
+        "innovation": 5.0,
+        "score": 84.25
+      },
+      "dune": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "design": 15.0,
+        "innovation": 7.0,
+        "score": 94.75
+      }
+    },
+    "tile": {
+      "moss": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          2.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 6.0,
+        "score": 91.75
+      },
+      "mist": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          4.0,
+          2.0,
+          4.0
+        ],
+        "design": 14.0,
+        "innovation": 6.0,
+        "score": 89.5
+      },
+      "dune": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          3.0,
+          4.0,
+          3.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 7.0,
+        "score": 94.75
+      },
+      "fern": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          3.0,
+          4.0,
+          3.0,
+          2.0,
+          4.0
+        ],
+        "design": 13.0,
+        "innovation": 6.0,
+        "score": 87.25
+      },
+      "reef": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          3.0,
+          4.0,
+          3.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 7.0,
+        "score": 94.75
+      }
+    },
+    "flow": {
+      "dune": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          3.0,
+          3.0,
+          4.0,
+          4.0
+        ],
+        "design": 14.0,
+        "innovation": 8.0,
+        "score": 95.5
+      },
+      "fern": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          4.0,
+          3.0,
+          3.0
+        ],
+        "design": 14.0,
+        "innovation": 6.0,
+        "score": 89.5
+      },
+      "reef": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          3.0,
+          3.0,
+          2.0,
+          2.0,
+          3.0
+        ],
+        "design": 11.0,
+        "innovation": 5.0,
+        "score": 79.75
+      },
+      "mist": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "design": 16.0,
+        "innovation": 8.0,
+        "score": 100.0
+      },
+      "moss": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          2.0,
+          3.0
+        ],
+        "design": 16.0,
+        "innovation": 5.0,
+        "score": 91.0
+      }
+    }
+  },
+  "winners": {
+    "live": [
+      "mist",
+      "fern"
+    ],
+    "tile": [
+      "dune",
+      "reef"
+    ],
+    "flow": [
+      "mist"
+    ]
+  },
+  "summary": {
+    "mist": {
+      "qualified": 3,
+      "score": 95.0
+    },
+    "dune": {
+      "qualified": 3,
+      "score": 95.0
+    },
+    "fern": {
+      "qualified": 3,
+      "score": 91.25
+    },
+    "reef": {
+      "qualified": 3,
+      "score": 89.0
+    },
+    "moss": {
+      "qualified": 3,
+      "score": 89.0
+    }
+  },
+  "leaders": [
+    "mist",
+    "dune"
+  ],
+  "omit_judge": {
+    "live": {
+      "1": [
+        "fern"
+      ],
+      "2": [
+        "mist",
+        "fern"
+      ],
+      "3": [
+        "mist",
+        "dune",
+        "fern"
+      ]
+    },
+    "tile": {
+      "1": [
+        "dune"
+      ],
+      "2": [
+        "dune",
+        "reef"
+      ],
+      "3": [
+        "dune",
+        "reef"
+      ]
+    },
+    "flow": {
+      "1": [
+        "mist",
+        "dune"
+      ],
+      "2": [
+        "mist",
+        "dune"
+      ],
+      "3": [
+        "mist"
+      ]
+    }
+  },
+  "omit_project": {
+    "live": [
+      "mist",
+      "dune"
+    ],
+    "tile": [
+      "mist"
+    ],
+    "flow": [
+      "dune",
+      "reef"
+    ]
+  },
+  "omit_one_judge_per_project": {
+    "dune": 18,
+    "mist dune": 9
+  }
+}

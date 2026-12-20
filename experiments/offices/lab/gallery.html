@@ -35,7 +35,7 @@ strong{font-weight:690}
 .trow{border-top:1px solid var(--line);font-size:14px;padding:8px 0}
 .trow b{font-variant-numeric:tabular-nums}
 .detail{margin-top:12px;overflow-wrap:anywhere}.rank h3{line-height:1.18}.line{flex-wrap:wrap}
-.detail ol{padding-left:22px;font-size:14px}.detail li{margin:8px 0}.detail summary{font-weight:630;cursor:pointer;font-size:14px;color:var(--accent)}
+.detail ul{padding:0;list-style:none;font-size:14px}.detail li{margin:10px 0}.detail b{flex-shrink:0}.detail summary{font-weight:630;cursor:pointer;font-size:14px;color:var(--accent)}
 .detail p{font-size:14px;margin:9px 0}
 .rank{padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .rank.top{border-color:var(--ink);background:var(--green)}
@@ -59,7 +59,8 @@ iframe{width:100%;height:calc(100% - 60px);border:0;display:block;margin:auto;ba
 <section id="summary" class="results" hidden><h2 id="verdict"></h2>
 <p class="result-summary">Προηγείται το πλήθος έργων που πέρασαν και τους έξι κρίσιμους ελέγχους. Η λειτουργία δίνει 40 μονάδες, ο σχεδιασμός 36 και η χρήσιμη καινοτομία 24. Διαφορά μικρότερη από δύο μονάδες σημαίνει ισοπαλία μεταξύ ομάδων με ίσο αριθμό επιλέξιμων έργων.</p>
 <p class="result-summary">Τρεις κριτές AI ανά έργο είδαν τέσσερα στιγμιότυπα κάθε εφαρμογής. Οι βαθμοί αφορούν τις αρχικές παραδόσεις. Ο πρόσθετος έλεγχος αποθήκευσης που ανέδειξε το R03 είναι πλέον κρίσιμος.</p>
-<div id="ranking" class="grid"></div></section>
+<div id="ranking" class="grid"></div>
+<p class="result-summary">Η Α και η Β έχουν ίσο άθροισμα στον σχεδιασμό και στην καινοτομία. Η Ε φτάνει επίσης 44/48 στον σχεδιασμό. Η διαφορά της από τις πρώτες οφείλεται στις έξι μονάδες της καινοτομίας. Αν αφαιρέσουμε έναν κριτή ανά έργο, η Β προκρίνεται μόνη σε 18 από 27 συνδυασμούς και ισοβαθμεί με την Α στους υπόλοιπους 9.</p></section>
 <div id="groups"></div>
 <footer><span class="sub">Αποθήκευση στον browser · Μόνο συνθετικά δεδομένα · Δοκιμή σε Chromium</span><span class="sub">Bcoders / R04</span></footer>
 </main>
@@ -73,7 +74,7 @@ const data=__DATA__;
 const $=id=>document.getElementById(id);
 const number=x=>x.toLocaleString("el-GR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const names={mist:"Α · Καθολική",dune:"Β · Στοχευμένη",fern:"Γ · Υβριδική",reef:"Δ · Συνδυαστική",moss:"Ε · Κοινή εικόνα και έλεγχος"};
-const labels=Object.keys(data.games);
+const criteria=['Ιεραρχία','Οπτική ταυτότητα','Κινητό','Συνέπεια','Πρωτοτυπία','Χρησιμότητα'];
 const add=(el,tag,cls,text)=>{
   const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;el.append(n);return n;
 };
@@ -88,6 +89,10 @@ for(const [k,v] of Object.entries(data.summary).sort((a,b)=>b[1].qualified-a[1].
  const panel=add($('ranking'),'div','rank'+(data.leaders.includes(k)?' top':''));
  add(panel,'h3','',names[k]);add(panel,'b','score',number(v.score)+'/100');
  add(panel,'div','sub',v.qualified+'/3 επιλέξιμα έργα');
+ const grades=Object.values(data.results).map(project=>project[k]);
+ const sum=field=>grades.reduce((acc,r)=>acc+r[field],0);
+ row(panel,'Σχεδιασμός',sum('design')+'/48');
+ row(panel,'Καινοτομία',sum('innovation')+'/24');
 }
 for (const [p,[key,game]] of Object.entries(data.games).entries()){
  $('project').add(new Option(game.name,key));
@@ -110,9 +115,14 @@ for (const [p,[key,game]] of Object.entries(data.games).entries()){
   row(info,'Λειτουργία',r.tests+'/12');row(info,'Σχεδιασμός',r.design+'/16');row(info,'Καινοτομία',r.innovation+'/8');
   if(!r.qualified)add(info,'p','','Απέτυχε σε κρίσιμο έλεγχο.');
   const desc=add(info,'details','detail');add(desc,'summary','','Αιτιολόγηση κριτών');
-  jury.forEach(({why,risk},j)=>{
-   add(desc,'strong','','Κριτής '+(j+1));const pts=add(desc,'ol','');
-   for(const reason of why)add(pts,'li','',reason);
+  jury.forEach(({why,risk,marks},j)=>{
+   add(desc,'strong','','Κριτής '+(j+1));const pts=add(desc,'ul','');
+   why.forEach((reason,index)=>{
+    const li=add(pts,'li','');
+    add(li,'b','',criteria[index]+' · '+marks[index]+'/4');
+    add(li,'p','',reason);
+   });
+   add(desc,'b','','Επιφύλαξη');
    add(desc,'p','',risk);
   });
  });

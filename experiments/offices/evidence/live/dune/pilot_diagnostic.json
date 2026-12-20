@@ -1,0 +1,4 @@
+[
+  "app/studio/Extra.tsx(13,9): error TS7034: Variable 'plans' implicitly has type 'any[]' in some locations where its type cannot be determined.",
+  "app/studio/Extra.tsx(24,29): error TS7005: Variable 'plans' implicitly has an 'any[]' type."
+]

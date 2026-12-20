@@ -1,0 +1,50 @@
+{
+  "original_with_pilot_storage": {
+    "before": "9 τμήματα",
+    "selected": "10 τμήματα",
+    "reopened": "9 τμήματα",
+    "prior": [
+      108,
+      108,
+      36,
+      72
+    ],
+    "after": [
+      99,
+      117,
+      36,
+      72
+    ],
+    "expected": [
+      110,
+      130,
+      40,
+      80
+    ],
+    "passed": false
+  },
+  "final": {
+    "before": "9 τμήματα",
+    "selected": "10 τμήματα",
+    "reopened": "10 τμήματα",
+    "prior": [
+      120,
+      120,
+      40,
+      80
+    ],
+    "after": [
+      110,
+      130,
+      40,
+      80
+    ],
+    "expected": [
+      110,
+      130,
+      40,
+      80
+    ],
+    "passed": true
+  }
+}
