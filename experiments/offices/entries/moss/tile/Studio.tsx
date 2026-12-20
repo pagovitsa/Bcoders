@@ -44,19 +44,20 @@ function Materials({ cells, size, setSize }: {
   size: number
   setSize: (size: number) => void
 }) {
-  const amounts = palette.map((_, ink) => {
-    const count = cells.filter(cell => cell === ink).length * size * size
-    return count + Math.ceil(count / 10)
-  })
+  const panel = useRef<HTMLElement>(null)
+  useEffect(() => {
+    panel.current?.scrollIntoView({ block: "nearest" })
+  }, [])
+  const counts = palette.map((_, ink) => cells.filter(cell => cell === ink).length * size * size)
+  const amounts = counts.map(count => count + Math.ceil(count / 10))
   const total = amounts.reduce((sum, n) => sum + n, 0)
 
   return (
-    <section data-testid="benefit" aria-label="Οδηγός υλικών" aria-live="polite">
-      <h3>Παραγγελία ανά χρώμα</h3>
+    <section ref={panel} data-testid="benefit" aria-label="Οδηγός υλικών" aria-live="polite">
+      <h3>Βάσεις ανά χρώμα</h3>
       <p>
-        Για {36 * size * size} θέσεις παράγγειλε {total} ψηφίδες.
-        Οι ποσότητες περιλαμβάνουν 10% επιπλέον ανά χρώμα,
-        με στρογγυλοποίηση προς τα πάνω.
+        Για {36 * size * size} θέσεις υπολόγισε <strong>{total} μονόχρωμες βάσεις</strong> πριν από τη διακόσμηση.
+        Περιλαμβάνουν 10% εφεδρεία ανά χρώμα, με στρογγυλοποίηση προς τα πάνω.
       </p>
       <div className="size">
         <button
@@ -78,6 +79,7 @@ function Materials({ cells, size, setSize }: {
           <li key={ink}>
             <i aria-hidden="true" style={{ backgroundColor: color }} />
             <span>{name}</span>
+            <span className="reserve">{counts[ink]} + {amounts[ink] - counts[ink]} επιπλέον</span>
             <strong>{amounts[ink]}</strong>
           </li>
         ))}
@@ -90,6 +92,8 @@ export default function Studio() {
   const [brush, setBrush] = useState(1)
   const [mode, setMode] = useState(0)
   const [focus, setFocus] = useState(0)
+  const [target, setTarget] = useState<number | null>(null)
+  const affected = target === null ? [] : stroke(target, mode)
   const [open, setOpen] = useState(false)
   const [size, setSize] = useState(3)
   const [notice, setNotice] = useState("")
@@ -182,16 +186,20 @@ export default function Studio() {
               >{name}</button>
             ))}
           </div>
-          <div className="board" role="group" aria-label="Μοτίβο, μετακίνηση με τα βέλη">
+          <div className="board" role="group" aria-label="Μοτίβο, μετακίνηση με τα βέλη"
+            onPointerLeave={() => setTarget(null)}>
             {cells.map((ink, i) => (
               <button
                 type="button"
                 key={i}
                 data-testid={`cell-${i}`}
                 data-value={ink}
+                className={affected.includes(i) ? "affected" : undefined}
                 aria-label={`Σειρά ${Math.floor(i / 6) + 1}, στήλη ${i % 6 + 1}, ${palette[ink].name}`}
                 tabIndex={focus === i ? 0 : -1}
-                onFocus={() => setFocus(i)}
+                onPointerEnter={() => setTarget(i)}
+                onFocus={() => { setFocus(i); setTarget(i) }}
+                onBlur={() => setTarget(null)}
                 onKeyDown={event => moveFocus(event, i)}
                 onClick={() => paint(i)}
               >
@@ -228,7 +236,7 @@ export default function Studio() {
             aria-pressed={open}
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-          >Οδηγός υλικών</button>
+          >{open ? "Κλείσιμο οδηγού υλικών" : "Υπολόγισε τα υλικά"}</button>
           {open && <Materials cells={cells} size={size} setSize={setSize} />}
         </section>
       </div>

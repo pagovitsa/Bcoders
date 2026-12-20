@@ -134,7 +134,8 @@ body {
   background: linear-gradient(128deg, #fff2 9%, transparent 40%, #ffffff10 52%, #321b090e),
     radial-gradient(#fff3 .6px, transparent .85px) 0 0 / 11px 9px;
 }
-.tile .board button:is(:hover, :focus-visible)::after { box-shadow: inset 0 0 0 3px white, inset 0 0 0 5px #132a3b; }
+.tile .board .affected::after { box-shadow: inset 0 0 0 3px white, inset 0 0 0 5px #132a3b; }
+.tile .board button:is(:hover, :focus-visible)::after { box-shadow: inset 0 0 0 3px #132a3b, inset 0 0 0 6px white; }
 .tile .board button:focus-visible { outline-offset: -2px; }
 .tile button[data-testid="bonus"] {
   grid-area: bonus;
@@ -159,7 +160,9 @@ body {
 .tile .size button { min-width: 46px; font-size: 20px; }
 .tile ul { grid-area: 1 / 2 / 4; padding: 0; }
 .tile li { padding: 6px 0; border-bottom: 1px solid #ddd4c1; }
-.tile li strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.tile .reserve { margin-left: auto; font-size: 14px; }
+.tile li strong { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.tile .preview [data-testid="benefit"] { scroll-margin-block: 16px; }
 @media (max-width: 1050px) {
   .tile .inks button { flex-direction: column; gap: 3px; }
   .tile button { font-size: 14px; padding: 5px 3px; }
@@ -181,4 +184,6 @@ body {
 @media (max-width: 390px) {
   .tile button { font-size: 12.5px; }
   .tile .inks { gap: 4px; }
+  .tile li { font-size: 14px; gap: 5px; }
+  .tile .reserve { font-size: 12px; }
 }

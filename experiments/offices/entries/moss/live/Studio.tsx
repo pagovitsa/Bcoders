@@ -98,7 +98,7 @@ function Route({ plan }: { plan: number[] }) {
 export default function Studio() {
   const [stage, setStage] = useState<number | null>(null)
   const [plan, setPlan] = useState<number[]>([])
-  const [error, setError] = useState("")
+  const [error, setError] = useState<{ id: number, message: string } | null>(null)
   const [notice, setNotice] = useState("")
   const [showRoute, setShowRoute] = useState(false)
   const initialized = useRef(false)
@@ -136,10 +136,10 @@ export default function Studio() {
     const next = ids.filter(item => item === id ? !plan.includes(id) : plan.includes(item))
     const reason = conflict(next)
     if (reason) {
-      setError(reason)
+      setError({ id, message: reason })
       return
     }
-    setError("")
+    setError(null)
     setPlan(next)
     if (!storage.current) return
     try {
@@ -151,6 +151,7 @@ export default function Studio() {
   }
 
   const minutes = duration(plan)
+  const alert = error && <p role="alert" data-testid="conflict" ref={warning}>{error.message}</p>
   return (
     <main className="live">
       <Cover />
@@ -170,7 +171,7 @@ export default function Studio() {
               </button>
             ))}
           </div>
-          {error && <p role="alert" data-testid="conflict" ref={warning}>{error}</p>}
+          {error && stage !== null && stage !== acts[error.id].stage && alert}
           <div className="list">
             {acts.map((act, id) => {
               if (stage !== null && stage !== act.stage) return null
@@ -191,6 +192,7 @@ export default function Studio() {
                     aria-pressed={picked} onClick={() => toggle(id)}>
                     {picked ? "✓" : "+"}
                   </button>
+                  {error?.id === id && alert}
                 </article>
               )
             })}

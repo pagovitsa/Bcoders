@@ -57,7 +57,8 @@ body { margin: 0; background: #fff8e9; }
   -webkit-text-stroke: .018em;
 }
 .imprint .details { letter-spacing: -.02em; font-size: clamp(.79rem, 1.2vw, 1.05rem); }
-.details b { color: var(--sun); background: var(--ink); padding: .3em .65em; border-radius: 3px; }
+.details b { color: var(--sun); background: var(--ink); padding: .3em .65em; border-radius: 3px; white-space: nowrap; }
+.live [data-testid=conflict] { scroll-margin-block: 12px; }
 .lineup {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(310px, 33%);
