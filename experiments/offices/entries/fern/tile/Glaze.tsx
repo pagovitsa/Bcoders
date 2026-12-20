@@ -3,7 +3,8 @@ const pigments = ["#f6dfb4", "#194c86", "#bd492d", "#146761"]
 export default function Glaze({ index, color }: { index: number, color: number }) {
   const row = Math.floor(index / 6)
   const column = index % 6
-  const angle = row % 2 ? (column % 2 ? 0 : 270) : (column % 2 ? 90 : 180)
+  // Four local origins meet at the centre of each 2×2 rosette.
+  const angle = row % 2 ? (column % 2 ? 0 : 90) : (column % 2 ? 270 : 180)
   const ground = pigments[color]
   const slip = pigments[color === 0 ? 1 : 0]
   const jewel = pigments[[3, 2, 1, 2][color]]

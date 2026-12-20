@@ -13,6 +13,7 @@ export default function Plot({ series, selected, onSelect }: Props) {
   const gap = Math.min(1, slot * 0.04)
   const blue = "var(--blue, #173fcf)"
   const orange = "var(--orange, #cc510e)"
+  const description = series.map(d => `${d.name}, από ${d.prior} σε ${d.current}.`).join(" ")
   return (
     <figure className="plot">
       <figcaption className="plot-heading">
@@ -24,11 +25,7 @@ export default function Plot({ series, selected, onSelect }: Props) {
       </figcaption>
       <div className="plot-area">
         <svg data-testid="chart" role="img" width="100%" height="264" overflow="visible"
-          aria-labelledby={uid + "-title"} aria-describedby={uid + "-description"}>
-          <title id={uid + "-title"}>Επισκέπτες την προηγούμενη και αυτή την εβδομάδα</title>
-          <desc id={uid + "-description"}>
-            {series.map(d => `${d.name}, από ${d.prior} σε ${d.current}.`).join(" ")}
-          </desc>
+          aria-label={`Επισκέπτες την προηγούμενη και αυτή την εβδομάδα. ${description}`}>
           <defs>
             <pattern id={uid + "-hatch"} width="6" height="6" patternUnits="userSpaceOnUse">
               <rect width="6" height="6" fill={orange} opacity=".12" />
@@ -53,7 +50,6 @@ export default function Plot({ series, selected, onSelect }: Props) {
             const x = slot * (i + 0.5)
             return (
               <g key={d.id}>
-                <title>{d.name} · Πριν {d.prior} · Τώρα {d.current}</title>
                 <rect x={x - width - gap + "%"} width={width + "%"} y={88 - height(d.prior) + "%"}
                   height={height(d.prior) + "%"} fill={`url(#${uid}-hatch)`} stroke={orange} />
                 <rect x={x + gap + "%"} width={width + "%"} y={88 - height(d.current) + "%"}
@@ -70,6 +66,7 @@ export default function Plot({ series, selected, onSelect }: Props) {
           {series.map(d => (
             <button type="button" key={d.id} data-testid={`day-${d.id}`} data-value={d.current}
               aria-pressed={selected === d.id} onClick={() => onSelect(d.id)}
+              title={`${d.name} · Πριν ${d.prior} · Τώρα ${d.current}`}
               aria-label={`${d.name}, ${d.current} επισκέπτες αυτή την εβδομάδα και ${d.prior} την προηγούμενη`}>
               {d.current}
             </button>

@@ -135,7 +135,7 @@ export default function Studio() {
         <div className="headline">
           <p className="eyebrow">Ημέρα αιχμής</p>
           <h2><span data-testid="peak" data-value={peak.id}>{peak.name}</span> με {peak.current} επισκέπτες</h2>
-          {ties.length > 0 && <p>Ίδιο πλήθος και τις ημέρες {ties.map(d => d.name).join(", ")}.</p>}
+          {ties.map(d => <p key={d.id}>{d.id === 5 ? "Το" : "Η"} {d.name} είχε επίσης {d.current} επισκέπτες.</p>)}
         </div>
         <dl className="totals">
           <div>

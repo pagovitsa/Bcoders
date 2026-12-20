@@ -40,6 +40,10 @@ function conflict(ids: number[]) {
   return null
 }
 
+function insert(picks: number[], id: number) {
+  return [...picks, id].sort((a, b) => a - b)
+}
+
 const initial: number[] = []
 function valid(raw: unknown): raw is number[] {
   return Array.isArray(raw) && raw.length <= acts.length &&
@@ -74,8 +78,10 @@ function Journey({ plan }: { plan: number[] }) {
           const width = (act.end - act.start) * 2
           return (
             <g key={id} transform={`translate(${act.start * 2} 0)`} data-stage={act.stage}>
-              <rect width={width} height="28" fill="var(--night)" />
-              <text x={width / 2} y="19" textAnchor="middle" fill="var(--stage)">{stages[act.stage]}</text>
+              <rect width={width} height="28" fill="var(--night)" stroke="var(--lilac)" />
+              <text x={width / 2} y="19" textAnchor="middle" fill="var(--stage)"
+                textLength={act.stage === 0 ? Math.min(width - 8, 70) : undefined}
+                lengthAdjust="spacingAndGlyphs">{stages[act.stage]}</text>
             </g>
           )
         })}
@@ -105,6 +111,10 @@ export default function Studio() {
   const minutes = duration(picks)
   const best = expanded ? longestPlan(picks) : picks
   const additions = best.filter(id => !picks.includes(id))
+  const conflicts = acts.map((act, id) => {
+    if (picks.includes(id) || (filter !== -1 && act.stage !== filter)) return null
+    return conflict(insert(picks, id))
+  })
 
   function commit(next: number[]) {
     save(next)
@@ -113,7 +123,7 @@ export default function Studio() {
 
   function toggle(id: number) {
     if (picks.includes(id)) return commit(picks.filter(i => i !== id))
-    const next = [...picks, id].sort((a, b) => a - b)
+    const next = insert(picks, id)
     const message = conflict(next)
     if (message) setError({ id, message })
     else commit(next)
@@ -149,12 +159,15 @@ export default function Studio() {
               )
             })}
           </div>
-          <p className="rule">Υπολόγισε 10′ για κάθε αλλαγή σκηνής.</p>
+          <p className="rule">Υπολόγισε 10′ για κάθε αλλαγή σκηνής.
+            {conflicts.some(Boolean) && <span> Πάτησε το <b>!</b> για να δεις γιατί δεν χωρά μια συναυλία.</span>}
+          </p>
           <ul className="acts">
             {acts.map((act, id) => {
               if (filter !== -1 && act.stage !== filter) return null
               const picked = picks.includes(id)
               const rejected = error?.id === id
+              const clash = conflicts[id]
               return (
                 <li className="act" key={id} data-stage={act.stage} data-picked={picked}
                   data-testid={`act-${id}`}>
@@ -167,9 +180,11 @@ export default function Studio() {
                     <span className="genre">{act.genre}</span>
                   </div>
                   <button className="pick" data-testid={`pick-${id}`} aria-pressed={picked}
-                    aria-label={`${act.name} στο πλάνο μου`} onClick={() => toggle(id)}
+                    data-clash={!!clash} title={clash ?? undefined}
+                    aria-label={clash ? `Γιατί δεν χωρά η συναυλία «${act.name}»;` : `${act.name} στο πλάνο μου`}
+                    onClick={() => toggle(id)}
                     aria-describedby={rejected ? "conflict" : undefined}>
-                    <span aria-hidden="true">{picked ? "✓" : "+"}</span>
+                    <span aria-hidden="true">{picked ? "✓" : clash ? "!" : "+"}</span>
                   </button>
                   {rejected && <p className="conflict" data-testid="conflict" id="conflict" role="alert">
                     {error.message}

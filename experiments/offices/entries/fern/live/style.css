@@ -51,7 +51,7 @@ body { margin: 0; background: var(--night); color: #fffaff; }
   color: var(--lime);
   font-size: 17.5cqw;
   white-space: nowrap;
-  letter-spacing: -.075em;
+  letter-spacing: -.057em;
   line-height: 1.16;
   margin: .005em 0 .16em;
   transform: skew(-11deg);
@@ -125,6 +125,8 @@ body { margin: 0; background: var(--night); color: #fffaff; }
   font-weight: 400;
 }
 .act[data-picked=true] { background: #2a2439; }
+.festival .pick[data-clash=true] { color: var(--coral); font-weight: bold; font-size: 21px; }
+.rule b { color: var(--coral); }
 .pick[aria-pressed=true], .ticket .apply { background: var(--lime); color: var(--night); }
 .festival :is(.warning, .conflict) {
   grid-column: 1/-1;

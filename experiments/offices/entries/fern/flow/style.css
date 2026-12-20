@@ -207,7 +207,7 @@ tbody th { font-weight: 400; }
   .lead { padding: 14px 0; gap: 10px; }
   .headline h2 { font-size: 6.7vw; }
   .eyebrow, .totals dt { font-size: 13px; }
-  .totals dt { text-wrap: balance; min-height: 2.5em; line-height: 1.25; }
+  .totals dt { text-wrap: balance; min-height: 2.5em; line-height: 1.25; padding-right: 6px; }
   .totals div { padding-left: 7px; }
   .totals dd { font-size: 7.6vw; }
   .totals small { font-size: 12px; }

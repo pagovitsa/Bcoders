@@ -72,6 +72,7 @@ button:enabled:active { transform: translateY(1px); }
   background: var(--rule);
 }
 .section-heading h2 { order: -1; }
+.jump { display: none; }
 .section-heading span {
   font-size: 15px;
   letter-spacing: .05em;
@@ -185,6 +186,17 @@ tfoot { font-weight: bold; color: var(--blue); background: #fffaf0; }
   }
 }
 @media (max-width: 780px) {
+  .jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--blue);
+    text-underline-offset: 3px;
+    font-weight: bold;
+    font-size: 13px;
+  }
+  .jump:focus-visible { outline: 3px solid #bd492d; }
+  .section-heading h2 { scroll-margin-top: 12px; }
   .workshop { max-width: 600px; padding: 18px 16px 36px; }
   .workspace, .order { grid-template-columns: minmax(0, 1fr); }
   .order { gap: 14px; }

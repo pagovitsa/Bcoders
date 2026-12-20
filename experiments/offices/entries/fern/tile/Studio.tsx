@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useId, useState, type KeyboardEvent } from "react"
 import Glaze from "./Glaze"
 import { useStored } from "./stored"
 
@@ -43,6 +43,20 @@ function positions(index: number, mode: number) {
     return [index, turn, 35 - index, 35 - turn]
   }
   return [index]
+}
+
+function moveBrush(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  if (event.altKey || event.metaKey || event.ctrlKey) return
+  let next = index
+  switch (event.key) {
+    case "ArrowUp": if (index >= 6) next -= 6; break
+    case "ArrowDown": if (index < 30) next += 6; break
+    case "ArrowLeft": if (index % 6) next--; break
+    case "ArrowRight": if (index % 6 < 5) next++; break
+    default: return
+  }
+  event.preventDefault()
+  event.currentTarget.parentElement?.querySelectorAll("button")[next]?.focus()
 }
 
 const icons = {
@@ -104,7 +118,7 @@ function Order({ board, visible }: { board: number[], visible: boolean }) {
       </div>
       <table aria-label="Πλήθος ψηφίδων ανά χρώμα">
         <thead>
-          <tr><th scope="col">Χρώμα</th><th scope="col">Σχέδιο</th><th scope="col">Με 10% επιπλέον</th></tr>
+          <tr><th scope="col">Χρώμα</th><th scope="col">Σχέδιο</th><th scope="col">Με απόθεμα 10%</th></tr>
         </thead>
         <tbody>
           {lines.map(({ name, hex, units, order }) => (
@@ -194,6 +208,7 @@ export default function Studio() {
         <section className="editor" aria-labelledby="editor-title">
           <div className="section-heading">
             <h2 id="editor-title">Το μοτίβο</h2>
+            <a href="#wall-title" className="jump">Στον τοίχο ↓</a>
             <span>6 × 6</span>
           </div>
           <div className="palette" role="group" aria-label="Χρώμα πινέλου">
@@ -210,6 +225,7 @@ export default function Studio() {
             {board.map((color, i) => (
               <button key={i} data-testid={`cell-${i}`} data-value={color}
                 data-target={affected.includes(i)}
+                onKeyDown={event => moveBrush(event, i)}
                 onPointerEnter={event => { if (event.pointerType === "mouse") setTarget(i) }}
                 onFocus={event => { if (event.currentTarget.matches(":focus-visible")) setTarget(i) }}
                 aria-label={`Σειρά ${Math.floor(i / 6) + 1}, στήλη ${i % 6 + 1}, ${palette[color].name}`}
@@ -246,7 +262,7 @@ export default function Studio() {
             </button>
           </div>
           <p className="hint" role="status">{[
-            "Διάλεξε χρώμα και πάτησε την ψηφίδα που θέλεις να βάψεις.",
+            "Διάλεξε χρώμα και πάτησε μια ψηφίδα.",
             "Βάφεις ταυτόχρονα δύο συμμετρικές θέσεις στην ίδια σειρά.",
             "Βάφεις τέσσερις θέσεις με περιστροφή ανά 90° γύρω από το κέντρο.",
           ][mode]}</p>
@@ -254,6 +270,7 @@ export default function Studio() {
         <section className="wall" aria-labelledby="wall-title">
           <div className="section-heading">
             <h2 id="wall-title">Στον τοίχο</h2>
+            <a href="#editor-title" className="jump">Στο μοτίβο ↑</a>
             <span>3 × 3</span>
           </div>
           <div className="wall-preview"><Wall board={board} /></div>
