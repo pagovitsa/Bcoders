@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bcoders / R04 · Δεκαπέντε πρωτότυπα</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#131f22;--muted:#4e5e62;--paper:#f6f7f3;--line:#c9d0ce;--accent:#004fc4;--green:#dbfa78;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}
+body,h1,h2,h3,p{margin:0}button,select{cursor:pointer;font:inherit;color:inherit}button{background:none;border:none;padding:0;text-align:left}select{border:1px solid #939f9e;border-radius:6px;padding:.42rem;background:white} button,select{min-height:42px}
+:focus-visible{outline:3px solid #285fe2;outline-offset:4px}
+[hidden]{display:none!important}
+main{width:min(1580px,93%);margin:0 auto}
+header,footer,.line,.lead,.bar,.title,.trow,.family{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid var(--ink);padding:16px 0}
+.brand{font-size:23px;font-weight:780;letter-spacing:-.05em;display:flex;align-items:center;gap:8px}.brand svg{width:30px}
+.kicker,.sub,small{font-size:13px;font-weight:620;color:var(--muted)}
+.kicker{border-left:1px solid var(--line);margin-left:7px;padding-left:14px;letter-spacing:.04em}
+#reveal,#back{background:var(--ink);color:white;border-radius:7px;padding:10px 18px;font-size:14px;font-weight:640}
+#reveal:hover,#back:hover{background:var(--accent)}
+.lead{padding:clamp(25px,3vw,54px) 0;align-items:end}
+h1{font-size:clamp(34px,3.8vw,66px);font-weight:620;letter-spacing:-.055em;line-height:1.04}
+.lead p{max-width:49ch;color:var(--muted);font-size:clamp(15px,1.18vw,19px)}
+section{padding:18px 0 30px;border-top:1px solid var(--line)}
+.title{justify-content:flex-start;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.index{background:var(--green);border-radius:100%;font-size:13px;font-weight:700;width:34px;height:34px;display:grid;place-items:center}
+h2{font-size:clamp(23px,2vw,34px);line-height:1.14;font-weight:670;letter-spacing:-.045em}
+.task{font-size:15px;letter-spacing:-.012em;color:var(--muted);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.55vw,28px)}
+.entry{display:block;width:100%;text-align:left}
+.entry img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top;border-radius:6px;outline:1px solid #14242c26;box-shadow:0 6px 12px #1728240b}
+.entry:hover img{outline:3px solid var(--accent);outline-offset:2px}
+.entry .line{padding-top:12px;font-weight:680;letter-spacing:-.02em}
+.go{color:var(--accent);font-size:14px}
+strong{font-weight:690}
+.results{border-top:3px solid var(--ink);padding-top:22px}
+.result-summary{max-width:78ch;margin:12px 0 24px;color:var(--muted)}
+.trow{border-top:1px solid var(--line);font-size:14px;padding:8px 0}
+.trow b{font-variant-numeric:tabular-nums}
+.detail{margin-top:12px;overflow-wrap:anywhere}.rank h3{line-height:1.18}.line{flex-wrap:wrap}
+.detail ol{padding-left:22px;font-size:14px}.detail li{margin:8px 0}.detail summary{font-weight:630;cursor:pointer;font-size:14px;color:var(--accent)}
+.detail p{font-size:14px;margin:9px 0}
+.rank{padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.rank.top{border-color:var(--ink);background:var(--green)}
+.rank h3{margin:0 0 12px;font-size:17px}
+.rank b.score{display:block;font-size:31px;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+footer{padding:20px 0 30px;border-top:1px solid var(--line)}
+#room{height:100vh;height:100dvh;background:#fff}
+.bar{height:60px;background:var(--paper);border-bottom:1px solid var(--line);padding:0 2%}
+.bar label{font-size:14px;font-weight:620}.bar select{margin-left:7px;font-size:14px}
+#back{padding:9px 14px}
+iframe{width:100%;height:calc(100% - 60px);border:0;display:block;margin:auto;background:white}
+@media(max-width:1230px) and (min-width:981px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px}.lead{align-items:flex-start;flex-direction:column}.lead p{max-width:62ch}.bar .sub{display:none}.task{width:100%}.title{gap:9px}}
+@media(max-width:620px){main{width:90%}.grid{grid-template-columns:1fr;gap:24px}.bar{gap:6px}.bar label>span,.kicker,footer span+span{display:none}.bar select{margin:0;max-width:34vw;font-size:13px;padding:5px}.brand{font-size:19px;gap:6px}.brand svg{width:24px}#back,#reveal{font-size:13px;padding:8px 10px}.entry .line{padding-top:8px}.lead{gap:15px}.task{font-size:14px}.title{margin-bottom:20px}}
+</style>
+<body><main id="gallery">
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#132225" rx="8"/><path d="M7 25 14 10h7l-7 15zm10 0 7-15h6l-7 15z" fill="#dbfa78"/></svg>Bcoders<span class="kicker">R04 / ΕΡΓΑΣΤΗΡΙΟ</span></div>
+<button id="reveal" aria-expanded="false" aria-controls="summary">Δες τα αποτελέσματα</button></header>
+<div class="lead"><h1>Τρία έργα.<br>Δεκαπέντε πρωτότυπα.</h1>
+<p>Πέντε ομάδες έλυσαν τις ίδιες τρεις ασκήσεις. Δοκίμασε τις εκδοχές ανώνυμα. Η σειρά αλλάζει από έργο σε έργο. Άνοιξε τα αποτελέσματα για να δεις ποιος έφτιαξε τι.</p></div>
+<section id="summary" class="results" hidden><h2 id="verdict"></h2>
+<p class="result-summary">Προηγείται το πλήθος έργων που πέρασαν και τους έξι κρίσιμους ελέγχους. Η λειτουργία δίνει 40 μονάδες, ο σχεδιασμός 36 και η χρήσιμη καινοτομία 24. Διαφορά μικρότερη από δύο μονάδες σημαίνει ισοπαλία μεταξύ ομάδων με ίσο αριθμό επιλέξιμων έργων.</p>
+<p class="result-summary">Τρεις κριτές AI ανά έργο είδαν τέσσερα στιγμιότυπα κάθε εφαρμογής. Οι βαθμοί αφορούν τις αρχικές παραδόσεις. Ο πρόσθετος έλεγχος αποθήκευσης που ανέδειξε το R03 είναι πλέον κρίσιμος.</p>
+<div id="ranking" class="grid"></div></section>
+<div id="groups"></div>
+<footer><span class="sub">Αποθήκευση στον browser · Μόνο συνθετικά δεδομένα · Δοκιμή σε Chromium</span><span class="sub">Bcoders / R04</span></footer>
+</main>
+<div id="room" hidden style="background:#dce1de"><div class="bar"><button id="back">← Έργα</button>
+<label class="sub">Προβολή <select id="device"><option value="100%">Πλήρες πλάτος</option><option value="390px">Κινητό 390</option><option value="768px">Tablet 768</option><option value="320px">Μικρό 320</option></select></label>
+<label><span>Έργο</span><select id="project" aria-label="Έργο"></select></label>
+<label><span>Εκδοχή</span><select id="choice" aria-label="Εκδοχή"></select></label></div>
+<iframe id="app" title="Πρωτότυπο εφαρμογής"></iframe></div>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const number=x=>x.toLocaleString("el-GR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const names={mist:"Α · Καθολική",dune:"Β · Στοχευμένη",fern:"Γ · Υβριδική",reef:"Δ · Συνδυαστική",moss:"Ε · Κοινή εικόνα και έλεγχος"};
+const labels=Object.keys(data.games);
+const add=(el,tag,cls,text)=>{
+  const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;el.append(n);return n;
+};
+const row=(el,name,value)=>{
+  const node=add(el,'div','trow');
+  add(node,'span','',name);add(node,'b','',value);
+};
+$('device').onchange=e=>$('app').style.width='min(100%,'+e.target.value+')';
+const verdict=list=>!list.length?'Χωρίς πρόκριση':(list.length===1?'Πρώτη ομάδα ':"Ισοπαλία ")+list.map(k=>names[k][0]).join(' · ');
+$('verdict').textContent=verdict(data.leaders);
+for(const [k,v] of Object.entries(data.summary).sort((a,b)=>b[1].qualified-a[1].qualified||b[1].score-a[1].score)){
+ const panel=add($('ranking'),'div','rank'+(data.leaders.includes(k)?' top':''));
+ add(panel,'h3','',names[k]);add(panel,'b','score',number(v.score)+'/100');
+ add(panel,'div','sub',v.qualified+'/3 επιλέξιμα έργα');
+}
+for (const [p,[key,game]] of Object.entries(data.games).entries()){
+ $('project').add(new Option(game.name,key));
+ const section=add($('groups'),'section');
+ const line=add(section,'div','title');
+ add(line,'span','index','0'+(p+1));add(line,'h2','',game.name);
+ add(line,'span','sub',game.kind);
+ add(line,'span','task',game.prompt);
+ const det=add(section,'div','detail solution');
+ add(det,'strong','',verdict(data.winners[key]));det.style.margin='0 0 15px';det.hidden=true;
+ const grid=add(section,'div','grid');
+ game.list.forEach(({code,id,cover,jury},i)=>{
+  const entry=add(grid,'div');const button=add(entry,'button','entry');button.id='open-'+id;
+  const image=add(button,'img');image.alt='';image.src="data:image/png;base64,"+cover;
+  const title=add(button,'div','line');add(title,'span','','Εκδοχή 0'+(i+1));add(title,'span','go','Άνοιγμα ↗');
+  button.onclick=()=>openApp(key,i);
+  const info=add(entry,'div','detail solution');info.hidden=true;
+  const r=data.results[key][code];
+  row(info,names[code],number(r.score)+'/100');
+  row(info,'Λειτουργία',r.tests+'/12');row(info,'Σχεδιασμός',r.design+'/16');row(info,'Καινοτομία',r.innovation+'/8');
+  if(!r.qualified)add(info,'p','','Απέτυχε σε κρίσιμο έλεγχο.');
+  const desc=add(info,'details','detail');add(desc,'summary','','Αιτιολόγηση κριτών');
+  jury.forEach(({why,risk},j)=>{
+   add(desc,'strong','','Κριτής '+(j+1));const pts=add(desc,'ol','');
+   for(const reason of why)add(pts,'li','',reason);
+   add(desc,'p','',risk);
+  });
+ });
+}
+for(let i=0;i<5;i++)$('choice').add(new Option('Εκδοχή 0'+(i+1),i));
+let last='';
+function openApp(key,i){
+ const item=data.games[key].list[i];last='open-'+item.id;
+ $('project').value=key;$('choice').value=i;
+ $('gallery').hidden=true;$('room').hidden=false;
+ $('app').srcdoc=new TextDecoder().decode(Uint8Array.from(atob(item.body),c=>c.charCodeAt(0)));
+ window.scrollTo(0,0);$('back').focus();
+}
+$('project').onchange=e=>openApp(e.target.value,0);
+$('choice').onchange=e=>openApp($('project').value,Number(e.target.value));
+$('back').onclick=()=>{
+ $('app').srcdoc='';$('room').hidden=true;$('gallery').hidden=false;
+ $(last).focus();$(last).scrollIntoView({block:'center'});
+};
+$('reveal').onclick=()=>{
+ const on=$('summary').hidden;
+ $('summary').hidden=!on;
+ for(const node of document.querySelectorAll('.solution'))node.hidden=!on;
+ $('reveal').setAttribute('aria-expanded',String(on));
+ $('reveal').textContent=on?'Απόκρυψη στοιχείων':'Δες τα αποτελέσματα';
+ if(on)$('summary').scrollIntoView();
+};
+</script></body></html>
