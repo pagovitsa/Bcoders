@@ -24,6 +24,7 @@ function useBasket() {
   const [lines, setLines] = useState<number[] | null>(null)
   const [edited, setEdited] = useState(false)
   const [offline, setOffline] = useState(false)
+  const [invalid, setInvalid] = useState(false)
 
   useEffect(() => {
     let raw: string | null = null
@@ -36,8 +37,10 @@ function useBasket() {
       const data: unknown = raw && JSON.parse(raw)
       const valid = Array.isArray(data) && data.length === stock.length &&
         data.every((n, k) => Number.isInteger(n) && n >= 0 && n <= stock[k])
+      setInvalid(raw !== null && !valid)
       setLines(valid ? data : blank)
     } catch {
+      setInvalid(true)
       setLines(blank)
     }
   }, [])
@@ -60,11 +63,14 @@ function useBasket() {
     })
     setEdited(true)
   }
-  return { qty: lines ?? blank, ready: lines !== null, change, offline }
+  const warning = offline ? 'Το καλάθι λειτουργεί χωρίς αποθήκευση αλλαγών.'
+    : invalid && !edited ? 'Το αποθηκευμένο καλάθι δεν ήταν έγκυρο. Η επόμενη προσθήκη θα ξεκινήσει νέο καλάθι.'
+    : ''
+  return { qty: lines ?? blank, ready: lines !== null, change, warning }
 }
 
 export default function Studio() {
-  const { qty, ready, change, offline } = useBasket()
+  const { qty, ready, change, warning } = useBasket()
   const [chosen, setChosen] = useState(models.map(() => 0))
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
@@ -78,8 +84,9 @@ export default function Studio() {
   const subtotal = qty.reduce((sum, n, k) => sum + n * options[k].cents, 0)
   const shipping = subtotal > 0 && subtotal < 15000 ? 500 : 0
   const total = subtotal + shipping
+  const query = fold(search)
   const visible = models.map(({ name, type }) =>
-    (category === 'all' || category === type) && fold(name).includes(fold(search))
+    (category === 'all' || category === type) && fold(name).includes(query)
   )
   const found = visible.filter(Boolean).length
 
@@ -100,6 +107,7 @@ export default function Studio() {
           <strong data-testid="total" data-cents={total}>{money(total)}</strong>
         </a>
       </header>
+      {warning && <p role="alert">{warning}</p>}
       <div className="layout">
         <section aria-label="Φωτιστικά">
           <div className="tools">
@@ -120,7 +128,7 @@ export default function Studio() {
             <button data-testid="clear" className="clear" onClick={() => {
               setSearch('')
               setCategory('all')
-            }}>Καθαρισμός</button>
+            }}>Εκκαθάριση</button>
           </div>
           <div className="chooser">
             <span role="status">{found} {found === 1 ? 'σχέδιο' : 'σχέδια'}</span>
@@ -135,7 +143,7 @@ export default function Studio() {
               const { cents, left } = options[k]
               return (
                 <article key={i} data-testid={`item-${i}`}>
-                  <div className="stage" role="img" aria-label={name + ' · ' + finishes[v]}>
+                  <div className="stage">
                     <Lamp model={i} finish={v} />
                     <span>0{i + 1} / {type === 'hang' ? 'Κρεμαστό' : 'Επιτραπέζιο'}</span>
                   </div>
@@ -189,7 +197,7 @@ export default function Studio() {
           <div className="row final"><span>Σύνολο</span>{money(total)}</div>
           <p>{shipping ? `Άλλα ${money(15000 - subtotal)} για δωρεάν αποστολή.` :
             count ? 'Η αποστολή είναι δωρεάν.' : 'Δωρεάν αποστολή από 150,00 €.'}</p>
-          {offline && <p role="alert">Το καλάθι λειτουργεί χωρίς αποθήκευση αλλαγών.</p>}
+          <p>Τοπική δοκιμή καλαθιού. Δεν πραγματοποιείται αγορά.</p>
           <a href="#shop">Επιστροφή στη συλλογή ↑</a>
         </aside>
       </div>

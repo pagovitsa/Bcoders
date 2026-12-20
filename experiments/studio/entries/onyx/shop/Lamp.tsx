@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 const forms = [
   'Ξύλινο τόξο με φωτεινή σφαίρα', 'Κρεμαστός κώνος με ορειχάλκινο λαιμό',
-  'Επιτραπέζιο φωτιστικό με πτυχωτό καπέλο', 'Κρεματός θόλος με ανάγλυφες ραβδώσεις',
+  'Επιτραπέζιο φωτιστικό με πτυχωτό καπέλο', 'Κρεμαστός θόλος με ανάγλυφες ραβδώσεις',
   'Τρεις φωτεινές κυψέλες σε στοίβα', 'Φωτεινή σφαίρα μέσα σε κεκλιμένο δακτύλιο',
 ]
 
@@ -52,7 +52,13 @@ export default function Lamp({ model, finish }: { model: number, finish: number 
           <stop stopColor="#583622" stopOpacity=".4" />
           <stop offset="1" stopColor="#633d23" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id={id + '-glow'}>
+          <stop stopColor="#fffce1" stopOpacity=".86" />
+          <stop offset=".64" stopColor="#ffde93" stopOpacity=".29" />
+          <stop offset="1" stopColor="#ffc371" stopOpacity="0" />
+        </radialGradient>
       </defs>
+      <ellipse cx="160" cy={[124, 171, 119, 162, 119, 132][model]} rx="146" ry="89" fill={`url(#${id}-glow)`} />
       {hanging ? (
         <path d="M160 0V80" stroke="#382d23" strokeWidth="2.4" />
       ) : (

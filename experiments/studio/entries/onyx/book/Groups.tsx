@@ -24,11 +24,11 @@ export default function Groups({ size, slots, quote }: GroupsProps) {
     <div className="aid">
       <button type="button" data-testid="bonus" aria-pressed={open} aria-expanded={open}
         onClick={() => setOpen(value => !value)}>
-        Δεύτερη ομάδα
+        Κοινή ώρα για δύο ομάδες
       </button>
       {open && (
         <div className="aid-body" data-testid="benefit">
-          <p>Βρες κοινή ώρα για δύο νέες ομάδες. Η δοκιμή δεν δεσμεύει θέσεις.</p>
+          <p>Η πρόβλεψη αφορά δύο νέες ομάδες. Διάλεξε πιο πάνω πόσα άτομα έχει η πρώτη.</p>
           <label>
             Άτομα δεύτερης ομάδας
             <select value={other} onChange={event => setOther(Number(event.currentTarget.value))}>
@@ -56,7 +56,7 @@ export default function Groups({ size, slots, quote }: GroupsProps) {
               ))}
             </ul>
           </div>
-          <p>Η κράτηση αφορά πάντα μία ομάδα τη φορά.</p>
+          <p>Η δοκιμή δεν δεσμεύει θέσεις. Κάνε ξεχωριστή κράτηση για κάθε ομάδα.</p>
         </div>
       )}
     </div>

@@ -56,39 +56,47 @@ export default function Room({ options }: { options: ReadonlyArray<Option> }) {
   return (
     <div className="aid">
       <button type="button" data-testid="bonus" aria-pressed={open} aria-expanded={open} onClick={toggle}>
-        Δοκιμή στον χώρο
+        <svg aria-hidden="true" width="25" height="22" viewBox="0 0 25 22" fill="none" stroke="currentColor"
+          strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M1 21V1H24V21M1 16H12V21M5 16V10Q5 6 8 6T11 10V16M18 1V5L14 10H22L18 5" />
+          <circle cx="8" cy="11" r="1.5" />
+        </svg>
+        Δοκιμή στον χώρο <span aria-hidden="true">{open ? '−' : '+'}</span>
       </button>
       {open && selected && pair && (
         <div className="aid-body" data-testid="benefit">
-          <Interior table={pair[0]} pendant={pair[1]} />
-          <p>Δες πώς ταιριάζουν τα δύο φινιρίσματα. Η εικόνα είναι ενδεικτική, χωρίς κλίμακα.</p>
-          {titles.map((title, kind) => (
-            <label key={title} style={{ minWidth: 0 }}>
-              {title}
-              <select value={selected[kind]} style={{ maxWidth: '100%', minWidth: 0 }}
-                onChange={event => {
+          <figure>
+            <Interior table={pair[0]} pendant={pair[1]} />
+            <figcaption>Δείτε τα δύο φωτιστικά μαζί. Η εικόνα είναι ενδεικτική, χωρίς κλίμακα.</figcaption>
+          </figure>
+          <div className="pair">
+            {titles.map((title, kind) => (
+              <label key={title}>
+                {title}
+                <select value={selected[kind]} onChange={event => {
                   const index = Number(event.currentTarget.value)
                   setSelected(selected.map((current, i) => kind === i ? index : current))
                 }}>
-                {options.map((item, index) => item.model % 2 === kind && (
-                  <option key={index} value={index}>{item.name} · {finishes[item.finish]}</option>
+                  {options.map((item, index) => item.model % 2 === kind && (
+                    <option key={index} value={index}>{item.name} · {finishes[item.finish]}</option>
+                  ))}
+                </select>
+              </label>
+            ))}
+            <div role="status">
+              <ul>
+                {pair.map(item => (
+                  <li key={item.model}>
+                    {item.name} · {finishes[item.finish]} · {euros.format(item.cents / 100)} ·{' '}
+                    {item.left ? `Υπόλοιπο ${item.left}` : <strong>Μη διαθέσιμο</strong>}
+                  </li>
                 ))}
-              </select>
-            </label>
-          ))}
-          <div role="status">
-            <ul>
-              {pair.map(item => (
-                <li key={item.model}>
-                  {item.name} · {finishes[item.finish]} · {euros.format(item.cents / 100)} ·{' '}
-                  {item.left ? `Υπόλοιπο ${item.left}` : <strong>Μη διαθέσιμο</strong>}
-                </li>
-              ))}
-            </ul>
-            <strong>Τιμή ζεύγους {euros.format((pair[0].cents + pair[1].cents) / 100)}</strong> χωρίς μεταφορικά.
-            {pair.some(item => item.left === 0) && <p>Το ζεύγος δεν είναι διαθέσιμο για προσθήκη.</p>}
+              </ul>
+              <strong>Τιμή ζεύγους {euros.format((pair[0].cents + pair[1].cents) / 100)}</strong> χωρίς μεταφορικά.
+              {pair.some(item => item.left === 0) && <p>Το ζεύγος δεν είναι διαθέσιμο.</p>}
+            </div>
+            <p>Το υπόλοιπο εξαιρεί όσα έχετε στο καλάθι. Η δοκιμή δεν αλλάζει το καλάθι.</p>
           </div>
-          <p>Το υπόλοιπο εξαιρεί όσα έχεις στο καλάθι. Η δοκιμή δεν αλλάζει το καλάθι.</p>
         </div>
       )}
     </div>

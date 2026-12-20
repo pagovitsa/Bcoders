@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { memo, type CSSProperties } from 'react'
 
 type Props = {
   work: number
@@ -232,7 +232,7 @@ function Rain({ id, z, motion }: Art) {
   )
 }
 
-export default function Scene({ work, depth, playing, instance }: Props) {
+function Scene({ work, depth, playing, instance }: Props) {
   const id = `perigeio-${instance}`
   const Painting = [Eclipse, Aurora, Rain][work]
   const motion: Art['motion'] = (name, seconds, timing = 'linear') => ({
@@ -260,3 +260,5 @@ export default function Scene({ work, depth, playing, instance }: Props) {
     </svg>
   )
 }
+
+export default memo(Scene)

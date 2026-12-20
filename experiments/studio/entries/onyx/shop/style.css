@@ -65,18 +65,39 @@ h1 svg { color: var(--rust); }
 .chooser { position: relative; margin: 4px 0 12px; }
 .chooser > span { position: absolute; right: 0; top: 10px; font-size: 14px; color: var(--muted); }
 .aid { min-width: 0; }
-.aid > button { color: var(--rust); font-weight: bold; max-width: calc(100% - 76px); text-align: left; }
+.aid > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rust);
+  font-weight: bold;
+  max-width: calc(100% - 76px);
+  text-align: left;
+}
+.aid > button span { font-size: 19px; }
 .aid > button:hover { text-decoration: underline; text-underline-offset: 4px; }
-.aid-body { background: var(--tint); padding: 16px; margin-bottom: 24px; overflow-wrap: anywhere; }
+.aid-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  align-items: center;
+  gap: 20px;
+  background: var(--tint);
+  padding: 16px;
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+.aid-body figure { margin: 0 auto; width: min(100%, 40rem); }
+.aid-body figcaption, .pair > p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.pair ul { margin-block: 16px; padding: 0; list-style: none; }
+.pair li { padding-block: 8px; border-bottom: 1px solid var(--rule); }
 .aid-body svg { max-width: 100%; height: auto; display: block; margin: auto; }
-.aid-body label { display: inline-grid; gap: 4px; width: 48%; margin: 12px 2% 0 0; }
+.aid-body label { display: inline-grid; gap: 4px; width: 48%; margin: 4px 2% 4px 0; }
 .aid-body select { width: 100%; background: var(--paper); padding: 8px; border: 1px solid var(--muted); }
 .lamps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 20px; }
 .stage {
   position: relative;
   background: radial-gradient(ellipse at 42% 25%, #f9f3e7, #ede6d9 65%, #e0d7c8);
 }
-.stage > svg { display: block; }
 .stage > span {
   position: absolute;
   top: 12px;
@@ -120,6 +141,16 @@ h1 svg { color: var(--rust); }
 @media (max-width: 955px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   #receipt a { display: inline-block; padding-block: 8px; }
+}
+@media (max-width: 955px) and (min-height: 460px) {
+  html { scroll-padding-top: 92px; }
+  .mast {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+    padding-block: 12px;
+  }
 }
 @media (max-width: 635px) {
   .mast { padding: 12px 0; }

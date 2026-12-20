@@ -97,6 +97,7 @@ body {
   font: 400 clamp(3.125rem, 4.9vw, 4.5rem)/1.01 var(--book);
   letter-spacing: -.035em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
   margin-block: 2rem 1rem;
 }
 .desk p {
@@ -122,13 +123,18 @@ body {
   font-weight: bold;
   margin-bottom: .5rem;
 }
+.instruments button[aria-pressed=false] {
+  color: var(--ice);
+  background: #121b2c;
+  box-shadow: inset 0 0 0 1px var(--ice);
+}
 .instruments button:hover { background: white; color: #080b19; }
 .scale label {
   display: flex;
   justify-content: space-between;
   font-size: .9375rem;
 }
-.scale output {
+.scale label span {
   font: .8125rem/1.6 ui-monospace, monospace;
   color: var(--ice);
 }

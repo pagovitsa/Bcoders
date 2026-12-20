@@ -89,30 +89,33 @@ export default function Studio() {
         </div>
         <section className="desk" aria-labelledby="piece-title">
           <nav aria-label="Έργα της έκθεσης">
-            <button data-testid="prev" aria-label="Προηγούμενο έργο" onClick={() => step(-1)}><Arrow back /></button>
+            <button data-testid="prev" aria-label="Προηγούμενο έργο" aria-keyshortcuts="ArrowLeft"
+              title="Προηγούμενο έργο · Αριστερό βέλος" onClick={() => step(-1)}><Arrow back /></button>
             {works.map((item, index) => (
               <button key={item.title} data-testid={'work-' + index} aria-pressed={work === index}
-                aria-label={'0' + (index + 1) + ' · ' + item.title} onClick={() => setWork(index)}>
+                title={item.title} aria-label={'0' + (index + 1) + ' · ' + item.title} onClick={() => setWork(index)}>
                 <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke={item.ink}>
                   {item.glyph}
                 </svg>
                 0{index + 1}
               </button>
             ))}
-            <button data-testid="next" aria-label="Επόμενο έργο" onClick={() => step(1)}><Arrow /></button>
+            <button data-testid="next" aria-label="Επόμενο έργο" aria-keyshortcuts="ArrowRight"
+              title="Επόμενο έργο · Δεξί βέλος" onClick={() => step(1)}><Arrow /></button>
           </nav>
           <h1 id="piece-title" data-testid="title" aria-live="polite">{piece.title}</h1>
           <p className="line">{piece.line}</p>
           <div className="instruments">
-            <button data-testid="motion" aria-pressed={playing} aria-label="Κίνηση"
+            <button data-testid="motion" aria-pressed={playing}
+              title={playing ? 'Παύση κίνησης' : 'Έναρξη κίνησης'}
               onClick={() => setPlaying(value => !value)}>
               <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
                 <path d={playing ? 'M2 1H5V15H2ZM9 1H12V15H9Z' : 'M2 1L14 8 2 15Z'} />
               </svg>
-              {playing ? 'Παύση' : 'Κίνηση'}
+              Κίνηση
             </button>
             <div className="scale">
-              <label htmlFor="depth">Βάθος <output htmlFor="depth">{depth} / 100</output></label>
+              <label htmlFor="depth">Βάθος <span aria-hidden="true">{depth} / 100</span></label>
               <input id="depth" data-testid="depth" type="range" min="0" max="100" step="1" value={depth}
                 onChange={event => {
                   const value = event.currentTarget.valueAsNumber
@@ -125,7 +128,7 @@ export default function Studio() {
             Σημείωμα επιμέλειας <span aria-hidden="true">{notes ? '−' : '+'}</span>
           </button>
           <p data-testid="note" id="curator" hidden={!notes}>{piece.note}</p>
-          <button className="reveal" data-testid="bonus" aria-pressed={study}
+          <button className="reveal" data-testid="bonus" aria-pressed={study} aria-expanded={study}
             onClick={() => setStudy(value => !value)}>
             Μελέτη βάθους <span aria-hidden="true">{study ? '−' : '+'}</span>
           </button>

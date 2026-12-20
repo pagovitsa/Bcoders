@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Groups from './Groups'
 
 type Group = { slot: number, size: number }
@@ -83,6 +83,7 @@ export default function Studio() {
   const [ledger, setLedger] = useState<Ledger | null>(null)
   const [temporary, setTemporary] = useState(false)
   const [invalid, setInvalid] = useState(false)
+  const bookings = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     let raw = null
@@ -105,6 +106,7 @@ export default function Studio() {
     })
   }
   function cancel(group: Group) {
+    bookings.current?.focus()
     setLedger(current => current && {
       rows: current.rows.filter(row => row !== group), changed: true
     })
@@ -119,7 +121,7 @@ export default function Studio() {
     : ''
 
   return (
-    <main className="workshop">
+    <main className="workshop" lang="el">
       <header className="poster">
         <div>
           <p>Εργαστήριο χαρακτικής</p>
@@ -140,7 +142,7 @@ export default function Studio() {
               disabled={!left} onClick={() => setSlot(i)}>
               <span>{day}</span>
               <b>{time}</b>
-              <span>{left ? seats(left) : 'Πλήρες'}</span>
+              <span>{seats(left)}{!left && ' · Πλήρες'}</span>
             </button>
           ))}
         </div>
@@ -169,7 +171,7 @@ export default function Studio() {
         {invalid && !ledger?.changed && <p role="alert">Άκυρα δεδομένα. Η επόμενη κράτηση θα ξεκινήσει νέα λίστα.</p>}
         <Groups size={size} slots={slots} quote={quote} />
         <section className="ledger" aria-labelledby="bookings">
-          <h3 id="bookings" aria-live="polite">Κρατήσεις ομάδων ({rows.length})</h3>
+          <h3 id="bookings" ref={bookings} tabIndex={-1} aria-live="polite">Κρατήσεις ομάδων ({rows.length})</h3>
           {ledger && !rows.length ? <p>Δεν έχει καταχωριστεί καμία ομάδα.</p> : null}
           <ol>
             {rows.map((group, i) => (
@@ -179,7 +181,7 @@ export default function Studio() {
                   <strong>{i + 1}. {slots[group.slot].label}</strong>
                   <p>{people(group.size)} · {euros(quote(group.size))}</p>
                 </div>
-                <button data-testid="cancel" aria-label={'Ακύρωση κράτησης ' + (i + 1)}
+                <button data-testid="cancel" aria-label={'Ακύρωση κράτησης ' + (i + 1) + ' · ' + slots[group.slot].label + ' · ' + people(group.size)}
                   onClick={() => cancel(group)}>Ακύρωση</button>
               </li>
             ))}
