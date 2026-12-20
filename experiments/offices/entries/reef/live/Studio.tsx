@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { useStored } from "./useStored"
 import Poster from "./Poster"
 import Bonus from "./Bonus"
@@ -49,19 +49,25 @@ export default function Studio() {
   const [plan, save, warning] = useStored(initial, valid)
   const [stage, filter] = useState(-1)
   const [conflict, report] = useState<{ id: number, message: string } | null>(null)
+  const drops = useRef<(HTMLButtonElement | null)[]>([])
+  const suggestion = useRef<HTMLButtonElement>(null)
   const minutes = plan.reduce((sum, id) => sum + acts[id].end - acts[id].start, 0)
+
+  function commit(next: number[]) {
+    save(next)
+    report(null)
+  }
 
   function toggle(id: number) {
     if (plan.includes(id)) {
-      save(plan.filter(n => n !== id))
+      commit(plan.filter(n => n !== id))
     } else {
       for (const other of plan) {
         const message = problem(id, other)
         if (message) return report({ id, message })
       }
-      save([...plan, id].sort((a, b) => a - b))
+      commit([...plan, id].sort((a, b) => a - b))
     }
-    report(null)
   }
   const shown = (id: number) => stage < 0 || acts[id].stage === stage
   const alert = conflict && <p role="alert" data-testid="conflict">{conflict.message}</p>
@@ -88,20 +94,31 @@ export default function Studio() {
             <span data-testid="minutes" data-value={minutes}><b>{minutes}′</b> μουσικής</span>
           </div>
           {plan.length === 0 && <p>Πάτησε το <b>+</b> για να προσθέσεις μια συναυλία.</p>}
-          {plan.map(id => {
+          {plan.map((id, i) => {
             const act = acts[id]
+            const previous = acts[plan[i - 1]]
+            const walk = previous && previous.stage !== act.stage ? 10 : 0
+            const free = previous ? act.start - previous.end - walk : 0
             return <div key={id} className="slot" data-testid={`slot-${id}`}>
+              {(walk > 0 || free > 0) && <p className="transfer">
+                {[walk && `${walk}′ περπάτημα`, free && `${free}′ διάλειμμα`].filter(Boolean).join(" · ")}
+              </p>}
               <div><strong>{act.name}</strong>
                 <p>{time(act.start)} – {time(act.end)} · {stages[act.stage]}</p>
               </div>
               <button data-testid={`drop-${id}`} aria-label={`Αφαίρεση «${act.name}»`}
-                onClick={() => toggle(id)}>×</button>
+                ref={button => { drops.current[id] = button }}
+                onClick={() => {
+                  const target = drops.current[plan[i + 1] ?? plan[i - 1]] ?? suggestion.current
+                  target?.focus()
+                  toggle(id)
+                }}>×</button>
             </div>
           })}
           <p className="rule">Υπολόγισε <b>10′</b> για αλλαγή σκηνής. Στην ίδια σκηνή συνεχίζεις αμέσως.</p>
         </section>
         {warning && <p role="status">{warning}</p>}
-        <Bonus acts={acts} plan={plan} />
+        <Bonus acts={acts} plan={plan} trigger={suggestion} onAccept={commit} />
       </aside>
       <section className="shows" aria-label="Συναυλίες">
         <div className="toolbar">

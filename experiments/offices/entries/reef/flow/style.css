@@ -80,8 +80,10 @@ header { border-top: 4px double var(--ink); padding: 22px 0 16px }
   grid-template-columns: repeat(4, 1fr);
   border-block: 1px solid var(--ink);
   padding: 21px 0;
-  margin-bottom: 30px;
+  margin-bottom: 0;
 }
+.takeaway { padding: 12px 0; border-bottom: 1px solid var(--rule); margin-bottom: 22px }
+.takeaway strong { color: var(--plum) }
 .summary > div + div { border-left: 1px solid var(--rule); padding-left: 2.5vw }
 dt, thead th { font-size: 14px; font-weight: bold }
 dd { font: 44px/1.15 var(--serif); margin-top: 5px }
@@ -92,12 +94,17 @@ dd:first-of-type[data-testid=total], td:first-of-type, .bonus-body strong { colo
 figcaption { margin-bottom: 15px }
 .legend { gap: 17px; font-size: 14px }
 .legend span { display: flex; gap: 6px; align-items: center }
-.legend span::before { content: ""; width: 18px; border-top: 4px solid var(--plum) }
-.legend span + span::before { border-color: var(--slate) }
+.legend span::before { content: ""; width: 17px; height: 12px; background: var(--plum) }
+.legend span:first-child::before {
+  background: repeating-linear-gradient(135deg, #ffffff60 0 1px, transparent 1px 4px), var(--slate);
+}
 figure svg { display: block; width: 100% }
-.days { margin-top: 12px; gap: 3px }
-.days button { flex: 1; padding: 7px 0; font-weight: normal; border-block: 1px solid var(--rule) }
-.days strong { display: block; font-size: 18px; margin-top: 2px }
+.days { padding-inline: 11% 1%; position: relative; margin-top: 4px }
+.days span { position: absolute; right: 90%; font-size: clamp(11px, 2.4vw, 14px) }
+.days button { flex: 1 1 0; min-width: 0; padding: 7px 0; border-block: 1px solid var(--rule); color: var(--plum) }
+.days button + button { border-left: 1px solid var(--rule) }
+.days strong { display: block; font-size: 18px }
+.instruction { color: #495367; margin-top: 9px; font-size: 14px; text-align: center }
 .days button[aria-pressed=true] { background: var(--plum); color: white; border-color: var(--plum) }
 .detail { border-left: 1px solid var(--rule); padding-left: 9% }
 .detail h2 { font-size: 37px; margin: 5px 0 18px }
@@ -135,7 +142,7 @@ thead th, tfoot :is(td, th) { border-color: var(--ink) }
   .spread { grid-template-columns: minmax(0, 1fr); gap: 24px }
   .detail { border-left: 0; border-top: 1px solid var(--ink); padding: 20px 0 0 }
   .detail h2 { margin-bottom: 6px }
-  .summary { grid-template-columns: 1fr 1fr; row-gap: 14px; padding: 16px 0; margin-bottom: 22px }
+  .summary { grid-template-columns: 1fr 1fr; row-gap: 14px; padding: 16px 0 }
   .summary > div:nth-child(3) { border: 0; padding-left: 0 }
   .summary > div:nth-child(even) { padding-left: 5vw }
   dd, dd[data-testid=peak] { font-size: 32px; margin-top: 2px; padding: 0 }
@@ -151,6 +158,8 @@ thead th, tfoot :is(td, th) { border-color: var(--ink) }
   .legend { gap: 10px }
   .legend span::before { width: 13px }
   dt, dd small { font-size: 13px }
+  .takeaway { font-size: 14px; margin-bottom: 16px }
+  .instruction { font-size: 13px }
   dd[data-testid=peak] { font-size: clamp(25px, 7.7vw, 32px) }
   figcaption { gap: 6px; margin-bottom: 10px }
   h2 { font-size: 24px }

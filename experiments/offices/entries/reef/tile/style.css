@@ -94,6 +94,13 @@ body { margin: 0; background: #f7f1e4; }
   box-shadow: 0 0 0 1px #163436ad, inset 0 0 0 1px #163436ad;
 }
 .board button:focus-visible { outline: 3px solid #121d1b; outline-offset: -3px; }
+.board button:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 3px solid white;
+  box-shadow: inset 0 0 0 2px #121d1b;
+}
 .history { grid-column: -2 / -1; display: flex; gap: 22px; }
 .history button:last-child { margin-left: auto; color: var(--rust); text-decoration: underline; text-underline-offset: 4px; }
 .history button:enabled:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -112,9 +119,20 @@ body { margin: 0; background: #f7f1e4; }
 .bonus-body { margin-top: 12px; padding: 20px; background: #08282b; border-radius: 5px; }
 .bonus-body h3 { margin: 0; font: 25px/1.2 Georgia, serif; }
 .bonus-body strong { color: #ffd18c; }
-.bonus-body :is(p,ul) { margin: 12px 0 0; }
-.bonus-body ul { padding-inline-start: 20px; }
-.bonus-body li { margin-top: 6px; }
+.bonus-body p { margin: 12px 0 0; }
+.bonus-body table { width: 100%; margin-top: 16px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.bonus-body :is(td,th) { text-align: right; padding: 7px 4px; border-bottom: 1px solid #ffffff36; }
+.bonus-body th:first-child { text-align: left; }
+.bonus-body i {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: .55em;
+  vertical-align: -.1em;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+}
+.bonus-body [data-active=true] { color: #ffcf83; background: #ffffff10; font-weight: bold; }
 @media (max-width: 1199px) {
   .ceramics { --square: 44vw; grid-template-columns: 1fr 1fr; }
   .workshop, .bench { grid-template-columns: var(--square); }
@@ -138,6 +156,8 @@ body { margin: 0; background: #f7f1e4; }
   .history { gap: 16px; }
 }
 @media (max-width: 415px) {
+  .bonus-body { padding: 14px; }
+  .bonus-body table { font-size: 13px; }
   .ceramics .caption, .history button { font-size: 13px; }
   .tools button { font-size: 12px; }
   .modes svg, .history svg { width: 17px; }

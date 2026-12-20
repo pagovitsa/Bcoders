@@ -1,3 +1,5 @@
+import { useId } from "react"
+
 type ChartProps = {
   now: number[]
   then: number[]
@@ -12,6 +14,7 @@ const ink = "#394e5e"
 const percent = (n: number) => `${n}%`
 
 export default function Chart({ now, then, days, day }: ChartProps) {
+  const hatch = useId()
   const maximum = Math.max(...days.flatMap(d => [now[d], then[d]]))
   const interval = [5, 10, 15, 20, 25, 30, 40, 50].find(n => n * 5 >= maximum) ?? Math.ceil(maximum / 5)
   const ticks = Array.from({ length: 6 }, (_, i) => interval * i)
@@ -31,6 +34,12 @@ export default function Chart({ now, then, days, day }: ChartProps) {
       <desc>
         {days.map(d => `${names[d]}, ${then[d]} την προηγούμενη εβδομάδα και ${now[d]} αυτή την εβδομάδα.`).join(" ")}
       </desc>
+      <defs>
+        <pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill={slate} />
+          <path d="M0 6L6 0" stroke="white" opacity=".35" />
+        </pattern>
+      </defs>
       <rect x={percent(selected - group * 0.48)} y="2%" width={percent(group * 0.96)}
         height="97%" rx="5" fill={plum} opacity=".08" />
       {ticks.map(tick => {
@@ -55,7 +64,7 @@ export default function Chart({ now, then, days, day }: ChartProps) {
               ) : (
                 <rect key={series} x={percent(x - bar / 2)} width={percent(bar)}
                   y={percent(baseline - height(count))} height={percent(height(count))}
-                  fill={series ? plum : slate} />
+                  fill={series ? plum : `url(#${hatch})`} />
               )
             })}
             <text x={percent(center)} y="92%" dy=".35em"

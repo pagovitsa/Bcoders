@@ -34,6 +34,10 @@ export default function Studio() {
   const peak = days.reduce((best, i) => now[i] > now[best] ? i : best)
   const delta = prior ? Math.round(1000 * (total - prior) / prior) : "na"
   const difference = now[day] - then[day]
+  const driver = included.map(venue => ({
+    name: venue.name === "Ναυτικό" ? "Ναυτικό Μουσείο" : "Μουσείο " + venue.name,
+    gain: days.reduce((sum, i) => sum + venue.now[i] - venue.then[i], 0),
+  })).reduce((a, b) => b.gain > a.gain ? b : a)
 
   function toggle(i: number) {
     const next = mask ^ (1 << i)
@@ -84,22 +88,29 @@ export default function Studio() {
         <div><dt>Ημέρα αιχμής</dt><dd data-testid="peak" data-value={peak}>{names[peak]}</dd></div>
       </dl>
 
+      <p className="takeaway">
+        <strong>{driver.name}</strong> · {included.length > 1
+          ? `Εδώ καταγράφηκαν ${driver.gain} από τις ${total - prior} επιπλέον επισκέψεις της περιόδου.`
+          : `${driver.gain} επιπλέον επισκέψεις σε σχέση με τις ίδιες ημέρες της προηγούμενης εβδομάδας.`}
+      </p>
       <div className="spread">
         <figure>
           <figcaption>
             <h2>Επισκέπτες ανά ημέρα</h2>
-            <div className="legend"><span>Αυτή την εβδομάδα</span><span>Προηγούμενη</span></div>
+            <div className="legend"><span>Προηγούμενη</span><span>Αυτή την εβδομάδα</span></div>
           </figcaption>
           <Chart now={now} then={then} days={days} day={day} />
           <div className="days" role="group" aria-label="Επίλεξε ημέρα για ανάλυση ανά μουσείο">
+            <span>Τώρα</span>
             {days.map(i =>
               <button key={i} data-testid={`day-${i}`} data-value={now[i]} aria-pressed={day === i}
                 aria-label={`${names[i]}, αυτή την εβδομάδα ${now[i]}, προηγούμενη ${then[i]}`}
                 onClick={() => select(i)}>
-                {names[i].slice(0, 3)}.<strong>{now[i]}</strong>
+                <strong>{now[i]}</strong>
               </button>
             )}
           </div>
+          <p className="instruction">Επίλεξε έναν αριθμό για να δεις την ημέρα ανά μουσείο.</p>
         </figure>
 
         <section className="detail" aria-live="polite">

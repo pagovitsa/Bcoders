@@ -1,12 +1,12 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type KeyboardEvent } from "react"
 import { useStored } from "./useStored"
 import { Piece, Repeat } from "./Ceramic"
 import Bonus from "./Bonus"
 
 const colors = ["#173e43", "#de633d", "#f0b541", "#fbefd1"]
-const names = ["Πετρόλ", "Τερακότα", "Ώχρα", "Ελεφαντόδοντο"]
+const names = ["Πετρόλ", "Τερακότα", "Ώχρα", "Ιβουάρ"]
 const modes = ["Ελεύθερα", "Καθρέφτης", "Περιστροφή"]
 const initial: number[] = [
   0, 2, 3, 1, 0, 0,
@@ -17,7 +17,23 @@ const initial: number[] = [
   0, 0, 1, 3, 2, 0,
 ]
 function valid(a: number[]): boolean {
-  return a.length === 36 && a.every(n => Number.isInteger(n) && n >= 0 && n < 4)
+  return a.length === 36 && a.every(n => n >= 0 && n < 4)
+}
+
+function move(event: KeyboardEvent<HTMLButtonElement>, i: number) {
+  const column = i % 6
+  const destinations: Record<string, number> = {
+    ArrowUp: i - 6,
+    ArrowDown: i + 6,
+    ArrowLeft: column > 0 ? i - 1 : i,
+    ArrowRight: column < 5 ? i + 1 : i,
+    Home: event.ctrlKey ? 0 : i - column,
+    End: event.ctrlKey ? 35 : i + 5 - column,
+  }
+  const target = destinations[event.key]
+  if (target === undefined) return
+  event.preventDefault()
+  event.currentTarget.parentElement?.querySelectorAll("button")[target]?.focus()
 }
 
 function stroke(i: number, mode: number) {
@@ -58,6 +74,7 @@ export default function Studio() {
   const [past, setPast] = useState<number[][]>([])
   const [future, setFuture] = useState<number[][]>([])
   const [pointer, setPointer] = useState<number | null>(null)
+  const [cursor, setCursor] = useState(0)
   const targets = pointer === null ? [] : stroke(pointer, mode)
 
   function apply(next: number[]) {
@@ -102,12 +119,13 @@ export default function Studio() {
               </button>)}
           </div>
         </div>
-        <div className="board" role="group" aria-label="Μοτίβο έξι επί έξι">
+        <div className="board" role="group" aria-label="Μοτίβο έξι επί έξι. Μετακινήσου με τα βέλη και βάψε με το πλήκτρο διαστήματος.">
           {cells.map((ink, i) =>
             <button key={i} data-testid={`cell-${i}`} data-value={ink} data-preview={targets.includes(i)}
               aria-label={`Σειρά ${Math.floor(i / 6) + 1}, στήλη ${i % 6 + 1}, ${names[ink]}`}
+              tabIndex={i === cursor ? 0 : -1} onKeyDown={event => move(event, i)}
               onMouseEnter={() => setPointer(i)} onMouseLeave={() => setPointer(null)}
-              onFocus={() => setPointer(i)} onBlur={() => setPointer(null)} onClick={() => paint(i)}>
+              onFocus={() => { setCursor(i); setPointer(i) }} onBlur={() => setPointer(null)} onClick={() => paint(i)}>
               <Piece index={i} color={colors[cells[i]]}/>
             </button>)}
         </div>

@@ -33,8 +33,12 @@ export default function Bonus({ venues, mask, days, day }: Props) {
         <div className="bonus-body" data-testid="benefit" aria-live="polite">
           <h3>{labels[busiest.index]} · {busiest.first.name}</h3>
           <p>Ξεκίνα από την υποδοχή αυτού του μουσείου.
-            Εδώ καταγράφηκε η μεγαλύτερη ημερήσια προσέλευση της περιόδου σε έναν χώρο.</p>
+            Εδώ καταγράφηκε η μεγαλύτερη ημερήσια προσέλευση σε έναν χώρο
+            στις {days.length} ημέρες της σύγκρισης.</p>
           <p><strong>{comparison(busiest.first, busiest.index)}</strong></p>
+          {selected.length > 1 && <p>Αυτός ο χώρος δέχτηκε το{" "}
+            <strong>{Math.round(100 * busiest.count / busiest.total)}%</strong> των επισκεπτών
+            των {selected.length} μουσείων εκείνη την ημέρα.</p>}
           {focus.total === 0 ? (
             <p>{labels[day]} · Καμία καταγεγραμμένη επίσκεψη στα επιλεγμένα μουσεία.
               Έλεγξε το ωράριο πριν αλλάξεις βάρδιες.</p>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type RefObject } from "react";
 
 type Act = { name: string; stage: number; start: number; end: number; style: string };
 const stages = ["Προβλήτα", "Θόλος", "Κήπος"];
@@ -28,7 +28,14 @@ function routes(acts: Act[], plan: number[]) {
   return options.sort((a, b) => b.music - a.music || a.walking - b.walking);
 }
 
-export default function Bonus({ acts, plan }: { acts: Act[]; plan: number[] }) {
+type Props = {
+  acts: Act[];
+  plan: number[];
+  trigger: RefObject<HTMLButtonElement | null>;
+  onAccept: (ids: number[]) => void;
+};
+
+export default function Bonus({ acts, plan, trigger, onAccept }: Props) {
   const [open, setOpen] = useState(false);
   const options = routes(acts, plan);
   const saved = plan.reduce((sum, id) => sum + acts[id].end - acts[id].start, 0);
@@ -38,7 +45,7 @@ export default function Bonus({ acts, plan }: { acts: Act[]; plan: number[] }) {
   const route = swap || best;
   return (
     <section className="bonus-box">
-      <button type="button" className="bonus-trigger" data-testid="bonus"
+      <button type="button" className="bonus-trigger" data-testid="bonus" ref={trigger}
         aria-pressed={open} onClick={() => setOpen(!open)}>
         Τι άλλο προλαβαίνω;
       </button>
@@ -65,6 +72,12 @@ export default function Bonus({ acts, plan }: { acts: Act[]; plan: number[] }) {
               );
             })}
           </ul>
+          {!full && <button className="accept" onClick={() => {
+            trigger.current?.focus()
+            onAccept(best.ids)
+          }}>Πρόσθεσε {best.ids.length - plan.length === 1
+              ? "την εμφάνιση"
+              : `και τις ${best.ids.length - plan.length} εμφανίσεις`}</button>}
         </div>
       )}
     </section>

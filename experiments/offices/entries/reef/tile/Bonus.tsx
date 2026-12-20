@@ -25,16 +25,19 @@ export default function Bonus({ cells, brush, names, colors }: Props) {
           <p>Με το επιλεγμένο χρώμα «{active.name}» έχεις
             <strong> {active.unit} </strong>ανά μοτίβο και <strong>{active.count}</strong> στον τοίχο.</p>
           <p>Αν κάθε χρώμα πωλείται σε δεκάδες, πάρε <strong>{packs} πακέτα</strong>.</p>
-          <ul>
-            {quantities.map(({ name, ink, count, packs }) => (
-              <li key={ink}>
-                <strong style={{ borderInlineStart: `0.7em solid ${colors[ink]}`, paddingInlineStart: "0.5em" }}>
-                  {name}
-                </strong>
-                {" "}· {count} ψηφίδες · {packs} {packs === 1 ? "πακέτο" : "πακέτα"}
-              </li>
-            ))}
-          </ul>
+          <table aria-label="Ποσότητες για όλο τον τοίχο">
+            <thead>
+              <tr><th>Χρώμα</th><th>Ψηφίδες</th><th>Πακέτα</th></tr>
+            </thead>
+            <tbody>
+              {quantities.map(({ name, ink, count, packs }) => (
+                <tr key={ink} data-active={ink === brush}>
+                  <th scope="row"><i style={{ backgroundColor: colors[ink] }} />{name}</th>
+                  <td>{count}</td><td>{packs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <p>Θα περισσέψουν {packs * 10 - total} ψηφίδες, αν δεν έχεις απώλειες.</p>
         </div>
       )}
