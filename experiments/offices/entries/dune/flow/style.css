@@ -1,0 +1,192 @@
+body:has(.flow) { margin: 0; background: #f8f5eb; }
+.flow {
+  --paper: #f8f5eb;
+  --ink: #17272b;
+  --accent: #bd361a;
+  --wash: #f7decb;
+  --rule: #a7aaa0;
+  --serif: Georgia, "Times New Roman", serif;
+  box-sizing: border-box;
+  max-width: 1220px;
+  margin: auto;
+  padding: clamp(14px, 2vw, 28px) clamp(12px, 4vw, 46px) 48px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.35 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.flow :is(.masthead, .messages, .totals, .plot, .days) :is(h1,h2,p,dd,dl) { margin: 0; }
+.flow .masthead { position: relative; border-bottom: 3px solid; padding-bottom: 18px; }
+.flow .kicker, .flow .filter-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.flow .kicker span { color: var(--accent); margin-left: 12px; }
+.flow .masthead h1 {
+  margin: 10px 0 8px;
+  font: 500 clamp(36px, 7vw, 82px)/1.02 var(--serif);
+  letter-spacing: -.05em;
+}
+.flow .deck { font-size: 17px; }
+.flow .masthead::before, .flow .masthead::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20%;
+  height: 94%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: repeating-radial-gradient(ellipse 50% 100% at 50% 100%,
+    transparent 0 4%, currentColor 4.5% 10%);
+  mix-blend-mode: multiply;
+}
+.flow .masthead::after { right: 10%; color: var(--accent); }
+.flow .filters, .flow .filter, .flow .options, .flow .options button {
+  display: flex;
+  align-items: center;
+}
+.flow .filters { padding: 12px 0; justify-content: space-between; gap: 12px; }
+.flow .filter { gap: 16px; }
+.flow .options button, .flow .day-buttons button {
+  background: none;
+  color: inherit;
+  border: none;
+  font: 600 14px/1.2 Arial, sans-serif;
+  cursor: pointer;
+  min-height: 42px;
+  padding: 0;
+  justify-content: center;
+}
+.flow :is(.options, .day-buttons) button:focus-visible {
+  outline: 3px solid #0067a0;
+  outline-offset: 2px;
+  z-index: 1;
+}
+.flow :is(.options, .day-buttons) button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.flow .venues .options { gap: 17px; }
+.flow .check {
+  width: 1.15em;
+  line-height: 1.15em;
+  height: 1.15em;
+  border: 1px solid;
+  margin-right: 6px;
+  font-weight: bold;
+}
+.flow .venues [aria-pressed="true"] .check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.flow .ranges .options, .flow .day-buttons { border: 1px solid; }
+.flow .ranges button { padding: 0 14px; flex: auto; }
+.flow .ranges button + button, .flow .day-buttons button + button { border-left: 1px solid var(--rule); }
+.flow .ranges [aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+.flow .messages p { padding-bottom: 12px; color: var(--accent); font-weight: 600; }
+.flow .totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid;
+  margin: 0;
+  padding-block: 16px;
+}
+.flow .totals > div + div { border-left: 1px solid var(--rule); padding-left: 2vw; }
+.flow .totals dt, .flow .detail dt { font-size: 14px; }
+.flow .totals dd {
+  margin-top: 5px;
+  font: 500 clamp(33px, 4.5vw, 59px)/1 var(--serif);
+  letter-spacing: -.04em;
+}
+.flow .total dd { color: var(--accent); }
+.flow .delta small { display: block; font: 14px/1.3 Arial, sans-serif; letter-spacing: normal; }
+.flow .plot { margin: 20px 0 16px; }
+.flow .plot-heading, .flow .legend, .flow .legend span {
+  display: flex;
+  align-items: center;
+}
+.flow .plot-heading { justify-content: space-between; margin-bottom: 5px; }
+.flow .plot h2, .flow .detail h2 { font: 600 27px/1.2 var(--serif); letter-spacing: -.03em; }
+.flow .legend { gap: 20px; font-size: 14px; }
+.flow .legend i { width: 15px; height: 15px; margin-right: 7px; }
+.flow .swatch-now { background: var(--accent); }
+.flow .swatch-then {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 2.6px, transparent 2.6px 4.25px);
+}
+.flow .columns {
+  display: block;
+  margin-left: 34px;
+  width: calc(100% - 34px);
+  overflow: visible;
+  font-size: 14px;
+  fill: var(--ink);
+}
+.flow .columns .count { font-weight: 600; }
+.flow .plot .insight {
+  border-left: 4px solid var(--accent);
+  margin-top: 13px;
+  padding-left: 12px;
+  font: 19px/1.25 var(--serif);
+}
+.flow .day-buttons { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.flow .day-buttons button { padding-block: 8px; }
+.flow .day-buttons strong { display: block; font-size: 20px; }
+.flow .day-buttons [aria-pressed="true"] { background: var(--accent); color: white; }
+.flow .detail, .flow .detail dl {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 5vw, 72px);
+}
+.flow .detail { padding: 12px 0; border-bottom: 1px solid; }
+.flow .detail h2 { min-width: 5.2em; }
+.flow .detail dd { font: bold 24px/1.2 var(--serif); }
+.flow .detail .difference { margin-left: auto; font-weight: 600; text-align: right; }
+@media (max-width: 1110px) {
+  .flow .filter { display: block; }
+  .flow .filter-label { display: block; margin-bottom: 4px; }
+  .flow .ranges button { padding-inline: 8px; }
+  .flow .venues .options { gap: 10px; }
+  .flow .detail, .flow .detail dl { gap: 20px; }
+}
+@media (max-width: 840px) {
+  .flow .masthead { padding-bottom: 12px; }
+  .flow .masthead::before, .flow .masthead::after { height: 62%; top: 0; }
+  .flow .deck { font-size: 15px; }
+  .flow .filters { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .flow .filter { display: grid; grid-template-columns: 95px 1fr; align-items: center; }
+  .flow .filter-label { margin-bottom: 0; }
+  .flow .venues .options { justify-content: space-between; }
+  .flow .totals { grid-template-columns: repeat(2, 1fr); row-gap: 14px; }
+  .flow .totals > div.delta { padding-left: 0; border-left: none; }
+  .flow .delta small { padding-right: 6px; font-size: 13px; }
+  .flow .plot-heading { flex-wrap: wrap; gap: 8px; }
+  .flow .columns .count { display: none; }
+  .flow .detail { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+  .flow .detail dl { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 560px) {
+  .flow .masthead::before, .flow .masthead::after { height: 24px; width: 37px; }
+  .flow .masthead::after { right: 18px; }
+  .flow .kicker { font-size: 10px; letter-spacing: .075em; }
+  .flow .kicker span { margin-left: 6px; }
+  .flow .masthead h1 { margin-top: 15px; font-size: 11.6vw; }
+  .flow .filter { display: block; }
+  .flow .ranges .filter-label { margin-bottom: 6px; }
+  .flow .ranges button { padding: 0 3px; }
+  .flow .options button, .flow .day-buttons button { font-size: clamp(12px, 3.65vw, 14px); }
+  .flow .check { margin-right: 4px; }
+  .flow .totals { padding-block: 12px; }
+  .flow .totals > div:nth-child(even) { padding-left: 12px; }
+  .flow .totals dt, .flow .detail dt { font-size: 13px; }
+  .flow .totals dd { font-size: 9.2vw; }
+  .flow .plot { margin-top: 16px; }
+  .flow .plot h2, .flow .detail h2 { font-size: 24px; }
+  .flow .legend { font-size: clamp(12px, 3.45vw, 14px); gap: 12px; }
+  .flow .legend i { width: 12px; height: 12px; margin-right: 5px; }
+  .flow .columns { font-size: 12px; margin-left: 29px; width: calc(100% - 29px); }
+  .flow .plot .insight { font-size: 17px; }
+  .flow .day-buttons strong { font-size: 16px; margin-top: 3px; }
+  .flow .detail .difference { font-size: 14px; }
+  .flow .detail dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .flow .detail dl > div + div { padding-left: 12px; }
+}
