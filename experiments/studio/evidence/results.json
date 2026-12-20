@@ -1,0 +1,293 @@
+{
+  "results": {
+    "shop": {
+      "lumen": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          3.0,
+          4.0,
+          3.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 7.0,
+        "score": 94.75
+      },
+      "terra": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "design": 13.0,
+        "innovation": 6.0,
+        "score": 87.25
+      },
+      "onyx": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          3.0,
+          3.0,
+          4.0,
+          3.0,
+          3.0
+        ],
+        "design": 14.0,
+        "innovation": 6.0,
+        "score": 89.5
+      },
+      "pine": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          4.0
+        ],
+        "design": 16.0,
+        "innovation": 7.0,
+        "score": 97.0
+      }
+    },
+    "book": {
+      "pine": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "design": 15.0,
+        "innovation": 6.0,
+        "score": 91.75
+      },
+      "onyx": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 8.0,
+        "score": 97.75
+      },
+      "lumen": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          3.0,
+          1.0,
+          2.0
+        ],
+        "design": 13.0,
+        "innovation": 3.0,
+        "score": 78.25
+      },
+      "terra": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "design": 15.0,
+        "innovation": 6.0,
+        "score": 91.75
+      }
+    },
+    "art": {
+      "terra": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 7.0,
+        "score": 94.75
+      },
+      "lumen": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          3.0
+        ],
+        "design": 15.0,
+        "innovation": 6.0,
+        "score": 91.75
+      },
+      "pine": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          3.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 8.0,
+        "score": 97.75
+      },
+      "onyx": {
+        "qualified": 1,
+        "tests": 12,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          3.0,
+          2.0,
+          4.0
+        ],
+        "design": 14.0,
+        "innovation": 6.0,
+        "score": 89.5
+      }
+    }
+  },
+  "winners": {
+    "shop": [
+      "pine"
+    ],
+    "book": [
+      "onyx"
+    ],
+    "art": [
+      "pine"
+    ]
+  },
+  "summary": {
+    "pine": {
+      "qualified": 3,
+      "score": 95.5
+    },
+    "terra": {
+      "qualified": 3,
+      "score": 91.25
+    },
+    "lumen": {
+      "qualified": 3,
+      "score": 88.25
+    },
+    "onyx": {
+      "qualified": 3,
+      "score": 92.25
+    }
+  },
+  "leaders": [
+    "pine"
+  ],
+  "omit_judge": {
+    "shop": {
+      "1": [
+        "pine",
+        "lumen"
+      ],
+      "2": [
+        "pine",
+        "lumen"
+      ],
+      "3": [
+        "pine",
+        "lumen"
+      ]
+    },
+    "book": {
+      "1": [
+        "onyx"
+      ],
+      "2": [
+        "onyx"
+      ],
+      "3": [
+        "onyx"
+      ]
+    },
+    "art": {
+      "1": [
+        "pine",
+        "terra"
+      ],
+      "2": [
+        "pine",
+        "terra"
+      ],
+      "3": [
+        "pine",
+        "terra"
+      ]
+    }
+  },
+  "omit_project": {
+    "shop": [
+      "pine",
+      "terra",
+      "onyx"
+    ],
+    "book": [
+      "pine"
+    ],
+    "art": [
+      "pine",
+      "onyx"
+    ]
+  },
+  "omit_one_judge_per_project": {
+    "pine": 12,
+    "pine onyx": 15
+  }
+}

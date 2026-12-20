@@ -1,0 +1,7 @@
+{
+  "read_failed_once": true,
+  "new_action_available": true,
+  "persisted_prior_state_unchanged": false,
+  "original": "[1,0,0,0,0,0,0,0,0,0,0,0]",
+  "after": "[0,0,0,0,1,0,0,0,0,0,0,0]"
+}

@@ -1,0 +1,71 @@
+{
+  "default": "Από την κορυφή του μαύρου δίσκου, η χρυσή αιχμή έχει διαγράψει 62° δεξιόστροφα.",
+  "work_0_at_zero": "Από την κορυφή του μαύρου δίσκου, η χρυσή αιχμή έχει διαγράψει 12° δεξιόστροφα.",
+  "work_1_at_zero": "Στην ένωση των δύο καμπυλών, η πτυχή απέχει 392 μονάδες από τον ορίζοντα, σε συνολικό ύψος 920.",
+  "work_2_at_zero": "Η τροχιά του κόκκινου μετεώρου σχηματίζει γωνία 15,0° με τον ορίζοντα. Τα μικρά θραύσματα ακολουθούν παράλληλες τροχιές.",
+  "comparisons": [
+    {
+      "depth_delta": {
+        "pixels": 584969,
+        "changed": 582409,
+        "large": 518673,
+        "max": 250
+      },
+      "restore": {
+        "pixels": 584969,
+        "changed": 0,
+        "large": 0,
+        "max": 0
+      },
+      "after_toggle": {
+        "pixels": 584969,
+        "changed": 0,
+        "large": 0,
+        "max": 0
+      },
+      "same_markup": true
+    },
+    {
+      "depth_delta": {
+        "pixels": 584969,
+        "changed": 367839,
+        "large": 277510,
+        "max": 217
+      },
+      "restore": {
+        "pixels": 584969,
+        "changed": 0,
+        "large": 0,
+        "max": 0
+      },
+      "after_toggle": {
+        "pixels": 584969,
+        "changed": 0,
+        "large": 0,
+        "max": 0
+      },
+      "same_markup": true
+    },
+    {
+      "depth_delta": {
+        "pixels": 584969,
+        "changed": 261146,
+        "large": 249068,
+        "max": 253
+      },
+      "restore": {
+        "pixels": 584969,
+        "changed": 0,
+        "large": 0,
+        "max": 0
+      },
+      "after_toggle": {
+        "pixels": 584969,
+        "changed": 0,
+        "large": 0,
+        "max": 0
+      },
+      "same_markup": true
+    }
+  ]
+}

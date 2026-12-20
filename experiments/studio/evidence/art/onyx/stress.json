@@ -1,0 +1,21 @@
+{
+  "completed": false,
+  "issue": "art did not return to same pixels",
+  "trace": [
+    {
+      "work": 0,
+      "hero_changed": true,
+      "restored": true
+    },
+    {
+      "work": 1,
+      "hero_changed": true,
+      "restored": true
+    },
+    {
+      "work": 2,
+      "hero_changed": true,
+      "restored": false
+    }
+  ]
+}

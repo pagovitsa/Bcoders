@@ -1,0 +1,17 @@
+{
+  "viewport": [
+    1280,
+    845
+  ],
+  "reduced_motion": true,
+  "work": 2,
+  "depth": 100,
+  "svg_before_equals_after": true,
+  "bounding_boxes_equal": true,
+  "scrollY": 0,
+  "equal_png": false,
+  "channel_count": 2413320,
+  "channels_different": 4552,
+  "maximum_absolute_channel_difference": 40,
+  "repeat_same_work_equal_png": true
+}

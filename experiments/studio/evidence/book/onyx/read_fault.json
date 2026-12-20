@@ -1,0 +1,7 @@
+{
+  "read_failed_once": true,
+  "new_action_available": true,
+  "persisted_prior_state_unchanged": true,
+  "original": "[{\"slot\":0,\"size\":2}]",
+  "after": "[{\"slot\":0,\"size\":2}]"
+}
