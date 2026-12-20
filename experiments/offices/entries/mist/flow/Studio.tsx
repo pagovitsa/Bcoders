@@ -61,7 +61,7 @@ function movement(active: Venue[], day: number) {
   if (max === 0) return "Αμετάβλητη προσέλευση σε κάθε επιλεγμένο μουσείο"
   const drivers = shifts.filter(item => Math.abs(item.change) === max)
   const values = drivers.map(item => `${item.title} (${sign(item.change)})`)
-  return `${delta} · Μεγαλύτερη μεταβολή ανά χώρο — ${values.join(", ")}`
+  return `${delta} · Μεγαλύτερη μεταβολή στο ${values.join(" και στο ")}`
 }
 
 type ReceptionProps = { active: Venue[], days: number[], selected: number }
@@ -72,6 +72,8 @@ function Reception({ active, days, selected }: ReceptionProps) {
   const observations = days.flatMap(day =>
     active.map(venue => ({ day, title: venue.title, count: venue.now[day] }))
   )
+  const pressure = observations.filter(row => row.count > limit).sort((a, b) => b.count - a.count)
+  const second = pressure[1]
 
   function advice(rows: typeof observations) {
     const largest = rows.reduce((a, b) => b.count > a.count ? b : a)
@@ -131,8 +133,8 @@ function Reception({ active, days, selected }: ReceptionProps) {
             </div>
           </div>
           <p className="basis">
-            Μετρήσεις αυτής της εβδομάδας. Το όριο ξεπεράστηκε σε{" "}
-            {observations.filter(row => row.count > limit).length} από τις {observations.length} μετρήσεις.
+            Το όριο ξεπεράστηκε σε {pressure.length} από τις {observations.length} μετρήσεις αυτής της εβδομάδας.
+            {second && ` Επίσης χρειάζεται προσοχή το ${second.title} (${weekdays[second.day]}, ${second.count} επισκέπτες).`}
           </p>
         </div>
       )}
@@ -153,6 +155,7 @@ export default function Studio() {
   const prior = days.reduce((sum, day) => sum + then[day], 0)
   const delta = prior ? Math.round(1000 * (total - prior) / prior) : "na"
   const peak = days.reduce((a, b) => now[b] > now[a] ? b : a)
+  const peaks = days.filter(day => now[day] === now[peak])
 
   function toggleVenue(i: number) {
     const next = mask ^ (1 << i)
@@ -215,7 +218,7 @@ export default function Studio() {
             <dd data-testid="delta" data-value={delta}>{delta === "na" ? "—" : percentage(delta)}</dd>
           </div>
           <div className="peak">
-            <dt>Ημέρα αιχμής</dt>
+            <dt>{peaks.length > 1 ? "Πρώτη ημέρα αιχμής" : "Ημέρα αιχμής"}</dt>
             <dd data-testid="peak" data-value={peak}>{weekdays[peak]}</dd>
           </div>
         </dl>
@@ -228,7 +231,9 @@ export default function Studio() {
       <section className="daily" aria-label="Ημερήσια σύγκριση">
         <div className="plot-heading">
           <h2>Επισκέπτες ανά ημέρα</h2>
-          <p>{weekdays[days[0]]} – {weekdays[days[days.length - 1]]} · Ίδιες ημέρες και στις δύο εβδομάδες</p>
+          <p>{weekdays[days[0]]} – {weekdays[days[days.length - 1]]} · {peaks.length > 1
+            ? `${peaks.map(day => weekdays[day]).join(" και ")} μοιράζονται την κορυφή με ${now[peak]} επισκέπτες`
+            : "Ίδιες ημέρες και στις δύο εβδομάδες"}</p>
         </div>
         <div className="plot">
           <Chart days={days} now={now} then={then} selected={selected} />
@@ -236,9 +241,9 @@ export default function Studio() {
             style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
             {days.map(day => (
               <button key={day} data-testid={`day-${day}`} data-value={now[day]}
-                aria-label={`${weekdays[day]}, ${now[day]} επισκέπτες`}
+                aria-description={`${weekdays[day]}, επισκέπτες αυτή την εβδομάδα`}
                 aria-pressed={selected === day} onClick={() => setChoice(day)}>
-                <span>{weekdays[day].slice(0, 3)}</span>
+                <span>{weekdays[day].slice(0, 3)}</span>{" "}
                 <strong>{now[day]}</strong>
               </button>
             ))}

@@ -65,12 +65,21 @@ function valid(raw: unknown) {
   return true
 }
 
-function bestRoute(plan: number[]) {
+function bestRoute(plan: number[], relaxed: boolean) {
   let best = plan
   // Of the 64 subsets prefer more music, then fewer walks, then earlier billing.
   for (let mask = 0; mask < 2 ** acts.length; mask++) {
     const route = ids.filter(i => mask & (1 << i))
     if (!plan.every(id => route.includes(id)) || !valid(route)) continue
+    const tightTransfer = route.some((id, i) => {
+      if (i === 0) return false
+      const previous = route[i - 1]
+      if (plan.includes(previous) && plan.includes(id)) return false
+      const a = acts[previous]
+      const b = acts[id]
+      return a.stage !== b.stage && b.start - a.end < walk + 5
+    })
+    if (relaxed && tightTransfer) continue
     const gain = duration(route) - duration(best)
     if (gain > 0) best = route
     if (gain === 0) {
@@ -82,19 +91,26 @@ function bestRoute(plan: number[]) {
 }
 
 function Route({ plan, apply }: { plan: number[]; apply: (next: number[]) => void }) {
-  const route = bestRoute(plan)
+  const [relaxed, setRelaxed] = useState(false)
+  const route = bestRoute(plan, relaxed)
+  const difference = relaxed ? duration(bestRoute(plan, false)) - duration(route) : 0
   const extra = duration(route) - duration(plan)
   const walks = changes(route)
 
   return (
     <section className="route" data-testid="benefit" aria-label="Προτεινόμενη διαδρομή">
-      <h3 className="route-gain">
-        {extra ? `+${extra} λεπτά μουσικής` : "Η βραδιά σου είναι γεμάτη"}
+      <button className="pace" aria-pressed={relaxed} onClick={() => setRelaxed(!relaxed)}>
+        Κράτησε 5′ επιπλέον για κάθε νέα αλλαγή σκηνής
+      </button>
+      <h3 className="route-gain" aria-live="polite">
+        {extra ? `+${extra} λεπτά μουσικής` : "Δεν χωρά άλλη εμφάνιση"}
       </h3>
       <p className="route-summary">
-        {extra
-          ? "Η περισσότερη μουσική σε όλες τις σκηνές, κρατώντας τις επιλογές σου."
-          : "Με τις επιλογές σου δεν χωρά άλλη ολόκληρη εμφάνιση."}
+        {difference > 0
+          ? `Χωρίς το επιπλέον περιθώριο κερδίζεις ${difference}′ μουσικής.`
+          : extra
+          ? "Η μεγαλύτερη διάρκεια μουσικής που χωρά στο πλάνο σου."
+          : "Έχεις γεμίσει τη βραδιά σου."}
       </p>
       <ol className="route-list">
         {route.map((id, index) => {
@@ -116,7 +132,7 @@ function Route({ plan, apply }: { plan: number[]; apply: (next: number[]) => voi
         {duration(route)}′ μουσική · {walks ? `${walks * walk}′ περπάτημα` : "Μία σκηνή"}
       </p>
       {extra > 0 && (
-        <button className="route-apply" onClick={() => apply(route)}>Πρόσθεσε τις προτάσεις</button>
+        <button className="route-apply" onClick={() => apply(route)}>Εφάρμοσε τη διαδρομή</button>
       )}
     </section>
   )

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type KeyboardEvent } from "react"
+import { useRef, useState, type KeyboardEvent } from "react"
 import { Chip, Repeat } from "./Ceramic"
 import { useSaved } from "./saved"
 
@@ -81,7 +81,10 @@ function Materials({ cells, open }: { cells: number[], open: boolean }) {
           <Dimension name="Ύψος" size={height} change={setHeight} />
         </div>
         <p>Τοίχος {6 * width} × {6 * height} ψηφίδων.</p>
-        <p>Για το απόθεμα στρογγυλοποιούμε προς τα πάνω κάθε χρώμα χωριστά.</p>
+        <p>Μετράμε το χρώμα βάσης κάθε ψηφίδας. Το απόθεμα στρογγυλοποιείται προς τα πάνω ανά χρώμα.</p>
+        <div className="distribution" aria-hidden="true">
+          {amounts.map(({ pieces }, i) => <span key={i} style={{ flex: pieces, background: colors[i] }} />)}
+        </div>
       </div>
       <table className="quantities" aria-label="Πλήθος ψηφίδων ανά χρώμα" aria-live="polite">
         <thead>
@@ -114,6 +117,13 @@ export default function Studio() {
   const [target, setTarget] = useState<number | null>(null)
   const preview = target === null ? [] : stroke(target, mode)
   const [showMaterials, setShowMaterials] = useState(false)
+  const editor = useRef<HTMLElement>(null)
+  const wall = useRef<HTMLElement>(null)
+
+  function jump(node: HTMLElement | null) {
+    node?.focus({ preventScroll: true })
+    node?.scrollIntoView({ block: "start" })
+  }
 
   function commit(next: number[]) {
     if (next.every((ink, i) => ink === cells[i])) return
@@ -190,7 +200,7 @@ export default function Studio() {
 
       <div className="tools">
         <div className="palette" role="group" aria-label="Χρώμα σμάλτου">
-          <h2>Σμάλτο</h2>
+          <h2>Χρώμα βάσης</h2>
           <div className="inks">
             {names.map((name, i) => (
               <button className="ink" key={name} data-testid={`ink-${i}`}
@@ -214,8 +224,11 @@ export default function Studio() {
       </div>
 
       <div className="panels">
-        <section className="editor">
-          <div className="panel-heading"><h2>Μοτίβο</h2><span>6 × 6</span></div>
+        <section className="editor" ref={editor} tabIndex={-1} aria-label="Μοτίβο">
+          <div className="panel-heading">
+            <h2>Μοτίβο</h2><span>6 × 6</span>
+            <button className="jump" onClick={() => jump(wall.current)}>Στον τοίχο ↓</button>
+          </div>
           <div className="board" role="group" aria-label="Βάψε με πάτημα ή κινήσου με τα βέλη και πάτησε το πλήκτρο διαστήματος">
             {cells.map((ink, index) => (
               <button className="cell" key={index} data-testid={`cell-${index}`} data-value={ink}
@@ -235,8 +248,11 @@ export default function Studio() {
             <button data-testid="reset" onClick={() => commit(initial)}>Αρχικό σχέδιο</button>
           </div>
         </section>
-        <section className="preview">
-          <div className="panel-heading"><h2>Στον τοίχο</h2><span>3 × 3</span></div>
+        <section className="preview" ref={wall} tabIndex={-1} aria-label="Στον τοίχο">
+          <div className="panel-heading">
+            <h2>Στον τοίχο</h2><span>3 × 3</span>
+            <button className="jump" onClick={() => jump(editor.current)}>Στο μοτίβο ↑</button>
+          </div>
           <div className="wall"><Repeat cells={cells} colors={colors} /></div>
           <p className="hint">Διάλεξε σμάλτο και πάτησε σε μια ψηφίδα του μοτίβου. Η αλλαγή φαίνεται και στις εννέα επαναλήψεις.</p>
         </section>

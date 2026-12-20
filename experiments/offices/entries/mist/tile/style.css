@@ -89,6 +89,8 @@ button:disabled { color: #6a6b69; cursor: default }
 .panel-heading h2 { font-size: 32px; line-height: 1.15; letter-spacing: -.025em }
 .panel-heading::before { content: ""; height: 1px; background: #b7ad98; flex: 1 }
 .panel-heading h2 { order: -1 }
+.jump { display: none }
+.editor, .preview { scroll-margin-block: 12px }
 .board, .wall {
   padding: 7px;
   background: #eadfc9;
@@ -136,6 +138,13 @@ button:disabled { color: #6a6b69; cursor: default }
 .dimension button { height: 44px; border: 1px solid; font-size: 20px }
 .dimension button:enabled:hover { background: #153875; color: white }
 .dimensions p { font-size: 15px; margin-top: 6px; max-width: 46ch }
+.distribution {
+  display: flex;
+  margin-top: 12px;
+  height: 12px;
+  border: 1px solid #6f60403d;
+  max-width: 38ch;
+}
 .quantities { border-collapse: collapse; text-align: right }
 .quantities th:first-child { text-align: left; white-space: nowrap }
 .quantities th, .quantities td { padding: 6px; border-bottom: 1px solid #d5cbb7 }
@@ -164,6 +173,8 @@ button:disabled { color: #6a6b69; cursor: default }
   .mode svg { width: 16px }
   .panel-heading { margin: 10px 0 9px; font-size: 14px; gap: 12px }
   .panel-heading h2 { font-size: 26px }
+  .editor { scroll-margin-top: 204px }
+  .jump { display: inline-block; font-size: 13px; color: #153875; min-height: 36px; text-decoration: underline }
   .board, .wall { padding: 4px }
   .history, .hint { margin-top: 14px }
   .history { gap: 4px }
