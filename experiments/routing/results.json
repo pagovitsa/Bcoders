@@ -1,0 +1,373 @@
+{
+  "by_board": {
+    "shop": {
+      "A": {
+        "TP": 5,
+        "FN": 2,
+        "FP": 0,
+        "Q": 5,
+        "critical": 3,
+        "repeats": 4,
+        "I": 1,
+        "unanimous": 1,
+        "cards": 36,
+        "prompt_chars": 10140,
+        "estimated_seconds": 39,
+        "missed": [
+          [
+            1,
+            5
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "critical_missed": [],
+        "false_alarms": [],
+        "labels": [
+          "s4",
+          "s6",
+          "s8"
+        ],
+        "passed": [
+          "s4",
+          "s6"
+        ],
+        "equivalent": [
+          [
+            "s4",
+            "s6"
+          ]
+        ]
+      },
+      "B": {
+        "TP": 6,
+        "FN": 1,
+        "FP": 1,
+        "Q": 5,
+        "critical": 3,
+        "repeats": 1,
+        "I": 1,
+        "unanimous": 1,
+        "cards": 18,
+        "prompt_chars": 6691,
+        "estimated_seconds": 37,
+        "missed": [
+          [
+            11,
+            12
+          ]
+        ],
+        "critical_missed": [],
+        "false_alarms": [
+          [
+            11,
+            12
+          ]
+        ],
+        "labels": [
+          "s7",
+          "s2",
+          "s3"
+        ],
+        "passed": [
+          "s3"
+        ],
+        "equivalent": []
+      },
+      "C": {
+        "TP": 5,
+        "FN": 2,
+        "FP": 1,
+        "Q": 4,
+        "critical": 2,
+        "repeats": 2,
+        "I": 3,
+        "unanimous": 3,
+        "cards": 24,
+        "prompt_chars": 7954,
+        "estimated_seconds": 40,
+        "missed": [
+          [
+            7,
+            9
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "critical_missed": [
+          [
+            7,
+            9
+          ]
+        ],
+        "false_alarms": [
+          [
+            11,
+            12
+          ]
+        ],
+        "labels": [
+          "s9",
+          "s1",
+          "s5"
+        ],
+        "passed": [
+          "s9",
+          "s1",
+          "s5"
+        ],
+        "equivalent": []
+      }
+    },
+    "dates": {
+      "A": {
+        "TP": 7,
+        "FN": 0,
+        "FP": 0,
+        "Q": 7,
+        "critical": 3,
+        "repeats": 2,
+        "I": 3,
+        "unanimous": 3,
+        "cards": 36,
+        "prompt_chars": 10371,
+        "estimated_seconds": 29,
+        "missed": [],
+        "critical_missed": [],
+        "false_alarms": [],
+        "labels": [
+          "d7",
+          "d1",
+          "d8"
+        ],
+        "passed": [
+          "d7",
+          "d1",
+          "d8"
+        ],
+        "equivalent": []
+      },
+      "B": {
+        "TP": 6,
+        "FN": 1,
+        "FP": 1,
+        "Q": 5,
+        "critical": 3,
+        "repeats": 1,
+        "I": 3,
+        "unanimous": 3,
+        "cards": 18,
+        "prompt_chars": 6878,
+        "estimated_seconds": 24,
+        "missed": [
+          [
+            7,
+            8
+          ]
+        ],
+        "critical_missed": [],
+        "false_alarms": [
+          [
+            7,
+            8
+          ]
+        ],
+        "labels": [
+          "d5",
+          "d4",
+          "d6"
+        ],
+        "passed": [
+          "d5",
+          "d4",
+          "d6"
+        ],
+        "equivalent": []
+      },
+      "C": {
+        "TP": 6,
+        "FN": 1,
+        "FP": 0,
+        "Q": 6,
+        "critical": 3,
+        "repeats": 2,
+        "I": 3,
+        "unanimous": 3,
+        "cards": 24,
+        "prompt_chars": 8130,
+        "estimated_seconds": 27,
+        "missed": [
+          [
+            9,
+            10
+          ]
+        ],
+        "critical_missed": [],
+        "false_alarms": [],
+        "labels": [
+          "d2",
+          "d3",
+          "d9"
+        ],
+        "passed": [
+          "d2",
+          "d3",
+          "d9"
+        ],
+        "equivalent": []
+      }
+    },
+    "folio": {
+      "A": {
+        "TP": 5,
+        "FN": 2,
+        "FP": 0,
+        "Q": 5,
+        "critical": 3,
+        "repeats": 4,
+        "I": 3,
+        "unanimous": 3,
+        "cards": 36,
+        "prompt_chars": 10554,
+        "estimated_seconds": 35,
+        "missed": [
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            10
+          ]
+        ],
+        "critical_missed": [],
+        "false_alarms": [],
+        "labels": [
+          "f1",
+          "f3",
+          "f7"
+        ],
+        "passed": [
+          "f1",
+          "f3",
+          "f7"
+        ],
+        "equivalent": []
+      },
+      "B": {
+        "TP": 7,
+        "FN": 0,
+        "FP": 0,
+        "Q": 7,
+        "critical": 3,
+        "repeats": 2,
+        "I": 3,
+        "unanimous": 3,
+        "cards": 18,
+        "prompt_chars": 7037,
+        "estimated_seconds": 33,
+        "missed": [],
+        "critical_missed": [],
+        "false_alarms": [],
+        "labels": [
+          "f5",
+          "f8",
+          "f6"
+        ],
+        "passed": [
+          "f5",
+          "f8",
+          "f6"
+        ],
+        "equivalent": []
+      },
+      "C": {
+        "TP": 6,
+        "FN": 1,
+        "FP": 0,
+        "Q": 6,
+        "critical": 3,
+        "repeats": 3,
+        "I": 3,
+        "unanimous": 2,
+        "cards": 24,
+        "prompt_chars": 8202,
+        "estimated_seconds": 35,
+        "missed": [
+          [
+            10,
+            11
+          ]
+        ],
+        "critical_missed": [],
+        "false_alarms": [],
+        "labels": [
+          "f4",
+          "f2",
+          "f9"
+        ],
+        "passed": [
+          "f4",
+          "f2",
+          "f9"
+        ],
+        "equivalent": []
+      }
+    }
+  },
+  "totals": {
+    "A": {
+      "TP": 17,
+      "FN": 4,
+      "FP": 0,
+      "Q": 17,
+      "critical": 9,
+      "repeats": 10,
+      "I": 7,
+      "unanimous": 7,
+      "cards": 108,
+      "prompt_chars": 31065,
+      "estimated_seconds": 103,
+      "F1": 0.8947
+    },
+    "B": {
+      "TP": 19,
+      "FN": 2,
+      "FP": 2,
+      "Q": 17,
+      "critical": 9,
+      "repeats": 4,
+      "I": 7,
+      "unanimous": 7,
+      "cards": 54,
+      "prompt_chars": 20606,
+      "estimated_seconds": 94,
+      "F1": 0.9048
+    },
+    "C": {
+      "TP": 17,
+      "FN": 4,
+      "FP": 1,
+      "Q": 16,
+      "critical": 8,
+      "repeats": 7,
+      "I": 9,
+      "unanimous": 8,
+      "cards": 72,
+      "prompt_chars": 24286,
+      "estimated_seconds": 102,
+      "F1": 0.8718
+    }
+  },
+  "selected": "inconclusive",
+  "omit": {
+    "shop": "inconclusive",
+    "dates": "B",
+    "folio": "A"
+  },
+  "unanimous_selection": "inconclusive"
+}

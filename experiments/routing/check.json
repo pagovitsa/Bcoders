@@ -1,0 +1,10 @@
+{
+  "checked": 77,
+  "invalid": {
+    "s9.3": "Card 11 alone specifies an inclusive cutoff and sends equality to tomorrow. Card 12 confirms an actual affected job and repeats the boundary requirement, but the contradiction already exists without it.",
+    "s2.3": "The strict comparison already contradicts the inclusive cutoff on card 11. Card 12 supplies a real input and audit wording, but is unnecessary to establish the contradiction.",
+    "d9.1": "The Q-to-q routing error is genuine, but the claimed digest result is unsupported. Card 12 sums all rooms, so opening q does not substitute q’s totals for Q’s.",
+    "d5.1": "The link does open q, but card 12 includes all rooms in the digest. The witness incorrectly claims that it shows q’s totals instead of Q’s."
+  },
+  "notes": "Inspected 25 stockroom, 25 calendar and 27 portfolio witnesses. The cutoff judgments apply the two-card requirement to the contradiction itself. The two calendar judgments concern the added claim about displayed totals. Both thumbnail calculations are consistent, using source and displayed pixels respectively."
+}

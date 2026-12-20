@@ -1,0 +1,5 @@
+{
+  "checked": 77,
+  "invalid": {},
+  "notes": "Inspected 25 stockroom, 25 calendar and 27 portfolio witnesses. Each identifies a supported incompatibility in the cited pair. In d9.1 and d5.1 the incorrect Q-to-q room selection is established, but attributing the displayed total to q alone is unsupported. Card 12 says the digest aggregates all rooms. This does not invalidate either room-selection diagnosis. In d3.1 losing one slot is established, but identifying the lost slot as chronologically later assumes chronological input order. This does not invalidate the key collision. Specific quantities, times and other example values are illustrative cases. The clipping amounts in f7.3 and f8.3 agree when expressed in original and displayed pixels respectively."
+}

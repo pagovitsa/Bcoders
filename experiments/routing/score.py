@@ -14,9 +14,9 @@ def idea_count(labels, juries, votes):
     return distinct, passed, same
 
 
-def score():
+def score(audit_file="check.json"):
     data = load("submissions.json")
-    audit = load("check.json")
+    audit = load(audit_file)
     juries = [load(f"jury{n}.json") for n in (1, 2, 3)]
     roster = dict(tasks())
     assert data.keys() == roster.keys()
