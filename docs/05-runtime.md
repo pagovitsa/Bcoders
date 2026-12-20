@@ -39,11 +39,18 @@
 ```text
 brief.received → protocol.frozen → proposals.requested
     → proposals.ready → evidence.checked → evaluations.completed
-    → decision.recorded → implementation.ready → qa.completed
-    → internal_delivery.ready → outcome.reviewed
+    → decision.recorded
+        retest          → evidence.requested
+        keep_base       → baseline.retained
+        block           → affected_branch.paused
+        confirm         → independent_test.requested
+        internal_pilot  → policy.checked → implementation.ready
+        QA pass on current build + valid policy → internal_delivery.ready
+        QA fail or stale evidence → repair.requested / evidence.requested
+    → outcome.reviewed
 ```
 
-Κάθε μήνυμα περιέχει project_id, revision, task_id, parent_id, event_id, χρόνο, έκδοση πολιτικής και δείκτη προς ιδιωτικά αρχεία. Οι workers δημοσιεύουν αποτελέσματα στην υπηρεσία εργασιών. Ο επόμενος ρόλος ενεργοποιείται αυτόματα μόλις ολοκληρωθούν οι απαραίτητες εξαρτήσεις. Η μονάδα συντονισμού αρνείται κυκλικές εξαρτήσεις.
+Κάθε μήνυμα περιέχει project_id, revision, task_id, parent_id, event_id, χρόνο, έκδοση πολιτικής και δείκτη προς ιδιωτικά αρχεία. Οι workers δημοσιεύουν αποτελέσματα στην υπηρεσία εργασιών. Η καταγραφή απόφασης δεν αρκεί για νέα εκτέλεση. Ο επόμενος ρόλος ενεργοποιείται μόνο με θετική ετυμηγορία για κάθε υποχρεωτικό προαπαιτούμενο στην τρέχουσα έκδοση, ενεργή άδεια και διαθέσιμους πόρους. Τα ίδια ελέγχονται ξανά στην εκκίνηση και πριν γίνει αποδεκτό αποτέλεσμα. Η μονάδα συντονισμού αρνείται κυκλικές εξαρτήσεις. Η επιτυχία πιλοτικής δοκιμής δεν επιτρέπει αυτόματη παραγωγική διάθεση.
 
 - **Παράδοση τουλάχιστον μία φορά.** Διπλή παραλαβή είναι αναμενόμενη στο [pg-boss](https://pgboss.io/introduction). Η υπηρεσία διεκδικεί το βήμα και δεσμεύει πόρους σε σύντομη συναλλαγή. Εκτελεί κλήσεις και builds εκτός της συναλλαγής. Κατά την επιστροφή ελέγχει ακόμη ενεργή γενιά, άδεια, έργο, τρέχουσα έκδοση και προηγούμενο αποτέλεσμα.
 - **Ανάκαμψη.** Οι [workers](https://pgboss.io/api/workers) στέλνουν περιοδικό σήμα ζωής. Σε λήξη, ο ελεγκτής εξετάζει την πραγματική κατάσταση πριν επαναλάβει. Αρχικό όριο δύο επαναλήψεις για παροδικά σφάλματα. Ανεπιβεβαίωτη χρέωση ή εργασία με εξωτερική επίπτωση μένει σε ξεχωριστή ουρά διερεύνησης.

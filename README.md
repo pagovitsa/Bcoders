@@ -6,6 +6,8 @@
 
 ## Πού συνεχίζουμε
 
+**Νέα μελέτη του General Manager.** [Από την ανάγκη στην απόφαση](docs/gm/README.md) · [Πώς συνδέονται GitHub και workers](docs/gm/github.md) · [Πρότυπο αιτήματος](templates/research-request.md) · [GM-01 με τρεις προτάσεις και ένα αντιπαράδειγμα](experiments/gm/README.md).
+
 1. Διάβασε τις [οδηγίες του αποθετηρίου](AGENTS.md) και την [τρέχουσα κατάσταση](memory/STATE.md).
 2. Δες το [ημερολόγιο αποφάσεων](memory/DECISIONS.md) και τις [ενεργές υποθέσεις](memory/BACKLOG.md).
 3. Για νέα πληροφορία χρησιμοποίησε το [πρότυπο ευρήματος](templates/finding.md). Για επιλογή ή αναθεώρηση χρησιμοποίησε το [πρότυπο απόφασης](templates/decision.md).
