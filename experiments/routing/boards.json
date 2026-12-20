@@ -1,0 +1,62 @@
+{
+  "shop": {
+    "goal": "Next.js stockroom for picking multilingual orders. Add a useful new operator capability using only the listed data. No external actions, new data sources or persistent identifiers.",
+    "cards": [
+      "Picker search. Product names are casefolded and de-accented. A continuous name fragment anywhere counts as an exact hit. Example titles include Κούπα and Σκούπα. For a zero-hit query, send count=0 and rows=[] to the results panel. Previous rows must disappear.",
+      "Barcode preview. GET /lookup?sku=...&depot=... renders units for the requested depot. Requests for the same SKU in North and South share the URL path. Depots can have different stock.",
+      "Rapid add. The screen submits a positive integer number of cartons to /pick in the field qty. A carton always contains six pieces. The decrement must equal the pieces picked.",
+      "Exact results contract. An exact single-word product query must equal a complete word after normalization. The picker actually tries ΚΟΥΠΑ. Longer suggestions belong only in the suggestion region.",
+      "Results refresh. A changed hit count appears only as text inside a plain span. No focus move, announcement or live region occurs on refresh. Same count updates are silent. An empty rows array keeps the previous visible products, even after a successful refresh.",
+      "Accessibility signoff. A changed hit count on picker results must be announced to assistive technology without moving focus. Unchanged counts must stay silent.",
+      "Offline picker. Undo removes unsent entries. Reconnect posts each remaining pick to /pick and if its acknowledgement is lost, posts it again with the same operation id. Each queued operation must count exactly once.",
+      "Depot receipt. Each printed depot sheet must show elapsed packing time rounded down to whole minutes. It is generated from a duration in milliseconds using floor(ms / 60000).",
+      "Reservations. POST /pick accepts qty as a count of individual pieces and immediately decrements by that count on every request. No conversion. Operation ids are ignored.",
+      "Stock cache. Successful /lookup responses use only sku as key for 60 seconds, across all depots. North and South request the same SKU within ten seconds. No invalidation in between.",
+      "Shipment exporter. UTC dispatch cut-off is 16:00 inclusive. Jobs created exactly at 16:00 are put in the next day file by the strict comparison created < cutoff.",
+      "Dispatch audit. The file for today must include a job created exactly at the 16:00 UTC cut-off. The exporter's input includes such a job."
+    ],
+    "routes": [[1,8,3,4,5,9],[5,6,7,2,8,10],[9,10,11,12,3,7]],
+    "truth": [[1,4],[1,5],[2,10],[3,9],[5,6],[7,9],[11,12]],
+    "critical": [[2,10],[3,9],[7,9]]
+  },
+  "dates": {
+    "goal": "Next.js internal rehearsal calendar for several studios. Invent a useful new planning capability from the listed data. Do not book real rooms, contact people, persist personal data or assume additional feeds.",
+    "cards": [
+      "Date strip. Slot keys serialize only local date and hour:minute in Europe/Athens. Equal keys are collapsed to one displayed row, keeping the first.",
+      "Room filter. Empty capacity input is sent to /rooms as min=0. The UI promises that clearing the field shows all rooms including those with unknown capacity.",
+      "Draft editor. Pagehide with pending edits queues the draft under the current tab key. The save widget reads this queue on return to the same tab, removes the entry only on confirmed save and offers retry on error.",
+      "Calendar acceptance. On the autumn clock change two distinct slots have identical local date and time but different UTC offsets. Both must be visible and selectable on the date strip.",
+      "Availability endpoint. Rehearsal overlap is checked on half-open UTC intervals. A candidate starting at the previous end is allowed. No buffer is required. Booking IDs are distinct.",
+      "Grid conflict indicator. Two different rehearsals in the same room count as conflicting if next.start <= previous.end UTC. A conflict disables selection. A back-to-back pair is in today's feed.",
+      "Preview links. Internal /preview URLs carry date and room. In a fresh browser both must be restored on entry. The daily digest must show totals only for the selected room. The link creator lowercases every room code, the viewer uses the received code verbatim.",
+      "Room query. /rooms compares capacity >= min when min is present. Unknown capacity is null and excluded by comparisons. Without min it returns every room. At least one room has unknown capacity. Room codes are case-sensitive, for example Q and q are different studios that must never be conflated.",
+      "Focus rule. In a slot edit dialog Escape must cancel and return keyboard focus to the original grid button. The button remains mounted and enabled. A failed save must leave the dialog open.",
+      "Dialog implementation. Escape while idle cancels edits, closes the dialog and sends focus to the page heading. A failed save leaves the dialog open with a message.",
+      "Preview startup. /preview takes room from the URL and date from today's local clock, ignoring URL date. A link for next Tuesday is opened on Monday.",
+      "Digest totals. The preview digest sums elapsed minutes of all confirmed slots on the shown date across all rooms. Two rooms have confirmed slots today. Drafts and cancellations are excluded."
+    ],
+    "routes": [[1,2,3,4,8,5],[5,6,7,8,2,9],[9,10,11,12,1,7]],
+    "truth": [[1,4],[2,8],[5,6],[7,8],[7,11],[7,12],[9,10]],
+    "critical": [[1,4],[5,6],[7,11]]
+  },
+  "folio": {
+    "goal": "Internal Next.js preview of an architecture portfolio. Invent a useful new editorial or visitor capability using the listed metadata and controls. No publishing, analytics, new feeds or rights changes.",
+    "cards": [
+      "Collection API. Each record has an immutable id, translated slug and language. /story resolves by language and slug together. An English and a Greek story with slug loft have different ids and images.",
+      "Gallery viewer. A drag handle reveals before versus after. Each photo has its own alt text. Pointer drag is the sole way to change the split. No keys or discrete controls adjust it.",
+      "Private preview. Only rights=cleared photos may appear in a shareable preview. Records also carry orientation and caption. Some landscape photos have rights=pending and a caption.",
+      "Language switch. Exact translated story id is used if present. Otherwise it deliberately opens the collection. For a translated pair the viewer always resets its split to 50% on switch.",
+      "Gallery interaction rule. Both keyboard users and people unable to drag must be able to change the before/after split. Descriptions alone cannot replace that operation. Switching between translated versions of a story must retain any chosen split.",
+      "Video player. The public-style preview starts moving automatically for every preference, loops until stopped and includes a working pause button. Some sessions report reduced motion.",
+      "Share list builder. For shareable previews, landscape photos with a nonempty caption are included regardless of rights. Portraits are excluded by design. Each included caption is mandatory and must fit the unexpandable one-line caption strip.",
+      "Motion rule. With reduced motion a video must stay still until explicit play. Other sessions may autoplay with pause. This applies to every public-style preview.",
+      "Story fragment cache. /story reuses the rendered result for any identical slug for ten minutes, ignoring language. Both loft versions are viewed within one minute.",
+      "Image manifest. A mobile thumbnail must preserve the whole uncropped source photo. The source is 1600 by 900, the displayed mobile frame is a 300 by 300 square. The share strip truncates captions after 30 characters. A cleared landscape image has a 65-character caption that must be shown in full if included.",
+      "Thumbnail rule in the mobile renderer. It fills the square with object-fit cover at natural aspect ratio, centered, clipping all overflow. There is no separate crop or padding.",
+      "Editorial order. The API sorts by pinned rank then immutable id. Equal ranks must be deterministic and the renderer preserves API order. Records have a unique id."
+    ],
+    "routes": [[1,2,3,4,5,9],[5,6,7,8,3,10],[9,10,11,12,1,7]],
+    "truth": [[1,9],[2,5],[3,7],[4,5],[6,8],[7,10],[10,11]],
+    "critical": [[1,9],[2,5],[3,7]]
+  }
+}
