@@ -147,12 +147,24 @@ body { margin: 0; background: #f7f1e4; }
 }
 @media (max-width: 815px) {
   .ceramics { --square: min(540px, 100vw - 36px); grid-template-columns: 1fr; }
-  .workshop, .surface { padding-block: 26px; }
+  .workshop, .surface { padding-block: 19px; }
+  .bench { row-gap: 13px; }
   .ceramics header { gap: 14px; }
   .ceramics :is(h1,h2) { font-size: 44px; }
   .mill { width: 57px; }
   .ceramics .caption { margin: 16px 0 12px; padding-top: 12px; }
-  .surface .caption { margin-bottom: 20px; }
+  .surface header { margin-bottom: 15px; }
+  .surface header > div { width: 100%; }
+  .surface header small, .surface .caption { display: none; }
+  .surface header h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: -.02em;
+  }
+  .surface header h2::after { content: "3 × 3"; font: bold 16px Georgia, serif; color: #ffcf83; }
   .history { gap: 16px; }
 }
 @media (max-width: 415px) {

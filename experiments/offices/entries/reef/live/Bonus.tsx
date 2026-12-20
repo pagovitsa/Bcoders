@@ -43,6 +43,9 @@ export default function Bonus({ acts, plan, trigger, onAccept }: Props) {
   const full = best.music === saved;
   const swap = full && options.find(route => route.missing.length === 1 && route.music > saved);
   const route = swap || best;
+  const first = acts[route.ids[0]];
+  const last = acts[route.ids[route.ids.length - 1]];
+  const pause = last.end - first.start - route.music - route.walking;
   return (
     <section className="bonus-box">
       <button type="button" className="bonus-trigger" data-testid="bonus" ref={trigger}
@@ -51,12 +54,14 @@ export default function Bonus({ acts, plan, trigger, onAccept }: Props) {
       </button>
       {open && (
         <div className="bonus-body" data-testid="benefit" aria-live="polite">
-          <h3>{full ? "Δεν χωρά άλλη εμφάνιση" : `Άλλα ${best.music - saved}′ μουσικής`}</h3>
+          <h3>{!plan.length ? "Η διαδρομή με την περισσότερη μουσική"
+            : full ? "Δεν χωρά άλλη εμφάνιση" : `Άλλα ${best.music - saved}′ μουσικής`}</h3>
           {swap && (
             <p>Αν βγάλεις «{acts[swap.missing[0]].name}», κερδίζεις
               <strong> {swap.music - saved}′ </strong>με την παρακάτω διαδρομή.</p>
           )}
-          <p>Σύνολο <strong>{route.music}′ μουσικής</strong> και {route.walking}′ περπάτημα.</p>
+          <p><strong>{route.music}′ μουσικής</strong> · {route.walking}′ περπάτημα
+            {pause > 0 && ` · ${pause}′ διάλειμμα`}</p>
           <ul>
             {route.ids.map((id, i) => {
               const act = acts[id];

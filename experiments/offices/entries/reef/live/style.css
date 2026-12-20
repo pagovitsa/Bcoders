@@ -46,7 +46,7 @@ header { background: var(--cobalt); color: var(--paper) }
 h1 {
   font-size: min(10.2vw, 140px);
   line-height: 1.12;
-  letter-spacing: -.075em;
+  letter-spacing: -.031em;
   margin-left: -.035em;
 }
 .line { display: flex; align-items: center; gap: 1.2em; font-size: clamp(15px, 1.55vw, 21px) }
@@ -60,7 +60,7 @@ main.frame {
 }
 aside { grid-column: 2; grid-row: 1 }
 .shows { grid-column: 1; grid-row: 1 }
-h2 { font-size: clamp(30px, 2.8vw, 40px); letter-spacing: -.055em; line-height: 1.15 }
+h2 { font-size: clamp(30px, 2.8vw, 40px); letter-spacing: -.025em; line-height: 1.15 }
 .ticket { padding: 22px 24px; background: var(--coral); border-radius: 8px }
 .ticket h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px }
 .ticket h2::after {
@@ -79,7 +79,7 @@ h2 { font-size: clamp(30px, 2.8vw, 40px); letter-spacing: -.055em; line-height: 
   margin: 16px 0;
   padding: 9px 0;
 }
-.stats b { font-size: 1.6em; letter-spacing: -.06em }
+.stats b { font-size: 1.6em; letter-spacing: -.02em }
 .rule { font-size: 15px; margin-top: 12px }
 .slot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 6px }
 .slot p { font-size: 14px }
@@ -131,7 +131,7 @@ article {
 .toolbar { border-bottom: 3px solid }
 article button { color: var(--paper); background: var(--cobalt) }
 .hours { font-size: clamp(17px, 1.45vw, 21px); font-weight: bold; letter-spacing: -.025em }
-.artist h3 { font-size: clamp(22px, 2vw, 30px); line-height: 1.15; letter-spacing: -.045em }
+.artist h3 { font-size: clamp(22px, 2vw, 30px); line-height: 1.15; letter-spacing: -.015em }
 .artist p { font-size: 15px; margin-top: 3px }
 .stage { display: flex; align-items: center; gap: 6px; font-weight: bold; color: var(--cobalt) }
 .picked { background: #ffdfb4 }
@@ -157,7 +157,7 @@ article button { color: var(--paper); background: var(--cobalt) }
 }
 @media (max-width: 620px) {
   .mast { grid-template-columns: 39% 61%; padding-bottom: 8px }
-  .brand { grid-column: 1 / -1 }
+  .brand { grid-column: 1 / -1; padding-bottom: 8px }
   .brand p { font-size: clamp(11px, 3vw, 13px); letter-spacing: .08em }
   h1 { font-size: 17vw }
   .art { grid-area: 2 / 2 }

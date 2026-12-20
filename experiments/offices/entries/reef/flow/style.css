@@ -134,10 +134,23 @@ thead th, tfoot :is(td, th) { border-color: var(--ink) }
 .bonus-trigger::after { content: "+"; font: 26px/1 Arial, sans-serif }
 .bonus-trigger[aria-pressed=true] { color: white; background: var(--plum) }
 .bonus-trigger[aria-pressed=true]::after { content: "−" }
-.bonus-body { padding: 20px; line-height: 1.55; max-width: 76ch }
+.bonus-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 65px);
+  padding: 20px;
+  line-height: 1.55;
+}
 .bonus-body h3 { font-size: 23px }
 .bonus-body p { margin-top: 8px }
-.bonus-body ul { margin-bottom: 0; padding-left: 1.2em }
+.ranking ol { list-style: none; padding: 0; margin-bottom: 0 }
+.ranking li { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; margin-top: 11px }
+.ranking li > div { grid-column: 1 / -1; height: 7px; background: #d7ccd8 }
+.ranking li > div > div { height: 100%; background: var(--plum) }
+@media (max-width: 760px) {
+  .bonus-body { grid-template-columns: minmax(0, 1fr) }
+  .ranking { padding-top: 16px; border-top: 1px solid #c5b7c8 }
+}
 @media (max-width: 940px) {
   .spread { grid-template-columns: minmax(0, 1fr); gap: 24px }
   .detail { border-left: 0; border-top: 1px solid var(--ink); padding: 20px 0 0 }
