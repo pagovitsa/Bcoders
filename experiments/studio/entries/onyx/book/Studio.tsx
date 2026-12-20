@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Groups from './Groups'
 
 type Group = { slot: number, size: number }
-type Ledger = { rows: Group[], changed: boolean }
+type Ledger = { rows: Group[], changed: boolean, confirmed?: Group }
 const key = 'onyx.book.v1'
 const capacity = [4, 2, 0, 5]
 const days = ['Σάββατο 12/6', 'Κυριακή 13/6']
@@ -102,7 +102,8 @@ export default function Studio() {
   function reserve() {
     setLedger(current => {
       if (!current || remaining(current.rows, slot) < size) return current
-      return { rows: [...current.rows, { slot, size }], changed: true }
+      const confirmed = { slot, size }
+      return { rows: [...current.rows, confirmed], changed: true, confirmed }
     })
   }
   function cancel(group: Group) {
@@ -113,11 +114,12 @@ export default function Studio() {
   }
 
   const rows = ledger?.rows ?? []
+  const confirmed = ledger?.confirmed
   const slots = sessions.map((session, i) => ({ ...session, left: remaining(rows, i) }))
   const { left, label } = slots[slot]
   const reason = !ledger ? 'Ανάκτηση κρατήσεων…'
     : !left ? 'Η ώρα έχει συμπληρωθεί. Διάλεξε άλλη ώρα.'
-    : left < size ? 'Χρειάζονται ' + seats(size) + '. ' + (left === 1 ? 'Απομένει ' : 'Απομένουν ') + seats(left) + '.'
+    : left < size ? 'Για νέα κράτηση χρειάζονται ' + seats(size) + '. ' + (left === 1 ? 'Απομένει ' : 'Απομένουν ') + seats(left) + '.'
     : ''
 
   return (
@@ -142,7 +144,7 @@ export default function Studio() {
               disabled={!left} onClick={() => setSlot(i)}>
               <span>{day}</span>
               <b>{time}</b>
-              <span>{seats(left)}{!left && ' · Πλήρες'}</span>
+              <span>{seats(left)}{!left && <small> · Πλήρες</small>}</span>
             </button>
           ))}
         </div>
@@ -166,6 +168,12 @@ export default function Studio() {
         </div>
         <button className="reserve" data-testid="reserve" disabled={!!reason}
           aria-describedby="reason" onClick={reserve}>Κράτηση για {people(size)} <span aria-hidden="true">→</span></button>
+        <p className="confirmation" role="status">
+          {confirmed && <>
+            <strong>Καταχωρίστηκε η κράτηση {rows.length}.</strong>{' '}
+            {sessions[confirmed.slot].label} · {people(confirmed.size)}
+          </>}
+        </p>
         <p id="reason" role="status">{reason}</p>
         {temporary && <p role="alert">Δεν είναι δυνατή η αποθήκευση. Οι αλλαγές ισχύουν μέχρι την ανανέωση.</p>}
         {invalid && !ledger?.changed && <p role="alert">Άκυρα δεδομένα. Η επόμενη κράτηση θα ξεκινήσει νέα λίστα.</p>}

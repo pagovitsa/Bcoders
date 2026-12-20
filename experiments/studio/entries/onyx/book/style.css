@@ -55,7 +55,11 @@ body { margin: 0; background: var(--paper); color: var(--ink); }
 .workshop h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.045em; }
 .workshop h3 { font-size: 1.05rem; }
 .times, .sizes { display: grid; gap: .5rem; margin-block: .5rem 1rem; }
-.times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.times { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+.times small { font-size: inherit; }
+@media (max-width: 34rem) {
+  .times small { display: none; }
+}
 .times button {
   position: relative;
   display: flex;
@@ -102,6 +106,12 @@ body { margin: 0; background: var(--paper); color: var(--ink); }
 }
 .reserve span { font-size: 1.5rem; line-height: 1; }
 .workshop .reserve:disabled { background: var(--quiet); }
+.desk .confirmation:not(:empty) {
+  margin-top: .5rem;
+  padding: .5rem .75rem;
+  background: #14329a0c;
+  border-left: 3px solid;
+}
 .desk :is(#reason:not(:empty), [role=alert]) { margin-top: .5rem; color: #962509; font-weight: bold; }
 .aid { margin-block: .75rem; }
 .aid > button, .ledger button { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
