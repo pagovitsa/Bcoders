@@ -22,7 +22,7 @@ function seats(count: number) {
 }
 
 export default function Studio() {
-  const { rows, left, reserve, cancel } = useBookings()
+  const { rows, left, reserve, cancel, warning } = useBookings()
   const [slot, setSlot] = useState(0)
   const [size, setSize] = useState(1)
   const [allocation, setAllocation] = useState(false)
@@ -61,7 +61,7 @@ export default function Studio() {
             <h1>Ίχνος</h1>
             <p>Εργαστήριο χαρακτικής</p>
           </div>
-          <div className="woodcut" aria-hidden="true">
+          <div className="woodcut">
             <Press slot={slot} size={size} />
           </div>
         </div>
@@ -106,7 +106,8 @@ export default function Studio() {
           </button>
           <div className="availability" id="availability" role="status">
             {added && <p>{added}</p>}
-            {fits ? `Υπόλοιπο μετά τη νέα κράτηση · ${seats(remaining - size)}.`
+            {warning && <p>{warning}</p>}
+            {fits ? `Με την επόμενη κράτηση θα ${remaining - size === 1 ? 'μείνει' : 'μείνουν'} ${seats(remaining - size)}.`
               : remaining ? `Μόνο ${seats(remaining)} για ${people(size)}. Άλλαξε ώρα ή αριθμό ατόμων.`
               : 'Το τμήμα είναι πλήρες. Επίλεξε άλλη ώρα ή ακύρωσε μια κράτηση.'}
           </div>
@@ -121,6 +122,7 @@ export default function Studio() {
       <section className="register" aria-label="Κρατήσεις">
         <h2 ref={listHeading} tabIndex={-1}>Κρατήσεις ({rows.length})</h2>
         <p role="status">{removed}</p>
+        {removed && warning && <p>{warning}</p>}
         {rows.length === 0 && <p>Δεν έχει καταχωριστεί ακόμη κράτηση.</p>}
         <ol>
           {rows.map((row, index) => (

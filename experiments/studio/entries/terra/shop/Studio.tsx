@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { products, money, price, useCart } from './model'
-import { Lamp } from './Lamp'
+import { Lamp, direction } from './Lamp'
 
+const Portrait = memo(Lamp)
 const finishes = ['Φυσικό', 'Μαύρο']
 const categories = { all: 'Όλα', table: 'Επιτραπέζια', hang: 'Κρεμαστά' }
 const kinds = { table: 'ΕΠΙΤΡΑΠΕΖΙΟ', hang: 'ΚΡΕΜΑΣΤΟ' }
@@ -13,7 +14,7 @@ function normalize(text: string) {
 }
 
 export default function Studio() {
-  const { qty, change } = useCart()
+  const { qty, change, warning } = useCart()
   const [selected, setSelected] = useState(() => products.map(() => 0))
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
@@ -52,8 +53,9 @@ export default function Studio() {
           <strong data-testid="total" data-cents={total}>{money(total)}</strong>
         </a>
       </header>
+      {warning && <p className="warning" role="status">{warning}</p>}
 
-      <div className="tools">
+      <div className="tools" id="collection" tabIndex={-1}>
         <div className="filters" role="group" aria-label="Τύπος φωτιστικού">
           {Object.entries(categories).map(([key, text]) => (
             <button key={key} data-testid={key} aria-pressed={category === key}
@@ -82,7 +84,11 @@ export default function Studio() {
       </div>
       {night && (
         <p data-testid="benefit" className="benefit" role="status">
-          <b>Με αναμμένα φώτα</b> Συγκρίνετε πού πέφτει η δέσμη και πόσο απλώνεται η λάμψη γύρω από κάθε φωτιστικό. Οι εικόνες είναι ενδεικτικές.
+          <b>Με αναμμένα φώτα</b>
+          {visible.length === 1
+            ? `${visible[0].name} · ${direction(visible[0].i)}.`
+            : 'Συγκρίνετε πού πέφτει η δέσμη και πόσο απλώνεται το φως.'}
+          {' '}Οι εικόνες είναι ενδεικτικές.
         </p>
       )}
       {!visible.length && (
@@ -99,10 +105,11 @@ export default function Studio() {
           const label = `${name} · ${finishes[variant]}`
           return (
             <article key={i} data-testid={`item-${i}`}>
-              <div className="scene" role="img" aria-label={`${label}, ${night ? 'το βράδυ' : 'την ημέρα'}`}>
-                <Lamp index={i} black={variant === 1} night={night} />
+              <div className="scene">
+                <Portrait index={i} black={variant === 1} night={night} />
               </div>
               <div className="kind">0{i + 1} &nbsp; / &nbsp; {kinds[category]}</div>
+              {night && <p className="direction">{direction(i)}</p>}
               <div className="caption">
                 <h2>{name}</h2>
                 <strong>{money(price(i, variant))}</strong>
@@ -152,7 +159,7 @@ export default function Studio() {
               </div>
             )
           })}
-          <a href="#catalog">Επιστροφή στη συλλογή ↑</a>
+          <a href="#collection">Επιστροφή στη συλλογή ↑</a>
         </div>
         <div className="summary">
           <dl>
@@ -160,7 +167,10 @@ export default function Studio() {
             <div><dt>Μεταφορικά</dt><dd>{money(shipping)}</dd></div>
             <div><dt>Σύνολο</dt><dd>{money(total)}</dd></div>
           </dl>
-          <p>Δωρεάν μεταφορικά από {money(15000)}.</p>
+          <p>{shipping > 0
+            ? `Άλλα ${money(15000 - subtotal)} για δωρεάν μεταφορικά.`
+            : `Δωρεάν μεταφορικά από ${money(15000)}.`}</p>
+          <p>Τοπική προσομοίωση καλαθιού</p>
         </div>
       </section>
     </main>

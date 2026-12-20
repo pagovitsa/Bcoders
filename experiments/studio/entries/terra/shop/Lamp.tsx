@@ -7,6 +7,8 @@ const portraits = [
   ["Τροχιά, κρεμαστό με λοξό δακτύλιο και σφαίρα", "διάχυτη λάμψη γύρω από τη σφαίρα", "#decbb9"],
 ]
 
+export const direction = (index: number) => portraits[index][1]
+
 type Props = { index: number, black: boolean, night: boolean }
 
 function Materials({ index, black, night }: Props) {

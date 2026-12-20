@@ -139,7 +139,7 @@ export function Press({slot, size}: {slot: number; size: number}) {
   return (
     <svg viewBox="0 0 480 400" width="100%" role="img"
       aria-label="Δίχρωμο χαρακτικό. Ένα μπλε χελιδόνι με ψαλιδωτή ουρά βουτά μπροστά στον κόκκινο ήλιο."
-      style={{display: "block", height: "auto", background: paper}}>
+      style={{display: "block", height: "auto"}}>
       <g transform={`translate(${offset})`}>{sun}</g>
       {swallow}
       {flock.slice(0, size).map(position => (

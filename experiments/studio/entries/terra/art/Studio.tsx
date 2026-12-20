@@ -86,7 +86,7 @@ export default function Studio() {
       </header>
 
       <div className="gallery">
-        <div className="stage" role="img" aria-label={current.title + '. ' + current.caption}>
+        <div className="stage">
           <Canvas work={work} depth={depths[work]} playing={playing} guides={guides} />
         </div>
         <section className="rail" aria-labelledby="work-title">
