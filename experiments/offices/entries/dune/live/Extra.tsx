@@ -9,8 +9,10 @@ type Props = {
   onApply: (next: number[]) => void
 }
 
+type Plan = { mask: number; route: number[]; music: number; walk: number; rest: number }
+
 function choices({ acts, ids, feasible }: Props) {
-  const plans = []
+  const plans: Plan[] = []
   for (let mask = 1; mask < 2 ** acts.length; mask++) {
     if (!ids.every(id => mask & (1 << id))) continue
     const route = acts.map((_, i) => i).filter(i => mask & (1 << i))
@@ -39,7 +41,7 @@ export function Extra(props: Props) {
   return (
     <div className="routes">
       <button ref={button} data-testid="bonus" aria-pressed={open} onClick={() => setOpen(!open)}>
-        {open ? "Κλείσιμο προτάσεων −" : "Τι άλλο προλαβαίνω; +"}
+        Τι άλλο προλαβαίνω; <span aria-hidden="true">{open ? "−" : "+"}</span>
       </button>
       {open && (
         <section data-testid="benefit" aria-label="Προτάσεις διαδρομής">

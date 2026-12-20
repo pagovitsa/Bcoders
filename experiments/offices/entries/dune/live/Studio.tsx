@@ -145,7 +145,7 @@ export default function Studio() {
       <div className="lineup">
         <section className="schedule" aria-labelledby="program">
           <div className="schedule-head">
-            <h2 id="program">Πρόγραμμα</h2>
+            <h2 id="program" tabIndex={-1}>Πρόγραμμα</h2>
             <a className="jump" href="#plan" aria-live="polite">Η διαδρομή μου ({ids.length}) ↓</a>
           </div>
           <div className="filters" role="group" aria-label="Φίλτρο σκηνής">
@@ -228,6 +228,7 @@ export default function Studio() {
             </ol>
           )}
           <Extra acts={acts} stages={stages} ids={ids} feasible={feasible} onApply={apply} />
+          <a className="back-program" href="#program">Επιστροφή στο πρόγραμμα ↑</a>
         </aside>
       </div>
     </main>

@@ -36,6 +36,23 @@ body:has(.studio) { margin: 0; }
 }
 .studio .identity p { font-weight: 600; letter-spacing: .06em; font-size: 14px; }
 .studio .intro { max-width: 40ch; line-height: 1.5; text-wrap: balance; }
+.studio .intro a, .studio .return-editor {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+.studio .return-editor { display: none; }
+.studio .linked {
+  position: absolute;
+  inset: 36%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.studio :is(a, h2):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.studio .section-head h2 { scroll-margin-top: 16px; }
 .studio .notice { border-left: 4px solid #bd321d; padding: 8px 14px; background: #ffe2cc; }
 .studio .workbench {
   display: grid;
@@ -131,7 +148,8 @@ body:has(.studio) { margin: 0; }
   .studio .palette { margin-bottom: 8px; }
   .studio .swatch { width: 38px; }
   .studio .mode { min-height: 37px; }
-  .studio .mode-help { margin: 7px 0 11px; font-size: 13px; }
+  .studio .mode-help { margin: 7px 0 11px; font-size: 13px; min-height: 1.4em; }
+  .studio .return-editor { display: inline-block; padding-block: 14px; }
   .studio .actions { margin-top: 9px; }
   .studio .actions span { font-size: 18px; }
   .studio .preview { border-top: 1px solid var(--rule); padding-top: 15px; }

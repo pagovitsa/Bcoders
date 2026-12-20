@@ -106,6 +106,7 @@ export default function Studio() {
   const prior = points.reduce((sum, p) => sum + p.then, 0)
   const delta = prior ? Math.round(1000 * (total - prior) / prior) : null
   const peak = points.reduce((best, p) => p.now > best.now ? p : best)
+  const peakDays = points.filter(p => p.now === peak.now)
   const current = points.find(p => p.day === selected) ?? points[0]
 
   return (
@@ -176,15 +177,20 @@ export default function Studio() {
           </div>
         </figcaption>
         <Chart points={points} selected={selected} />
-        <p className="insight">{insight(points)}</p>
+        <p className="insight">
+          {peakDays.length > 1 && (
+            <strong>{peakDays.map(p => p.label).join(" και ")} μοιράζονται την κορυφή με {peak.now} επισκέπτες ανά ημέρα. </strong>
+          )}
+          {insight(points)}
+        </p>
       </figure>
 
       <section className="days" aria-label="Ανάλυση ημέρας">
         <div className="day-buttons" role="group" aria-label="Επιλογή ημέρας">
           {points.map(({ day, label, now }) => (
             <button key={day} data-testid={"day-" + day} data-value={now} aria-pressed={day === selected}
-              aria-label={label + ", " + now + " επισκέπτες"} onClick={() => setSelected(day)}>
-              <span>{shortDays[day]}</span><strong>{now}</strong>
+              aria-description={label + ", " + now + " επισκέπτες"} onClick={() => setSelected(day)}>
+              <span>{shortDays[day]}</span>{" "}<strong>{now}</strong>
             </button>
           ))}
         </div>

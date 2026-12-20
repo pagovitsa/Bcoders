@@ -72,6 +72,10 @@ export default function Studio() {
   const [mode, setMode] = useState(0)
   const [notice, setNotice] = useState("")
   const [cursor, setCursor] = useState(0)
+  const [hovered, setHovered] = useState<number | null>(null)
+  const [focused, setFocused] = useState<number | null>(null)
+  const target = hovered ?? focused
+  const linked = target === null ? [] : stroke(target, mode).slice(1)
   const storage = useRef<"pending" | "ready" | "blocked">("pending")
 
   useEffect(() => {
@@ -153,13 +157,13 @@ export default function Studio() {
           <h1>Ψηφίδα</h1>
           <p>Εργαστήριο κεραμικής</p>
         </div>
-        <p className="intro">Διάλεξε χρώμα και βάψε το πλακίδιο. Δες πώς δένουν οι άκρες του στην επανάληψη.</p>
+        <p className="intro">Διάλεξε χρώμα και βάψε το πλακίδιο. <a href="#preview-title">Δες τη σύνθεση ↓</a></p>
       </header>
       {notice && <p className="notice" role="status">{notice}</p>}
       <div className="workbench">
         <section className="editor" aria-labelledby="editor-title">
           <div className="section-head">
-            <h2 id="editor-title">Πλακίδιο</h2>
+            <h2 id="editor-title" tabIndex={-1}>Πλακίδιο</h2>
             <span>6 × 6</span>
           </div>
           <div className="palette" role="group" aria-label="Χρώμα πινέλου">
@@ -191,9 +195,20 @@ export default function Studio() {
             {cells.map((value, i) => (
               <button className="cell" key={i} data-testid={`cell-${i}`} data-value={value}
                 aria-label={`Σειρά ${Math.floor(i / size) + 1}, στήλη ${i % size + 1}, ${inks[value].name}`}
-                tabIndex={i === cursor ? 0 : -1} onFocus={() => setCursor(i)}
+                tabIndex={i === cursor ? 0 : -1}
+                onPointerEnter={e => { if (e.pointerType === "mouse" && mode) setHovered(i) }}
+                onPointerLeave={() => setHovered(null)}
+                onFocus={e => {
+                  setCursor(i)
+                  if (e.currentTarget.matches(":focus-visible")) {
+                    setHovered(null)
+                    setFocused(i)
+                  }
+                }}
+                onBlur={() => setFocused(null)}
                 onKeyDown={event => navigate(event, i)} onClick={() => paint(i)}>
                 <Glaze color={inks[value].color} index={i} />
+                {linked.includes(i) && <span className="linked" aria-hidden="true" style={{ background: inks[brush].color }} />}
               </button>
             ))}
           </div>
@@ -209,13 +224,14 @@ export default function Studio() {
         </section>
         <section className="preview" aria-labelledby="preview-title">
           <div className="section-head">
-            <h2 id="preview-title">Σύνθεση</h2>
+            <h2 id="preview-title" tabIndex={-1}>Σύνθεση</h2>
             <span>3 × 3</span>
           </div>
           <div className="repeat-frame">
             <Repeat cells={cells} inks={inks} />
           </div>
           <Extra cells={cells} inks={inks} />
+          <a className="return-editor" href="#editor-title">Επιστροφή στο πλακίδιο ↑</a>
         </section>
       </div>
     </main>

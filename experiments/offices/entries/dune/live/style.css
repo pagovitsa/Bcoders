@@ -78,6 +78,8 @@ body:has(.festival) { margin: 0; background: #faf3e0; }
   line-height: 1.12;
 }
 .festival .jump { font-weight: 700; color: var(--accent); text-underline-offset: 4px; padding: 10px 0; }
+.festival .back-program { display: none; }
+.festival #program { scroll-margin-top: 16px; }
 .festival .filters { display: flex; gap: 8px; margin: 18px 0 12px; }
 .festival .filters button {
   padding: 6px clamp(10px, 1.4vw, 24px);
@@ -176,6 +178,13 @@ body:has(.festival) { margin: 0; background: #faf3e0; }
 }
 @media (max-width: 1050px) {
   .festival .lineup { grid-template-columns: 100%; gap: 32px; }
+  .festival .back-program {
+    display: block;
+    color: var(--ink);
+    padding: 14px 0 6px;
+    text-underline-offset: 4px;
+    font-weight: bold;
+  }
 }
 @media (max-width: 740px) {
   .festival .hero { grid-template-columns: 100%; }
