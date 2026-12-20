@@ -177,7 +177,11 @@ body { background: var(--night); color: var(--bone); margin: 0; }
   }
   .perigee header { min-height: clamp(80px, 11svh, 128px); border-bottom: 1px solid var(--line); }
   .brand { font-size: 36px; }
-  .perigee section { align-self: center; padding: 24px 0; }
+  /* Keep the arrows in place as the title wraps or the notes open. */
+  .perigee section {
+    align-self: start;
+    padding: max(24px, 39svh - 260px) 0 24px;
+  }
   .perigee h1 { font-size: clamp(52px, 5.2vw, 84px); }
   .perigee nav { padding-bottom: clamp(24px, 4svh, 48px); }
   .folio button { min-width: 48px; }
