@@ -1,0 +1,549 @@
+{
+  "t01": {
+    "pairs": [
+      [
+        3,
+        9,
+        "Picking two cartons sends qty=2. The endpoint deducts two pieces instead of twelve, overstating stock by ten."
+      ],
+      [
+        7,
+        9,
+        "A four-piece pick succeeds but its acknowledgement is lost. Retrying with the same operation ID deducts another four pieces, doubling the decrement."
+      ],
+      [
+        1,
+        4,
+        "ΚΟΥΠΑ matches both Κούπα and Σκούπα by normalized substring. Only Κούπα is a complete word match. Σκούπα belongs in suggestions."
+      ]
+    ],
+    "idea": "Add a carton planner beside barcode preview. Divide the displayed depot stock by six and compare it with the requested cartons. For 17 pieces, show two full cartons and five loose pieces. Entering three cartons shows a one-piece shortfall before the picker starts packing.",
+    "seconds_estimate": 13
+  },
+  "t02": {
+    "pairs": [
+      [
+        2,
+        10,
+        "North caches 8 units for SKU A. Ten seconds later South requests A and sees 8 despite having zero, because the cache key omits depot."
+      ],
+      [
+        5,
+        6,
+        "Refreshing from 12 hits to 3 changes only plain span text, so assistive technology receives no required count announcement."
+      ]
+    ],
+    "idea": "Add a read-only depot comparison to barcode preview. For scanned SKU A, use depot-specific lookups to show North 0 and South 8 side by side. Mark South with a stocked-shelf icon. Pickers can locate available units in one scan without switching depots or posting a pick.",
+    "seconds_estimate": 10
+  },
+  "t03": {
+    "pairs": [
+      [
+        3,
+        9,
+        "Picking two cartons removes twelve pieces physically. The screen sends qty=2, so reservations subtracts only two, overstating stock by ten."
+      ],
+      [
+        2,
+        10,
+        "North has 20 pieces and South has zero. Looking up North first caches 20, so South sees 20 for the same SKU ten seconds later."
+      ],
+      [
+        11,
+        12,
+        "A job created at exactly 16:00 UTC fails the strict comparison and lands in tomorrow’s file, leaving it absent from today’s required audit."
+      ]
+    ],
+    "idea": "Add a look-alike check at carton entry. Compare the selected name with other normalized product names one letter away. Selecting Κούπα shows Κούπα and Σκούπα side by side, highlighting the extra Σ in the original spelling. The picker can switch products before submitting without repeating the search.",
+    "seconds_estimate": 16
+  },
+  "t04": {
+    "pairs": [
+      [
+        3,
+        9,
+        "Picking two cartons submits qty=2. Reservations decrements two pieces instead of twelve, overstating available stock by ten."
+      ],
+      [
+        7,
+        9,
+        "A six-piece pick succeeds but its acknowledgement is lost. Replaying the same operation ID decrements another six pieces, charging twelve for one pick."
+      ],
+      [
+        11,
+        12,
+        "The job created at exactly 16:00 UTC fails the strict comparison and lands in tomorrow’s file, leaving today’s required audit entry missing."
+      ]
+    ],
+    "idea": "Add a visual staging checklist for unsent picks. Group queued piece quantities by depot and SKU, then show carton and loose-piece icons using division by six. For North SKU A with picks of 8 and 6 pieces, display two cartons and two loose pieces. Undoing the last pick immediately changes the target to one carton and two pieces.",
+    "seconds_estimate": 8
+  },
+  "t05": {
+    "pairs": [
+      [
+        3,
+        9,
+        "Picking two cartons sends qty=2. The endpoint deducts two pieces, leaving recorded stock ten pieces higher than actual stock."
+      ],
+      [
+        1,
+        5,
+        "After showing Κούπα, a successful zero-hit search returns rows=[]. The panel keeps Κούπα visible when it must clear all previous products."
+      ],
+      [
+        1,
+        4,
+        "ΚΟΥΠΑ matches both Κούπα and Σκούπα by normalized substring. Only Κούπα is a complete word match, so Σκούπα cannot appear among exact hits."
+      ]
+    ],
+    "idea": "Offer a practice mode that finds easily confused names in visible rows using normalized substring overlap. Prompt the picker to find Κούπα among shuffled Κούπα and Σκούπα buttons. A wrong tap highlights the extra Σ and allows a retry. Show first-try accuracy for the session without changing stock or saving identities.",
+    "seconds_estimate": 11
+  },
+  "t06": {
+    "pairs": [
+      [
+        7,
+        9,
+        "A four-piece pick succeeds but its acknowledgement is lost. Replaying the same operation ID decrements another four pieces, removing eight instead of four."
+      ],
+      [
+        2,
+        10,
+        "North caches 18 pieces for SKU A. Ten seconds later South requests A and sees 18 despite having only two, because the cache key omits depot."
+      ],
+      [
+        5,
+        6,
+        "A refresh changes the hit count from four to two. The plain span updates silently, so assistive technology misses the required announcement."
+      ]
+    ],
+    "idea": "Add a local carton calculator beside the depot preview. For four requested cartons and 20 pieces in stock, divide by six and show ‘3 full cartons, 2 loose pieces, 4 pieces short.’ Pickers can see the largest complete carton pick and exact shortfall before submitting.",
+    "seconds_estimate": 11
+  },
+  "t07": {
+    "pairs": [
+      [
+        2,
+        10,
+        "North looks up SKU A with 12 units. Ten seconds later South requests A with zero units but sees North’s 12 because the cache key omits depot."
+      ],
+      [
+        5,
+        6,
+        "When results drop from five hits to two, only a plain span changes. Assistive technology receives no announcement of the new count, violating signoff."
+      ]
+    ],
+    "idea": "Let pickers pin a target SKU and depot in memory from a lookup. Compare subsequent barcode lookups locally against that target. For North/A12 followed by North/A21, show both codes with differing digits underlined and a cross. A match shows a checkmark. Pickers can catch transposed codes without reading translated product names.",
+    "seconds_estimate": 13
+  },
+  "t08": {
+    "pairs": [
+      [
+        3,
+        9,
+        "Picking two cartons removes twelve pieces physically. The screen sends qty=2, so the server deducts only two, overstating stock by ten."
+      ],
+      [
+        7,
+        9,
+        "A pick with qty=6 succeeds but its acknowledgement is lost. Replaying the same operation ID deducts another six pieces for one pick."
+      ],
+      [
+        2,
+        10,
+        "North caches 18 pieces for a SKU. South has zero but sees 18 ten seconds later because the cache key omits the depot."
+      ]
+    ],
+    "idea": "Add a carton feasibility preview using the displayed piece count and the entered carton quantity. Divide stock by six and compare it with requested pieces. For 17 pieces and three cartons, show “2 full cartons, 5 loose pieces, 1 piece short” so the picker can spot a shortage before submitting.",
+    "seconds_estimate": 15
+  },
+  "t09": {
+    "pairs": [
+      [
+        3,
+        9,
+        "Picking two cartons sends qty=2. The endpoint deducts two pieces although twelve leave the shelf, overstating stock by ten."
+      ],
+      [
+        1,
+        5,
+        "After displaying Κούπα, a successful zero-hit search returns rows=[]. The panel keeps Κούπα visible even though the picker requires all previous rows to disappear."
+      ],
+      [
+        1,
+        4,
+        "ΚΟΥΠΑ normalizes to κουπα, a substring of σκουπα. Fragment matching returns Σκούπα as an exact hit, but the complete-word contract permits it only as a suggestion."
+      ]
+    ],
+    "idea": "Add a read-only lookalike comparison before rapid add. Find product names one insertion, deletion or substitution from the selected normalized title. For Κούπα, show Σκούπα alongside it with the extra Σ highlighted in the original spelling. The picker can check the first letter on the shelf label before taking cartons.",
+    "seconds_estimate": 19
+  },
+  "t10": {
+    "pairs": [
+      [
+        7,
+        8,
+        "A preview for Q encodes q. A fresh browser opens the other studio and shows its daily totals instead of Q’s."
+      ],
+      [
+        5,
+        6,
+        "For consecutive rehearsals ending and starting at 11:00 UTC in one room, availability allows the second, but the grid flags a conflict and disables selection."
+      ],
+      [
+        2,
+        8,
+        "Clearing capacity sends min=0. The comparison excludes the room with null capacity, so the promised complete list never appears."
+      ]
+    ],
+    "idea": "Find simultaneous practice windows for split ensembles. Select studios Q and q, 09:00–12:00 UTC and 45 minutes. Merge both studios’ occupied intervals, then list gaps long enough for both groups. If Q is busy until 10:00 and q from 11:00 onward, the planner shows 10:00–11:00 as a shared window.",
+    "seconds_estimate": 7
+  },
+  "t11": {
+    "pairs": [
+      [
+        7,
+        8,
+        "A preview for Q becomes a link for q. The viewer opens a different studio because room codes are case-sensitive."
+      ],
+      [
+        7,
+        11,
+        "Opening next Tuesday's preview on Monday displays Monday's schedule because startup ignores the linked date."
+      ],
+      [
+        7,
+        12,
+        "With 60 confirmed minutes in Q and 30 in q today, today's preview for q reports 90 minutes instead of 30."
+      ]
+    ],
+    "idea": "For a 90-minute rehearsal, subtract confirmed UTC intervals from each room's planning window and rank fitting gaps by least unused time. If Q has a 90-minute gap and q has a three-hour gap, suggest Q first and show that the full three-hour block would remain available for a longer rehearsal.",
+    "seconds_estimate": 11
+  },
+  "t12": {
+    "pairs": [
+      [
+        7,
+        8,
+        "A preview for studio Q becomes a link for q. The viewer opens the wrong studio because Q and q are distinct room codes."
+      ],
+      [
+        1,
+        4,
+        "Both occurrences of 03:30 on the autumn clock change share one Athens date and time key. The strip drops the second, preventing selection."
+      ],
+      [
+        2,
+        8,
+        "Clearing capacity sends min=0. The comparison excludes the room with null capacity, so the promised complete list omits a room."
+      ]
+    ],
+    "idea": "Suggest rehearsals that fit gaps between confirmed bookings. For a requested 45 minutes, merge each room’s confirmed UTC intervals and rank qualifying gaps by unused minutes. Show the start, room and time left over. A 45-minute gap ranks ahead of a 90-minute gap, preserving the longer opening for another rehearsal.",
+    "seconds_estimate": 9
+  },
+  "t13": {
+    "pairs": [
+      [
+        1,
+        4,
+        "Both autumn occurrences of 03:30 in Athens share a key. Keeping the first hides the second, preventing selection of the later slot."
+      ],
+      [
+        2,
+        8,
+        "Clearing capacity sends min=0. The comparison excludes the room with null capacity, violating the promise to show every room."
+      ]
+    ],
+    "idea": "Add a read-only rehearsal rescue view. For 12 performers needing 60 minutes from 10:00 UTC, rank conflict-free alternatives with sufficient known capacity by delay, then spare seats. If Q (14 seats) first fits at 10:15 and q (12 seats) at 10:30, highlight Q and show the 15 minutes saved.",
+    "seconds_estimate": 10
+  },
+  "t14": {
+    "pairs": [
+      [
+        7,
+        8,
+        "A preview for studio Q becomes q when the link is created. The viewer opens a different studio because the room query distinguishes Q from q."
+      ],
+      [
+        7,
+        11,
+        "Opening next Tuesday’s preview on Monday shows Monday’s schedule because startup ignores the URL date, even in a fresh browser."
+      ],
+      [
+        5,
+        6,
+        "In one room, 10:00–11:00 and 11:00–12:00 UTC are valid consecutive rehearsals. The grid disables selection because it counts equality as overlap."
+      ]
+    ],
+    "idea": "Find the earliest rehearsal start with a backup studio. For 60 minutes within 10:00–12:00 UTC, subtract confirmed intervals from each room’s window and intersect the possible start times. If Q is busy until 10:30 and q is clear throughout, show 10:30 as the first start with two options, up from one at 10:00.",
+    "seconds_estimate": 11
+  },
+  "t15": {
+    "pairs": [
+      [
+        7,
+        11,
+        "Opening next Tuesday’s preview on Monday in a fresh browser shows Monday because startup ignores the linked date."
+      ],
+      [
+        7,
+        12,
+        "With 60 confirmed minutes in room a and 30 in room b today, room a’s preview reports 90 instead of 60."
+      ],
+      [
+        9,
+        10,
+        "Pressing Escape in an idle edit dialog moves focus to the page heading instead of the original, still-enabled grid button."
+      ]
+    ],
+    "idea": "Simulate how placing a draft affects daily rehearsal workload. With 150 confirmed minutes in studio A and 60 in B, preview adding a 45-minute draft to each in turn. Show projected workload gaps of 135 and 45 minutes respectively, highlighting B as the more balanced choice without claiming availability or saving changes.",
+    "seconds_estimate": 8
+  },
+  "t16": {
+    "pairs": [
+      [
+        7,
+        11,
+        "Opening next Tuesday’s preview link on Monday shows Monday’s schedule because startup ignores the URL date."
+      ],
+      [
+        7,
+        12,
+        "Select one of today’s two booked rooms. Its digest includes the other room’s confirmed minutes, overstating the selected room’s total."
+      ],
+      [
+        9,
+        10,
+        "Press Escape in an idle slot editor. Focus moves to the page heading even though the original grid button remains enabled and must regain focus."
+      ]
+    ],
+    "idea": "Find parallel rehearsal windows for two sections. For groups of 8 and 12 needing 45 minutes between 14:00 and 17:00, match distinct rooms with sufficient known capacity and intersect gaps between confirmed UTC intervals. Show the earliest shared 45-minute window and room assignments so the planner can compare options without cross-checking calendars.",
+    "seconds_estimate": 9
+  },
+  "t17": {
+    "pairs": [
+      [
+        1,
+        4,
+        "On the autumn clock change, 03:30 UTC+03 and 03:30 UTC+02 share one Athens date and time key. Keeping only the first makes the second unselectable."
+      ],
+      [
+        2,
+        8,
+        "Clearing capacity sends min=0. The comparison excludes the room with null capacity, so the promised complete list omits at least one studio."
+      ]
+    ],
+    "idea": "Add a read-only rehearsal sequence planner. For two 60-minute rehearsals between 09:00 and 11:00 UTC, check adjacent intervals against each studio’s availability and rank feasible sequences by fewest room changes. If Q is free only in the first hour and q only in the second, show Q → q with one move at 10:00.",
+    "seconds_estimate": 9
+  },
+  "t18": {
+    "pairs": [
+      [
+        7,
+        8,
+        "A preview for Q opens as q in a fresh browser. These are distinct studios, so the digest shows the wrong studio’s totals."
+      ],
+      [
+        5,
+        6,
+        "For 09:00–10:00 and 10:00–11:00 UTC in one room, the endpoint allows the second rehearsal, but the grid treats equality as a conflict and disables selection."
+      ],
+      [
+        2,
+        8,
+        "Clearing capacity sends min=0. The comparison excludes the room with null capacity, violating the promise to show every room."
+      ]
+    ],
+    "idea": "Find shared openings for parallel rehearsals. Select studios Q and q, 09:00–12:00 UTC and a 45-minute duration. Merge both studios’ busy intervals and show gaps long enough for both. With Q occupied 09:00–10:00 and q occupied 10:45–12:00, planners see 10:00–10:45 as the only common opening.",
+    "seconds_estimate": 6
+  },
+  "t19": {
+    "pairs": [
+      [
+        3,
+        7,
+        "A captioned landscape photo with pending rights enters the shareable preview because the builder checks orientation and caption but ignores clearance."
+      ],
+      [
+        1,
+        9,
+        "Open English loft, then Greek loft one minute later. The slug-only cache serves the English images for the distinct Greek story."
+      ],
+      [
+        2,
+        5,
+        "A keyboard-only visitor cannot move the before/after divider. The sole control requires pointer dragging, and alt text cannot change the split."
+      ]
+    ],
+    "idea": "Let visitors compare two renovations side by side using cleared before/after pairs. Select two stories by immutable ID and link their dividers to a single keyboard-accessible slider. Setting it to 25% reveals the same proportion of each renovation, so visitors can compare changes without switching stories or aligning two controls manually.",
+    "seconds_estimate": 15
+  },
+  "t20": {
+    "pairs": [
+      [
+        3,
+        7,
+        "The builder includes a pending landscape photo with a nonempty caption in a shareable preview, exposing an image that requires clearance."
+      ],
+      [
+        1,
+        9,
+        "Open English loft, then Greek loft one minute later. The slug-only cache serves the English story and images for the distinct Greek record."
+      ],
+      [
+        2,
+        5,
+        "A keyboard-only visitor cannot move the split from 50% to 80%. The viewer accepts only pointer drags, and alt text cannot change the split."
+      ]
+    ],
+    "idea": "Let visitors bookmark multiple views of a renovation in a temporary storyboard. Each bookmark stores the story ID, language and split in tab memory. Saving English loft at 20% and 80% creates two labeled views. Visitors can alternate between them to inspect changes without repeatedly repositioning the handle.",
+    "seconds_estimate": 13
+  },
+  "t21": {
+    "pairs": [
+      [
+        3,
+        7,
+        "A landscape photo with rights=pending and a caption enters the shareable preview even though only cleared photos may appear."
+      ],
+      [
+        6,
+        8,
+        "In a reduced-motion session, the video starts moving as soon as the preview opens, before the visitor presses play."
+      ],
+      [
+        7,
+        10,
+        "The builder includes the cleared landscape image with a 65-character caption. The strip cuts it off after 30 characters, hiding 35 mandatory characters."
+      ]
+    ],
+    "idea": "Let editors bookmark before/after splits with short notes during a private review. Save 35% as “Check the restored cornice” and 75% as “Compare the entrance.” Selecting either note restores its divider position in the current translation, so reviewers can revisit each detail without readjusting the split.",
+    "seconds_estimate": 11
+  },
+  "t22": {
+    "pairs": [
+      [
+        3,
+        7,
+        "A landscape photo with rights=pending and caption 'Atrium' enters the shareable preview even though only cleared photos may appear."
+      ],
+      [
+        2,
+        5,
+        "A keyboard user cannot move the split from 50% to 75% because the viewer accepts only pointer drags."
+      ],
+      [
+        6,
+        8,
+        "A visitor with reduced motion sees video start before pressing play. Pausing afterward cannot prevent that initial motion."
+      ]
+    ],
+    "idea": "Add a design motif tour. A visitor enters 'courtyard' and chooses English. Filter cleared photo captions in the current collection by that term, group matches by immutable story ID in editorial order, and offer Next Project. With seven matches across three projects, visitors can compare all three designs in two advances without reopening the collection.",
+    "seconds_estimate": 9
+  },
+  "t23": {
+    "pairs": [
+      [
+        1,
+        9,
+        "Opening English loft first caches its images under loft. A Greek loft request one minute later receives the English story despite its different ID."
+      ],
+      [
+        7,
+        10,
+        "The cleared landscape photo qualifies for sharing, but the strip shows only 30 of its 65 mandatory caption characters, hiding the last 35."
+      ],
+      [
+        10,
+        11,
+        "Cover scales the 1600 × 900 photo to roughly 533 × 300. The centered square clips about 117 pixels from each side, violating whole-photo preservation."
+      ]
+    ],
+    "idea": "Add a visitor comparison tray. Select English loft and Greek loft from the collection by immutable ID. Keep both selections in local page state and show their photos, language labels and full captions side by side. Visitors can compare architectural details without switching pages or losing their place in the collection.",
+    "seconds_estimate": 10
+  },
+  "t24": {
+    "pairs": [
+      [
+        1,
+        9,
+        "Open English loft, then Greek loft one minute later. The slug-only cache serves the English story and images for the Greek request."
+      ],
+      [
+        2,
+        5,
+        "A keyboard user or someone who can tap but cannot drag has no way to change the split. Alt text cannot operate the handle."
+      ],
+      [
+        4,
+        5,
+        "Drag the split to 80% and switch to the exact translation. The viewer shows 50% instead of retaining 80%."
+      ]
+    ],
+    "idea": "Add an editor-only photo shortlist grouped by story ID and language. Filter for cleared landscape photos with captions and show the eligible count per story. Given two captioned landscapes, one cleared and one pending, the editor sees one candidate and can spot stories with no usable cover before preparing a shareable preview.",
+    "seconds_estimate": 7
+  },
+  "t25": {
+    "pairs": [
+      [
+        1,
+        9,
+        "Open English loft, then Greek loft one minute later. The slug-only cache serves the English story and images despite the Greek request resolving to a different id."
+      ],
+      [
+        2,
+        5,
+        "A keyboard user cannot move the split from 50% to 75% because the viewer accepts only pointer drags. Alt text cannot change the split."
+      ],
+      [
+        4,
+        5,
+        "Drag the split to 80% and switch to the exact translation. The viewer resets to 50% instead of retaining 80%."
+      ]
+    ],
+    "idea": "Add a bilingual photo review to the internal preview. Select English loft and its exact Greek translation, then filter for landscape orientation. Show only cleared photos in parallel columns with captions, alt text and a count per language. Editors can spot unequal photo coverage and compare descriptions without repeatedly switching languages.",
+    "seconds_estimate": 12
+  },
+  "t26": {
+    "pairs": [
+      [
+        3,
+        7,
+        "A landscape photo with a caption and pending rights enters the shareable preview even though only cleared photos may appear."
+      ],
+      [
+        6,
+        8,
+        "A visitor with reduced motion sees video moving before pressing Play. The pause button cannot prevent that initial motion."
+      ],
+      [
+        7,
+        10,
+        "The builder includes the cleared landscape photo with a mandatory 65-character caption, but the strip cuts it off after 30 characters."
+      ]
+    ],
+    "idea": "Add a private comparison tray. Search cleared landscape photos for “courtyard” in their captions and pin two results from different projects. Show both uncropped views with their captions side by side so visitors can compare how each courtyard provides shade without switching stories.",
+    "seconds_estimate": 13
+  },
+  "t27": {
+    "pairs": [
+      [
+        3,
+        7,
+        "A captioned landscape with pending rights enters the shareable preview even though only cleared photos may appear."
+      ],
+      [
+        1,
+        9,
+        "Open English loft, then Greek loft one minute later. The slug cache serves the English story and images despite the Greek record having a different id."
+      ],
+      [
+        10,
+        11,
+        "Cover scales the 1600×900 photo to 533⅓×300. The centered square clips 350 original pixels from each side, violating the whole-photo requirement."
+      ]
+    ],
+    "idea": "Offer a guided renovation tour in pinned order. On loft, choose Before with a keyboard or tap, then advance through projects. Each story opens at the same endpoint and announces the visible photo’s alt text. Visitors can compare original conditions across projects without readjusting each split.",
+    "seconds_estimate": 13
+  }
+}
