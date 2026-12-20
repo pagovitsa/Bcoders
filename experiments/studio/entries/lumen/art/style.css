@@ -90,7 +90,13 @@ body {
   max-height: calc(100svh - var(--rail));
   aspect-ratio: 900 / 760;
 }
-.folio { min-width: 0; padding-block: 2rem; }
+.folio {
+  min-width: 0;
+  align-self: start;
+  padding-block: 2rem;
+  /* Keep the controls in place when either text panel opens. */
+  margin-top: max(0px, (100svh - var(--rail) - 36.5rem) / 2);
+}
 .position { letter-spacing: .12em; }
 .arrows { gap: .5rem; color: var(--ink); }
 .arrows button {
@@ -170,7 +176,7 @@ body {
   .exhibition { display: block; padding: 0; }
   .sky { position: static; min-height: 0; }
   .sky > svg { max-height: 52svh; }
-  .folio { margin-inline: auto; max-width: 34rem; padding: .5rem var(--gutter) 2rem; }
+  .folio { margin: 0 auto; max-width: 34rem; padding: .5rem var(--gutter) 2rem; }
   .folio h1 { font-size: clamp(2.625rem, 11vw, 4rem); margin: 0 0 .5rem; }
   .caption { margin-bottom: 1rem; font-size: 1.0625rem; line-height: 1.35; }
   .depth { padding-top: .75rem; }

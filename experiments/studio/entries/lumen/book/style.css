@@ -188,6 +188,13 @@ h1 span {
 .shortlist ul { margin-top: .5rem; }
 .shortlist li { flex-wrap: wrap; gap: .25rem .75rem; padding-top: .25rem; }
 .shortlist strong, .feedback, .reservations h2 span { color: var(--blue); }
+.feedback a {
+  display: block;
+  min-height: 44px;
+  padding-block: .375rem;
+  color: inherit;
+  text-underline-offset: .2em;
+}
 
 .price {
   flex-wrap: wrap;

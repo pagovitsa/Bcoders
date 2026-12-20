@@ -14,7 +14,7 @@ const sizes = [1, 2, 3, 4]
 const tickets = Array.from({ length: slots.reduce((n, s) => n + s.capacity, 0) }, (_, i) => i + 1)
 const price = 2450
 type Group = { id: number, slot: number, size: number }
-type Ledger = { groups: Group[], change?: string }
+type Ledger = { groups: Group[], change?: string, cancelled?: boolean }
 
 function total(size: number) {
   const subtotal = size * price
@@ -127,7 +127,7 @@ export default function Studio() {
       if (!id) return current
       return {
         groups: [...current.groups, { id, slot, size }],
-        change: `Κράτηση για ${people(size)} · ${slots[slot].day} στις ${slots[slot].time}`,
+        change: `Έγινε κράτηση για ${people(size)} · ${slots[slot].day} στις ${slots[slot].time}`,
       }
     })
     if (free - size < size) selectedSize.current?.focus()
@@ -138,6 +138,7 @@ export default function Studio() {
       if (!current?.groups.includes(group)) return current
       return {
         groups: current.groups.filter(g => g !== group),
+        cancelled: true,
         change: `Ακυρώθηκε η κράτηση για ${people(group.size)} · ${slots[group.slot].day} στις ${slots[group.slot].time}`,
       }
     })
@@ -202,8 +203,13 @@ export default function Studio() {
           </div>
           <button className="reserve" data-testid="reserve" disabled={!ledger || free < size}
             onClick={reserve}>Κράτηση για {people(size)}</button>
+          <div className="feedback" role="status" aria-atomic="true">
+            {ledger?.change && !ledger.cancelled && (
+              <a href="#reservations">{ledger.change} · Κρατήσεις ({groups.length}) ↓</a>
+            )}
+          </div>
           <div className="notice" role="status">
-            {!free ? 'Το τμήμα γέμισε. Διάλεξε άλλη ώρα.' :
+            {!free ? 'Το τμήμα γέμισε. Για νέα κράτηση διάλεξε άλλη ώρα.' :
               free < size ? `Μόνο ${seats(free)} για ${people(size)}. Διάλεξε άλλη ώρα ή λιγότερα άτομα.` : null}
           </div>
         </section>
@@ -212,7 +218,7 @@ export default function Studio() {
       <section className="reservations" aria-labelledby="reservations">
         <h2 id="reservations" tabIndex={-1} ref={listHeading}>Οι κρατήσεις μου <span>({groups.length})</span></h2>
         {warning && <p className="warning" role="alert">{warning}</p>}
-        <div className="feedback" role="status">{ledger?.change}</div>
+        <div className="feedback" role="status">{ledger?.cancelled && ledger.change}</div>
         {!groups.length && <p className="empty">Διάλεξε ώρα και άτομα για την πρώτη σου κράτηση.</p>}
         <ol>
           {groups.map(({ slot, size, id }, i) => (
