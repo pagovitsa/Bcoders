@@ -1,0 +1,165 @@
+{
+  "rows": {
+    "flint": {
+      "tests": 16,
+      "gates": 8,
+      "marks": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      "design": 16,
+      "idea": 7,
+      "eligible": true
+    },
+    "reed": {
+      "tests": 16,
+      "gates": 8,
+      "marks": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      "design": 15,
+      "idea": 8,
+      "eligible": true
+    },
+    "coral": {
+      "tests": 16,
+      "gates": 8,
+      "marks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "design": 16,
+      "idea": 8,
+      "eligible": true
+    },
+    "elm": {
+      "tests": 16,
+      "gates": 8,
+      "marks": [
+        4,
+        3,
+        4,
+        4,
+        2,
+        4
+      ],
+      "design": 15,
+      "idea": 6,
+      "eligible": true
+    }
+  },
+  "decision": {
+    "eligible": [
+      "flint",
+      "reed",
+      "coral",
+      "elm"
+    ],
+    "tests": [
+      "flint",
+      "reed",
+      "coral",
+      "elm"
+    ],
+    "design": [
+      "flint",
+      "reed",
+      "coral",
+      "elm"
+    ],
+    "innovation": [
+      "flint",
+      "reed",
+      "coral"
+    ],
+    "outcome": "tie"
+  },
+  "pairs": {
+    "1+2": {
+      "eligible": [
+        "flint",
+        "reed",
+        "coral",
+        "elm"
+      ],
+      "tests": [
+        "flint",
+        "reed",
+        "coral",
+        "elm"
+      ],
+      "design": [
+        "flint",
+        "reed",
+        "coral"
+      ],
+      "innovation": [
+        "flint",
+        "reed",
+        "coral"
+      ],
+      "outcome": "tie"
+    },
+    "1+3": {
+      "eligible": [
+        "flint",
+        "reed",
+        "coral",
+        "elm"
+      ],
+      "tests": [
+        "flint",
+        "reed",
+        "coral",
+        "elm"
+      ],
+      "design": [
+        "flint",
+        "coral"
+      ],
+      "innovation": [
+        "flint",
+        "coral"
+      ],
+      "outcome": "tie"
+    },
+    "2+3": {
+      "eligible": [
+        "flint",
+        "reed",
+        "coral",
+        "elm"
+      ],
+      "tests": [
+        "flint",
+        "reed",
+        "coral",
+        "elm"
+      ],
+      "design": [
+        "flint",
+        "coral",
+        "elm"
+      ],
+      "innovation": [
+        "flint",
+        "coral",
+        "elm"
+      ],
+      "outcome": "tie"
+    }
+  }
+}

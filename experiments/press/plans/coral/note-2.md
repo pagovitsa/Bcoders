@@ -1,0 +1,5 @@
+Desk.tsx and Icons.tsx. The only state is the GM draft. Text updates immediately, validation and download both use trim. Live thumbnails use the chosen inks and fixed intensity 5.
+
+For 4, scope to .studio. Use currentColor blue on .brand-mark and style .icon separately. Collapse .descriptor first and keep Λήψη SVG legible at 320px. .proof is a figure. Its .sheet > svg is the poster, .marks is an empty span for absolute crop marks, .caption is a sibling. Use .fields as two minmax(0, 1fr) columns, inputs at 16px. .choices has three equal columns. .choice needs position relative for .selected check and [aria-pressed=true] outline. .thumbnail is 720/610 and .swatch stretches to fit. .slider supplies --progress from 0% to 100%. .invitations has three children, icon, stacked copy and .switch, with knob via ::after and pressed state via [aria-pressed=true].
+
+No commands run for verification. Runner should try two whitespace-only fields at 320px, check visibility of both errors, disabled download, undo and restoration with the mobile preview in view.

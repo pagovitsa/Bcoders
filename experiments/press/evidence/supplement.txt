@@ -1,0 +1,4 @@
+final/coral/out {"tab_undo_redo": true, "own_invalid_palette_recovery": true}
+final/elm/out {"tab_undo_redo": true, "own_invalid_palette_recovery": true}
+final/flint/out {"tab_undo_redo": true, "own_invalid_palette_recovery": true}
+final/reed/out {"tab_undo_redo": true, "own_invalid_palette_recovery": true}
