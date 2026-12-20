@@ -50,11 +50,11 @@ body { margin: 0; background: #fff8e9; }
 .imprint h1 {
   font-family: "Arial Black", Arial, sans-serif;
   font-size: min(7.5vw, 99px);
-  letter-spacing: -.074em;
+  letter-spacing: -.032em;
   font-weight: 1000;
   transform: skewX(-7deg);
   margin: .035em 0 .21em -.035em;
-  -webkit-text-stroke: .018em;
+  -webkit-text-stroke: .009em;
 }
 .imprint .details { letter-spacing: -.02em; font-size: clamp(.79rem, 1.2vw, 1.05rem); }
 .details b { color: var(--sun); background: var(--ink); padding: .3em .65em; border-radius: 3px; white-space: nowrap; }
@@ -162,8 +162,30 @@ body { margin: 0; background: #fff8e9; }
 .plan [data-testid=bonus][aria-pressed=true] { background: var(--paper); }
 [data-testid=benefit] { margin-top: 22px; font-size: .96rem; }
 [data-testid=benefit] h3, [data-testid=benefit] strong { color: var(--sun); }
-[data-testid=benefit] :is(p, ol, li) { margin-top: 10px; }
-[data-testid=benefit] ol { padding-left: 1.3em; }
+[data-testid=benefit] :is(p, ol) { margin-top: 10px; }
+[data-testid=benefit] ol { list-style: none; padding: 0; }
+.live .routePick {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) 32px;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  border-top: 1px solid #815276;
+  padding: 8px 0;
+}
+.routePick small { display: block; font-size: .85rem; font-weight: normal; color: #efdaed; }
+.routePick b {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--sun);
+  color: var(--sun);
+  border-radius: 50%;
+  font-size: 20px;
+}
+.routePick[aria-pressed=true] b { color: var(--ink); background: var(--sun); }
+.live .jump { display: none; }
 @media (hover: hover) {
   .live :is(.pick, .filters button):hover { box-shadow: 0 0 0 3px var(--sun); }
   .plan button:hover { box-shadow: 0 0 0 3px #ff708c; }
@@ -175,6 +197,10 @@ body { margin: 0; background: #fff8e9; }
 }
 @media (max-width: 860px) {
   .lineup { grid-template-columns: minmax(0, 1fr); }
+  .sectionHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .plan h2::after { display: none; }
+  .live .jump { display: block; font-size: .86rem; text-decoration: underline; text-underline-offset: .3em; }
+  .plan .jump { color: var(--sun); }
   .harbour { width: 55%; }
   .imprint p { font-size: .68rem; }
   .imprint .details { font-size: .73rem; }

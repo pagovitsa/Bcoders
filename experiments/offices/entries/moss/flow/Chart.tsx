@@ -77,14 +77,17 @@ export default function Chart({ series, focus, select }: Props) {
           style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}>
           {series.map(({ day, now, then }) => (
             <button type="button" className="day" key={day} onClick={() => select(day)}
-              data-testid={`day-${day}`} data-value={now} aria-pressed={day === focus}
-              aria-label={`${weekdays[day]}, ${now} επισκέπτες, προηγούμενη εβδομάδα ${then}`}>
-              <strong>{now}</strong><span>{then}</span>
+              data-testid={`day-${day}`} data-value={now} aria-pressed={day === focus}>
+              <span className="dayContext">{weekdays[day]}, επισκέπτες αυτή την εβδομάδα και την προηγούμενη αντίστοιχα </span>
+              <strong>{now}</strong>{" "}<span>{then}</span>
             </button>
           ))}
         </div>
       </div>
-      <p className="chartHint">Επίλεξε αριθμό για ανάλυση ανά μουσείο. Οι κύκλοι δηλώνουν μηδενική προσέλευση.</p>
+      <p className="chartHint">
+        Επίλεξε ένα ζεύγος τιμών για ανάλυση ανά μουσείο.
+        {series.some(row => !row.now || !row.then) && " Οι κύκλοι δηλώνουν μηδενική προσέλευση."}
+      </p>
     </section>
   )
 }

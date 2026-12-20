@@ -104,6 +104,14 @@ body { margin: 0; background: #f8f8ef; }
 .bars { display: block; overflow: visible; height: clamp(236px, 20vw, 300px); }
 .bars text { font-family: Arial, sans-serif; }
 .days { display: grid; }
+.dayContext {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .days .day {
   display: grid;
   gap: 3px;

@@ -79,6 +79,9 @@ function Materials({ cells, size, setSize }: {
           <li key={ink}>
             <i aria-hidden="true" style={{ backgroundColor: color }} />
             <span>{name}</span>
+            <span className="share" aria-hidden="true">
+              <span style={{ width: `${100 * counts[ink] / (36 * size * size)}%`, backgroundColor: color }} />
+            </span>
             <span className="reserve">{counts[ink]} + {amounts[ink] - counts[ink]} επιπλέον</span>
             <strong>{amounts[ink]}</strong>
           </li>
@@ -98,6 +101,8 @@ export default function Studio() {
   const [size, setSize] = useState(3)
   const [notice, setNotice] = useState("")
   const [history, setHistory] = useState({ frames: [initial], cursor: 0 })
+  const editorTitle = useRef<HTMLHeadingElement>(null)
+  const previewTitle = useRef<HTMLHeadingElement>(null)
   const { frames, cursor } = history
   const cells = frames[cursor]
   const storage = useRef<"new" | "ready" | "blocked">("new")
@@ -158,7 +163,10 @@ export default function Studio() {
       {notice && <p className="notice" role="status">{notice}</p>}
       <div className="bench">
         <section className="editor">
-          <h2>Μοτίβο 6 × 6</h2>
+          <div className="editorTitle">
+            <h2 tabIndex={-1} ref={editorTitle} onFocus={e => e.currentTarget.scrollIntoView()}>Μοτίβο 6 × 6</h2>
+            <button type="button" className="jump" onClick={() => previewTitle.current?.focus()}>Στη σύνθεση ↓</button>
+          </div>
           <div className="inks" role="group" aria-label="Χρώμα">
             {palette.map(({ name, color }, i) => (
               <button
@@ -228,7 +236,10 @@ export default function Studio() {
           </div>
         </section>
         <section className="preview">
-          <h2>Σύνθεση 3 × 3</h2>
+          <div className="previewTitle">
+            <h2 tabIndex={-1} ref={previewTitle} onFocus={e => e.currentTarget.scrollIntoView()}>Σύνθεση 3 × 3</h2>
+            <button type="button" className="jump" onClick={() => editorTitle.current?.focus()}>Στο μοτίβο ↑</button>
+          </div>
           <Repeat cells={cells} />
           <button
             type="button"

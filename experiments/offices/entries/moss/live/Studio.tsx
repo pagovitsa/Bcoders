@@ -60,7 +60,7 @@ function bestRoute(plan: number[]) {
   return best
 }
 
-function Route({ plan }: { plan: number[] }) {
+function Route({ plan, toggle }: { plan: number[], toggle: (id: number) => void }) {
   const route = bestRoute(plan)
   const minutes = duration(route)
   const gain = minutes - duration(plan)
@@ -75,18 +75,24 @@ function Route({ plan }: { plan: number[] }) {
       <h3>{gain ? `+${gain} λεπτά μουσικής` : "Πλήρης διαδρομή"}</h3>
       <p>
         {gain
-          ? `Φτάνεις τα ${minutes} λεπτά κρατώντας όλες τις επιλογές σου. Με + οι προτεινόμενες προσθήκες.`
+          ? `Με τις προτάσεις φτάνεις τα ${minutes} λεπτά χωρίς να χάσεις επιλογή. Πάτησε + για να προσθέσεις όσες θέλεις.`
           : `Σύνολο ${minutes} λεπτά. Κάθε άλλη εμφάνιση συμπίπτει με επιλογή σου ή δεν αφήνει χρόνο για αλλαγή σκηνής.`}
       </p>
       <ol>
         {route.map((id, index) => {
           const act = acts[id]
           const travel = index ? walk(acts[route[index - 1]], act) : 0
+          const picked = plan.includes(id)
           return (
             <li key={id}>
-              <strong>{time(act.start)}</strong>{" "}
-              {plan.includes(id) ? "" : "+ "}{act.name} · {stages[act.stage]}
-              {travel > 0 && <small> · Φύγε έως τις {time(act.start - travel)}</small>}
+              <button type="button" className="routePick" aria-pressed={picked} onClick={() => toggle(id)}>
+                <strong>{time(act.start)}</strong>
+                <span>
+                  {act.name}
+                  <small>{stages[act.stage]}{travel > 0 && ` · Φύγε έως τις ${time(act.start - travel)}`}</small>
+                </span>
+                <b aria-hidden="true">{picked ? "✓" : "+"}</b>
+              </button>
             </li>
           )
         })}
@@ -104,6 +110,8 @@ export default function Studio() {
   const initialized = useRef(false)
   const storage = useRef<Storage | null>(null)
   const warning = useRef<HTMLParagraphElement>(null)
+  const programHeading = useRef<HTMLHeadingElement>(null)
+  const planHeading = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     if (initialized.current) return
@@ -158,7 +166,12 @@ export default function Studio() {
       {notice && <p className="notice" role="status">{notice}</p>}
       <div className="lineup">
         <section className="shows" aria-label="Πρόγραμμα συναυλιών">
-          <h2>Πρόγραμμα</h2>
+          <div className="sectionHead">
+            <h2 tabIndex={-1} ref={programHeading} onFocus={e => e.currentTarget.scrollIntoView()}>Πρόγραμμα</h2>
+            <button type="button" className="jump" onClick={() => planHeading.current?.focus()}>
+              Πλάνο ({plan.length}) ↓
+            </button>
+          </div>
           <div className="filters" role="group" aria-label="Φίλτρο σκηνής">
             <button type="button" data-testid="stage-all" aria-pressed={stage === null}
               onClick={() => setStage(null)}>
@@ -199,7 +212,12 @@ export default function Studio() {
           </div>
         </section>
         <aside className="plan" aria-label="Προσωπικό πλάνο">
-          <h2>Η βραδιά μου</h2>
+          <div className="sectionHead">
+            <h2 tabIndex={-1} ref={planHeading} onFocus={e => e.currentTarget.scrollIntoView()}>Η βραδιά μου</h2>
+            <button type="button" className="jump" onClick={() => programHeading.current?.focus()}>
+              Πρόγραμμα ↑
+            </button>
+          </div>
           <div className="totals" aria-live="polite" aria-atomic="true">
             <span data-testid="count" data-value={plan.length}>
               <strong>{plan.length}</strong> {plan.length === 1 ? "εμφάνιση" : "εμφανίσεις"}
@@ -233,7 +251,7 @@ export default function Studio() {
             aria-expanded={showRoute} onClick={() => setShowRoute(!showRoute)}>
             Διαδρομή με περισσότερη μουσική
           </button>
-          {showRoute && <Route plan={plan} />}
+          {showRoute && <Route plan={plan} toggle={toggle} />}
         </aside>
       </div>
     </main>

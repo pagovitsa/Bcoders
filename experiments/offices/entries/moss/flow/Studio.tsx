@@ -205,8 +205,9 @@ export default function Studio() {
           {open && (
             <section className="shift" ref={advice} data-testid="benefit" aria-live="polite">
               <h3>{weekdays[shift.day]} · {shift.name}</h3>
-              <p>Από τις {total} επισκέψεις της περιόδου, η μεγαλύτερη ημερήσια προσέλευση σε ένα μουσείο
-                {" "}ήταν <strong>{shift.now} επισκέπτες</strong> έναντι {shift.then} την ίδια μέρα μια εβδομάδα πριν.</p>
+              <p>Εδώ καταγράφηκαν οι περισσότερες επισκέψεις σε μία ημέρα,
+                {" "}<strong>{shift.now} από τις {total}</strong> της περιόδου.
+                Την ίδια μέρα της προηγούμενης εβδομάδας ήταν {shift.then}.</p>
               {shift.day === focus ? (
                 <p>Η ημέρα που επέλεξες έχει προτεραιότητα για την ενίσχυση της υποδοχής.</p>
               ) : (

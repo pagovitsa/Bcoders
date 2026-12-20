@@ -52,8 +52,9 @@ body {
 }
 .tile :is(.editor, .preview) { display: contents; }
 .tile h2, .tile h3 { font: bold 26px/1.16 Georgia, serif; }
-.tile .editor h2 { grid-area: edit; }
-.tile .preview h2 { grid-area: view; }
+.tile .editorTitle { grid-area: edit; }
+.tile .previewTitle { grid-area: view; }
+.tile .jump { display: none; }
 .tile .inks { grid-area: inks; }
 .tile .modes { grid-area: modes; }
 .tile .history { grid-area: history; }
@@ -161,6 +162,12 @@ body {
 .tile ul { grid-area: 1 / 2 / 4; padding: 0; }
 .tile li { padding: 6px 0; border-bottom: 1px solid #ddd4c1; }
 .tile .reserve { margin-left: auto; font-size: 14px; }
+.tile .share { display: none; }
+.tile .share > span { display: block; height: 100%; }
+@media (min-width: 1000px) {
+  .tile li { display: grid; grid-template-columns: 28px 80px 1fr 132px 44px; }
+  .tile .share { display: block; height: 8px; background: #e9e3d3; }
+}
 .tile li strong { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
 .tile .preview [data-testid="benefit"] { scroll-margin-block: 16px; }
 @media (max-width: 1050px) {
@@ -177,7 +184,17 @@ body {
     grid-template-areas: "edit" "inks" "modes" "board" "history" "view" "repeat" "bonus" "guide";
   }
   .tile :is(h2, h3) { font-size: 22px; }
-  .tile .preview h2 { margin-top: 14px; }
+  .tile .previewTitle { margin-top: 14px; }
+  .tile :is(.editorTitle, .previewTitle) { display: flex; align-items: center; justify-content: space-between; }
+  .tile button.jump {
+    display: block;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+    min-height: 36px;
+  }
   .tile [data-testid="benefit"] { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
   .tile ul { grid-area: auto; }
 }
