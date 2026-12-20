@@ -1,19 +1,19 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Lamp } from "./Lamp"
+import { Lamp, pieces } from "./Lamp"
 
 const filters = { all: "Όλα", table: "Επιτραπέζια", hang: "Κρεμαστά" }
 const finishes = ["Φυσικό", "Μαύρο"]
 const materials = ["Μελί ξύλο φράξου με ορείχαλκο", "Μαύρο ξύλο φράξου σε απόχρωση ανθρακί"]
 const products = [
-  { name: "Αψίδα", type: "table", base: 8950, stock: [2, 1], width: 34, height: 46 },
-  { name: "Κώνος", type: "hang", base: 12400, stock: [1, 0], width: 32, height: 28 },
-  { name: "Ίριδα", type: "table", base: 9900, stock: [3, 2], width: 40, height: 36 },
-  { name: "Θόλος", type: "hang", base: 15950, stock: [2, 2], width: 54, height: 27 },
-  { name: "Κυψέλη", type: "table", base: 6750, stock: [0, 2], width: 24, height: 30 },
-  { name: "Τροχιά", type: "hang", base: 21000, stock: [1, 1], width: 60, height: 38 },
-].map((product, index) => ({ ...product, index }))
+  { name: "Αψίδα", type: "table", base: 8950, stock: [2, 1] },
+  { name: "Κώνος", type: "hang", base: 12400, stock: [1, 0] },
+  { name: "Ίριδα", type: "table", base: 9900, stock: [3, 2] },
+  { name: "Θόλος", type: "hang", base: 15950, stock: [2, 2] },
+  { name: "Κυψέλη", type: "table", base: 6750, stock: [0, 2] },
+  { name: "Τροχιά", type: "hang", base: 21000, stock: [1, 1] },
+].map((product, index) => ({ ...product, index, width: pieces[index].width, height: pieces[index].height }))
 type Product = (typeof products)[number]
 
 const variants = products.flatMap(product =>
@@ -63,16 +63,24 @@ function compareWidths(items: Product[]) {
   return `${names(max)} (${max} εκ.) και ${names(min)} (${min} εκ.) · διαφορά πλάτους ${max - min} εκ.`
 }
 
-function Receipt({ counts, change, error }: { counts: number[], change: Change, error: boolean }) {
-  const heading = useRef<HTMLHeadingElement>(null)
+function amounts(counts: number[]) {
   const subtotal = counts.reduce((sum, qty, slot) => sum + qty * variants[slot].cents, 0)
   const shipping = subtotal > 0 && subtotal < 15000 ? 500 : 0
-  const total = subtotal + shipping
+  return { subtotal, shipping, total: subtotal + shipping }
+}
+
+type ReceiptProps = {
+  counts: number[], change: Change, error: boolean, sums: ReturnType<typeof amounts>
+}
+
+function Receipt({ counts, change, error, sums }: ReceiptProps) {
+  const heading = useRef<HTMLHeadingElement>(null)
+  const { subtotal, shipping, total } = sums
 
   return (
     <aside className="receipt" id="basket" tabIndex={-1} aria-labelledby="basket-title">
       <h2 id="basket-title" tabIndex={-1} ref={heading}>Το καλάθι σου</h2>
-      {subtotal === 0 ? <p className="empty-cart">Το καλάθι σου είναι άδειο.</p> : (
+      {subtotal === 0 ? <p className="empty-cart">Δεν έχεις προσθέσει φωτιστικά.</p> : (
         <ul className="lines">
           {counts.map((qty, slot) => {
             if (!qty) return null
@@ -81,19 +89,27 @@ function Receipt({ counts, change, error }: { counts: number[], change: Change, 
             return (
               <li className="line" key={id}>
                 <div className="line-info">
-                  <strong>{name}</strong>
+                  <strong tabIndex={-1}>{name}</strong>
                   <span>{finish} · {money(cents)} / τεμ.</span>
                 </div>
                 <div className="stepper" role="group" aria-label={`Ποσότητα για ${label}`}>
                   <button data-testid={`minus-${id}`}
                     aria-label={`${qty === 1 ? "Αφαίρεση" : "Μείωση ποσότητας"} για ${label}`}
-                    onClick={() => {
-                      if (qty === 1) heading.current?.focus({ preventScroll: true })
+                    onClick={event => {
+                      if (qty === 1) {
+                        const line = event.currentTarget.closest("li")
+                        const adjacent = line?.nextElementSibling ?? line?.previousElementSibling
+                        const target = adjacent?.querySelector("strong") ?? heading.current
+                        target?.focus()
+                      }
                       change(slot, -1)
                     }}>−</button>
-                  <span data-testid={`qty-${id}`} data-value={qty}>{qty}</span>
+                  <span tabIndex={-1} data-testid={`qty-${id}`} data-value={qty}>{qty}</span>
                   <button data-testid={`plus-${id}`} aria-label={`Αύξηση ποσότητας για ${label}`}
-                    disabled={qty >= stock} onClick={() => change(slot, 1)}>+</button>
+                    disabled={qty >= stock} onClick={event => {
+                      if (qty + 1 === stock) event.currentTarget.parentElement?.querySelector("span")?.focus()
+                      change(slot, 1)
+                    }}>+</button>
                 </div>
                 <strong className="line-sum">{money(qty * cents)}</strong>
               </li>
@@ -113,6 +129,7 @@ function Receipt({ counts, change, error }: { counts: number[], change: Change, 
           shipping ? `Άλλα ${money(15000 - subtotal)} για δωρεάν μεταφορικά.` : "Δωρεάν μεταφορικά."}
       </p>
       {error && <p role="status">Οι αλλαγές στο καλάθι ισχύουν μόνο μέχρι την ανανέωση της σελίδας.</p>}
+      <a className="back" href="#catalogue">Πίσω στη συλλογή ↑</a>
     </aside>
   )
 }
@@ -156,6 +173,7 @@ export default function Studio() {
   }
 
   const counts = cart?.counts ?? empty
+  const sums = amounts(counts)
   const count = counts.reduce((total, qty) => total + qty, 0)
   const search = normalize(query)
   const visible = products.filter(item =>
@@ -163,7 +181,7 @@ export default function Studio() {
   )
 
   return (
-    <div className="shop" lang="el">
+    <main className="shop" lang="el">
       <header className="masthead">
         <h1 className="wordmark">
           <svg width="40" height="44" viewBox="0 0 40 44" fill="none" stroke="currentColor"
@@ -173,11 +191,17 @@ export default function Studio() {
           </svg>
           Νήμα
         </h1>
+        <p className="material">Φωτιστικά από ξύλο φράξου</p>
         <a className="basket-link" href="#basket" aria-live="polite" aria-atomic="true">
+          <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor"
+            strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 7h14l1.5 13h-17ZM6 10V5a4 4 0 1 1 8 0v5" />
+          </svg>
           Καλάθι <span data-testid="count" data-value={count}>{count}</span>
+          <strong>{money(sums.total)}</strong>
         </a>
       </header>
-      <div className="toolbar">
+      <div className="toolbar" id="catalogue" tabIndex={-1}>
         <div className="filters" role="group" aria-label="Τύπος φωτιστικού">
           {Object.entries(filters).map(([id, label]) => (
             <button key={id} data-testid={id} aria-pressed={filter === id}
@@ -190,12 +214,19 @@ export default function Studio() {
             <circle cx="8" cy="8" r="6" /><path d="m12.5 12.5 5 5" />
           </svg>
           <input type="search" data-testid="search" aria-label="Αναζήτηση με όνομα"
-            placeholder="Αναζήτηση με όνομα" value={query} onChange={event => setQuery(event.target.value)} />
+            placeholder="Αναζήτηση" value={query} onChange={event => setQuery(event.target.value)} />
         </label>
-        <button className="clear" data-testid="clear" onClick={() => {
+        <button className="clear" data-testid="clear" aria-label="Καθαρισμός φίλτρων και αναζήτησης"
+          title="Καθαρισμός φίλτρων και αναζήτησης" onClick={() => {
           setQuery("")
           setFilter("all")
-        }}>Καθαρισμός</button>
+        }}>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+            strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 8a7 7 0 1 1 1 7M3 3v5h5" />
+          </svg>
+          <span>Καθαρισμός</span>
+        </button>
         <button className="scale" data-testid="bonus" aria-pressed={scale} onClick={() => setScale(value => !value)}>
           <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor"
             strokeWidth="1.4" aria-hidden="true">
@@ -222,7 +253,7 @@ export default function Studio() {
             const left = stock - counts[slot]
             return (
               <article className="product" key={i} data-testid={`item-${i}`} aria-labelledby={`name-${i}`}>
-                <div className="art" role="img" aria-label={`${name} · ${materials[v]}`}>
+                <div className="art">
                   <Lamp index={i} black={v === 1} scale={scale} />
                 </div>
                 <div className="details">
@@ -250,7 +281,13 @@ export default function Studio() {
                         left === 1 ? "1 διαθέσιμο" : `${left} διαθέσιμα`}
                     </span>
                     <button className="add" data-testid={`add-${i}`} disabled={!cart || left <= 0}
-                      aria-label={`Προσθήκη στο καλάθι, ${name}, ${finish}`} onClick={() => change(slot, 1)}>
+                      aria-label={`Προσθήκη στο καλάθι, ${name}, ${finish}`} onClick={event => {
+                        if (left === 1) {
+                          const product = event.currentTarget.closest("article")
+                          product?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus()
+                        }
+                        change(slot, 1)
+                      }}>
                       Προσθήκη <span aria-hidden="true">+</span>
                     </button>
                   </div>
@@ -259,8 +296,8 @@ export default function Studio() {
             )
           })}
         </section>
-        <Receipt counts={counts} change={change} error={error} />
+        <Receipt counts={counts} change={change} error={error} sums={sums} />
       </div>
-    </div>
+    </main>
   )
 }

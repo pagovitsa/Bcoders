@@ -80,21 +80,32 @@ export default function Studio() {
   const [compare, setCompare] = useState(false)
   const [ledger, setLedger] = useState<Ledger | null>(null)
   const [warning, setWarning] = useState('')
+  const canWrite = useRef(false)
   const selectedSize = useRef<HTMLButtonElement>(null)
   const listHeading = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
+    let raw: string | null
     try {
-      const raw = localStorage.getItem(storageKey)
-      setLedger({ groups: raw === null ? [] : restore(raw) })
+      raw = localStorage.getItem(storageKey)
+      canWrite.current = true
     } catch {
-      setWarning('Δεν φορτώθηκαν οι τοπικές κρατήσεις. Ξεκινάς με άδεια λίστα.')
+      canWrite.current = false
+      setLedger({ groups: [] })
+      setWarning('Η αποθήκευση δεν είναι διαθέσιμη. Οι νέες κρατήσεις ισχύουν μόνο μέχρι την ανανέωση της σελίδας.')
+      return
+    }
+    try {
+      setLedger({ groups: raw === null ? [] : restore(raw) })
+      setWarning('')
+    } catch {
+      setWarning('Τα αποθηκευμένα στοιχεία δεν είναι έγκυρα. Η επόμενη κράτηση θα δημιουργήσει νέα λίστα.')
       setLedger({ groups: [] })
     }
   }, [])
 
   useEffect(() => {
-    if (!ledger?.change) return
+    if (!ledger?.change || !canWrite.current) return
     try {
       localStorage.setItem(storageKey, JSON.stringify(ledger.groups))
       setWarning('')
@@ -119,7 +130,7 @@ export default function Studio() {
         change: `Κράτηση για ${people(size)} · ${slots[slot].day} στις ${slots[slot].time}`,
       }
     })
-    if (free - size < size) selectedSize.current?.focus({ preventScroll: true })
+    if (free - size < size) selectedSize.current?.focus()
   }
 
   function cancel(group: Group) {

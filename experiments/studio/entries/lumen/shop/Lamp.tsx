@@ -1,4 +1,4 @@
-const pieces = [
+export const pieces = [
   { width: 34, height: 46, wall: "#bcae94", title: "Αψίδα, καμπύλος βραχίονας με φωτεινή σφαίρα" },
   { width: 32, height: 28, wall: "#ad9d89", title: "Κώνος, κωνικό καπέλο με κάθετες πτυχές" },
   { width: 40, height: 36, wall: "#b2b29e", title: "Ίριδα, ξύλινα πέταλα γύρω από τη φωτεινή καρδιά" },
@@ -127,8 +127,8 @@ function Body({ index, paint }: { index: number; paint: Paint }) {
         <path d={cone} fill={grain} />
         <ellipse cx="16" cy="25" rx="16" ry="3" fill={veneer} />
         {Array.from({ length: 19 }, (_, j) => {
-          const x = 16 - 16 * Math.cos((j + 1) * Math.PI / 20);
-          const y = 25 + 3 * Math.sin((j + 1) * Math.PI / 20);
+          const x = Number((16 - 16 * Math.cos((j + 1) * Math.PI / 20)).toFixed(3));
+          const y = Number((25 + 3 * Math.sin((j + 1) * Math.PI / 20)).toFixed(3));
           const top = 12 + x / 4;
           return (
             <g key={j}>
@@ -254,7 +254,7 @@ export function Lamp({ index, black, scale }: Props) {
       {scale && (
         <g fill="#30291f">
           <path d="M16 213V221M16 217H54M35 214V217M54 213V221" stroke="#30291f" strokeWidth="1.5" />
-          <text x="61" y="221" fontFamily="system-ui, sans-serif" fontSize="13" fontWeight="600">10 cm</text>
+          <text x="61" y="221" fontFamily="system-ui, sans-serif" fontSize="13" fontWeight="600">10 εκ.</text>
         </g>
       )}
     </svg>
