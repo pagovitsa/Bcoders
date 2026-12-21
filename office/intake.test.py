@@ -33,6 +33,14 @@ async def check(base):
         await page.goto(base)
         await expect(page.locator('#design')).to_be_visible()
         await expect(page.locator('#office-content details details')).to_have_count(51)
+        await expect(page.locator('#levels li')).to_have_count(5)
+        await expect(page.locator('#platforms p')).to_have_count(4)
+        await page.locator('button[data-page=catalog]').click()
+        await page.locator('#role-search').fill('καινοτομια')
+        await expect(page.locator('#office-content details details')).to_have_count(3)
+        await page.locator('#role-search').fill('λειτουργια')
+        await expect(page.locator('#office-content details details')).to_have_count(5)
+        await page.locator('#role-search').fill('')
         await page.locator('#note').fill('Μόνο τοπικά <b>σχεδιασμός</b>')
         await page.locator('#save-note').click()
         await expect(page.locator('#notes article')).to_have_count(1)
@@ -43,7 +51,7 @@ async def check(base):
         response = await page.request.get(base+'office/state')
         state = await response.json()
         assert not state['messages'] and not state['office']['queue'] and not state['busy']
-        for route in ['design','project','message']:
+        for route in ['design','project','message','control']:
             invalid = await page.request.post(base+'office/'+route,headers={'Origin':base[:-1]},
                 data={'id':state['notes'][0]['id'],'text':'wrong'})
             assert invalid.status == 403
@@ -62,6 +70,18 @@ async def check(base):
         await expect(page.locator('#messages .owner')).to_have_count(2)
         assert posts==[base+'office/'+x for x in ('design','message','project')]
         await page.locator('#design-tab').click()
+        page.on('dialog',lambda d: asyncio.create_task(d.accept()))
+        await page.locator('[data-action=pause]').click()
+        await expect(page.locator('[data-action=resume]')).to_be_visible()
+        state=await (await page.request.get(base+'office/state')).json()
+        stale=await page.request.post(base+'office/control',headers={'Origin':base[:-1],'X-Bcoders-CSRF':state['csrf']},
+            data={'id':state['ops']['projects'][0]['id'],'version':1,'action':'cancel'})
+        assert stale.status==409
+        await page.locator('[data-action=resume]').click()
+        await page.locator('[data-action=urgent]').click()
+        await expect(page.locator('[data-action=normal]')).to_be_visible()
+        await page.locator('[data-action=cancel]').click()
+        await expect(page.locator('.ticket')).to_have_count(0)
         for w,h in [(1440,900),(1120,768),(390,844),(320,568)]:
             await page.set_viewport_size({"width":w,"height":h})
             await expect(page.locator('#design')).to_be_visible()

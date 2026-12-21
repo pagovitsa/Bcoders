@@ -45,7 +45,7 @@ def check(name, job, ok, passed):
     reply = json.loads(p.stdout)
     assert (reply["ok"], reply["passed"]) == (ok, passed), (name, reply["reason"])
     if passed:
-        assert reply["hash"] == job["hash"] and reply["checks"] >= 6 + 2 * len(job["checks"])
+        assert reply["hash"] == job["hash"] and reply["checks"] == 3 * (3 + bool(job["checks"]) + len(job["checks"]))
         for key, size in (("desktop", (1280, 840)), ("mobile", (390, 844))):
             png = base64.b64decode(reply[key], validate=True)
             assert png.startswith(b"\x89PNG\r\n\x1a\n") and struct.unpack(">II", png[16:24]) == size
@@ -66,6 +66,7 @@ if __name__ == "__main__":
     check("untrusted action", dict(job, checks=[{"id": "save", "action": "eval", "value": "bad"}]), False, False)
     check("invalid id", dict(job, checks=[{"id": "x >> body", "action": "click"}]), False, False)
     check("too many", dict(job, checks=STEPS * 4), False, False)
+    check("wrong count", dict(job, checks=[dict(STEPS[1], value="10"), STEPS[2], dict(STEPS[3], value="1")]), True, False)
     check("broken application", package(HTML.replace(".onclick", ".removed")), True, False)
     check("network", package(HTML.replace("</main>", '<img alt="" src="https://marker.invalid/x"></main>')), True, False)
     check("mobile overflow", package(HTML.replace("</style>", "main{min-width:500px}</style>")), True, False)

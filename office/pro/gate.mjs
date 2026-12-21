@@ -160,7 +160,7 @@ async function main() {
   requireSafe(input && input.length <= 196608, 'INVALID_REQUEST')
   let request
   try { request = JSON.parse(input) } catch { throw new Error('INVALID_REQUEST') }
-  requireSafe(input.length <= 32768 || (request?.office === 'author' && typeof request.previous === 'string'), 'INVALID_REQUEST')
+  requireSafe(input.length <= 32768 || (['author','critique'].includes(request?.office) && typeof request.previous === 'string'), 'INVALID_REQUEST')
   const contract = contractFor(request)
   const fd = deployment()
   const cwd = mkdtempSync(join(home, 'work-'))

@@ -33,12 +33,29 @@
   <section id="design" aria-labelledby="design-title">
     <div class="column">
       <div class="eyebrow">BCODERS HQ · ΕΣΩΤΕΡΙΚΗ ΛΕΙΤΟΥΡΓΙΑ</div>
-      <h1 id="design-title">Πώς λειτουργεί το γραφείο</h1>
+      <h1 id="design-title">Το γραφείο της Bcoders</h1>
+      <section class="health" aria-label="Κατάσταση της HQ">
+        <div>Τοπική υπηρεσία<strong id="health-local">Έλεγχος…</strong></div>
+        <div>Διαθεσιμότητα Codex Pro<strong id="health-pro">Άγνωστη</strong></div>
+        <div>Χρειάζονται εμένα<strong id="health-owner">Έλεγχος…</strong></div>
+      </section>
+      <p class="daily" id="daily"></p>
+      <details class="rules"><summary>Πόροι, όρια και αντίγραφα</summary><div id="metrics"></div></details>
+      <div id="portfolio"></div>
+      <p id="op-status" role="status"></p>
+      <h2>Πώς λειτουργεί η εταιρεία</h2>
       <p class="lead">Εδώ σχεδιάζουμε τις διαδικασίες της Bcoders. Οι σημειώσεις μένουν στη VM και δεν αποστέλλονται στον Manager.</p>
       <div class="intake">
         <div><b>Σχεδιασμός</b><span>Τοπικές σημειώσεις</span></div>
         <div><b>Συνομιλία</b><span>Ερωτήσεις στον Manager</span></div>
         <div><b>Νέο έργο</b><span>Ρητή εντολή παραγωγής</span></div>
+      </div>
+      <div class="structure">
+        <h3>Πέντε βαθμίδες ευθύνης</h3>
+        <ol id="levels"></ol>
+        <p>Η πολιτική ελέγχει τις άδειες. Η ανεξάρτητη αξιολόγηση μπορεί να σταματήσει την παράδοση σε κάθε βαθμίδα.</p>
+        <details class="rules"><summary>Γραφεία πλατφορμών και κοινό Next.js</summary><div id="platforms"></div></details>
+        <details class="rules"><summary>Κανόνες συνεργασίας και αξιολόγησης</summary><div id="rules"></div></details>
       </div>
       <h2>Από τον στόχο στην παράδοση</h2>
       <ol id="process">
@@ -52,7 +69,7 @@
       <details class="rules">
         <summary>Πώς επιλέγεται η δομή Α ή Ζ</summary>
         <p><b>Α · Προϊόν και παραγωγή.</b> Η αρχική επιλογή για συμπληρωματικές ειδικότητες με κοινό στόχο.</p>
-        <p><b>Ζ · Σύνθεση και κριτική.</b> Όταν υπάρχει ουσιαστικό δίλημμα, συγκρίνονται εναλλακτικές και ακολουθεί χωριστή κριτική.</p>
+        <p><b>Ζ · Σύνθεση και κριτική.</b> Όταν υπάρχει ουσιαστικό δίλημμα, ελέγχονται δύο πρωτότυπα με κοινές δοκιμές σε τρία μεγέθη. Η πρόσθετη λειτουργία μετρά μόνο όταν περνά σε όλα τα πλάτη. Ακολουθεί χωριστή κριτική.</p>
         <p>Πηγή · pagovitsa/Bcoders, Master Prompt §7 και §10, οδηγίες οργανογράμματος και πρωτόκολλο R20.</p>
       </details>
       <h2>Σημειώσεις σχεδιασμού</h2>
@@ -119,6 +136,21 @@
   <dialog id="assignment" aria-labelledby="assignment-title">
     <h2 id="assignment-title">Νέο έργο</h2>
     <p>Μόνο αυτή η εντολή επιτρέπει στον Manager να οργανώσει ομάδα και να ξεκινήσει παραγωγή μέσω Pro.</p>
+    <label for="base-version">Έκδοση έργου</label>
+    <select id="base-version"><option value="">Νέο έργο</option></select>
+    <label for="platform">Κύρια πλατφόρμα</label>
+    <select id="platform">
+      <option value="web">Κοινό Next.js</option><option value="windows">Windows</option>
+      <option value="android">Android</option><option value="ios">iOS</option>
+    </select>
+    <label for="scope">Τι χρειάζεται για την παραλαβή</label>
+    <select id="scope">
+      <option value="prototype">Λειτουργικό πρωτότυπο σε Chromium</option>
+      <option value="device">Δοκιμή σε φυσική συσκευή</option>
+      <option value="backend">Εφαρμογή με backend</option>
+      <option value="structural">Οριζόντια αλλαγή R2</option>
+    </select>
+    <p id="scope-info">Η προσομοίωση δεν πιστοποιεί φυσική συσκευή.</p>
     <label for="project-draft">Στόχος και κριτήρια αποδοχής</label>
     <textarea id="project-draft" maxlength="3000" rows="6" placeholder="Περίγραψε το έργο για την ομάδα…"></textarea>
     <p id="project-status" role="status"></p>
@@ -136,6 +168,7 @@
         <button type="button" data-page="team" aria-pressed="false">Ομάδα</button>
         <button type="button" data-page="catalog" aria-pressed="false">Οργανόγραμμα</button>
       </div>
+      <input type="search" id="role-search" placeholder="Ρόλος, γραφείο ή skill" aria-label="Αναζήτηση ειδικότητας" hidden>
       <div id="office-content" tabindex="0" role="region" aria-label="Στοιχεία γραφείου"></div>
     </div>
   </aside>

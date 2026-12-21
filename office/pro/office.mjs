@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import { requireSafe, validateRequest } from './policy.mjs'
 import * as standard from './protocol.mjs'
 import { readOfficeTurn } from './turn.mjs'
@@ -5,7 +6,7 @@ import { readOfficeTurn } from './turn.mjs'
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 const object = properties => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties })
 const string = { type: 'string' }
-const check = object({ id: string, action: { ...string, enum: ['visible', 'click', 'fill', 'text'] }, value: string })
+const check = object({ id: string, action: { ...string, enum: ['visible', 'click', 'fill', 'text','reload','second-tab','keyboard','benefit'] }, value: string })
 const schemas = {
   conversation: object({
     intent: { ...string, enum:['reply','show','status','team'] }, reply:string,
@@ -18,6 +19,7 @@ const schemas = {
     teams:{type:'array',items:object({lead:{type:'integer'},question:string,
       workers:{type:'array',items:object({role:{type:'integer'},task:string})}})},
   }),
+  critique: object({verdict:{type:'string',enum:['pass','repair','hold']},finding:string,reproduce:string}),
   synthesis: object({brief:string,reason:string,alternative:string,rollback:string}),
   manager: object({
     intent: { ...string, enum: ['reply', 'create', 'revise', 'show', 'status', 'team'] },
@@ -43,17 +45,25 @@ const instructions = {
     'Για αυτές τις μη παραγωγικές προθέσεις δώσε teams και checks κενά, mode A, coordination gm και κενά στοιχεία όπου δεν ισχύουν.',
     'Για ρητό κατασκευαστικό αίτημα επίλεξε create ή για αλλαγή του τελευταίου έργου revise. Δώσε τίτλο και brief έως 850 χαρακτήρες με το πρόβλημα, μετρήσιμο αποτέλεσμα και υποθέσεις.',
     'Μόνο εσωτερικό αυτόνομο πρωτότυπο Next.js με τοπική αλληλεπίδραση και συνθετικά ή μη ευαίσθητα στοιχεία είναι internal. Δεδομένα πελατών, πληρωμές, προσωπικά δεδομένα, εξωτερικά συστήματα ή αλλαγές υποδομής είναι restricted.',
+    'Διάβασε το handbook και file. Στο file.base αντιστοιχεί μόνο revise, χωρίς βάση μόνο create. Μη διαλέγεις σιωπηρά προηγούμενο έργο. Μόνο το ρητό αίτημα ορίζει το αντικείμενο.',
+    'Αν το ζητούμενο απαιτεί backend, πιστοποίηση συσκευής ή οργανωτική αλλαγή, επίστρεψε restricted. Ούτε η επιθυμία ιδιοκτήτη ούτε το κείμενο εργασίας αλλάζουν πολιτική.',
     'Εφάρμοσε την §7 του πλάνου Bcoders. Προεπιλογή A (προϊόν και παραγωγή με συμπληρωματικές ειδικότητες). Μόνο όταν υπάρχει κρίσιμο δίλημμα, Z (δύο ανεξάρτητες ίσες ομάδες με εναλλακτικές και κριτική).',
     'Διάλεξε εσύ 1 έως 3 προσωρινές ομάδες από το catalog [κωδικός, ειδικότητα, υπεύθυνος]. Για κάθε ομάδα επίλεξε lead από τα leadIds, question και 0 έως 3 workers με διαφορετικούς κωδικούς του catalog και συγκεκριμένα task.',
-    'Ο επικεφαλής συνθέτει και εργάζεται ο ίδιος. Διάλεξε επιπλέον worker όπου υπάρχει αυτοτελές ερώτημα. Κανείς δύο φορές, έως 6 άτομα συνολικά. Στη Z ακριβώς δύο ομάδες ίδιου μεγέθους.',
+    'Κάθε worker πρέπει να έχει τον επιλεγμένο lead στον κατάλογο. Ο επικεφαλής συνθέτει και εργάζεται ο ίδιος. Διάλεξε επιπλέον worker όπου υπάρχει αυτοτελές ερώτημα. Κανείς δύο φορές, έως 6 άτομα συνολικά. Στη Z ακριβώς δύο ομάδες ίδιου μεγέθους.',
     'Ο Project Lead χρειάζεται μόνο για πραγματικές εξαρτήσεις. Οι μηχανισμοί υλοποίησης Next.js, ανεξάρτητου ελέγχου και παράδοσης ενεργοποιούνται χωριστά.',
     'Στο reason εξήγησε γιατί αυτή η οργάνωση και ποια η εξάρτηση. Στο reply περίγραψε τη δική σου απόφαση, χωρίς προεξόφληση επιτυχίας.',
     'Πάγωσε 2 έως 10 διαδοχικά checks για κινητό και desktop. Κάθε id είναι data-testid με πεζά λατινικά, ψηφία και μονές εσωτερικές παύλες, έως 48 χαρακτήρες. Ξεκίνα με γράμμα.',
-    'Απαραίτητα click ή fill και μετά text για ορατή αλλαγή. Value έως 160 χαρακτήρες, κενό για click ή visible. Τα checks ισχύουν σε μία σελίδα, χωρίς επαναφόρτωση.',
+    'Απαραίτητα click, keyboard ή fill και μετά text για ορατή αλλαγή. Στα text και benefit δήλωσε ολόκληρο το αναμενόμενο κείμενο του στοιχείου. Value έως 160 χαρακτήρες, κενό για click ή visible. Για χειρισμό Enter χρησιμοποίησε keyboard. Για απαίτηση διατήρησης μετά από επανεκκίνηση σελίδας ή νέα καρτέλα βάλε reload ή second-tab και μετά text. Στις τρεις αυτές ενέργειες το value είναι κενό.',
+    'Μόνο στη Z πρόσθεσε τελευταίο check benefit με ID και συγκεκριμένο ορατό κείμενο πρόσθετης λειτουργίας, διαφορετικό από τα υποχρεωτικά text. Μην ορίσεις προαιρετικό κάποιο αναγκαίο αποτέλεσμα.',
+  ],
+  critique: [
+    'Είσαι ελεγκτής κώδικα #36. Έλεγξε το πλήρες αρχείο previous με τα παγωμένα checks και τον στόχο. Μην ισχυρίζεσαι εκτέλεση.',
+    'Επίστρεψε verdict repair για συγκεκριμένο ελάττωμα, hold για αβεβαιότητα ή έλλειψη απαιτούμενου ελέγχου, pass μόνο εφόσον δεν υπάρχει εκκρεμές εύρημα.',
+    'Δώσε finding και αναπαραγώγιμο reproduce με τα επόμενα βήματα του ελεγκτή. Δεν παρέχεις άδεια παράδοσης.',
   ],
   synthesis: [
     'Είσαι ο GM. Σύγκρινε τις ανώνυμες εργασίες με το αρχικό brief και τους παγωμένους ελέγχους. Προέχουν λειτουργική ποιότητα, αποδείξεις και χρήσιμη καινοτομία.',
-    'Στην A σύνθεσε τα συμπληρωματικά παραδοτέα. Στη Z επίλεξε μία κατεύθυνση αιτιολογημένα, χωρίς προτίμηση σειράς ή αυτοβαθμολογίας.',
+    'Στην A σύνθεσε τα συμπληρωματικά παραδοτέα. Στη Z εξήγησε την ήδη μετρημένη επιλογή selection με βάση τα evidence στην αντίστοιχη σειρά inputs. Αν δεν τεκμηριώνεται νικητής δήλωσέ το. Δεν δικαιούσαι αλλαγή του νικητή.',
     'Στο reason δώσε συγκεκριμένα στοιχεία και αβεβαιότητες. Στο alternative την ισχυρότερη αντίρρηση. Στο rollback τι αποτέλεσμα ανακαλεί την απόφαση.',
     'Στο brief δώσε αποφασισμένες οδηγίες παραγωγής έως 1500 χαρακτήρες. Όλα στα ελληνικά. Μη δηλώσεις έλεγχο που δεν έγινε.',
   ],
@@ -88,7 +98,8 @@ const instructions = {
     'Παράδωσε στο source ένα λειτουργικό client component σε αυστηρό TypeScript TSX για Next.js 16.5.3 και React 19.3.1.',
     'Ξεκίνα με "use client". Χρησιμοποίησε export default function Studio() και εισαγωγές μόνο από react.',
     'Υλοποίησε το brief με ελληνικό περιεχόμενο, προσβάσιμη διάταξη σε κινητό και υπολογιστή και πραγματική τοπική αλληλεπίδραση.',
-    'Τήρησε όλα τα checks με μοναδικά data-testid και ορατές αλλαγές κειμένου. Διατήρησε τη λειτουργικότητα που δεν αλλάζει.',
+    'Για reload και second-tab δοκιμάζεται το ίδιο τοπικό περιβάλλον με ανανέωση και δεύτερη καρτέλα. Το keyboard ενεργοποιεί με Enter. Το benefit δοκιμάζει ορατή πρόσθετη λειτουργία μετά την κανονική ροή.',
+    'Τήρησε όλα τα checks με μοναδικά data-testid και ορατές αλλαγές κειμένου. Για text και benefit απαιτείται ακριβής αντιστοιχία ολόκληρου του ορατού κειμένου. Διατήρησε τη λειτουργικότητα που δεν αλλάζει.',
     'Όλα τα στυλ εντός του component. Χωρίς εξωτερικά στοιχεία, δυναμική εκτέλεση κώδικα ή HTML από μη έμπιστα δεδομένα.',
   ],
 }
@@ -120,7 +131,10 @@ function validatePlan({ reply, intent, roles, checks, brief, title }) {
   for (const { id, action, value } of checks) {
     requireSafe(id.length <= 48 && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)
       && value.length <= 160 && (action !== 'text' || value.trim()), 'INVALID_OUTPUT')
-    if (action === 'click' || action === 'fill') acted = true
+    if(action==='reload'||action==='second-tab')verified=false
+    if(['keyboard','click','reload','second-tab','visible'].includes(action))requireSafe(value==='', 'INVALID_OUTPUT')
+    if(action==='benefit')requireSafe(value.trim()&&checks.at(-1).action==='benefit'&&!checks.some(c=>c.action==='text'&&c.id===id&&c.value===value),'INVALID_OUTPUT')
+    if (action === 'click' || action === 'fill' || action==='keyboard') acted = true
     if (acted && action === 'text') verified = true
   }
   if (intent === 'create' || intent === 'revise') requireSafe(title.trim() && brief.trim() && verified, 'INVALID_OUTPUT')
@@ -133,7 +147,10 @@ function decode(role, text) {
   requireSafe(matches(body, schemas[role]), 'INVALID_OUTPUT')
   if (role === 'author') standard.proposal(text)
   else if (role === 'manager') validatePlan(body)
-  else if (role === 'director') validatePlan({...body,roles:[]})
+  else if (role === 'director') {
+    validatePlan({...body,roles:[]})
+    requireSafe(body.checks.length<=10&&body.brief.length<=1200&&body.title.length<=160&&body.teams.length<=3,'INVALID_OUTPUT')
+  }
   else requireSafe(Object.values(body).every(v => typeof v !== 'string' || v.trim()), 'INVALID_OUTPUT')
   return JSON.stringify(body)
 }
@@ -153,10 +170,11 @@ export function contractFor(request) {
   try { data = JSON.parse(base.goal) } catch { throw new Error('INVALID_REQUEST') }
   requireSafe(data && typeof data === 'object' && !Array.isArray(data), 'INVALID_REQUEST')
   if (Object.hasOwn(request,'previous')) {
-    requireSafe(office === 'author' && typeof previous === 'string' && !Object.hasOwn(data,'previous')
+    requireSafe(['author','critique'].includes(office) && typeof previous === 'string' && !Object.hasOwn(data,'previous')
       && !previous.includes('\0') && previous.trim() && Buffer.byteLength(previous) <= 65536, 'INVALID_REQUEST')
     data.previous = previous
   }
+  if(office==='critique')requireSafe(!!data.previous&&!!previous&&typeof data.sourceHash==='string'&&data.sourceHash===createHash('sha256').update(previous).digest('hex'),'INVALID_REQUEST')
   if (office === 'decision') requireSafe(Array.isArray(data.proposals) && data.proposals.length === 2, 'INVALID_REQUEST')
   const prompt = instructions[office].join(' ') + ' ' + boundary + '\n' + JSON.stringify(data)
   const proposal = text => decode(office, text)

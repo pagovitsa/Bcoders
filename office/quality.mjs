@@ -27,14 +27,14 @@ export async function inspectZip(archive, digest, sourceHash, checks) {
  if(review.ok!==true||review.passed!==true||review.hash!==digest||review.checks!==4)throw Error('review')
  if(qa.ok!==true||qa.hash!==digest)throw Error('qa')
  if(qa.passed===false)return {failure:qa.reason||'Αποτυχία λειτουργικού ελέγχου'}
- if(qa.passed!==true||qa.checks!==2*(3+checks.length+Number(checks.length>0)))throw Error('qa-count')
+ if(qa.passed!==true||qa.checks!==3*(3+checks.length+Number(checks.length>0)))throw Error('qa-count')
  const images=['desktop','mobile'].map((key,i)=>{
   const png=Buffer.from(qa[key],'base64')
   if(png.subarray(0,8).toString('hex')!=='89504e470d0a1a0a' ||
      png.readUInt32BE(16)!==[1280,390][i]||png.readUInt32BE(20)!==[840,844][i])throw Error('image')
   return png
  })
- return {archive,digest,sourceHash,images,qa:qa.checks,review:review.checks}
+ return {archive,digest,sourceHash,images,qa:qa.checks,review:review.checks,benefit:qa.benefit===3}
 }
 
 export async function build({author,plan}) {

@@ -1,3 +1,5 @@
+import {operate,record,overview} from './operations.mjs'
+import {intake,dossier,handbook,capability,edition,compare,measured,validReview,decisionGate,isBuild,isAuthor,fingerprint} from './procedures.mjs'
 import {createServer} from 'node:http'
 import {createConnection} from 'node:net'
 import {once} from 'node:events'
@@ -7,13 +9,13 @@ import {setTimeout as delay} from 'node:timers/promises'
 import {pool,one,tx,revision,roles,lab} from '../current/runtime/db.mjs'
 import {policy} from '../current/runtime/policy.mjs'
 import {level} from '../current/runtime/level.mjs'
-import {freshAI} from '../current/runtime/queue.mjs'
+import {freshAI,disk} from '../current/runtime/queue.mjs'
 import {hash} from '../current/runtime/rpc.mjs'
 import {installing,inspect} from '../current/runtime/account.mjs'
 import {exchange,transportTimeout} from '../current/runtime/permit.mjs'
 import {contractFor} from './pro/office.mjs'
 import {build,publish,importApproved} from './quality.mjs'
-import {directory,organize,assignment,roster,board,stageName,nextStage,checkDigest} from './company.mjs'
+import {directory,organize,assignment,roster,board,stageName,nextStage} from './company.mjs'
 
 const stages={manager:'Ανάλυση εντολής',first:'Πρώτη πρόταση',second:'Δεύτερη πρόταση',decision:'Σύγκριση προτάσεων',author:'Ανάπτυξη Next.js',quality:'Build και ανεξάρτητος έλεγχος'}
 const questions=new Map([['Δείξε μου το αποτέλεσμα','show'],['Τι δουλεύεις τώρα;','status'],['Ποιοι συμμετέχουν;','team']])
@@ -21,7 +23,7 @@ const name=id=>roles.find(r=>r.id===id)?.role
 const configured=s=>!lab&&!installing()&&!s.paused&&!s.ai_paused&&s.profile==='local-pro'&&s.enabled_revision===revision&&level()==='L1'
 const available=s=>configured(s)&&s.ai.allowed===true&&Date.parse(s.ai.expiresAt)>Date.now()
 const current=c=>one(c,`SELECT stage,state,context->'team' team,context->'plan'->>'title' title,context->'route' route
- FROM office_jobs WHERE state IN ('queued','running') ORDER BY created LIMIT 1`)
+ FROM office_jobs WHERE state IN ('queued','running') AND NOT paused AND NOT cancelled ORDER BY priority DESC,created LIMIT 1`)
 const latest=c=>one(c,'SELECT id,title,digest,evidence FROM office_deliveries ORDER BY created DESC LIMIT 1')
 async function reply(c,body,delivery=null){
  await c.query("INSERT INTO office_messages(id,role,body,delivery) VALUES($1,'manager',$2,$3)",[randomUUID(),body,delivery])
@@ -39,14 +41,16 @@ async function answer(c,kind){
   return reply(c,'Δεν έχει οριστεί νέα ομάδα. Υπάρχουν '+roles.length+' καταγεγραμμένοι ρόλοι. Επιλέγω ειδικότητες ανάλογα με την εντολή.')
  }
  const s=await one(c,'SELECT * FROM control')
- const held=await one(c,"SELECT 1 FROM office_jobs WHERE state='held' AND NOT context ? 'withdrawn' LIMIT 1")
+ const held=await one(c,"SELECT 1 FROM office_jobs WHERE state='held' AND NOT cancelled AND NOT context ? 'withdrawn' LIMIT 1")
  const status=job?(job.title||'Νέα εντολή')+' · '+(stageName(job,job.stage)||stages[job.stage])+(job.state==='running'?' σε εξέλιξη.':' σε αναμονή.'):'Δεν εκτελώ νέα εντολή.'
  await reply(c,status+(held?' Υπάρχει εργασία που χρειάζεται έλεγχο.':'')+
   (!available(s)?' Η χρήση του Pro βρίσκεται σε παύση. Τα μηνύματα αποθηκεύονται.':'')+
   (project?' Τελευταία ελεγμένη παράδοση · '+project.title+'.':''))
 }
 
-export async function enqueue({id,text},channel='message'){
+export async function enqueue({id,text,options},channel='message'){
+ const spec=intake(options)
+ if(!spec||(channel!=='project'&&options!==undefined))return 400
  if(!['design','message','project'].includes(channel))return 400
  if(typeof id!=='string'||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)||typeof text!=='string'||!text.trim()||[...text].length>3000||text.includes('\0'))return 400
  return tx(async c=>{
@@ -58,23 +62,31 @@ export async function enqueue({id,text},channel='message'){
   }
   if(await one(c,'SELECT 1 FROM office_design_notes WHERE id=$1',[id]))return 409
   const project=channel==='project'
+  const file=project?dossier(id,text,spec):null
+  if(project&&spec.base&&!await one(c,'SELECT 1 FROM office_deliveries WHERE id=$1 AND digest=$2',[spec.base,spec.digest]))return 409
   const added=await one(c,"INSERT INTO office_messages(id,role,body) VALUES($1,'owner',$2) ON CONFLICT DO NOTHING RETURNING id",[id,text])
   if(!added){
    const old=await one(c,'SELECT role,body,EXISTS(SELECT 1 FROM office_project_requests WHERE id=$1) AS project FROM office_messages WHERE id=$1',[id])
+   if(project&&!await one(c,"SELECT 1 FROM office_jobs WHERE id=$1 AND context->'file'=$2::jsonb",[id,JSON.stringify(file)]))return 409
    return old.role==='owner'&&old.body===text&&old.project===project?200:409
   }
   if(project)await c.query('INSERT INTO office_project_requests(id) VALUES($1)',[id])
   const quick=!project&&questions.get(text.trim())
   if(quick)await answer(c,quick)
-  else await c.query("INSERT INTO office_jobs(id,state,stage) VALUES($1,'queued','manager')",[id])
+  else {
+   const hold=project&&capability(spec)
+   await c.query("INSERT INTO office_jobs(id,state,stage,context) VALUES($1,$2,'manager',$3)",[id,hold?'held':'queued',project?{file,hold:hold||undefined}:{}])
+   if(project)await record(c,id,hold?'scope-hold':'intake',{edition,platform:spec.platform,scope:spec.scope,briefHash:file.briefHash})
+  }
   return 200
  })
 }
 async function state(){
  const s=await one(pool,'SELECT * FROM control')
  const job=await current(pool)
+ const ops=await overview()
  const messages=(await pool.query('SELECT id,role,body AS text,at,delivery FROM office_messages ORDER BY seq DESC LIMIT 80')).rows.reverse()
- return {messages,busy:!!job,activity:job?(stageName(job,job.stage)||stages[job.stage]):'',available:available(s),office:await board(),
+ return {messages,ops,busy:!!job,activity:job?(stageName(job,job.stage)||stages[job.stage]):'',available:available(s)&&ops.ai?.allowed===true,office:await board(),
   notes:(await pool.query('SELECT id,body AS text,created AS at FROM office_design_notes ORDER BY seq DESC LIMIT 50')).rows}
 }
 const files={'desktop.png':'desktop','mobile.png':'mobile','project.zip':'archive'}
@@ -82,11 +94,13 @@ export async function http(req,res){
  const send=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify(value))}
  try {
   if(req.method==='GET'&&req.url==='/office/state')return send(200,await state())
-  if(req.method==='POST'&&['/office/message','/office/design','/office/project'].includes(req.url)){
+  if(req.method==='POST'&&['/office/message','/office/design','/office/project','/office/control'].includes(req.url)){
    let body=''
    req.setEncoding('utf8')
    for await (const chunk of req){body+=chunk;if(body.length>24000)return send(413,{})}
-   const status=await enqueue(JSON.parse(body),req.url.slice('/office/'.length))
+   let parsed
+   try{parsed=JSON.parse(body)}catch{return send(400,{})}
+   const status=req.url==='/office/control'?await operate(parsed):await enqueue(parsed,req.url.slice('/office/'.length))
    return send(status,{ok:status===200})
   }
   const found=/^\/office\/delivery\/([a-f0-9-]{36})\/(desktop\.png|mobile\.png|project\.zip)$/.exec(req.url)
@@ -98,13 +112,22 @@ export async function http(req,res){
  }catch{send(503,{})}
 }
 
-async function claim(){
+export async function claim(){
  return tx(async c=>{
   const s=await one(c,'SELECT * FROM control FOR UPDATE')
   if(s.paused)return
-  const job=await one(c,"SELECT j.*,m.body,m.seq FROM office_jobs j JOIN office_messages m USING(id) WHERE state='queued' ORDER BY created LIMIT 1 FOR UPDATE OF j")
+  const job=await one(c,`SELECT j.*,m.body,m.seq FROM office_jobs j JOIN office_messages m USING(id)
+   WHERE state='queued' AND NOT paused AND NOT cancelled AND NOT context ? 'withdrawn'
+   ORDER BY (stage IN ('quality','trial0','trial1')) DESC,
+   (touched<now()-interval '30 minutes') DESC, priority DESC,touched LIMIT 1 FOR UPDATE OF j`)
   if(!job)return
-  const ai=job.stage!=='quality'
+  const ai=!isBuild(job.stage)
+  if(job.context.file&&job.context.file.edition!==edition){
+   await c.query("UPDATE office_jobs SET state='held' WHERE id=$1",[job.id])
+   await record(c,job.id,'version-hold',{})
+   return
+  }
+  if(!ai&&disk()<1024)return
   if(ai){
    if(!configured(s)||s.active_ai||s.next_check>new Date())return
    if(!freshAI(s))return 'refresh'
@@ -123,31 +146,40 @@ async function authorize(req,ack){
   policy()
   const s=await one(c,'SELECT * FROM control FOR UPDATE')
   if(!configured(s)||s.active_ai!==req.attempt)throw Error('disabled')
-  if(!await one(c,"SELECT 1 FROM office_jobs WHERE id=$1 AND state='running' AND lease=$2 AND deadline>clock_timestamp()+interval '3 seconds' FOR UPDATE",[req.project.slice(7),req.attempt]))throw Error('stale')
+  if(!await one(c,"SELECT 1 FROM office_jobs WHERE id=$1 AND NOT paused AND NOT cancelled AND state='running' AND lease=$2 AND deadline>clock_timestamp()+interval '3 seconds' FOR UPDATE",[req.project.slice(7),req.attempt]))throw Error('stale')
   await ack()
  })
 }
 export async function prompt(job){
  const {stage,context:x}=job
- const project=await latest(pool)
  let data,previous,projectRequest
  const brief=x.plan?.brief?.slice(0,1600)
  if(stage==='manager'){
   projectRequest=await one(pool,'SELECT id FROM office_project_requests WHERE id=$1',[job.id])
-  const history=projectRequest?[]:(await pool.query(`SELECT role,left(body,280) AS text FROM office_messages
-   WHERE seq<$1 AND at>coalesce((SELECT max(a.ended) FROM office_attempts a WHERE a.result->>'ownerCancelled'='true'),'-infinity')
-   ORDER BY seq DESC LIMIT 5`,[job.seq])).rows.reverse()
-  data={message:job.body,...(projectRequest?directory:{}),history,last:project?.title}
- }else if(x.route&&stage!=='author'){
+  if(projectRequest){
+   if(x.file?.edition!==edition||x.file.briefHash!==hash(job.body)||x.file.id!==job.id||capability(x.file))throw Error('wrong-file')
+   const lesson=x.file.base?await one(pool,'SELECT observed FROM office_lessons WHERE job=$1 AND edition=$2',[x.file.base,edition]):null
+   data={message:job.body,...directory,handbook,file:x.file,lesson:lesson?.observed}
+  }else{
+   const history=(await pool.query(`SELECT left(body,280) AS text FROM office_messages
+    WHERE role='owner' AND seq<$1 AND NOT EXISTS(SELECT 1 FROM office_project_requests p WHERE p.id=office_messages.id)
+    AND at>coalesce((SELECT max(a.ended) FROM office_attempts a WHERE a.result->>'ownerCancelled'='true'),'-infinity')
+    ORDER BY seq DESC LIMIT 4`,[job.seq])).rows.reverse()
+   data={message:job.body,history}
+  }
+ }else if(x.route&&!isAuthor(stage)){
   data=assignment(x,stage)
+  if(stage==='critique'){previous=x.author.source;data.sourceHash=hash(previous)}
  }else if(stage==='first'||stage==='second'){
   data={brief,role:name(x.team[stage==='first'?0:1]),checks:x.plan.checks}
  }else if(stage==='decision'){
   data={brief,proposals:[x.first,x.second].map(p=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v.slice(0,720)])))}
  }else{
-  data={brief:x.decision.brief.slice(0,1800),goal:brief,checks:x.plan.checks,feedback:x.feedback}
+  const draft=stage.startsWith('candidate')?x[x.route.find(r=>r.key===stage).deps[0]]:x.decision
+  data={brief:(draft.approach||draft.brief).slice(0,1800),goal:brief,checks:x.plan.checks,feedback:x.feedback,target:x.file?.target}
   if(x.author)previous=x.author.source
   else if(x.plan.intent==='revise'){
+   const project=await one(pool,'SELECT id,digest,evidence FROM office_deliveries WHERE id=$1 AND digest=$2',[x.file?.base,x.file?.digest])
    if(!project||project.id!==x.base)throw Error('missing-base')
    const digest=project.evidence.sourceHash
    const row=project.evidence.legacy
@@ -159,15 +191,19 @@ export async function prompt(job){
  }
  const size=()=>Buffer.byteLength(JSON.stringify(data))
  if(size()>16384&&data.history)data.history=[]
- const office=stage==='manager'?(projectRequest?'director':'conversation'):x.route&&!['author','synthesis'].includes(stage)?'proposal':['first','second'].includes(stage)?'proposal':stage
+ const office=isAuthor(stage)?'author':stage==='critique'?'critique':stage==='manager'?(projectRequest?'director':'conversation'):x.route&&!['author','synthesis'].includes(stage)?'proposal':['first','second'].includes(stage)?'proposal':stage
  const req={action:'exec',kind:'project',office,project:'office-'+job.id,attempt:job.lease,expected:8,goal:JSON.stringify(data)}
  if(previous)req.previous=previous
  contractFor(req)
  return req
 }
 async function execute(job){
- if(job.context.route&&checkDigest(job.context.plan.checks)!==job.context.criteriaHash)return job.stage==='quality'?null:{invalid:true}
- if(job.stage==='quality')return build(job.context)
+ const x=job.context
+ if(x.route&&(!x.file||x.file.edition!==edition||fingerprint(x.plan)!==x.criteriaHash))return isBuild(job.stage)?null:{invalid:true}
+ if(isBuild(job.stage)){
+  if(job.stage==='quality'&&!validReview(x))return null
+  return build({author:job.stage==='quality'?x.author:x['candidate'+job.stage.at(-1)],plan:x.plan})
+ }
  let req
  try{req=await prompt(job)}catch{return {invalid:true}}
  const sock=createConnection('/run/bc-pro.sock')
@@ -180,26 +216,46 @@ async function execute(job){
 export async function finish(job,result){
  await tx(async c=>{
   const ctrl=await one(c,'SELECT * FROM control FOR UPDATE')
-  const live=await one(c,"SELECT deadline>clock_timestamp() AS valid FROM office_jobs WHERE id=$1 AND lease=$2 AND state='running' FOR UPDATE",[job.id,job.lease])
-  const local=job.stage==='quality'
-  if(!live||(!local&&ctrl.active_ai!==job.lease))throw Error('ownership')
-  let state='queued', stage=job.stage, context=job.context
+  const live=await one(c,"SELECT stage,paused,cancelled,context,deadline>clock_timestamp() AS valid FROM office_jobs WHERE id=$1 AND lease=$2 AND state='running' FOR UPDATE",[job.id,job.lease])
+  const local=isBuild(job.stage)
+  if(!live||live.stage!==job.stage||(!local&&ctrl.active_ai!==job.lease))throw Error('ownership')
+  let state='queued', stage=job.stage, context=live.context
+  const stopped=live.cancelled||live.paused||ctrl.paused||(!local&&ctrl.ai_paused)
+  const unsafe=context.route&&(!context.file||context.file.edition!==edition||fingerprint(context.plan)!==context.criteriaHash)
   let receipt={}
   if(local){
-   if(!live.valid||ctrl.paused)receipt={deferred:true}
+   if(live.cancelled||unsafe){state='held';receipt={discarded:true}}
+   else if(!live.valid||stopped)receipt={deferred:true}
+   else if(stage.startsWith('trial')&&result){
+    const candidate=context['candidate'+stage.at(-1)]
+    receipt=context[stage]=measured(result,candidate.source,job.lease)
+    if(stage==='trial1'){
+     context.selection=compare([context.trial0,context.trial1])
+     if(context.selection.hold){state='held';context.hold=context.selection.hold}
+    }
+    if(state!=='held')stage=nextStage(context,stage)
+   }
    else if(!result||result.failure){
     context.repairs=(context.repairs||0)+1
     context.feedback=result?.failure||'Ο ανεξάρτητος έλεγχος δεν ολοκληρώθηκε.'
     receipt={failure:context.feedback}
-    if(result?.failure&&context.repairs<=2)stage='author'
+    if(result?.failure&&stage==='quality'&&context.plan.mode==='A'&&context.repairs<=2)stage='author'
     else {state='held';await reply(c,'Κράτησα το έργο για έλεγχο χωρίς να το παραδώσω. '+context.feedback)}
+   }else if(!decisionGate(context,result)){
+    state='held'
+    context.hold='Η έγκριση, το αποτέλεσμα ή η έκδοση δεν αντιστοιχεί στην τελική δοκιμή.'
+    receipt={failure:context.hold}
    }else{
     state='done'
     const title=context.plan.title.slice(0,160)
-    const binding={job:job.id,attempt:job.lease,criteria:checkDigest(context.plan.checks),artifact:result.digest,source:result.sourceHash}
+    const binding={job:job.id,attempt:job.lease,criteria:fingerprint(context.plan),artifact:result.digest,source:result.sourceHash}
     if(context.route&&binding.criteria!==context.criteriaHash)throw Error('criteria')
-    await publish(c,job.id,title,result,{origin:'CODEX_PRO',team:context.team,decision:context.decision,checks:context.plan.checks,binding,
+    await publish(c,job.id,title,result,{origin:lab?'SIMULATED_AI':'CODEX_PRO',edition,platform:context.file.platform,selection:context.selection,
+     trials:context.selection?[context.trial0,context.trial1]:[],reviewed:context.reviewed,team:context.team,decision:context.decision,checks:context.plan.checks,binding,
      approvals:[{service:'bc-office-qa',checks:result.qa},{service:'bc-review',checks:result.review}]})
+    const lesson={job:job.id,mode:context.plan.mode,platform:context.file.platform,repairs:context.repairs||0,
+     checks:result.qa,review:result.review,source:result.sourceHash,roleIds:context.team}
+    await c.query('INSERT INTO office_lessons(job,edition,observed) VALUES($1,$2,$3)',[job.id,edition,lesson])
     receipt={digest:result.digest,checks:result.qa+result.review}
     await reply(c,title+' · Πέρασε '+result.qa+' ελέγχους σε υπολογιστή και κινητό και '+result.review+' ελέγχους ακεραιότητας. '+context.decision.reason.slice(0,750),job.id)
    }
@@ -212,7 +268,12 @@ export async function finish(job,result){
    if(invalid)await c.query('UPDATE control SET active_ai=NULL')
    else await c.query("UPDATE control SET active_ai=$1,ai=$2,measured_at=now(),next_check=CASE WHEN $3 THEN NULL ELSE now()+interval '5 minutes' END",[uncertain?job.lease:null,status,ok])
    receipt={thread:result?.thread,usage:result?.usage,reasons:status.reasons,failureCode:result?.failureCode}
-   if(uncertain||invalid||!live.valid){
+   if(stopped||unsafe){
+    receipt.discarded=true
+    if(ok&&!live.cancelled&&!unsafe)context.pending=JSON.parse(result.source)
+    if(live.cancelled||uncertain||unsafe||ok||invalid)state='held'
+    if(!live.cancelled)context.hold='Παύση κατά την εκτέλεση. Απαιτείται έλεγχος πριν από νέα κλήση.'
+   }else if(uncertain||invalid||!live.valid){
     state='held'
     if(ok)context.pending=JSON.parse(result.source)
     await reply(c,'Η εντολή σταμάτησε για έλεγχο. Δεν θα επαναλάβω αυτόματα την κλήση.')
@@ -221,10 +282,11 @@ export async function finish(job,result){
     if(stage==='manager'){
      context.plan=value
      if(['create','revise'].includes(value.intent)){
-      if(value.intent==='revise')context.base=(await latest(c))?.id
+      if(value.intent==='revise')context.base=context.file?.base
       if(value.teams){
        try{
         if(!await one(c,'SELECT 1 FROM office_project_requests WHERE id=$1',[job.id]))throw Error('Δεν υπάρχει ρητή ανάθεση έργου.')
+        if(!context.file||context.file.edition!==edition||!!context.file.base!==(value.intent==='revise'))throw Error('Η εντολή δεν αντιστοιχεί στην έκδοση του έργου.')
         Object.assign(context,organize(value))
        }
        catch(e){state='held';context.hold=e.message;await reply(c,'Η παραγωγή έμεινε σε αναμονή. '+context.hold)}
@@ -242,9 +304,23 @@ export async function finish(job,result){
      context[stage]=value
      if(stage==='synthesis'){
       context.decision=value
+      if(context.plan.mode==='Z'){
+       const chosen=[context.candidate0,context.candidate1].find(a=>hash(a.source)===context.selection.winner)
+       context.author=chosen
+       value.reason=context.selection.reason+' '+value.reason
+      }
       await reply(c,value.reason+'\n'+value.alternative+'\n'+value.rollback)
      }
-     stage=nextStage(context,stage)
+     if(stage==='critique'){
+      context.reviewed=hash(context.author.source)
+      context.reviewPolicy=edition
+      if(value.verdict!=='pass'){
+       context.feedback=value.finding+' '+value.reproduce
+       context.repairs=(context.repairs||0)+1
+       if(value.verdict==='repair'&&context.plan.mode==='A'&&context.repairs<=2)stage='author'
+       else{state='held';context.hold='Εκκρεμές εύρημα ελέγχου · '+value.finding}
+      }else stage='quality'
+     }else stage=nextStage(context,stage)
     }else{
      context[stage]=value
      if(stage==='decision')await reply(c,'Επέλεξα την πρόταση '+(value.choice+1)+'. '+value.reason.slice(0,900))
@@ -254,6 +330,8 @@ export async function finish(job,result){
   }
   await c.query('UPDATE office_attempts SET ended=clock_timestamp(),result=$2 WHERE lease=$1',[job.lease,receipt])
   await c.query('UPDATE office_jobs SET state=$2,stage=$3,context=$4,deadline=NULL,lease=NULL WHERE id=$1',[job.id,state,stage,context])
+  if(context.file)await record(c,job.id,state,{stage:job.stage,next:stage,attempt:job.lease,criteria:context.criteriaHash,edition,
+   failure:receipt.failure,discarded:receipt.discarded,digest:receipt.digest})
  })
 }
 
@@ -265,8 +343,8 @@ export async function recover(){
   const s=await one(c,'SELECT * FROM control FOR UPDATE')
   const jobs=await c.query("SELECT * FROM office_jobs WHERE state='running' FOR UPDATE")
   for(const job of jobs.rows){
-   const local=job.stage==='quality'
-   await c.query('UPDATE office_jobs SET state=$2,lease=NULL,deadline=NULL WHERE id=$1',[job.id,local?'queued':'held'])
+   const local=isBuild(job.stage)
+   await c.query('UPDATE office_jobs SET state=$2,lease=NULL,deadline=NULL WHERE id=$1',[job.id,local&&!job.cancelled?'queued':'held'])
    await c.query("UPDATE office_attempts SET ended=now(),result=$2 WHERE lease=$1",[job.lease,{interrupted:true}])
    if(!local){
     if(s.active_ai===job.lease)await c.query('UPDATE control SET ai=$1',[{allowed:false,reasons:['RECONCILE'],reason:'Αβέβαιη έκβαση'}])

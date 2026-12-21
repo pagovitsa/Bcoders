@@ -139,7 +139,21 @@ async def message(req, host, cookie):
         raise web.HTTPRequestEntityTooLarge(max_size=MAX_BODY, actual_size=req.content_length)
     try:
         body = json.loads((await req.read()).decode("utf-8"), object_pairs_hook=unique_fields)
-        if (not isinstance(body, dict) or set(body) != {"id", "text"}
+        if req.path == "/office/control":
+            if (not isinstance(body, dict) or set(body) != {"id","action","version"}
+                    or not isinstance(body["id"], str) or not re.fullmatch(UUID, body["id"])
+                    or type(body["version"]) is not int or not 1 <= body["version"] <= 2147483647
+                    or body["action"] not in ("pause","resume","cancel","urgent","normal")):
+                raise ValueError("command")
+            return json.dumps(body).encode()
+        if isinstance(body,dict) and req.path == "/office/project" and "options" in body:
+            if not isinstance(body["options"],dict) or not set(body["options"]) <= {"scope","platform","base","digest"}:
+                raise ValueError("options")
+            if any(v is not None and (not isinstance(v,str) or len(v)>64) for v in body["options"].values()):
+                raise ValueError("option")
+        elif isinstance(body,dict) and "options" in body:
+            raise ValueError("channel")
+        if (not isinstance(body, dict) or set(body)-{"options"} != {"id", "text"}
                 or not isinstance(body["id"], str) or not re.fullmatch(UUID, body["id"])
                 or not isinstance(body["text"], str) or not body["text"].strip()
                 or len(body["text"]) > 3000 or "\0" in body["text"]):
@@ -152,7 +166,7 @@ async def message(req, host, cookie):
 async def forward(req, session, host, remote, security):
     delivery = DELIVERY.fullmatch(req.path)
     write = req.method == "POST"
-    if (write and req.path not in ("/office/message", "/office/design", "/office/project")) or (not write and req.path != "/office/state" and not delivery):
+    if (write and req.path not in ("/office/message", "/office/design", "/office/project", "/office/control")) or (not write and req.path != "/office/state" and not delivery):
         raise web.HTTPNotFound()
     name = "__Host-bc-office" if remote else "bc-office-local"
     cookie = req.cookies.get(name, "")

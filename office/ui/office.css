@@ -273,6 +273,7 @@ figcaption button[aria-pressed=true] { color: var(--pine); background: var(--sag
   color: var(--ink);
 }
 #office-sheet::backdrop { background: #10251c70 }
+#office:has(#role-search:not([hidden])) {grid-template-rows:auto auto auto auto minmax(0,1fr)}
 #office {
   height: 100%;
   display: grid;
@@ -373,3 +374,26 @@ figcaption button[aria-pressed=true] { color: var(--pine); background: var(--sag
  #new-project { font-size:.8rem; padding:.4rem .65rem }
 }
 @media(max-width:355px){.brand {display:none}}
+
+.health {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:1.35rem 0 .8rem;padding:1rem 0;gap:1rem}
+.health div,.daily,.structure p,#metrics p,#op-status,.ticket p{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
+.health strong {display:block;color:var(--pine);font-size:1.12rem;line-height:1.35;margin-top:.25rem}
+.health strong[data-alert=true],#op-status {color:var(--rust)}
+.structure,.ticket {background:white;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.25rem;margin:1rem 0}
+.structure h3,.ticket h3 {margin:.2rem 0 .5rem;font-size:1rem}
+.structure ol {list-style:none;padding-left:1.2rem;border-left:2px solid #aacabb;margin:1rem .5rem}
+.structure li {position:relative;padding:.26rem 0;font-size:.95rem}
+.structure li::before {content:"";position:absolute;left:-1.55rem;top:.76rem;width:.56rem;height:.56rem;border-radius:50%;background:var(--pine)}
+.ticket {overflow-wrap:anywhere}
+.ticket button {padding:.6rem .8rem;border:1px solid #aebfb7;border-radius:.65rem;margin:.5rem .3rem 0 0}
+.ticket button[data-action=cancel]{color:var(--rust)}
+#assignment select,#role-search {font:inherit;background:white;width:100%;padding:.55rem .65rem;border:1px solid #a9bbb0;border-radius:.6rem;color:var(--ink)}
+#role-search {margin:.65rem 0 0;font-size:.9rem}
+#scope-info {font-size:.85rem;margin:.3rem 0}
+#assignment {max-height:92dvh;overflow:auto}
+@media(max-width:46rem){
+ .health {grid-template-columns:1fr;gap:.45rem}
+ .health div{display:flex;align-items:center;justify-content:space-between;gap:.3rem}
+ .health strong{font-size:.96rem;text-align:right}
+ .structure,.ticket{padding:.8rem}
+}

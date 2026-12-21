@@ -25,3 +25,31 @@ CREATE TABLE IF NOT EXISTS office_design_notes (
 CREATE TABLE IF NOT EXISTS office_project_requests (
  id uuid PRIMARY KEY REFERENCES office_messages(id), accepted timestamptz NOT NULL DEFAULT clock_timestamp()
 );
+
+-- R28. Version changes are automatic for the dispatcher, operator and recovery paths alike.
+ALTER TABLE office_jobs ADD COLUMN IF NOT EXISTS version integer NOT NULL DEFAULT 1;
+ALTER TABLE office_jobs ADD COLUMN IF NOT EXISTS paused boolean NOT NULL DEFAULT false;
+ALTER TABLE office_jobs ADD COLUMN IF NOT EXISTS cancelled boolean NOT NULL DEFAULT false;
+ALTER TABLE office_jobs ADD COLUMN IF NOT EXISTS priority integer NOT NULL DEFAULT 0 CHECK(priority IN (0,1));
+ALTER TABLE office_jobs ADD COLUMN IF NOT EXISTS touched timestamptz NOT NULL DEFAULT clock_timestamp();
+CREATE OR REPLACE FUNCTION office_revision() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF OLD.cancelled AND (NOT NEW.cancelled OR NEW.state IN ('queued','done')) THEN
+  RAISE EXCEPTION 'cancelled';
+ END IF;
+ NEW.version:=OLD.version+1;
+ NEW.touched:=clock_timestamp();
+ RETURN NEW;
+END $$;
+CREATE OR REPLACE TRIGGER office_job_change BEFORE UPDATE ON office_jobs FOR EACH ROW EXECUTE FUNCTION office_revision();
+CREATE TABLE IF NOT EXISTS office_records(
+ job uuid REFERENCES office_jobs(id) NOT NULL, version integer NOT NULL CHECK(version>0),
+ at timestamptz NOT NULL DEFAULT clock_timestamp(), kind text NOT NULL,
+ data jsonb NOT NULL, PRIMARY KEY(job,version)
+);
+CREATE INDEX IF NOT EXISTS office_records_by_time ON office_records(at);
+CREATE TABLE IF NOT EXISTS office_lessons(
+ job uuid PRIMARY KEY REFERENCES office_deliveries, edition text NOT NULL,
+ observed jsonb NOT NULL, recorded timestamptz NOT NULL DEFAULT clock_timestamp(),
+ revisit timestamptz NOT NULL DEFAULT (clock_timestamp()+interval '7 days')
+);

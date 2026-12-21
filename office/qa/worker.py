@@ -20,7 +20,7 @@ URL = "https://office.invalid/"
 POLICY = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
           "img-src data: blob:; font-src data:; media-src data: blob:; "
           "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
-SIZES = {"desktop": (1280, 840), "mobile": (390, 844)}
+SIZES = {"desktop": (1280, 840), "mobile": (390, 844), "tablet": (768, 1024)}
 LIMIT = 10_000_000
 
 
@@ -50,10 +50,10 @@ def validate(line):
         require(type(step) is dict and set(step) in ({"id", "action", "value"}, {"id", "action"}))
         require(re.fullmatch("[a-z][a-z0-9]*(?:-[a-z0-9]+)*", step["id"]) and len(step["id"]) <= 80)
         action = step["action"]
-        require(action in ("visible", "click", "fill", "text"))
+        require(action in ("visible", "click", "fill", "text", "keyboard", "reload", "second-tab", "benefit"))
         value = step.get("value", "")
         require(isinstance(value, str) and len(value.encode()) <= 1024 and "\0" not in value)
-        if action == "text":
+        if action in ("text","benefit"):
             require(value.strip())
         if action == "fill":
             require("value" in step)
@@ -107,13 +107,17 @@ def interact(page, step, mobile):
     target = page.get_by_test_id(step["id"])
     expect(target).to_be_visible()
     action = step["action"]
-    if action == "click":
+    if action == "keyboard":
+        target.focus()
+        expect(target).to_be_focused()
+        page.keyboard.press("Enter")
+    elif action == "click":
         target.tap() if mobile else target.click()
     elif action == "fill":
         target.fill(step["value"])
         expect(target).to_have_value(step["value"])
     elif action == "text":
-        expect(target).to_contain_text(step["value"], use_inner_text=True)
+        expect(target).to_have_text(step["value"], use_inner_text=True)
 
 
 def inspect(browser, mode, html, steps, axe, result):
@@ -124,11 +128,12 @@ def inspect(browser, mode, html, steps, axe, result):
                                   service_workers="block", accept_downloads=False, locale="el-GR")
     blocked = set()
     served = False
+    requested = None
 
     def route(request):
         nonlocal served
         req = request.request
-        if not served and req.url == URL and req.method == "GET" and req.is_navigation_request():
+        if not served and req.frame == requested and req.url == URL and req.method == "GET" and req.is_navigation_request():
             served = True
             return request.fulfill(status=200, body=html, content_type="text/html; charset=utf-8",
                                    headers={"Content-Security-Policy": POLICY, "Cache-Control": "no-store"})
@@ -144,16 +149,21 @@ def inspect(browser, mode, html, steps, axe, result):
         context.route("**/*", route)
         context.route_web_socket("**/*", deny_socket)
         page = context.new_page()
+        requested = page.main_frame
         page.set_default_timeout(2500)
         page.on("pageerror", lambda _: blocked.add("script"))
         page.on("console", lambda m: blocked.add("script") if m.type == "error" else None)
         page.on("download", lambda _: blocked.add("download"))
-        context.on("page", lambda _: blocked.add("popup"))
+        def guard_popup(p):
+            if p is not page:
+                blocked.add("popup")
+        context.on("page", guard_popup)
         page.goto(URL, wait_until="load", timeout=8000)
         expect(page.locator("body > :not(script,style,link,meta)").first).to_be_visible()
         png = page.screenshot(type="png", animations="disabled", scale="css", timeout=5000)
         require(png.startswith(b"\x89PNG\r\n\x1a\n") and struct.unpack(">II", png[16:24]) == (width, height))
-        result[mode] = base64.b64encode(png).decode("ascii")
+        if mode != "tablet":
+            result[mode] = base64.b64encode(png).decode("ascii")
         result["checks"] += 1
         reason = "Αστοχία διάταξης ή προσβασιμότητας στην αρχική οθόνη."
         session = context.new_cdp_session(page)
@@ -161,7 +171,35 @@ def inspect(browser, mode, html, steps, axe, result):
         result["checks"] += 1
         for n, step in enumerate(steps, 1):
             reason = f"Αστοχία στο βήμα {n}."
-            interact(page, step, mobile)
+            action = step["action"]
+            if action in ("reload", "second-tab"):
+                served = False
+                if action == "second-tab":
+                    context.remove_listener("page", guard_popup)
+                    page = context.new_page()
+                    context.on("page", guard_popup)
+                    page.set_default_timeout(2500)
+                    page.on("pageerror", lambda _: blocked.add("script"))
+                    page.on("console", lambda m: blocked.add("script") if m.type == "error" else None)
+                    page.on("download", lambda _: blocked.add("download"))
+                    requested = page.main_frame
+                    session = context.new_cdp_session(page)
+                    page.goto(URL, wait_until="load", timeout=8000)
+                else:
+                    page.reload(wait_until="load", timeout=8000)
+                require(served)
+                expect(page.get_by_test_id(step["id"])).to_be_visible()
+            elif action == "benefit":
+                target = page.get_by_test_id(step["id"])
+                try:
+                    expect(target).to_be_visible(timeout=1400)
+                    expect(target).to_have_text(step["value"], use_inner_text=True, timeout=1400)
+                except AssertionError:
+                    pass  # Optional benefit only. A missing bonus cannot disqualify an eligible build.
+                else:
+                    result["benefit"] += 1
+            else:
+                interact(page, step, mobile)
             result["checks"] += 1
         if steps:
             reason = "Αστοχία διάταξης ή προσβασιμότητας μετά τις ενέργειες."
@@ -180,7 +218,7 @@ def inspect(browser, mode, html, steps, axe, result):
 
 
 def run(line):
-    result = dict(ok=False, passed=False, hash="", checks=0, desktop="", mobile="",
+    result = dict(ok=False, passed=False, hash="", checks=0, benefit=0, desktop="", mobile="",
                   reason="Μη έγκυρο πακέτο, αποτύπωμα ή σύνολο ελέγχων.")
     try:
         result["hash"], steps, html = validate(line)
@@ -195,7 +233,7 @@ def run(line):
             for view in SIZES:
                 reason = inspect(browser, view, html, steps, axe, result)
                 if reason:
-                    failures.append(("Κινητό" if view == "mobile" else "Υπολογιστής") + " · " + reason)
+                    failures.append({"mobile":"Κινητό","desktop":"Υπολογιστής","tablet":"Tablet"}[view] + " · " + reason)
             browser.close()
         result.update(ok=True, passed=not failures, reason=" ".join(failures))
     except Exception:

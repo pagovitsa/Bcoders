@@ -162,6 +162,11 @@ function resizeDraft() {
 }
 
 function connectionError(response) {
+  $('#portfolio').replaceChildren()
+  ticketSignature=''
+  $('#metrics').replaceChildren()
+  for(const id of ['local','pro','owner'])show($('#health-'+id),'Άγνωστο')
+  show($('#daily'),'Αναμονή νέων δεδομένων από την HQ.')
   token = ''
   updateOffice(null)
   activity.dataset.state = 'waiting'
@@ -214,6 +219,7 @@ async function refresh() {
     render(state.messages)
     renderNotes(state.notes||[])
     updateOffice(state.office)
+    dashboard(state.ops,state.office)
     if (uncertain && (uncertain.channel==='design'?(state.notes||[]):state.messages).some(m=>m.id===uncertain.id)) {
       acknowledge(uncertain)
     }
@@ -232,7 +238,7 @@ function acknowledge(message) {
   uncertain = null
   if(message.channel==='design')show($('#note-status'),'Αποθηκεύτηκε τοπικά χωρίς ανάθεση.')
   else {
-    if(message.channel==='project'){assignment.close();show($('#project-status'),'')}
+    if(message.channel==='project'){assignment.close();$('#base-version').value='';$('#platform').value='web';$('#scope').value='prototype';$('#scope').onchange();show($('#project-status'),'')}
     show($('#feedback'),message.channel==='project'?'Η εντολή καταγράφηκε.':'Το μήνυμα παραλήφθηκε.')
   }
   resizeDraft()
@@ -240,8 +246,16 @@ function acknowledge(message) {
 
 async function send(text, quick, channel='message') {
   if (!token || sending || !text || text.length > 3000) return
-  const id = uncertain?.text === text && uncertain.channel===channel ? uncertain.id : crypto.randomUUID()
-  const message = {id, text, quick, channel}
+  const source=$('#base-version').selectedOptions[0]
+  const spec=channel==='project'?{base:source.value||null,digest:source.dataset.digest||null,
+    platform:$('#platform').value,scope:$('#scope').value}:undefined
+  const repeat=uncertain?.text===text&&uncertain.channel===channel&&JSON.stringify(spec)===JSON.stringify(uncertain.spec)
+  if(uncertain&&uncertain.channel==='project'&&!repeat){
+    show($('#project-status'),'Προηγούμενη εντολή αβέβαιης έκβασης. Έλεγξε πρώτα την κατάστασή της.')
+    return
+  }
+  const id=repeat?uncertain.id:crypto.randomUUID()
+  const message = {id, text, quick, channel,spec}
   const feedback=channel==='design'?$('#note-status'):channel==='project'?$('#project-status'):$('#feedback')
   sending = true
   controls()
@@ -253,7 +267,7 @@ async function send(text, quick, channel='message') {
     const res = await fetch('/office/'+channel, {
       ...options, method: 'POST', signal: AbortSignal.timeout(20000),
       headers: {'Content-Type': 'application/json', 'X-Bcoders-CSRF': token},
-      body: JSON.stringify({id, text})
+      body: JSON.stringify({id, text,options:spec})
     })
     if (!res.ok) {
       if(res.status>=500)uncertain=message
@@ -296,7 +310,7 @@ const office = $('#office')
 const content = $('#office-content')
 const desktop = matchMedia('(min-width: 70rem)')
 const views = office.querySelectorAll('[data-page]')
-const labels = {running:'Σε εξέλιξη', queued:'Στην ουρά', pending:'Επόμενο', done:'Ολοκληρώθηκε', held:'Σε αναμονή'}
+const labels = {paused:'Σε παύση', running:'Σε εξέλιξη', queued:'Στην ουρά', pending:'Επόμενο', done:'Ολοκληρώθηκε', held:'Σε αναμονή'}
 let page = 'work'
 let snapshot
 let signature
@@ -331,8 +345,12 @@ function groupBy(rows, key) {
 function chart(catalog) {
   const titles = new Map(catalog.map(role => [role.id, role.name]))
   add(content, 'h4', 'Οργανόγραμμα · ' + catalog.length + ' ρόλοι')
-  for (const [name, roles] of groupBy(catalog, 'office')) {
+  const query=page==='catalog'?normalize($('#role-search').value):''
+  const matches=catalog.filter(r=>!query||normalize([r.name,r.candidate,r.office,r.method,...r.skills].join(' ')).includes(query))
+  if(query)add(content,'p',matches.length+' αποτελέσματα')
+  for (const [name, roles] of groupBy(matches, 'office')) {
     const group = add(content, 'details', '')
+    group.open=!!query
     add(group, 'summary', name + ' · ' + roles.length)
     for (const role of roles) {
       const card = add(group, 'details', '')
@@ -340,6 +358,15 @@ function chart(catalog) {
       const lead = titles.get(role.lead)
       if (lead && role.lead !== role.id) add(card, 'p', 'Αναφέρεται στον ρόλο ' + lead, 'note')
       add(card, 'p', role.mission)
+      add(card,'p','Πότε ενεργοποιείται · '+role.activation)
+      add(card,'p','Παραλαμβάνει · '+role.input)
+      add(card,'p','Μέθοδος · '+role.method)
+      add(card,'p','Όριο · '+role.boundary)
+      add(card,'p','Ελεγκτής · '+titles.get(role.reviewer))
+      add(card,'p','Αναπλήρωση · '+(titles.get(role.fallback)||'Δεν προβλέπεται'))
+      add(card,'p','Ενδεικτικά εργαλεία · '+role.tools.join(' · '))
+      add(card,'p','Υποψήφιο skill · '+role.candidate)
+      add(card,'p','Δοκιμή επάρκειας · '+role.proof)
       if (role.accept) add(card, 'p', 'Κριτήριο · ' + role.accept)
       add(card, 'p', ['Έκδοση ' + role.version, role.scope==='consultation'?'Συμβουλευτική μέσω Pro':role.available ? 'Διαθέσιμος' : 'Μη διαθέσιμος',
         role.certified ? 'Πιστοποιημένος' : 'Χωρίς πιστοποίηση'].join(' · '), 'note')
@@ -355,6 +382,8 @@ function projectView(p) {
   const next = steps.find(s => ['queued','pending'].includes(s.state))
   add(content, 'h3', p.title)
   add(content, 'p', [labels[p.state], p.stage, 'Σχήμα ' + p.mode].filter(Boolean).join(' · '), 'note')
+  if(p.targets)add(content,'p',p.targets)
+  if(p.selection?.reason)add(content,'p',p.selection.reason,'focus')
   if (p.hold) add(content, 'p', p.hold, 'focus hold')
   if (current.length) add(content, 'p', 'Τώρα · ' + current.map(s => s.role + ' — ' + s.label + ' (' + kind(s) + ')').join('\n'), 'focus')
   if (next) add(content, 'p', 'Έπεται · ' + next.label + ' με ' + next.role)
@@ -395,7 +424,8 @@ function projectView(p) {
 }
 
 function updateOffice(data, switched = false) {
-  const key = JSON.stringify([page, data])
+  $('#role-search').hidden=page!=='catalog'
+  const key = JSON.stringify([page, data,$('#role-search').value])
   if (key === signature) return
   signature = key
   snapshot = data
@@ -405,7 +435,7 @@ function updateOffice(data, switched = false) {
   const focus = [...content.querySelectorAll('summary')].indexOf(document.activeElement)
   content.dataset.project = data?.project?.id || ''
   content.replaceChildren()
-  show($('#office-status'), data ? [data.paused ? 'Γενική παύση' : 'Εργασίες στην ουρά', data.queue].join(' · ') : 'Δεν υπάρχουν διαθέσιμα στοιχεία')
+  show($('#office-status'), data ? [data.paused ? 'Γενική παύση' : data.aiPaused?'Παύση AI · Ουρά':'Εργασίες στην ουρά', data.queue].join(' · ') : 'Δεν υπάρχουν διαθέσιμα στοιχεία')
   if (!data) return
   if (page === 'catalog') chart(data.catalog)
   else if (data.project) projectView(data.project)
@@ -414,7 +444,7 @@ function updateOffice(data, switched = false) {
     add(content, 'p', 'Με την πρώτη ανάθεση θα δεις εδώ την ομάδα που επέλεξε ο General Manager και την πορεία της εργασίας.', 'note')
     chart(data.catalog)
   }
-  content.querySelectorAll('details').forEach((d,i) => { d.open = !!open[i] })
+  content.querySelectorAll('details').forEach((d,i) => { d.open = open[i]??d.open })
   if (same && focus >= 0) content.querySelectorAll('summary')[focus]?.focus({preventScroll:true})
   content.scrollTop = same ? scroll : 0
 }
@@ -422,5 +452,96 @@ for (const view of views) view.onclick = () => {
   page = view.dataset.page
   for (const option of views) option.setAttribute('aria-pressed', String(option === view))
   updateOffice(snapshot, true)
+}
+let ticketSignature='',baseSignature='',edition=''
+const normalize=s=>s.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ')
+$('#role-search').oninput=()=>updateOffice(snapshot,true)
+$('#scope').onchange=()=>{
+ const prototype=$('#scope').value==='prototype'
+ show($('#scope-info'),prototype?'Η προσομοίωση δεν πιστοποιεί φυσική συσκευή.':'Το αίτημα θα καταγραφεί σε αναμονή ειδικού ελέγχου χωρίς κλήση Pro.')
+ show($('#authorize'),prototype?'Ανάθεση στον Manager':'Καταγραφή σε αναμονή')
+}
+const actions={pause:'Παύση',resume:'Συνέχεια',cancel:'Ακύρωση',urgent:'Επείγον',normal:'Κανονική σειρά'}
+async function changeTicket(j,action){
+ if(!token||sending||!confirm(actions[action]+' για το έργο '+(j.title||j.id.slice(0,8))+' έκδοση '+j.version+';'))return
+ sending=true
+ controls()
+ reader?.abort()
+ reader=null
+ clearTimeout(timer)
+ try{
+  const res=await fetch('/office/control',{...options,method:'POST',signal:AbortSignal.timeout(12000),
+   headers:{'Content-Type':'application/json','X-Bcoders-CSRF':token},
+   body:JSON.stringify({id:j.id,version:j.version,action})})
+  show($('#op-status'),res.ok?'Καταγράφηκε η εντολή «'+actions[action]+'».':res.status===409?'Το έργο άλλαξε. Έλεγξε τη νέα κατάσταση.':'Η εντολή δεν επιβεβαιώθηκε.')
+ }catch{show($('#op-status'),'Αβέβαιη έκβαση. Έλεγξε την ανανεωμένη κατάσταση.')}
+ finally{sending=false;controls();await refresh()}
+}
+function tickets(ops){
+ const key=JSON.stringify(ops.projects)
+ if(key===ticketSignature)return
+ ticketSignature=key
+ const place=$('#portfolio')
+ place.replaceChildren()
+ const active=ops.projects.filter(p=>!p.cancelled&&p.state!=='done')
+ if(active.length)add(place,'h2','Έργα της HQ')
+ for(const job of active){
+  const card=add(place,'article','','ticket')
+  add(card,'h3',job.title||'Αίτημα '+job.id.slice(0,8))
+  add(card,'p',[job.platform,job.paused?'Παύση':labels[job.state],'Έκδοση '+job.version,job.priority?'Επείγον':'Κανονική σειρά'].join(' · '))
+  if(job.reason)add(card,'p',job.reason)
+  const choices=['cancel']
+  if(job.state!=='held'&&!(job.paused&&job.state==='running'))choices.unshift(job.paused?'resume':'pause')
+  if(job.state==='queued'&&!job.paused)choices.unshift(job.priority?'normal':'urgent')
+  for(const action of choices){
+   const b=add(card,'button',actions[action])
+   b.dataset.action=action
+   b.onclick=()=>changeTicket(job,action)
+  }
+ }
+}
+function dashboard(ops,officeData){
+ const m=ops.metrics,ai=ops.ai
+ const pretty=d=>d?when.format(new Date(d)):'Άγνωστο'
+ const health=(id,msg,alert)=>{const el=$('#health-'+id);show(el,msg);el.dataset.alert=String(alert)}
+ const needs=ops.projects.filter(j=>!j.cancelled&&(j.state==='held'||j.paused)).length
+ health('local',ops.paused?'Γενική παύση':ops.healthy?'Σε λειτουργία':ops.profile==='local-test'?'Εργαστήριο':'Χωρίς πρόσφατο σήμα',!ops.healthy||ops.paused)
+ health('pro',!ai?'Προσομοίωση':ai.paused?'Σε παύση':m.aiActive?'Ενεργή εργασία':ai.allowed?'Διαθέσιμο':'Αναμονή ελέγχου',!ai?.allowed)
+ health('owner',String(needs)+' '+(needs===1?'έργο':'έργα'),needs>0)
+ const day=ops.day
+ show($('#daily'),'Σήμερα στην HQ · '+day.deliveries+' παραδόσεις · '+day.calls+' κλήσεις με καταγραφή · '+day.failures+' αστοχίες · '+day.lessons+' ανασκοπήσεις')
+ if(m){
+  const items=[
+   ops.profile+' · Πυρήνας '+ops.revision+' · '+officeData.handbook.version+' · Πρόσθετη δαπάνη API έως 0 €',
+   'Σήμα υπηρεσίας · '+pretty(ops.heartbeat)+' · Τοπικοί workers πυρήνα '+m.workers+' · Κενά '+m.gaps,
+   'Φορτίο 1 λεπτού '+m.load.toFixed(2)+' · Ελεύθερη RAM '+m.freeMiB+' MiB · Δίσκος '+(m.diskMiB/1024).toFixed(1)+' GiB',
+   'Αντίγραφο · '+pretty(m.backupAt)+' · Έλεγχος Pro · '+pretty(ai.checkedAt),
+   'Τελευταίο υπόλοιπο · '+(Number.isFinite(ai.remaining)?ai.remaining+'%':'Άγνωστο')+' · Στόχος αποθέματος '+ai.reserve+'%',
+   'Λήξη επιβεβαίωσης δαπάνης · '+pretty(ai.expiresAt)+' · Επανέλεγχος · '+(ai.nextAt?pretty(ai.nextAt):'Δεν έχει προγραμματιστεί'),
+   ai.reason||'Δεν αναφέρεται περιορισμός.']
+  $('#metrics').replaceChildren()
+  for(const text of items)add($('#metrics'),'p',text)
+ }
+ if(edition!==officeData.edition){
+  edition=officeData.edition
+  for(const id of ['levels','platforms','rules'])$('#'+id).replaceChildren()
+  for(const x of officeData.handbook.hierarchy)add($('#levels'),'li',x)
+  for(const x of Object.values(officeData.platforms))add($('#platforms'),'p',x)
+  for(const x of officeData.handbook.rules)add($('#rules'),'p',x)
+ }
+ const key=JSON.stringify(ops.bases)
+ if(key!==baseSignature&&!assignment.open){
+  const select=$('#base-version')
+  const old=select.value
+  baseSignature=key
+  select.replaceChildren(new Option('Νέο έργο',''))
+  for(const x of ops.bases){
+   const option=new Option(x.title+' · '+x.digest.slice(0,8),x.id)
+   option.dataset.digest=x.digest
+   select.add(option)
+  }
+  if(ops.bases.some(x=>x.id===old))select.value=old
+ }
+ tickets(ops)
 }
 refresh()

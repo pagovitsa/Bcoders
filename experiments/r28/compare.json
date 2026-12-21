@@ -1,0 +1,55 @@
+{
+  "asset": "a17181d4a30bef97e67e314446aa8d3b3fb102bdf5378e3e7e2cb39a4c8fd64d",
+  "source": "263c0e92dbe2e26fa5b7a3d1b891d89a5e84ba775b3d7cc4199d90d9aa4ec210",
+  "engine": 2,
+  "results": [
+    {
+      "case": "clean",
+      "examplesFailed": false,
+      "enumerationFailed": false,
+      "checkerFailed": [],
+      "transitions": 72,
+      "states": 4
+    },
+    {
+      "case": "bonus-ignored",
+      "examplesFailed": true,
+      "enumerationFailed": true,
+      "checkerFailed": [
+        "post:select"
+      ],
+      "transitions": 72,
+      "states": 4
+    },
+    {
+      "case": "prefer-larger",
+      "examplesFailed": false,
+      "enumerationFailed": true,
+      "checkerFailed": [
+        "post:select"
+      ],
+      "transitions": 72,
+      "states": 4
+    },
+    {
+      "case": "order-breaks-ties",
+      "examplesFailed": false,
+      "enumerationFailed": true,
+      "checkerFailed": [
+        "post:select"
+      ],
+      "transitions": 72,
+      "states": 4
+    },
+    {
+      "case": "allow-ineligible",
+      "examplesFailed": true,
+      "enumerationFailed": true,
+      "checkerFailed": [
+        "post:select"
+      ],
+      "transitions": 72,
+      "states": 3
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+$ node model.mjs --plain
+mutate selection
+files selection.mjs (lines 3 to 22)
+planted 29 edits, every one this command can make here.
+killed    18. The check failed on a planted defect.
+survived  11. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     18 of 29 caught of the defects that ran, 62.1%.
+
+  killed    selection.mjs:4  condition: evidence.length!==2||evidence.some(e=>!e?.attempt)||evidence[0].attempt===evidence[1].attempt becomes true. exit 1
+  survived  selection.mjs:4  condition: evidence.length!==2||evidence.some(e=>!e?.attempt)||evidence[0].attempt===evidence[1].attempt becomes false
+  survived  selection.mjs:4  operand: delete evidence.length!==2||
+  survived  selection.mjs:4  operand: delete ||evidence.some(e=>!e?.attempt)
+  survived  selection.mjs:4  operand: delete ||evidence[0].attempt===evidence[1].attempt
+  killed    selection.mjs:4  compare: !== becomes ===. exit 1
+  killed    selection.mjs:4  number: 2 becomes 3. exit 1
+  survived  selection.mjs:4  logic: || becomes &&
+  survived  selection.mjs:4  logic: || becomes &&
+  killed    selection.mjs:4  number: 0 becomes 1. exit 1
+  killed    selection.mjs:4  compare: === becomes !==. exit 1
+  killed    selection.mjs:4  number: 1 becomes 0. exit 1
+  survived  selection.mjs:4  throw: delete throw Error('comparison-incomplete')
+  survived  selection.mjs:4  throw: throw Error('comparison-incomplete') becomes return evidence;
+  killed    selection.mjs:6  condition: !valid.length becomes true. exit 1
+  killed    selection.mjs:6  condition: !valid.length becomes false. exit 1
+  survived  selection.mjs:9  condition: valid.length===2 becomes true
+  killed    selection.mjs:9  condition: valid.length===2 becomes false. exit 1
+  killed    selection.mjs:9  compare: === becomes !==. exit 1
+  killed    selection.mjs:9  number: 2 becomes 3. exit 1
+  survived  selection.mjs:11  arithmetic: - becomes +
+  survived  selection.mjs:13  condition: gain>=delta becomes true
+  killed    selection.mjs:13  condition: gain>=delta becomes false. exit 1
+  killed    selection.mjs:13  compare: >= becomes >. exit 1
+  killed    selection.mjs:14  arithmetic: - becomes +. exit 1
+  killed    selection.mjs:14  compare: <= becomes <. exit 1
+  killed    selection.mjs:20  arithmetic: - becomes +. exit 1
+  killed    selection.mjs:20  logic: || becomes &&. exit 1
+  killed    selection.mjs:20  number: 0 becomes 1. exit 1
