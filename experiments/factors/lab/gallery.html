@@ -111,7 +111,12 @@ for (const [p,[key,game]] of Object.entries(data.games).entries()){
  add(line,'span','sub',game.kind);
  add(line,'span','task',game.prompt);
  const det=add(section,'div','detail solution');
- add(det,'strong','',verdict(data.winners[key]));det.style.margin='0 0 15px';det.hidden=true;
+ for(const [id,t] of Object.entries(data.trials)){
+  const result=add(det,'p','');
+  add(result,'strong','',labels[id]+' / ');
+  add(result,'span','',t.winners[key].map(k=>names[k]).join(' + ')||'Χωρίς πρόκριση');
+ }
+ det.style.margin='0 0 15px';det.hidden=true;
  const grid=add(section,'div','grid');
  game.list.forEach(({code,id,cover,jury},i)=>{
   const entry=add(grid,'div');const button=add(entry,'button','entry');button.id='open-'+id;

@@ -1,0 +1,458 @@
+{
+  "results": {
+    "cargo": {
+      "fir": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 8.0,
+        "score": 97.75
+      },
+      "ash": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "design": 14.0,
+        "innovation": 6.0,
+        "score": 89.5
+      },
+      "oak": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 8.0,
+        "score": 97.75
+      },
+      "yew": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 8.0,
+        "score": 97.75
+      },
+      "bay": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          3.0
+        ],
+        "design": 15.0,
+        "innovation": 7.0,
+        "score": 94.75
+      },
+      "elm": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          3.0
+        ],
+        "design": 15.0,
+        "innovation": 6.0,
+        "score": 91.75
+      }
+    },
+    "cut": {
+      "bay": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          4.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 8.0,
+        "score": 97.75
+      },
+      "elm": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "design": 15.0,
+        "innovation": 6.0,
+        "score": 91.75
+      },
+      "yew": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "design": 15.0,
+        "innovation": 6.0,
+        "score": 91.75
+      },
+      "fir": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          4.0,
+          4.0
+        ],
+        "design": 15.0,
+        "innovation": 8.0,
+        "score": 97.75
+      },
+      "ash": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "design": 13.0,
+        "innovation": 6.0,
+        "score": 87.25
+      },
+      "oak": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          3.0,
+          4.0,
+          3.0
+        ],
+        "design": 15.0,
+        "innovation": 7.0,
+        "score": 94.75
+      }
+    },
+    "grove": {
+      "yew": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          3.0,
+          4.0,
+          4.0
+        ],
+        "design": 13.0,
+        "innovation": 8.0,
+        "score": 93.25
+      },
+      "oak": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          3.0,
+          4.0,
+          4.0
+        ],
+        "design": 14.0,
+        "innovation": 8.0,
+        "score": 95.5
+      },
+      "fir": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          3.0,
+          4.0,
+          3.0
+        ],
+        "design": 13.0,
+        "innovation": 7.0,
+        "score": 90.25
+      },
+      "ash": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "design": 16.0,
+        "innovation": 8.0,
+        "score": 100.0
+      },
+      "elm": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          4.0,
+          3.0,
+          4.0,
+          4.0
+        ],
+        "design": 14.0,
+        "innovation": 8.0,
+        "score": 95.5
+      },
+      "bay": {
+        "qualified": 1,
+        "tests": 10,
+        "failed_gates": [],
+        "marks": [
+          3.0,
+          4.0,
+          3.0,
+          3.0,
+          4.0,
+          3.0
+        ],
+        "design": 13.0,
+        "innovation": 7.0,
+        "score": 90.25
+      }
+    }
+  },
+  "summary": {
+    "elm": {
+      "qualified": true,
+      "eligible": 3,
+      "quality": 73.0,
+      "innovation": 20.0,
+      "score": 93.0
+    },
+    "ash": {
+      "qualified": true,
+      "eligible": 3,
+      "quality": 72.25,
+      "innovation": 20.0,
+      "score": 92.25
+    },
+    "yew": {
+      "qualified": true,
+      "eligible": 3,
+      "quality": 72.25,
+      "innovation": 22.0,
+      "score": 94.25
+    },
+    "oak": {
+      "qualified": true,
+      "eligible": 3,
+      "quality": 73.0,
+      "innovation": 23.0,
+      "score": 96.0
+    },
+    "fir": {
+      "qualified": true,
+      "eligible": 3,
+      "quality": 72.25,
+      "innovation": 23.0,
+      "score": 95.25
+    },
+    "bay": {
+      "qualified": true,
+      "eligible": 3,
+      "quality": 72.25,
+      "innovation": 22.0,
+      "score": 94.25
+    }
+  },
+  "leaders": [
+    "yew",
+    "oak",
+    "fir",
+    "bay"
+  ],
+  "trials": {
+    "A": {
+      "leaders": [
+        "elm",
+        "ash"
+      ],
+      "winners": {
+        "cargo": [
+          "elm"
+        ],
+        "cut": [
+          "elm"
+        ],
+        "grove": [
+          "ash"
+        ]
+      },
+      "omit_project": {
+        "cargo": [
+          "elm",
+          "ash"
+        ],
+        "cut": [
+          "elm",
+          "ash"
+        ],
+        "grove": [
+          "elm"
+        ]
+      },
+      "omit_one_judge_per_project": {
+        "elm ash": 27
+      }
+    },
+    "B": {
+      "leaders": [
+        "elm",
+        "yew"
+      ],
+      "winners": {
+        "cargo": [
+          "yew"
+        ],
+        "cut": [
+          "elm",
+          "yew"
+        ],
+        "grove": [
+          "elm"
+        ]
+      },
+      "omit_project": {
+        "cargo": [
+          "elm",
+          "yew"
+        ],
+        "cut": [
+          "elm",
+          "yew"
+        ],
+        "grove": [
+          "yew"
+        ]
+      },
+      "omit_one_judge_per_project": {
+        "elm yew": 27
+      }
+    },
+    "C": {
+      "leaders": [
+        "oak",
+        "fir",
+        "bay"
+      ],
+      "winners": {
+        "cargo": [
+          "oak",
+          "fir"
+        ],
+        "cut": [
+          "fir",
+          "bay"
+        ],
+        "grove": [
+          "elm",
+          "oak"
+        ]
+      },
+      "omit_project": {
+        "cargo": [
+          "elm",
+          "oak",
+          "fir",
+          "bay"
+        ],
+        "cut": [
+          "oak"
+        ],
+        "grove": [
+          "oak",
+          "fir",
+          "bay"
+        ]
+      },
+      "omit_one_judge_per_project": {
+        "oak fir bay": 15,
+        "elm oak fir bay": 12
+      }
+    }
+  }
+}
