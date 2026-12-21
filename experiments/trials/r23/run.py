@@ -4,6 +4,7 @@ from random import Random
 
 ROLES=(0,1,2,0)  # Design, implementation, independent test, final review
 POLICIES={'fifo':None,'priority':None,'borrow':1,'expensive':3}
+FOLLOWUP={'fifo':None,'priority':None,'borrow':1,'capped':1,'capped3':3}
 FAMILIES=('steady','burst','specialist')
 
 
@@ -26,7 +27,8 @@ def batch(family, seed):
 
 def simulate(jobs,policy):
     """Trace entries are (start,end,worker). All events at a shared tick finish before dispatch."""
-    penalty=POLICIES[policy]
+    penalty=(POLICIES | FOLLOWUP)[policy]
+    overhead=0
     work=[[] for _ in jobs]
     free=[0]*3
     tick=0
@@ -48,6 +50,14 @@ def simulate(jobs,policy):
             if primary in available:
                 chosen=primary
             elif penalty is not None and available:
+                if policy in ('capped','capped3'):
+                    if step<2 or w[1][2]!=primary:
+                        if free[primary]-tick<=penalty:
+                            continue
+                    revealed=sum(sum(j['times']) for j in jobs if j['arrival']<=tick)
+                    if 10*(overhead+penalty)>revealed:
+                        continue
+                overhead+=penalty
                 chosen=min(available)
             else:
                 continue
@@ -70,18 +80,19 @@ def summary(jobs,work):
                 duration=max(w[-1][1] for w in work),work=actual,overhead=actual-base)
 
 
-def report():
+def report(followup=False):
     evidence={}
     all_rows=[]
+    policies=FOLLOWUP if followup else POLICIES
     for family in FAMILIES:
         groups=[]
-        for seed in range(40):
+        for seed in (range(40,80) if followup else range(40)):
             jobs=batch(family,seed)
-            groups.append({p:summary(jobs,simulate(jobs,p)) for p in POLICIES})
+            groups.append({p:summary(jobs,simulate(jobs,p)) for p in policies})
         all_rows+=groups
         evidence[family]=aggregate(groups)
     total=aggregate(all_rows)
-    alternative=total['borrow']
+    alternative=total['capped' if followup else 'borrow']
     accept=all(alternative['timely']>total[p]['timely'] and alternative['urgent']>=total[p]['urgent']
                for p in ('fifo','priority')) and 10*alternative['overhead']<=total['fifo']['work']
     return dict(workloads=len(all_rows),jobs_per_run=12,urgent_per_run=3,groups=evidence,
@@ -90,7 +101,7 @@ def report():
 
 def aggregate(rows):
     results={}
-    for policy in POLICIES:
+    for policy in rows[0]:
         counts={k:sum(r[policy][k] for r in rows) for k in rows[0][policy]}
         delta=[r[policy]['timely']-r['priority']['timely'] for r in rows]
         counts['vsPriority']=[sum(d>0 for d in delta),delta.count(0),sum(d<0 for d in delta)]
@@ -99,4 +110,5 @@ def aggregate(rows):
 
 
 if __name__=='__main__':
-    print(json.dumps(report(),indent=2))
+    import sys
+    print(json.dumps(report('--followup' in sys.argv),indent=2))
