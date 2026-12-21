@@ -1,4 +1,6 @@
-import {pool,one,migrate,close} from './db.mjs'
+import {maintain} from './watch.mjs'
+import {refresh} from './account.mjs'
+import {lab,pool,one,migrate,close} from './db.mjs'
 import {claim,recover,work} from './queue.mjs'
 import {policy} from './policy.mjs'
 import {setTimeout as sleep} from 'node:timers/promises'
@@ -8,7 +10,7 @@ const leader=await pool.connect()
 leader.on('error',()=>process.exit(1))
 if(!(await one(leader,'SELECT pg_try_advisory_lock(27002) AS held')).held)process.exit(73)
 await migrate()
-let stop=false,cleanup=0,beat=0
+let stop=false,cleanup=0,beat=0,probe=null
 for(const sign of ['SIGINT','SIGTERM'])process.on(sign,()=>{stop=true})
 const busy=new Set()
 await leader.query('UPDATE control SET started=now(),heartbeat=now()')
@@ -19,6 +21,10 @@ while(!stop){
  }
  if(cleanup<=Date.now()){
    await recover()
+   if(!lab){
+    await maintain()
+    if(!probe)probe=refresh().catch(()=>console.error('gate unavailable')).finally(()=>{probe=null})
+   }
    cleanup=Date.now()+5000
  }
  if(busy.size<2){

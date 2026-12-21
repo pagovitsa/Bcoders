@@ -125,6 +125,11 @@ export async function claim(step){
     return
   }
   if(t.depends&&!await one(c,"SELECT 1 FROM outputs o JOIN tasks t ON o.task=t.id WHERE o.task=$1 AND t.project=$2 AND t.version=$3 AND t.state='accepted' AND o.digest=$4",[t.depends,t.project,t.version,t.input_hash]))throw Error('dependency')
+  if(real&&!(await one(c,'SELECT pg_try_advisory_xact_lock(27003) AS free')).free){
+    await boss.cancel(step,msg.id,{db:db(c)})
+    await hold(c,t,'Η θέση είναι απασχολημένη')
+    return
+  }
   const lease=randomUUID()
   await c.query("UPDATE tasks SET state='assigned',lease=$2,attempts=attempts+1,deadline=clock_timestamp()+interval '60 seconds' WHERE id=$1",[t.id,lease])
   await c.query("UPDATE tasks SET state='running' WHERE id=$1",[t.id])
@@ -197,7 +202,7 @@ export async function finish(t,result){
   }else if(ok&&['quality','verify'].includes(t.step)){
     const build=await artifact(c,t,'build')
     if(result.hash!==build.digest||hash(build.data)!==build.digest||!Number.isInteger(result.checks))throw Error('wrong artifact')
-    ok=result.passed===true&&result.checks>0
+    ok=result.passed===true&&result.checks>0&& (t.step!=='quality'||result.checks>=(j.fixture==='hotel-full'?17:42))
     info={...info,checks:result.checks,passed:ok,hash:result.hash,details:result.details||{}}
     await c.query('INSERT INTO reviews VALUES($1,$2,$3,$4,$5,$6)',[t.id,build.task,build.digest,t.actor,ok,info])
   }

@@ -1,0 +1,9 @@
+[Unit]
+Description=Bcoders independent five-minute check
+[Timer]
+OnCalendar=*-*-* *:00/5:00 UTC
+AccuracySec=1s
+Persistent=true
+Unit=bc-watch.service
+[Install]
+WantedBy=timers.target
