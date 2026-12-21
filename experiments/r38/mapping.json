@@ -1,0 +1,889 @@
+[
+  {
+    "id": 1,
+    "role": "General Manager",
+    "office": "Διοίκηση",
+    "scope": "core",
+    "candidates": [
+      "studio-gm-decision"
+    ],
+    "declared": [],
+    "matches": {
+      "studio-gm-decision": [
+        "ec065da7ace29fa774259f32f99b7291f7c1844875fefd3c3594f6943cf8c505"
+      ]
+    },
+    "reviewer": 5,
+    "origin": "draft",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 2,
+    "role": "Project Lead",
+    "office": "Διοίκηση",
+    "scope": "core",
+    "candidates": [
+      "project-dispatch"
+    ],
+    "declared": [],
+    "matches": {
+      "project-dispatch": []
+    },
+    "reviewer": 5,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 3,
+    "role": "Υπεύθυνος τεκμηρίωσης",
+    "office": "Διοίκηση",
+    "scope": "catalog",
+    "candidates": [
+      "documentation-and-adrs"
+    ],
+    "declared": [],
+    "matches": {
+      "documentation-and-adrs": []
+    },
+    "reviewer": 4,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 4,
+    "role": "Επαληθευτής ισχυρισμών",
+    "office": "Έρευνα",
+    "scope": "consultation",
+    "candidates": [
+      "studio-evidence-check"
+    ],
+    "declared": [],
+    "matches": {
+      "studio-evidence-check": [
+        "4b7d301e07a315fc6e970b4e3a84fe3db4133ef07bb233e305faf712e15b483a"
+      ]
+    },
+    "reviewer": 13,
+    "origin": "draft",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 5,
+    "role": "Ανεξάρτητος κριτής",
+    "office": "Ανεξάρτητη αξιολόγηση",
+    "scope": "core",
+    "candidates": [
+      "studio-independent-eval"
+    ],
+    "declared": [],
+    "matches": {
+      "studio-independent-eval": [
+        "69d7bb1e9b5974f13a63908121b1b77d5cf45e1fed981789c27afe5c7468d4e8"
+      ]
+    },
+    "reviewer": 49,
+    "origin": "draft",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 6,
+    "role": "Υπεύθυνος καινοτομίας",
+    "office": "Καινοτομία",
+    "scope": "consultation",
+    "candidates": [
+      "innovation-pilot"
+    ],
+    "declared": [],
+    "matches": {
+      "innovation-pilot": []
+    },
+    "reviewer": 5,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 7,
+    "role": "Σχεδιαστής ρόλων",
+    "office": "Διοίκηση",
+    "scope": "catalog",
+    "candidates": [
+      "skill-creator"
+    ],
+    "declared": [],
+    "matches": {
+      "skill-creator": [
+        "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+      ]
+    },
+    "reviewer": 5,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 8,
+    "role": "Αναλυτής μοντέλων",
+    "office": "Καινοτομία",
+    "scope": "consultation",
+    "candidates": [
+      "model-benchmark"
+    ],
+    "declared": [],
+    "matches": {
+      "model-benchmark": []
+    },
+    "reviewer": 9,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 9,
+    "role": "Ελεγκτής πόρων",
+    "office": "Διοίκηση",
+    "scope": "catalog",
+    "candidates": [
+      "database-integrity"
+    ],
+    "declared": [],
+    "matches": {
+      "database-integrity": []
+    },
+    "reviewer": 51,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 10,
+    "role": "Υπεύθυνος γνώσης",
+    "office": "Διοίκηση",
+    "scope": "core",
+    "candidates": [
+      "knowledge-promotion"
+    ],
+    "declared": [],
+    "matches": {
+      "knowledge-promotion": []
+    },
+    "reviewer": 51,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 11,
+    "role": "Research Lead · Δημόσια έρευνα",
+    "office": "Έρευνα",
+    "scope": "consultation",
+    "candidates": [
+      "studio-evidence-check"
+    ],
+    "declared": [],
+    "matches": {
+      "studio-evidence-check": [
+        "4b7d301e07a315fc6e970b4e3a84fe3db4133ef07bb233e305faf712e15b483a"
+      ]
+    },
+    "reviewer": 13,
+    "origin": "draft",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 12,
+    "role": "Αναλυτής αγοράς και ανταγωνισμού",
+    "office": "Έρευνα",
+    "scope": "consultation",
+    "candidates": [
+      "market-comparison"
+    ],
+    "declared": [],
+    "matches": {
+      "market-comparison": []
+    },
+    "reviewer": 13,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 13,
+    "role": "Ανεξάρτητος επαληθευτής",
+    "office": "Ανεξάρτητη αξιολόγηση",
+    "scope": "catalog",
+    "candidates": [
+      "studio-evidence-check"
+    ],
+    "declared": [],
+    "matches": {
+      "studio-evidence-check": [
+        "4b7d301e07a315fc6e970b4e3a84fe3db4133ef07bb233e305faf712e15b483a"
+      ]
+    },
+    "reviewer": 5,
+    "origin": "draft",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 14,
+    "role": "R&D Lead · Καινοτομία",
+    "office": "Καινοτομία",
+    "scope": "core",
+    "candidates": [
+      "prototype-comparison"
+    ],
+    "declared": [],
+    "matches": {
+      "prototype-comparison": []
+    },
+    "reviewer": 50,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 15,
+    "role": "Σχεδιαστής UX",
+    "office": "Εμπειρία",
+    "scope": "consultation",
+    "candidates": [
+      "impeccable"
+    ],
+    "declared": [],
+    "matches": {
+      "impeccable": []
+    },
+    "reviewer": 38,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 16,
+    "role": "Σχεδιαστής UI",
+    "office": "Εμπειρία",
+    "scope": "consultation",
+    "candidates": [
+      "frontend-ui-engineering"
+    ],
+    "declared": [],
+    "matches": {
+      "frontend-ui-engineering": []
+    },
+    "reviewer": 39,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 17,
+    "role": "Design Lead · Καλλιτεχνική διεύθυνση",
+    "office": "Ταυτότητα και σύστημα σχεδιασμού",
+    "scope": "consultation",
+    "candidates": [
+      "impeccable"
+    ],
+    "declared": [],
+    "matches": {
+      "impeccable": []
+    },
+    "reviewer": 50,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 18,
+    "role": "Τυπογράφος",
+    "office": "Ταυτότητα και σύστημα σχεδιασμού",
+    "scope": "consultation",
+    "candidates": [
+      "greek-type-proof"
+    ],
+    "declared": [],
+    "matches": {
+      "greek-type-proof": []
+    },
+    "reviewer": 39,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 19,
+    "role": "Σχεδιαστής responsive",
+    "office": "Εμπειρία",
+    "scope": "consultation",
+    "candidates": [
+      "playwright-best-practices"
+    ],
+    "declared": [],
+    "matches": {
+      "playwright-best-practices": []
+    },
+    "reviewer": 40,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 20,
+    "role": "Υπεύθυνος οπτικού υλικού",
+    "office": "Ταυτότητα και σύστημα σχεδιασμού",
+    "scope": "consultation",
+    "candidates": [
+      "asset-preflight"
+    ],
+    "declared": [],
+    "matches": {
+      "asset-preflight": []
+    },
+    "reviewer": 39,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 21,
+    "role": "Σχεδιαστής ταυτότητας",
+    "office": "Ταυτότητα και σύστημα σχεδιασμού",
+    "scope": "consultation",
+    "candidates": [
+      "impeccable"
+    ],
+    "declared": [],
+    "matches": {
+      "impeccable": []
+    },
+    "reviewer": 50,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 22,
+    "role": "Υπεύθυνος συστήματος σχεδιασμού",
+    "office": "Ταυτότητα και σύστημα σχεδιασμού",
+    "scope": "consultation",
+    "candidates": [
+      "tailwind-design-system"
+    ],
+    "declared": [],
+    "matches": {
+      "tailwind-design-system": []
+    },
+    "reviewer": 39,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 23,
+    "role": "Σχεδιαστής κίνησης",
+    "office": "Εμπειρία",
+    "scope": "consultation",
+    "candidates": [
+      "impeccable"
+    ],
+    "declared": [],
+    "matches": {
+      "impeccable": []
+    },
+    "reviewer": 40,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 24,
+    "role": "Content Lead · Ελληνικό κείμενο και τοπικοποίηση",
+    "office": "Περιεχόμενο",
+    "scope": "consultation",
+    "candidates": [
+      "el-gr-copy-review"
+    ],
+    "declared": [],
+    "matches": {
+      "el-gr-copy-review": []
+    },
+    "reviewer": 4,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 25,
+    "role": "Ειδικός τεχνικού SEO",
+    "office": "Περιεχόμενο",
+    "scope": "consultation",
+    "candidates": [
+      "nextjs-seo"
+    ],
+    "declared": [],
+    "matches": {
+      "nextjs-seo": []
+    },
+    "reviewer": 38,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 26,
+    "role": "Επικεφαλής Next.js",
+    "office": "Εφαρμογή Next.js",
+    "scope": "core",
+    "candidates": [
+      "nextjs-best-practices"
+    ],
+    "declared": [],
+    "matches": {
+      "nextjs-best-practices": []
+    },
+    "reviewer": 36,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 27,
+    "role": "Μηχανικός διεπαφών",
+    "office": "Εφαρμογή Next.js",
+    "scope": "core",
+    "candidates": [
+      "frontend-ui-engineering"
+    ],
+    "declared": [
+      "nextjs-best-practices"
+    ],
+    "matches": {
+      "frontend-ui-engineering": []
+    },
+    "reviewer": 40,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": true
+  },
+  {
+    "id": 28,
+    "role": "Μηχανικός επιδόσεων React",
+    "office": "Εφαρμογή Next.js",
+    "scope": "consultation",
+    "candidates": [
+      "vercel-react-best-practices"
+    ],
+    "declared": [],
+    "matches": {
+      "vercel-react-best-practices": []
+    },
+    "reviewer": 36,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 29,
+    "role": "Μηχανικός TypeScript και API",
+    "office": "Δεδομένα και διασυνδέσεις",
+    "scope": "core",
+    "candidates": [
+      "api-contract-testing"
+    ],
+    "declared": [],
+    "matches": {
+      "api-contract-testing": []
+    },
+    "reviewer": 36,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 30,
+    "role": "Μηχανικός ταυτοποίησης και πρόσβασης",
+    "office": "Δεδομένα και διασυνδέσεις",
+    "scope": "consultation",
+    "candidates": [
+      "security-and-hardening"
+    ],
+    "declared": [],
+    "matches": {
+      "security-and-hardening": []
+    },
+    "reviewer": 43,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 31,
+    "role": "Μηχανικός βάσεων δεδομένων",
+    "office": "Δεδομένα και διασυνδέσεις",
+    "scope": "core",
+    "candidates": [
+      "prisma-client-api"
+    ],
+    "declared": [],
+    "matches": {
+      "prisma-client-api": []
+    },
+    "reviewer": 49,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 32,
+    "role": "Υπεύθυνος απομόνωσης έργων",
+    "office": "Δεδομένα και διασυνδέσεις",
+    "scope": "consultation",
+    "candidates": [
+      "multi-tenant-security"
+    ],
+    "declared": [],
+    "matches": {
+      "multi-tenant-security": []
+    },
+    "reviewer": 43,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 33,
+    "role": "Μηχανικός ταυτόχρονων εγγραφών",
+    "office": "Δεδομένα και διασυνδέσεις",
+    "scope": "consultation",
+    "candidates": [
+      "database-integrity"
+    ],
+    "declared": [],
+    "matches": {
+      "database-integrity": []
+    },
+    "reviewer": 45,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 34,
+    "role": "Μηχανικός προσωρινής αποθήκευσης",
+    "office": "Εφαρμογή Next.js",
+    "scope": "consultation",
+    "candidates": [
+      "nextjs-best-practices"
+    ],
+    "declared": [],
+    "matches": {
+      "nextjs-best-practices": []
+    },
+    "reviewer": 32,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 35,
+    "role": "Μηχανικός ηλεκτρονικού εμπορίου",
+    "office": "Δεδομένα και διασυνδέσεις",
+    "scope": "consultation",
+    "candidates": [
+      "database-integrity",
+      "security-and-hardening"
+    ],
+    "declared": [],
+    "matches": {
+      "database-integrity": [],
+      "security-and-hardening": []
+    },
+    "reviewer": 49,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 36,
+    "role": "Ελεγκτής κώδικα",
+    "office": "Έλεγχος ποιότητας",
+    "scope": "core",
+    "candidates": [
+      "code-review-and-quality"
+    ],
+    "declared": [],
+    "matches": {
+      "code-review-and-quality": []
+    },
+    "reviewer": 49,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 37,
+    "role": "Μηχανικός διασυνδέσεων",
+    "office": "Δεδομένα και διασυνδέσεις",
+    "scope": "catalog",
+    "candidates": [
+      "playwright-best-practices"
+    ],
+    "declared": [],
+    "matches": {
+      "playwright-best-practices": []
+    },
+    "reviewer": 42,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 38,
+    "role": "Έλεγχος ροών",
+    "office": "Έλεγχος ποιότητας",
+    "scope": "core",
+    "candidates": [
+      "playwright-best-practices"
+    ],
+    "declared": [
+      "playwright-best-practices"
+    ],
+    "matches": {
+      "playwright-best-practices": []
+    },
+    "reviewer": 5,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 39,
+    "role": "Οπτικές παλινδρομήσεις",
+    "office": "Έλεγχος ποιότητας",
+    "scope": "catalog",
+    "candidates": [
+      "playwright-best-practices"
+    ],
+    "declared": [],
+    "matches": {
+      "playwright-best-practices": []
+    },
+    "reviewer": 50,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 40,
+    "role": "Προσβασιμότητα",
+    "office": "Έλεγχος ποιότητας",
+    "scope": "catalog",
+    "candidates": [
+      "web-design-guidelines"
+    ],
+    "declared": [],
+    "matches": {
+      "web-design-guidelines": []
+    },
+    "reviewer": 5,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 41,
+    "role": "Επιδόσεις API",
+    "office": "Έλεγχος ποιότητας",
+    "scope": "catalog",
+    "candidates": [
+      "k6-thresholds"
+    ],
+    "declared": [],
+    "matches": {
+      "k6-thresholds": []
+    },
+    "reviewer": 49,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 42,
+    "role": "Έλεγχος δικτύου",
+    "office": "Έλεγχος ποιότητας",
+    "scope": "catalog",
+    "candidates": [
+      "network-isolation"
+    ],
+    "declared": [],
+    "matches": {
+      "network-isolation": []
+    },
+    "reviewer": 49,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 43,
+    "role": "Ασφάλεια εφαρμογής",
+    "office": "Έλεγχος ποιότητας",
+    "scope": "catalog",
+    "candidates": [
+      "security-and-hardening"
+    ],
+    "declared": [],
+    "matches": {
+      "security-and-hardening": []
+    },
+    "reviewer": 49,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 44,
+    "role": "Υποδομή δοκιμών",
+    "office": "Λειτουργία",
+    "scope": "core",
+    "candidates": [
+      "ubuntu-vm"
+    ],
+    "declared": [],
+    "matches": {
+      "ubuntu-vm": []
+    },
+    "reviewer": 42,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 45,
+    "role": "Αξιοπιστία",
+    "office": "Λειτουργία",
+    "scope": "core",
+    "candidates": [
+      "database-integrity"
+    ],
+    "declared": [],
+    "matches": {
+      "database-integrity": []
+    },
+    "reviewer": 49,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 46,
+    "role": "Επαναφορά δεδομένων",
+    "office": "Λειτουργία",
+    "scope": "catalog",
+    "candidates": [
+      "restore-drill"
+    ],
+    "declared": [],
+    "matches": {
+      "restore-drill": []
+    },
+    "reviewer": 49,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 47,
+    "role": "Παρατηρησιμότητα",
+    "office": "Λειτουργία",
+    "scope": "catalog",
+    "candidates": [
+      "trace-audit"
+    ],
+    "declared": [],
+    "matches": {
+      "trace-audit": []
+    },
+    "reviewer": 43,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 48,
+    "role": "Εσωτερικές εκδόσεις",
+    "office": "Λειτουργία",
+    "scope": "core",
+    "candidates": [
+      "local-release-rehearsal"
+    ],
+    "declared": [],
+    "matches": {
+      "local-release-rehearsal": []
+    },
+    "reviewer": 5,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 49,
+    "role": "Ανεξάρτητη ανασκόπηση",
+    "office": "Ανεξάρτητη αξιολόγηση",
+    "scope": "core",
+    "candidates": [
+      "code-review-and-quality"
+    ],
+    "declared": [],
+    "matches": {
+      "code-review-and-quality": []
+    },
+    "reviewer": 13,
+    "origin": "historical",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 50,
+    "role": "Τυφλή αξιολόγηση",
+    "office": "Ανεξάρτητη αξιολόγηση",
+    "scope": "catalog",
+    "candidates": [
+      "studio-independent-eval"
+    ],
+    "declared": [],
+    "matches": {
+      "studio-independent-eval": [
+        "69d7bb1e9b5974f13a63908121b1b77d5cf45e1fed981789c27afe5c7468d4e8"
+      ]
+    },
+    "reviewer": 13,
+    "origin": "draft",
+    "certified": false,
+    "mismatch": false
+  },
+  {
+    "id": 51,
+    "role": "Έλεγχος πολιτικής",
+    "office": "Ανεξάρτητη αξιολόγηση",
+    "scope": "core",
+    "candidates": [
+      "policy-replay"
+    ],
+    "declared": [],
+    "matches": {
+      "policy-replay": []
+    },
+    "reviewer": 43,
+    "origin": "proposed",
+    "certified": false,
+    "mismatch": false
+  }
+]
