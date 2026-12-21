@@ -13,5 +13,7 @@
     "Dashboard και επαλήθευση εγκατάστασης στην HQ"
   ],
   "completed": [],
-  "active": null
+  "active": "R38.1",
+  "startedAt": "2026-12-21T15:41:28+02:00",
+  "trigger": "Codex heartbeat, scheduler last_run_at 2026-12-21T13:41:28.300Z"
 }
