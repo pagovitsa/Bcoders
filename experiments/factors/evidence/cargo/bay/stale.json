@@ -1,0 +1,20 @@
+{
+  "saved": {
+    "qty": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "after": {
+    "qty": [
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "protected": false,
+  "warning": false
+}

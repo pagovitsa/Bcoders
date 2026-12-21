@@ -1,0 +1,16 @@
+{
+  "saved": {
+    "light": 0,
+    "gap": 0,
+    "picks": [
+      2
+    ]
+  },
+  "after": {
+    "light": 2,
+    "gap": 0,
+    "picks": []
+  },
+  "protected": false,
+  "warning": false
+}
