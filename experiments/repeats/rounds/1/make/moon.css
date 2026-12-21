@@ -1,0 +1,17 @@
+.moon .map { grid-template-rows:repeat(3,1fr); --gutter:8px; gap:var(--gutter) }
+.moon .map > svg {
+  inset:calc(var(--gutter) / -2);
+  width:calc(100% + var(--gutter)); height:calc(100% + var(--gutter));
+}
+.moon .map button:enabled { border-style:dashed; border-color:var(--accent) }
+.moon .map button:enabled:is(:hover,:focus-visible) { border-style:solid; background:#285260 }
+.moon .map button[aria-current] { box-shadow:inset 0 0 0 2px #0b1525 }
+.moon .map button span, .moon .map em { z-index:3; font-variant-numeric:tabular-nums }
+.moon .instruments [data-testid=energy]:is([data-value="0"],[data-value="1"],[data-value="2"]) { color:var(--gold) }
+.moon .battery:not(:has(.lit:nth-child(3))) .lit { background:var(--gold) }
+.moon .commands > h2 + p { line-height:1.75 }
+@media (max-width:480px) {
+  .moon .map { --gutter:5px }
+  .moon .map > button:focus-visible { outline-offset:0 }
+  .moon .actions { flex-wrap:wrap }
+}

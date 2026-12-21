@@ -1,0 +1,15 @@
+.desk { font-variant-numeric:tabular-nums }
+.story { line-height:1.25 }
+.story[aria-pressed=true] { box-shadow:inset 3px 0 var(--ink) }
+.story:disabled b { border-style:dashed }
+.story:disabled small { font-weight:bold }
+.story:focus-visible { outline-offset:-3px }
+.paper h3 { text-wrap:balance }
+.paper > p { text-align:center; text-wrap:balance; margin:2rem auto; max-width:32ch }
+.paper button:enabled { min-height:44px }
+@media (max-width:740px) {
+  .bar { display:grid; grid-template-columns:1fr auto; gap:.25rem .5rem; margin-bottom:1rem }
+  .bar p { display:block; font-size:.8rem; margin:0 }
+  .bar button { grid-area:1/2/3/3 }
+  .story { padding-inline:.5rem }
+}

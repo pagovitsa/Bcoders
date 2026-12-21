@@ -1,0 +1,13 @@
+.level b { font-variant-numeric:tabular-nums }
+.steps button { touch-action:manipulation }
+.steps button:enabled:active, .strip .mute:enabled:active { transform:translateY(2px); box-shadow:none }
+.strip button:disabled { opacity:1; color:#64675d; background:#e4e1d6; border-style:dashed }
+.strip[data-muted=true] h2 { color:#753118 }
+.readout [data-testid=sum][data-value="20"] { text-decoration:underline double; text-underline-offset:.1em }
+.scale i:nth-child(5n) { box-shadow:inset -1px 0 var(--ink) }
+@media (max-width:519px) {
+  .channels { row-gap:12px }
+  .strip:nth-child(n+3) { border-top:1px solid var(--line); padding-top:12px }
+  .brand { gap:8px; flex-wrap:wrap }
+  .brand button { padding:0 10px }
+}

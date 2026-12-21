@@ -1,0 +1,14 @@
+{
+  "make": {
+    "confirmed": [
+      "read",
+      "conflict"
+    ]
+  },
+  "check": {
+    "confirmed": [
+      "read",
+      "conflict"
+    ]
+  }
+}
