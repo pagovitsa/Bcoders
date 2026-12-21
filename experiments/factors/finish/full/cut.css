@@ -1,0 +1,27 @@
+.frame { position: relative }
+.frame::after { content: ''; position: absolute; inset: 100% 0 auto; height: 3px; background: var(--tint) }
+.tools button { min-height: 2.75rem }
+.duration strong { font-family: var(--mono) }
+.summary span { text-wrap: balance }
+.summary:has([data-value="20"]) { color: #6fdbd1 }
+.summary [data-value="20"] { color: inherit }
+
+/* Leave the middle of the track clear for scene numbers. */
+.goal::before {
+  height: .75rem;
+  box-shadow: 0 0 0 1px #0008, 0 2.125rem var(--ink), 0 2.125rem 0 1px #0008;
+}
+main:has(article[data-clip="0"]:is(:hover, :focus-within)) .track [data-clip="0"],
+main:has(article[data-clip="1"]:is(:hover, :focus-within)) .track [data-clip="1"],
+main:has(article[data-clip="2"]:is(:hover, :focus-within)) .track [data-clip="2"],
+main:has(article[data-clip="3"]:is(:hover, :focus-within)) .track [data-clip="3"] {
+  box-shadow: inset 0 3px var(--base), inset 0 -3px var(--base);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+@media (23.5rem <= width < 34rem) {
+  h3 span { display: block; font-size: .75rem }
+}
+@media (width < 23.5rem) {
+  .track b { font-size: .6875rem }
+  .tools { margin-inline: .375rem }
+}

@@ -1,0 +1,27 @@
+.erma .gauges p:first-child b { color: #65ddd0; }
+.erma .gauges p:nth-of-type(2) b { color: #ff955d; }
+.erma .berths i:nth-child(5) { margin-right: 4px; }
+.erma .gauges:has(.loaded:last-child, progress[value="120"]) .balance {
+  color: white; font-weight: bold; text-decoration: underline; text-underline-offset: 4px;
+}
+.erma .stepper { flex: none; border-radius: 24px; }
+.erma .stepper:has(output:not([data-value="0"])) { background: #e4f2ee; color: var(--accent); }
+.erma .stepper button:enabled:active { background: var(--sea); color: var(--ink); }
+.erma .insight > button[aria-expanded=true] { color: var(--accent); }
+.erma [data-testid="answer"] p { max-width: 76ch; }
+
+@media (max-width: 940px) {
+  .erma { --step: 44px; }
+  .erma .stepper output { width: 32px; }
+  .erma .headings span { width: 120px; }
+}
+@media (max-width: 760px) {
+  .erma .gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+  .erma progress { min-width: 0; }
+  .erma .gauges span { white-space: nowrap; }
+  .erma .cargo-row { min-height: 80px; }
+  .erma .item { line-height: 1.3; }
+}
+@media (max-width: 350px) {
+  .erma .gauges p { flex-direction: column; }
+}

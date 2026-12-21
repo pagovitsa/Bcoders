@@ -1,0 +1,27 @@
+.collection, .plant, .filters { font-variant-numeric: tabular-nums }
+.collection h2 span, .sum strong, .name b { white-space: nowrap }
+.collection li button { background: #356150 }
+.collection li button:hover { color: var(--ink); background: var(--paper) }
+.collection [role="status"] { color: #f3cb93; font-weight: bold }
+fieldset button { min-height: 2.75rem }
+.plant[aria-pressed="true"] .heart { background: var(--accent); fill: var(--paper); stroke: var(--paper) }
+.plant:disabled :is(.shade, .sun) svg { filter: saturate(.55) }
+.care { width: 100%; margin-top: auto; justify-content: space-between }
+.care svg { color: var(--accent); flex: none }
+.insight > button[aria-expanded="true"] { color: var(--accent) }
+
+@media (width < 56rem) {
+  .collection li { padding-inline: .5rem .25rem }
+  .collection li button { width: 2.5rem }
+}
+@media (width < 30rem) {
+  .collection li { grid-template-rows: 1fr auto; padding: .375rem }
+  .collection li span { grid-column: 1 / -1; align-self: start }
+  .collection li small { font-size: .6875rem; line-height: 1.3 }
+  .collection li button { grid-area: 2 / 2; width: 2.25rem; height: 2.25rem }
+  .collection li b { white-space: nowrap }
+}
+@media (width < 23rem) {
+  .name { font-size: 1rem }
+  .collection h2 { gap: .25rem }
+}
