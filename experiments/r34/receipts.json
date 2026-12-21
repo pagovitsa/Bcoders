@@ -1,0 +1,64 @@
+{
+    "first": {
+        "ended": "2026-12-21T11:43:53.061407+02:00",
+        "state": "failed",
+        "evidence": {
+            "goal": "f0f888dd66f71e221cb685f1f8ad192f7368dbbc156d8f6c5b1d2ef91254b77d",
+            "kind": "research",
+            "after": 37,
+            "state": "failed",
+            "usage": {
+                "input_tokens": 7421,
+                "output_tokens": 3521,
+                "cached_input_tokens": 0,
+                "reasoning_output_tokens": 88
+            },
+            "before": 37,
+            "checks": "2e1aa51f6822756f98fb3037496cfd0002446d90d2059768f9d27adcde7f8283",
+            "origin": "CODEX_PRO",
+            "source": "eb2823e2b1961ac4a96b5cb2fd252693e39fed76343e4c50ab3c4b0624e6dd5b",
+            "failure": "LOCAL_CHECK",
+            "reasons": [
+            ],
+            "expected": 8,
+            "elapsedMs": 69726,
+            "remaining": 37
+        }
+    },
+    "second": {
+        "ended": "2026-12-21T11:48:39.436642+02:00",
+        "state": "passed",
+        "evidence": {
+            "qa": 39,
+            "goal": "f0f888dd66f71e221cb685f1f8ad192f7368dbbc156d8f6c5b1d2ef91254b77d",
+            "kind": "research",
+            "after": 37,
+            "state": "passed",
+            "usage": {
+                "input_tokens": 7421,
+                "output_tokens": 3661,
+                "cached_input_tokens": 0,
+                "reasoning_output_tokens": 81
+            },
+            "before": 37,
+            "checks": "2e1aa51f6822756f98fb3037496cfd0002446d90d2059768f9d27adcde7f8283",
+            "digest": "f022c90865a618689e59c1737fb9d8ea6a5a08c66e54b6fd634cfcf6e64a0788",
+            "origin": "CODEX_PRO",
+            "review": 4,
+            "source": "d52424aff94fef0debb6384a77a0b4122f8ef75f0b30ee7cd5216f640bc79ef5",
+            "reasons": [
+            ],
+            "expected": 8,
+            "elapsedMs": 72220,
+            "remaining": 37,
+            "negativeDetected": true
+        },
+        "zipSha256": "f022c90865a618689e59c1737fb9d8ea6a5a08c66e54b6fd634cfcf6e64a0788",
+        "mobileSha256": "3a6b7b1900252fa1bb4c09b98c47930bc94da9a79de5c71d732ae6e1d066084c",
+        "sourceSha256": "d52424aff94fef0debb6384a77a0b4122f8ef75f0b30ee7cd5216f640bc79ef5",
+        "desktopSha256": "4899804299a7f773c63c0533ca86741bf3cdb91315af1f511ce1d1b0fe02cdad"
+    },
+    "slotFree": true,
+    "officeQueue": 0,
+    "officeDeliveries": 1
+}
