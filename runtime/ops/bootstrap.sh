@@ -21,6 +21,9 @@ mkdir -p "$labs/pgpkg"
  sha256sum --quiet -c "$src/ops/pg.sha256"
 )
 test -s "$src/revision"
+python3 -B -c "import ast,pathlib; [ast.parse(f.read_bytes()) for f in pathlib.Path('.').rglob('*.py') if 'node_modules' not in f.parts]"
+for f in *.mjs pro/*.mjs tests/*.mjs; do node --check "$f"; done
+for f in setup ops/bcoders ops/*.sh; do bash -n "$f"; done
 npm ci --ignore-scripts --no-audit --no-fund --prefer-offline
 bash ops/view.sh
 sudo -n /bin/bash "$src/ops/install.sh" "$src" "$base" "$labs" "$HOME/browser"
