@@ -391,7 +391,50 @@ figcaption button[aria-pressed=true] { color: var(--pine); background: var(--sag
 #role-search {margin:.65rem 0 0;font-size:.9rem}
 #scope-info {font-size:.85rem;margin:.3rem 0}
 #assignment {max-height:92dvh;overflow:auto}
+#quality {
+  margin: 1.25rem 0 2rem;
+  padding: clamp(.85rem, 3vw, 1.25rem);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+#design #quality-title { margin: 0 0 .85rem }
+#quality p, #quality li, #quality summary { font-size: .875rem }
+#quality p, #quality li { color: var(--muted) }
+#quality #quality-status { font-weight: 600; color: var(--pine) }
+#quality #quality-status[data-alert=true], #quality .partial { color: var(--rust) }
+#quality summary { padding: .75rem 0 }
+#quality summary:hover { text-decoration: underline; text-underline-offset: .2em }
+#quality-period { border-top: 1px solid var(--line); padding-top: 1rem }
+#quality h3 { margin: 0 0 .7rem; font-size: .95rem }
+#quality dl {
+  margin: 0 0 .65rem;
+  padding: .85rem 1rem;
+  background: var(--sage);
+  color: var(--pine);
+  border-radius: .65rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+}
+#quality dt { font-size: .84rem }
+#quality dd { margin: .15rem 0 0; font-size: 1.25rem; font-weight: 600; line-height: 1.25 }
+#quality ul { margin: 0 0 .65rem; padding: 0; list-style: none }
+#quality li {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: .25rem .75rem;
+  border-top: 1px solid var(--line);
+  padding: .65rem 0;
+}
+#quality b { display: block; color: var(--ink) }
+#quality-roles { border-top: 1px solid var(--line) }
 @media(max-width:46rem){
+ #quality dl { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+ #quality li { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+ #quality li > :first-child { grid-column: 1/-1 }
  .health {grid-template-columns:1fr;gap:.45rem}
  .health div{display:flex;align-items:center;justify-content:space-between;gap:.3rem}
  .health strong{font-size:.96rem;text-align:right}

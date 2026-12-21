@@ -2,7 +2,7 @@ CREATE TABLE control (
   singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
   version int NOT NULL DEFAULT 0, paused boolean NOT NULL DEFAULT false, ai_paused boolean NOT NULL DEFAULT false,
   profile text NOT NULL DEFAULT 'local-test' CHECK(profile IN ('local-test','local-pro')),
-  ai jsonb NOT NULL DEFAULT '{"allowed":false,"reasons":["AUTH_REQUIRED","QUOTA_UNKNOWN","CREDIT_HOLD"],"reason":"Απαιτείται σύνδεση και επιβεβαίωση υπολοίπου","reserve":10,"remaining":null}',
+  ai jsonb NOT NULL DEFAULT '{"allowed":false,"reasons":["AUTH_REQUIRED","QUOTA_UNKNOWN","CREDIT_HOLD"],"reason":"Απαιτείται σύνδεση και επιβεβαίωση υπολοίπου","reserve":0,"remaining":null}',
   active_ai uuid, measured_at timestamptz, next_check timestamptz, heartbeat timestamptz, started timestamptz, backup timestamptz
 );
 INSERT INTO control(singleton) VALUES(true);

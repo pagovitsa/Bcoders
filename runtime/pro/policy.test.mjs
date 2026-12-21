@@ -97,23 +97,19 @@ test('T18 · stale, future, malformed, missing or ambiguous snapshots fail close
   for (const measuredAt of [now - 60_001, now + 1, null, NaN, undefined]) held(run({ measuredAt }), 'QUOTA_UNKNOWN')
 })
 
-test('T19 · threshold table and reserve for the entire step including QA', () => {
+test('T19 · positive remaining quota has no artificial tier or reserve', () => {
   const at = (r, kind = 'critical', expected = 1) => run({
     limits: { ...limits, rateLimits: { primary: window(r) } },
   }, receipt, { ...task, kind, expected })
-  for (const [r, tier] of [[81, 'normal'], [80, 'normal'], [60, 'limited-research'], [40, 'production'],
-    [20, 'active'], [11, 'critical'], [10, 'reserve'], [1, 'reserve'], [0, 'exhausted']]) {
-    assert.equal(at(r).tier, tier)
-    assert.equal(at(r).allowed, r > 10)
+  for (const r of [100,81,80,60,59,40,38,20,19,11,10,1,0]) {
+    for (const kind of ['critical', 'project', 'research']) {
+      const result = at(r, kind, 8)
+      assert.equal(result.tier, r === 0 ? 'exhausted' : 'available')
+      assert.equal(result.reserve, 0)
+      assert.equal(result.allowed, r > 0)
+      if (!r) held(result, 'QUOTA_HOLD')
+    }
   }
-  held(at(11, 'critical', 2), 'RESERVE_HOLD')
-  held(at(15, 'critical', 3), 'PRIORITY_HOLD')
-  held(at(19, 'project'), 'PRIORITY_HOLD')
-  assert.equal(at(20, 'project').allowed, true)
-  held(at(59, 'research'), 'PRIORITY_HOLD')
-  held(at(60, 'research', 3), 'PRIORITY_HOLD')
-  assert.equal(at(60, 'research', 2).allowed, true)
-  held(at(0), 'QUOTA_HOLD')
 })
 
 test('T19 · elapsed reset never unblocks without fresh official evidence', () => {

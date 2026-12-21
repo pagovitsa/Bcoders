@@ -10,8 +10,6 @@ const messages = {
   CREDIT_HOLD: 'Ελέγξτε το Automatic Reload και τις πρόσθετες πιστώσεις στο Usage. Απαιτείται έγκυρη δήλωση 24 ωρών.',
   QUOTA_UNKNOWN: 'Λείπει αξιόπιστη νέα μέτρηση. Ελέγξτε Usage ή /status.',
   QUOTA_HOLD: 'Εξαντλήθηκε όριο ή η υπηρεσία δεν επιτρέπει κανονική χρήση.',
-  RESERVE_HOLD: 'Η εκτίμηση της εργασίας δεν αφήνει το απόθεμα 10%.',
-  PRIORITY_HOLD: 'Η κατηγορία ή το μέγεθος της εργασίας υπερβαίνει το διαθέσιμο περιθώριο.',
   NETWORK_HOLD: 'Δεν ολοκληρώθηκε η επικοινωνία. Θα χρειαστεί νέος έλεγχος.',
   EXEC_TIMEOUT: 'Έληξε ο χρόνος. Απαιτείται συμφωνία πριν από επανάληψη.',
   CONTEXT_HOLD: 'Το πλαίσιο εξαντλήθηκε. Απαιτείται μικρότερη ανάθεση.',
@@ -22,7 +20,7 @@ const messages = {
 export function status(reasons, data = {}) {
   const unique = [...new Set(reasons)]
   return {
-    checkedAt: new Date().toISOString(), remaining: null, windows: [], reserve: 10,
+    checkedAt: new Date().toISOString(), remaining: null, windows: [], reserve: 0,
     confirmedAt: null, expiresAt: null, auth: null, plan: null, tier: null, limitSource: null,
     ...data, allowed: !unique.length, reasons: unique,
     reason: unique.map(r => messages[r]).join(' ') || 'Οι έλεγχοι Pro πέρασαν.',
@@ -137,23 +135,14 @@ function quota(limits, measuredAt, now, holds) {
   return { windows, remaining, limitSource }
 }
 
-function prioritize(r, request, holds) {
-  if (r == null) return null
-  const { kind, expected } = request.action === 'exec' ? request : { kind: 'critical', expected: 0 }
-  if (r <= 0) return 'exhausted'
-  if (r <= 10 || r - expected < 10) holds.add('RESERVE_HOLD')
-  if (r <= 10) return 'reserve'
-  if ((r < 20 && (kind !== 'critical' || expected > 2))
-      || (kind === 'research' && (r < 60 || (r < 80 && expected > 2)))) holds.add('PRIORITY_HOLD')
-  return r >= 80 ? 'normal' : r >= 60 ? 'limited-research' : r >= 40 ? 'production' : r >= 20 ? 'active' : 'critical'
-}
 
 export function evaluate({ session, limits, measuredAt }, receipt, request, now = Date.now()) {
   const holds = new Set()
   const validLogin = isPro(session)
   if (!validLogin) holds.add('AUTH_REQUIRED')
   const usage = quota(limits, measuredAt, now, holds)
-  const tier = prioritize(usage.remaining, request, holds)
+  // Owner override R34. Percentages describe usage. Only actual service limits block a valid account.
+  const tier = usage.remaining === null ? null : usage.remaining === 0 ? 'exhausted' : 'available'
   const matches = validLogin && isObject(limits) && receipt && typeof receipt.salt === 'string'
     && receipt.binding === binding(session, limits, receipt.salt)
   if (receipt && !matches) holds.add('ACCOUNT_CHANGED')

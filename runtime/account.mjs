@@ -6,7 +6,7 @@ import {status} from './pro/policy.mjs'
 import {freshAI} from './queue.mjs'
 export const installing=()=>existsSync('/etc/bcoders/installer')
 export function retryIn(ai,now=Date.now()){
- const eligible=ai.windows?.filter(w=>w.remaining<20&&w.resetsAt*1000>now).map(w=>w.resetsAt*1000-now)||[]
+ const eligible=ai.windows?.filter(w=>w.remaining===0&&w.resetsAt*1000>now).map(w=>w.resetsAt*1000-now)||[]
  return eligible.length?Math.min(3600,Math.max(60,Math.ceil(Math.max(...eligible)/1000)+5)):300
 }
 export async function inspect(action='check',auto=false){

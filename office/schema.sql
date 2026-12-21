@@ -53,3 +53,43 @@ CREATE TABLE IF NOT EXISTS office_lessons(
  observed jsonb NOT NULL, recorded timestamptz NOT NULL DEFAULT clock_timestamp(),
  revisit timestamptz NOT NULL DEFAULT (clock_timestamp()+interval '7 days')
 );
+
+-- R34. Ledger entries are inserted in the release transaction. No retroactive approvals.
+CREATE TABLE IF NOT EXISTS office_certificates(
+ job uuid PRIMARY KEY REFERENCES office_deliveries(id), edition text NOT NULL,
+ release text NOT NULL, suite text NOT NULL, attempt uuid UNIQUE NOT NULL REFERENCES office_attempts(lease),
+ digest text NOT NULL, evidence_hash bytea NOT NULL, plan_hash bytea NOT NULL,
+ revoked boolean NOT NULL DEFAULT false, checks jsonb NOT NULL,
+ recorded timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+-- Avoid hashing every ZIP on each dashboard refresh. An edit revokes even if later undone.
+CREATE OR REPLACE FUNCTION office_revoke() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ UPDATE office_certificates SET revoked=true WHERE job=OLD.id;
+ RETURN NEW;
+END $$;
+CREATE OR REPLACE TRIGGER office_artifact_change BEFORE UPDATE ON office_deliveries
+ FOR EACH ROW EXECUTE FUNCTION office_revoke();
+CREATE OR REPLACE FUNCTION office_validity(ed text,rev text,fp text,ok boolean)
+RETURNS TABLE(id uuid,kind text) LANGUAGE sql STABLE AS $$
+ SELECT d.id,CASE
+  WHEN c.job IS NULL AND NOT d.evidence ? 'qualification' THEN 'legacy'
+  WHEN ok AND c.edition=ed AND c.release=rev AND c.suite=fp AND c.digest=d.digest
+    AND d.evidence->>'qualification'=rev AND c.checks->>'passed'='true'
+    AND c.evidence_hash=sha256(convert_to(d.evidence::text,'UTF8'))
+    AND NOT c.revoked AND c.plan_hash=sha256(convert_to((j.context->'plan')::text,'UTF8'))
+    AND a.result->>'checks'=((d.evidence->>'qa')::int+(d.evidence->>'review')::int)::text
+    AND j.state='done' AND j.context->>'criteriaHash'=d.evidence#>>'{binding,criteria}'
+    AND d.evidence->>'sourceHash'=encode(sha256(convert_to(j.context#>>'{author,source}','UTF8')),'hex')
+    AND a.job=d.id AND a.stage='quality' AND a.result->>'digest'=d.digest THEN 'current'
+  ELSE 'stale' END
+ FROM office_deliveries d LEFT JOIN office_certificates c ON c.job=d.id
+ LEFT JOIN office_jobs j ON j.id=c.job LEFT JOIN office_attempts a ON a.lease=c.attempt;
+$$;
+CREATE TABLE IF NOT EXISTS office_probe(
+ singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), lease uuid UNIQUE NOT NULL,
+ revision text NOT NULL, started timestamptz NOT NULL DEFAULT clock_timestamp(), deadline timestamptz NOT NULL,
+ state text NOT NULL CHECK(state IN ('running','held','rejected','checking','failed','passed')),
+ archive bytea, desktop bytea, mobile bytea,
+ evidence jsonb NOT NULL DEFAULT '{}', ended timestamptz
+);

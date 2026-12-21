@@ -45,7 +45,7 @@ export async function state(){
   const metrics={cpu:loadavg()[0],freeMiB:Math.floor(Number(readFileSync('/proc/meminfo','utf8').match(/MemAvailable:\s+(\d+)/)[1])/1024),
     diskMiB:disk(),backupAt:ctrl.backup,uptimeSeconds:ctrl.started?seconds(ctrl.started):0,oldestSeconds:stats.oldest?seconds(stats.oldest):0,
     gaps:stats.gaps,interruptions,workers:stats.workers,aiActive:!!ctrl.active_ai,deliveriesToday:stats.done,failuresToday:stats.failed}
-  const ai={auth:null,windows:[],otherAuthAttempted:null,autoReload:null,reserve:10,remaining:null,reasons:[],reason:'Αναμονή',...ctrl.ai,
+  const ai={auth:null,windows:[],otherAuthAttempted:null,autoReload:null,reserve:0,remaining:null,reasons:[],reason:'Αναμονή',...ctrl.ai,
     paused:ctrl.ai_paused,checkedAt:ctrl.measured_at,nextAt:ctrl.next_check,proOnly:true}
   ai.allowed=!!(ai.allowed&&healthy&&profile==='local-pro'&&!ctrl.ai_paused&&!paused&&!ctrl.active_ai&&
     ctrl.measured_at&&seconds(ctrl.measured_at)<60&&Date.parse(ai.expiresAt)>Date.now())

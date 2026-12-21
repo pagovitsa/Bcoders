@@ -151,3 +151,16 @@ test('real child with synthetic JSONL must finish cleanly and terminate its last
   await assert.rejects(child('\n', 1), /INVALID_OUTPUT/)
   await assert.rejects(child('', 0), /INVALID_OUTPUT/)
 })
+
+test('anonymous panel admits only the closed vote schema and exactly two entries',()=>{
+ const panel=contractFor({...request,office:'panel',goal:JSON.stringify({entries:[{},{}]})})
+ assert.throws(()=>contractFor({...request,office:'panel',goal:'{"entries":[{}]}'}))
+ for(const pick of ['left','right','tie'])
+  assert.deepEqual(JSON.parse(panel.proposal(JSON.stringify({pick,reason:'evidence'}))),{pick,reason:'evidence'})
+ for(const bad of [{pick:'first',reason:'seen'},{pick:'left',reason:' '},{pick:'left',reason:'ok',approved:true}])
+  assert.throws(()=>panel.proposal(JSON.stringify(bad)))
+})
+test('mandatory output cannot double as an innovation by padding its value',()=>{
+ const fake={...text,value:' '+text.value+' ',action:'benefit'}
+ assert.throws(()=>contract('manager').proposal(JSON.stringify({...bodies.manager,checks:[click,text,fake]})))
+})

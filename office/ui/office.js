@@ -165,6 +165,7 @@ function connectionError(response) {
   $('#portfolio').replaceChildren()
   ticketSignature=''
   $('#metrics').replaceChildren()
+  quality()
   for(const id of ['local','pro','owner'])show($('#health-'+id),'Άγνωστο')
   show($('#daily'),'Αναμονή νέων δεδομένων από την HQ.')
   token = ''
@@ -173,6 +174,9 @@ function connectionError(response) {
   const blocked = response?.status === 401 || response?.status === 403
   let delay = 4000
   if (blocked) {
+    assignment.close()
+    $('#base-version').replaceChildren()
+    baseSignature=''
     renderNotes([])
     render([])
     latest.hidden = true
@@ -220,6 +224,7 @@ async function refresh() {
     renderNotes(state.notes||[])
     updateOffice(state.office)
     dashboard(state.ops,state.office)
+    quality(state.assurance, state.insights)
     if (uncertain && (uncertain.channel==='design'?(state.notes||[]):state.messages).some(m=>m.id===uncertain.id)) {
       acknowledge(uncertain)
     }
@@ -500,6 +505,72 @@ function tickets(ops){
   }
  }
 }
+const number = new Intl.NumberFormat('el-GR').format
+const innovation = row => row.opportunities ? number(row.innovation) + ' / ' + number(row.opportunities) : 'Χωρίς δείγμα'
+
+function qualityRows(selector, rows, empty) {
+  const list = $(selector + ' ul')
+  list.replaceChildren()
+  if (!rows.length) add(add(list, 'li', ''), 'span', empty)
+  for (const [title, subtitle, ...counts] of rows) {
+    const item = add(list, 'li', '')
+    const label = add(item, 'div', '')
+    add(label, 'b', title)
+    if (subtitle) add(label, 'span', subtitle)
+    for (const [name, value] of counts) add(add(item, 'div', name), 'b', value)
+  }
+}
+
+let qualitySignature
+function quality(check, stats) {
+  const key = JSON.stringify([check, stats])
+  if (key === qualitySignature) return
+  qualitySignature = key
+  const status = $('#quality-status')
+  status.dataset.alert = String(!check?.passed)
+  show(status, check ? 'Κανόνας επιλογής · ' + check.version + ' · ' +
+    (check.passed ? 'Επιτυχής έλεγχος' : 'Ο έλεγχος δεν πέρασε') : 'Ο έλεγχος επιλογής δεν είναι διαθέσιμος.')
+  $('#quality-check').hidden = !check
+  show($('#quality-result'), check ? 'Γνωστά σφάλματα που εντοπίστηκαν ' + check.killed + ' / ' + check.total +
+    ' · Ισοδύναμες αλλαγές που πέρασαν ' + check.controls : '')
+  show($('#quality-history'), check ? 'Πιστοποιημένες παραδόσεις ' + check.current +
+    ' · Για επανέλεγχο ' + check.stale + ' · Αρχείο ' + check.legacy : '')
+  show($('#quality-fingerprint'), check?.fingerprint || 'Μη διαθέσιμο')
+
+  $('#quality-period').hidden = !stats
+  const totals = $('#quality-totals')
+  totals.replaceChildren()
+  $('#quality-empty').hidden = !!stats?.projects
+  $('#quality-data').hidden = !stats?.projects
+  show($('#quality-window'), stats ? 'Τρέχουσα έκδοση · Έργα που καταχωρίστηκαν τις τελευταίες ' + stats.days + ' ημέρες' : '')
+  if (!stats?.projects) {
+    $('#quality-usage').textContent = ''
+    for (const list of document.querySelectorAll('#quality ul')) list.replaceChildren()
+    return
+  }
+  for (const [name, value] of [
+    ['Έργα', number(stats.projects)], ['Παραδόσεις', number(stats.delivered)],
+    ['Διορθώσεις', number(stats.repairs)], ['Καινοτομία Ζ', innovation(stats)]
+  ]) {
+    const cell = add(totals, 'div', '')
+    add(cell, 'dt', name)
+    add(cell, 'dd', value)
+  }
+  qualityRows('#quality-modes', stats.modes.map(row => [
+    row.mode === 'A' ? 'Α · Προϊόν και παραγωγή' : row.mode === 'Z' ? 'Ζ · Σύνθεση και κριτική' : row.mode,
+    'Έργα ' + number(row.projects), ['Παραδόσεις', number(row.delivered)],
+    ['Καινοτομία', row.mode === 'Z' ? innovation(row) : 'Δεν μετράται']
+  ]), 'Δεν έχει επιλεγεί δομή.')
+  const usage = $('#quality-usage')
+  usage.classList.toggle('partial', stats.missing > 0)
+  show(usage, 'Καταγεγραμμένα tokens · Είσοδος ' + number(stats.input) + ' · Έξοδος ' + number(stats.output) +
+    (stats.missing ? ' · Προσπάθειες με ελλιπή καταγραφή ' + number(stats.missing) : ''))
+  qualityRows('#quality-roles', stats.roles.map(row => [
+    row.role, row.skill, ['Αποδοχές', number(row.accepted) + ' / ' + number(row.attempts)],
+    ['Είσοδος / έξοδος', number(row.input) + ' / ' + number(row.output)]
+  ]), 'Δεν έχουν καταγραφεί προσπάθειες.')
+}
+
 function dashboard(ops,officeData){
  const m=ops.metrics,ai=ops.ai
  const pretty=d=>d?when.format(new Date(d)):'Άγνωστο'
@@ -512,11 +583,11 @@ function dashboard(ops,officeData){
  show($('#daily'),'Σήμερα στην HQ · '+day.deliveries+' παραδόσεις · '+day.calls+' κλήσεις με καταγραφή · '+day.failures+' αστοχίες · '+day.lessons+' ανασκοπήσεις')
  if(m){
   const items=[
-   ops.profile+' · Πυρήνας '+ops.revision+' · '+officeData.handbook.version+' · Πρόσθετη δαπάνη API έως 0 €',
+   ops.profile+' · Πυρήνας '+ops.revision+' · '+officeData.handbook.version+' · Δεν επιτρέπεται πρόσθετη δαπάνη',
    'Σήμα υπηρεσίας · '+pretty(ops.heartbeat)+' · Τοπικοί workers πυρήνα '+m.workers+' · Κενά '+m.gaps,
    'Φορτίο 1 λεπτού '+m.load.toFixed(2)+' · Ελεύθερη RAM '+m.freeMiB+' MiB · Δίσκος '+(m.diskMiB/1024).toFixed(1)+' GiB',
    'Αντίγραφο · '+pretty(m.backupAt)+' · Έλεγχος Pro · '+pretty(ai.checkedAt),
-   'Τελευταίο υπόλοιπο · '+(Number.isFinite(ai.remaining)?ai.remaining+'%':'Άγνωστο')+' · Στόχος αποθέματος '+ai.reserve+'%',
+   'Τελευταία μέτρηση υπολοίπου Pro · '+(Number.isFinite(ai.remaining)?ai.remaining+'%':'Άγνωστο'),
    'Λήξη επιβεβαίωσης δαπάνης · '+pretty(ai.expiresAt)+' · Επανέλεγχος · '+(ai.nextAt?pretty(ai.nextAt):'Δεν έχει προγραμματιστεί'),
    ai.reason||'Δεν αναφέρεται περιορισμός.']
   $('#metrics').replaceChildren()

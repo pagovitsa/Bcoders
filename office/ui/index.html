@@ -43,6 +43,37 @@
       <details class="rules"><summary>Πόροι, όρια και αντίγραφα</summary><div id="metrics"></div></details>
       <div id="portfolio"></div>
       <p id="op-status" role="status"></p>
+      <section id="quality" aria-labelledby="quality-title">
+        <h2 id="quality-title">Ποιότητα παραδόσεων</h2>
+        <p id="quality-status" role="status">Ανάκτηση μετρήσεων…</p>
+        <div id="quality-check" hidden>
+          <p id="quality-result"></p>
+          <details class="rules">
+            <summary>Πιστοποιήσεις και έκδοση ελέγχου</summary>
+            <p id="quality-history"></p>
+            <p>Οι παλιές παραδόσεις παραμένουν στο αρχείο. Η πιστοποίηση αφορά τη συγκεκριμένη έκδοση.</p>
+            <p>Αποτύπωμα ελέγχου · <code id="quality-fingerprint"></code></p>
+          </details>
+        </div>
+        <div id="quality-period" hidden>
+          <h3 id="quality-window"></h3>
+          <p id="quality-empty">Δεν υπάρχουν έργα προς μέτρηση.</p>
+          <div id="quality-data" hidden>
+            <dl id="quality-totals"></dl>
+            <p>Εξαιρούνται οι ακυρώσεις και οι αποσύρσεις. Στη Ζ μετράμε σε πόσες παραδόσεις επιβεβαιώθηκε η πρόσθετη λειτουργία.</p>
+            <details class="rules" id="quality-modes">
+              <summary>Αποτελέσματα ανά δομή</summary>
+              <ul></ul>
+            </details>
+            <details class="rules" id="quality-roles">
+              <summary>Ρόλοι, skills και χρήση Pro</summary>
+              <p id="quality-usage"></p>
+              <p>Οι αποδοχές αφορούν προσπάθειες ανά στάδιο. Η μέτρηση περιλαμβάνει τους τοπικούς ελέγχους και δεν αποδεικνύει την επίδραση κάθε skill.</p>
+              <ul></ul>
+            </details>
+          </div>
+        </div>
+      </section>
       <h2>Πώς λειτουργεί η εταιρεία</h2>
       <p class="lead">Εδώ σχεδιάζουμε τις διαδικασίες της Bcoders. Οι σημειώσεις μένουν στη VM και δεν αποστέλλονται στον Manager.</p>
       <div class="intake">

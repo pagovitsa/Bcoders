@@ -34,7 +34,7 @@ export function manager(goal,fixture,profile){
 }
 export function policy(){
  const bytes=file('policy.toml').replaceAll('\r','').trim()
- if(hash(bytes)!=='a71ffaa4bf407b7afdb89343945f0d08bec33110bc95988aaff34fac7967aa92')throw Error('policy unavailable')
+ if(hash(bytes)!=='f92e3064715d5f06b8d628112821f5462179815b3c41bc589e7e477b188225f0')throw Error('policy unavailable')
 }
 export function allowed(control,job){
  policy()

@@ -18,7 +18,7 @@ export async function plan(){
   rebootVerified:reboot(),eligibleForSmoke:!!active(ctrl)&&level()==='L1'&&!lab,measured:ctrl.measured_at,remaining:ctrl.ai.remaining,
   reasons:ctrl.ai.reasons,paused:ctrl.paused,aiPaused:ctrl.ai_paused,
   stages:['hotel Pro smoke','hotel-full Pro synthetic data','local secondary','urgent local during research'],
-  resources:{local:2,ai:1,reserve:10,api:0},checks:'booking-v1, 17+4, one receipt, no chargeable action',
+  resources:{local:2,ai:1,reserve:0,api:0},checks:'booking-v1, 17+4, one receipt, no chargeable action',
   durationHours:[72,168,720],target:0.99,intervalSec:300,pause:'bcoders pause --all'}
 }
 export async function arm(){

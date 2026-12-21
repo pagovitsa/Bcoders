@@ -1,5 +1,8 @@
+import {qualified,certify,assurance,validity,release,parameters} from './evidence.mjs'
+import {insights} from './insights.mjs'
+import {needsPanel,select,sealVote,ballot,isPanel,design} from './panel.mjs'
 import {operate,record,overview} from './operations.mjs'
-import {intake,dossier,handbook,capability,edition,compare,measured,validReview,decisionGate,isBuild,isAuthor,fingerprint} from './procedures.mjs'
+import {intake,dossier,handbook,capability,edition,measured,validReview,decisionGate,isBuild,isAuthor,fingerprint} from './procedures.mjs'
 import {createServer} from 'node:http'
 import {createConnection} from 'node:net'
 import {once} from 'node:events'
@@ -15,7 +18,7 @@ import {installing,inspect} from '../current/runtime/account.mjs'
 import {exchange,transportTimeout} from '../current/runtime/permit.mjs'
 import {contractFor} from './pro/office.mjs'
 import {build,publish,importApproved} from './quality.mjs'
-import {directory,organize,assignment,roster,board,stageName,nextStage} from './company.mjs'
+import {directory,organize,addPanel,assignment,roster,board,stageName,nextStage} from './company.mjs'
 
 const stages={manager:'Ανάλυση εντολής',first:'Πρώτη πρόταση',second:'Δεύτερη πρόταση',decision:'Σύγκριση προτάσεων',author:'Ανάπτυξη Next.js',quality:'Build και ανεξάρτητος έλεγχος'}
 const questions=new Map([['Δείξε μου το αποτέλεσμα','show'],['Τι δουλεύεις τώρα;','status'],['Ποιοι συμμετέχουν;','team']])
@@ -29,7 +32,11 @@ async function reply(c,body,delivery=null){
  await c.query("INSERT INTO office_messages(id,role,body,delivery) VALUES($1,'manager',$2,$3)",[randomUUID(),body,delivery])
 }
 async function answer(c,kind){
- const project=await latest(c)
+ let project=await latest(c)
+ if(project&&await validity(c,project.id,edition)==='stale'){
+  if(kind==='show')return reply(c,'Η προηγούμενη πιστοποίηση έληξε. Χρειάζεται νέος έλεγχος.')
+  project=null
+ }
  if(kind==='show'){
   if(!project)return reply(c,'Δεν υπάρχει ακόμη εγκεκριμένη παράδοση.')
   return reply(c,project.title+' · Πραγματικές όψεις υπολογιστή και κινητού από την ελεγμένη έκδοση. Το ZIP περιλαμβάνει τον κώδικα και το αποτέλεσμα.',project.id)
@@ -63,6 +70,7 @@ export async function enqueue({id,text,options},channel='message'){
   if(await one(c,'SELECT 1 FROM office_design_notes WHERE id=$1',[id]))return 409
   const project=channel==='project'
   const file=project?dossier(id,text,spec):null
+  if(project&&spec.base&&await validity(c,spec.base,edition)==='stale')return 409
   if(project&&spec.base&&!await one(c,'SELECT 1 FROM office_deliveries WHERE id=$1 AND digest=$2',[spec.base,spec.digest]))return 409
   const added=await one(c,"INSERT INTO office_messages(id,role,body) VALUES($1,'owner',$2) ON CONFLICT DO NOTHING RETURNING id",[id,text])
   if(!added){
@@ -84,9 +92,12 @@ export async function enqueue({id,text,options},channel='message'){
 async function state(){
  const s=await one(pool,'SELECT * FROM control')
  const job=await current(pool)
+ const {excluded,...proof}=await assurance(pool,edition,handbook.version)
  const ops=await overview()
+ ops.bases=ops.bases.filter(b=>!excluded.includes(b.id))
  const messages=(await pool.query('SELECT id,role,body AS text,at,delivery FROM office_messages ORDER BY seq DESC LIMIT 80')).rows.reverse()
- return {messages,ops,busy:!!job,activity:job?(stageName(job,job.stage)||stages[job.stage]):'',available:available(s)&&ops.ai?.allowed===true,office:await board(),
+ for(const m of messages)if(excluded.includes(m.delivery))m.delivery=null
+ return {messages,ops,assurance:proof,insights:await insights(pool,excluded),busy:!!job,activity:job?(stageName(job,job.stage)||stages[job.stage]):'',available:available(s)&&ops.ai?.allowed===true,office:await board(),
   notes:(await pool.query('SELECT id,body AS text,created AS at FROM office_design_notes ORDER BY seq DESC LIMIT 50')).rows}
 }
 const files={'desktop.png':'desktop','mobile.png':'mobile','project.zip':'archive'}
@@ -105,7 +116,9 @@ export async function http(req,res){
   }
   const found=/^\/office\/delivery\/([a-f0-9-]{36})\/(desktop\.png|mobile\.png|project\.zip)$/.exec(req.url)
   if(req.method==='GET'&&found){
-   const row=await one(pool,'SELECT '+files[found[2]]+' AS data FROM office_deliveries WHERE id=$1',[found[1]])
+   const row=await one(pool,`SELECT d.${files[found[2]]} AS data,v.kind,d.digest,d.archive
+    FROM office_deliveries d JOIN office_validity($1,$2,$3,$4) v USING(id) WHERE d.id=$5`,[...parameters(edition),found[1]])
+   if(row&&(row.kind==='stale'||hash(row.archive)!==row.digest))return send(409,{})
    if(row){res.writeHead(200,{'Content-Length':row.data.length});return res.end(row.data)}
   }
   send(404,{})
@@ -122,7 +135,7 @@ export async function claim(){
    (touched<now()-interval '30 minutes') DESC, priority DESC,touched LIMIT 1 FOR UPDATE OF j`)
   if(!job)return
   const ai=!isBuild(job.stage)
-  if(job.context.file&&job.context.file.edition!==edition){
+  if(job.context.file&&(!qualified()||job.context.file.edition!==edition)){
    await c.query("UPDATE office_jobs SET state='held' WHERE id=$1",[job.id])
    await record(c,job.id,'version-hold',{})
    return
@@ -167,9 +180,13 @@ export async function prompt(job){
     ORDER BY seq DESC LIMIT 4`,[job.seq])).rows.reverse()
    data={message:job.body,history}
   }
+ }else if(isPanel(stage)){
+  data=ballot(x,stage)
  }else if(x.route&&!isAuthor(stage)){
   data=assignment(x,stage)
-  if(stage==='critique'){previous=x.author.source;data.sourceHash=hash(previous)}
+  if(stage==='critique'){previous=x.author.source;data.sourceHash=hash(previous)
+   data.allowPolish=x.plan.mode==='A'&&!x.polish&&!x.repairs
+   data.polishTarget=x.polish?.target}
  }else if(stage==='first'||stage==='second'){
   data={brief,role:name(x.team[stage==='first'?0:1]),checks:x.plan.checks}
  }else if(stage==='decision'){
@@ -177,10 +194,12 @@ export async function prompt(job){
  }else{
   const draft=stage.startsWith('candidate')?x[x.route.find(r=>r.key===stage).deps[0]]:x.decision
   data={brief:(draft.approach||draft.brief).slice(0,1800),goal:brief,checks:x.plan.checks,feedback:x.feedback,target:x.file?.target}
+  data.direction=design(x.route?.find(r=>r.key===stage)?.skill)
+  data.polishTarget=x.polish?.target
   if(x.author)previous=x.author.source
   else if(x.plan.intent==='revise'){
    const project=await one(pool,'SELECT id,digest,evidence FROM office_deliveries WHERE id=$1 AND digest=$2',[x.file?.base,x.file?.digest])
-   if(!project||project.id!==x.base)throw Error('missing-base')
+   if(!project||project.id!==x.base||await validity(pool,project.id,edition)==='stale')throw Error('missing-base')
    const digest=project.evidence.sourceHash
    const row=project.evidence.legacy
     ?await one(pool,"SELECT convert_from(data,'UTF8') AS source FROM outputs WHERE digest=$1 LIMIT 1",[digest])
@@ -191,19 +210,28 @@ export async function prompt(job){
  }
  const size=()=>Buffer.byteLength(JSON.stringify(data))
  if(size()>16384&&data.history)data.history=[]
- const office=isAuthor(stage)?'author':stage==='critique'?'critique':stage==='manager'?(projectRequest?'director':'conversation'):x.route&&!['author','synthesis'].includes(stage)?'proposal':['first','second'].includes(stage)?'proposal':stage
+ const office=isPanel(stage)?'panel':isAuthor(stage)?'author':stage==='critique'?'critique':stage==='manager'?(projectRequest?'director':'conversation'):x.route&&!['author','synthesis'].includes(stage)?'proposal':['first','second'].includes(stage)?'proposal':stage
  const req={action:'exec',kind:'project',office,project:'office-'+job.id,attempt:job.lease,expected:8,goal:JSON.stringify(data)}
  if(previous)req.previous=previous
  contractFor(req)
  return req
 }
+export function buildKey({id,lease,stage,context:x}){
+ if(!isBuild(stage)||!lease||!id)throw Error('unowned-build')
+ const author=stage==='quality'?x.author:x['candidate'+stage.at(-1)]
+ return hash(JSON.stringify([id,lease,stage,fingerprint(x.plan),hash(author.source),release]))
+}
+export async function runBuild(job){
+ const {stage,context:x}=job
+ const key=buildKey(job)
+ if(stage==='quality'&&!validReview(x))return null
+ const author=stage==='quality'?x.author:x['candidate'+stage.at(-1)]
+ return {...await build({author,plan:x.plan}),key}
+}
 async function execute(job){
  const x=job.context
  if(x.route&&(!x.file||x.file.edition!==edition||fingerprint(x.plan)!==x.criteriaHash))return isBuild(job.stage)?null:{invalid:true}
- if(isBuild(job.stage)){
-  if(job.stage==='quality'&&!validReview(x))return null
-  return build({author:job.stage==='quality'?x.author:x['candidate'+job.stage.at(-1)],plan:x.plan})
- }
+ if(isBuild(job.stage))return runBuild(job)
  let req
  try{req=await prompt(job)}catch{return {invalid:true}}
  const sock=createConnection('/run/bc-pro.sock')
@@ -213,6 +241,15 @@ async function execute(job){
   return await exchange(sock,req,authorize)
  }finally{sock.destroy()}
 }
+function rollbackPolish(x,reason){
+ const p=x.polish
+ p.phase='reverted'
+ p.reason=reason
+ x.author=p.original
+ x.critique=p.critique
+ x.reviewed=p.baseline.source
+ x.feedback='Επαναφορά της ελεγμένης βάσης. '+reason
+}
 export async function finish(job,result){
  await tx(async c=>{
   const ctrl=await one(c,'SELECT * FROM control FOR UPDATE')
@@ -221,43 +258,67 @@ export async function finish(job,result){
   if(!live||live.stage!==job.stage||(!local&&ctrl.active_ai!==job.lease))throw Error('ownership')
   let state='queued', stage=job.stage, context=live.context
   const stopped=live.cancelled||live.paused||ctrl.paused||(!local&&ctrl.ai_paused)
-  const unsafe=context.route&&(!context.file||context.file.edition!==edition||fingerprint(context.plan)!==context.criteriaHash)
+  const unsafe=(context.file&&!qualified())||context.route&&(!context.file||context.file.edition!==edition||fingerprint(context.plan)!==context.criteriaHash)
   let receipt={}
   if(local){
    if(live.cancelled||unsafe){state='held';receipt={discarded:true}}
    else if(!live.valid||stopped)receipt={deferred:true}
+   else if(result&&result.key!==buildKey({...job,context})){
+    state='held'
+    context.hold='Η απόδειξη ανήκει σε διαφορετική δοκιμή.'
+    receipt={discarded:true,failure:context.hold}
+   }
    else if(stage.startsWith('trial')&&result){
     const candidate=context['candidate'+stage.at(-1)]
     receipt=context[stage]=measured(result,candidate.source,job.lease)
     if(stage==='trial1'){
-     context.selection=compare([context.trial0,context.trial1])
-     if(context.selection.hold){state='held';context.hold=context.selection.hold}
+     if(needsPanel(context))addPanel(context)
+     else{
+      context.selection=select(context)
+      if(context.selection.hold){state='held';context.hold=context.selection.hold}
+     }
     }
     if(state!=='held')stage=nextStage(context,stage)
    }
+   else if(context.polish?.phase==='recheck'&&(!result||result.failure)){
+    receipt={failure:result?.failure||'Αποτυχία επανελέγχου'}
+    rollbackPolish(context,receipt.failure)
+    stage='quality'
+   }
    else if(!result||result.failure){
+    if(context.polish?.phase==='baseline')delete context.polish
     context.repairs=(context.repairs||0)+1
     context.feedback=result?.failure||'Ο ανεξάρτητος έλεγχος δεν ολοκληρώθηκε.'
     receipt={failure:context.feedback}
-    if(result?.failure&&stage==='quality'&&context.plan.mode==='A'&&context.repairs<=2)stage='author'
+    if(!context.polish&&result?.failure&&stage==='quality'&&context.plan.mode==='A'&&context.repairs<=2)stage='author'
     else {state='held';await reply(c,'Κράτησα το έργο για έλεγχο χωρίς να το παραδώσω. '+context.feedback)}
    }else if(!decisionGate(context,result)){
     state='held'
     context.hold='Η έγκριση, το αποτέλεσμα ή η έκδοση δεν αντιστοιχεί στην τελική δοκιμή.'
     receipt={failure:context.hold}
+   }else if(context.polish?.phase==='baseline'){
+    receipt={...measured(result,context.author.source,job.lease),checks:result.qa+result.review}
+    Object.assign(context.polish,{baseline:receipt,original:context.author,critique:context.critique,phase:'recheck'})
+    context.feedback=context.polish.target
+    stage='author'
    }else{
+    if(context.polish?.phase==='recheck')context.polish.phase='kept'
     state='done'
     const title=context.plan.title.slice(0,160)
     const binding={job:job.id,attempt:job.lease,criteria:fingerprint(context.plan),artifact:result.digest,source:result.sourceHash}
     if(context.route&&binding.criteria!==context.criteriaHash)throw Error('criteria')
-    await publish(c,job.id,title,result,{origin:lab?'SIMULATED_AI':'CODEX_PRO',edition,platform:context.file.platform,selection:context.selection,
+    await publish(c,job.id,title,result,{qualification:release,polish:context.polish&&{phase:context.polish.phase,baseline:context.polish.baseline.source,reason:context.polish.reason},
+     panel:context.panel0?[context.panel0.binding,context.panel1.binding]:undefined,origin:lab?'SIMULATED_AI':'CODEX_PRO',edition,platform:context.file.platform,selection:context.selection,
      trials:context.selection?[context.trial0,context.trial1]:[],reviewed:context.reviewed,team:context.team,decision:context.decision,checks:context.plan.checks,binding,
      approvals:[{service:'bc-office-qa',checks:result.qa},{service:'bc-review',checks:result.review}]})
+    await certify(c,job.id,edition,job.lease)
     const lesson={job:job.id,mode:context.plan.mode,platform:context.file.platform,repairs:context.repairs||0,
      checks:result.qa,review:result.review,source:result.sourceHash,roleIds:context.team}
     await c.query('INSERT INTO office_lessons(job,edition,observed) VALUES($1,$2,$3)',[job.id,edition,lesson])
     receipt={digest:result.digest,checks:result.qa+result.review}
-    await reply(c,title+' · Πέρασε '+result.qa+' ελέγχους σε υπολογιστή και κινητό και '+result.review+' ελέγχους ακεραιότητας. '+context.decision.reason.slice(0,750),job.id)
+    const z=context.plan.mode==='Z'
+    const extra=z?(result.benefit?' Επιβεβαιώθηκε το πρόσθετο όφελος.':' Το πρόσθετο όφελος δεν επιβεβαιώθηκε σε όλες τις οθόνες.'):''
+    await reply(c,title+' · Πέρασε '+(result.qa-(z?3:0))+' υποχρεωτικούς ελέγχους και '+result.review+' ελέγχους ακεραιότητας.'+extra+' '+[...context.decision.reason].slice(0,750).join(''),job.id)
    }
   }else{
    const ok=result?.allowed===true&&result.started===true&&typeof result.source==='string'&&typeof result.thread==='string'&&typeof result.after?.allowed==='boolean'&&Array.isArray(result.after.reasons)
@@ -279,6 +340,7 @@ export async function finish(job,result){
     await reply(c,'Η εντολή σταμάτησε για έλεγχο. Δεν θα επαναλάβω αυτόματα την κλήση.')
    }else if(ok){
     const value=JSON.parse(result.source)
+    receipt.accepted=true
     if(stage==='manager'){
      context.plan=value
      if(['create','revise'].includes(value.intent)){
@@ -301,7 +363,11 @@ export async function finish(job,result){
       else await answer(c,value.intent)
      }
     }else if(context.route){
-     context[stage]=value
+     context[stage]=isPanel(stage)?sealVote(context,stage,value,job.lease,result.thread):value
+     if(stage==='panel1'){
+      context.selection=select(context)
+      if(context.selection.hold){state='held';context.hold=context.selection.hold}
+     }
      if(stage==='synthesis'){
       context.decision=value
       if(context.plan.mode==='Z'){
@@ -314,7 +380,15 @@ export async function finish(job,result){
      if(stage==='critique'){
       context.reviewed=hash(context.author.source)
       context.reviewPolicy=edition
-      if(value.verdict!=='pass'){
+      if(value.verdict==='hold'){
+       state='held';context.hold='Εκκρεμές εύρημα ελέγχου · '+value.finding
+      }else if(context.polish?.phase==='recheck'&&(value.verdict!=='pass'||context.reviewed===context.polish.baseline.source)){
+       rollbackPolish(context,value.finding)
+       stage='quality'
+      }else if(value.verdict==='polish'&&context.plan.mode==='A'&&!context.polish&&!context.repairs){
+       context.polish={phase:'baseline',target:[...value.finding+' '+value.reproduce].slice(0,800).join('')}
+       stage='quality'
+      }else if(value.verdict!=='pass'){
        context.feedback=value.finding+' '+value.reproduce
        context.repairs=(context.repairs||0)+1
        if(value.verdict==='repair'&&context.plan.mode==='A'&&context.repairs<=2)stage='author'
@@ -327,6 +401,10 @@ export async function finish(job,result){
      stage=({first:'second',second:'decision',decision:'author',author:'quality'})[stage]
     }
    }
+  }
+  if(!local){
+   receipt.skill=job.context.polish?.phase==='recheck'?'polish':job.stage==='critique'?'review':context.route?.find(r=>r.key===job.stage)?.skill
+   if(state==='held'||receipt.discarded)receipt.accepted=false
   }
   await c.query('UPDATE office_attempts SET ended=clock_timestamp(),result=$2 WHERE lease=$1',[job.lease,receipt])
   await c.query('UPDATE office_jobs SET state=$2,stage=$3,context=$4,deadline=NULL,lease=NULL WHERE id=$1',[job.id,state,stage,context])

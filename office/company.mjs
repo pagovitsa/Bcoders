@@ -1,4 +1,5 @@
 import {cards,handbook,platforms,fingerprint,edition} from './procedures.mjs'
+import {design} from './panel.mjs'
 import {randomInt} from 'node:crypto'
 import {pool,one,roles} from '../current/runtime/db.mjs'
 
@@ -32,12 +33,16 @@ export function organize(p) {
  const project=p.coordination==='project-lead'
  if(project)route.push(row('project',2,2,'Συντονισμός','Συντονισμός έργου','Χαρτογράφησε εξαρτήσεις και κοινή διεπαφή.'))
  const roots=[]
+ const skills=['focus','hierarchy','recovery']
+ if(/διακοπ|ανάκτηση|απώλεια|επανεκκίν/iu.test(p.brief))skills.reverse()
+ if(p.mode==='Z'&&randomInt(2))skills.splice(0,2,skills[1],skills[0])
  for(const [i,t] of teams.entries()){
   const group=profile(t.lead).office
   const dep=project?['project']:[]
   const workers=t.workers.map((w,k)=>row('w'+i+'_'+k,w.role,4,group,profile(w.role).role,w.task,dep))
   const key='lead'+i
   route.push(...workers,row(key,t.lead,3,group,'Πρόταση · '+group,t.question,[...dep,...workers.map(w=>w.key)]))
+  for(const step of [...workers,route.at(-1)])step.skill=skills[i]
   roots.push(key)
  }
  // Blind the synthesis to identities and vary position once, preserving the mapping for audit.
@@ -45,14 +50,20 @@ export function organize(p) {
  if(p.mode==='Z'){
   for(const [i,root] of roots.entries()){
    route.push(technical('candidate'+i,27,'Πρωτότυπο '+(i+1),[root]))
+   route.at(-1).skill=route.find(step=>step.key===root).skill
    route.push(technical('trial'+i,38,'Δοκιμή '+(i+1),['candidate'+i],'local'))
   }
  }
  route.push(row('synthesis',1,1,'Διοίκηση','Τεκμηριωμένη απόφαση','',roots))
- if(p.mode==='A')route.push(technical('author',27,'Υλοποίηση Next.js',['synthesis']))
+ if(p.mode==='A')route.push({...technical('author',27,'Υλοποίηση Next.js',['synthesis']),skill:skills[0]})
  route.push(technical('critique',36,'Ανασκόπηση πλήρους κώδικα',[p.mode==='A'?'author':'synthesis']))
  route.push(technical('quality',38,'Build · QA · ακεραιότητα',['critique'],'local'))
- return {team,route,criteriaHash:fingerprint(p),orgVersion:2}
+ return {team,route,criteriaHash:fingerprint(p),orgVersion:3}
+}
+export function addPanel(x){
+ const at=x.route.findIndex(r=>r.key==='synthesis')
+ if(at<0||x.route.some(r=>r.key==='panel0'))throw Error('panel-route')
+ x.route.splice(at,0,...[0,1].map(i=>({...technical('panel'+i,36,'Ανώνυμη κρίση '+(i+1),['trial0','trial1']),skill:'panel'})))
 }
 export function assignment(x,stage){
  const step=x.route.find(r=>r.key===stage)
@@ -61,7 +72,7 @@ export function assignment(x,stage){
  const inputs=stage==='critique'?[]:step.deps.map(k=>summary(x[k]))
  const prompt={brief,checks:x.plan.checks,target:x.file.target,version:handbook.version}
  if(stage==='synthesis')return {...prompt,mode:x.plan.mode,inputs,evidence:x.selection?[x.trial0,x.trial1]:undefined,selection:x.selection}
- const info={...prompt,role:r.role,method:r.method,proof:r.proof,mission:r.output,accept:r.accept,boundary:r.boundary,task:step.task,inputs}
+ const info={...prompt,direction:design(step.skill),role:r.role,method:r.method,proof:r.proof,mission:r.output,accept:r.accept,boundary:r.boundary,task:step.task,inputs}
  return info
 }
 let cached
@@ -100,6 +111,7 @@ export async function board(c=pool){
   else if(s.key==='author')message=x.feedback||'Next.js · TypeScript'
   else if(s.key==='quality')message=j.evidence?'Έγκριση του ίδιου ZIP από QA και έλεγχο ακεραιότητας.':x.feedback||'Έλεγχος σε κινητό και υπολογιστή και δεύτερος έλεγχος του αρχείου.'
   else if(s.key==='critique'&&x.critique)message=x.critique.finding
+  else if(s.skill==='panel')message=x[s.key]?.reason||'Ανώνυμη αξιολόγηση'
   else if(x[s.key]?.approach)message=summary(x[s.key])
   else if(x[s.key]?.attempt)message=x[s.key].eligible?'Επιλέξιμη έκδοση · QA '+x[s.key].qa:x[s.key].reason
   return {key:s.key,label:s.label,role:s.role,group:s.group,level:s.level,kind:s.kind,state,summary:message,

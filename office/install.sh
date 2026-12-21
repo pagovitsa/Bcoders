@@ -16,12 +16,13 @@ if systemctl is-active --quiet bc-manager.service; then
     exit 1
 fi
 install -d -m755 "$dst" "$dst"/{pro,qa,ui,gateway,clock} /etc/systemd/system/{bc-pro@.service.d,bc-db.service.d}
-install -m644 "$rt"/pro/{policy,protocol,runner,egress}.mjs "$rt"/pro/config.toml "$dst/pro/"
+install -m644 "$rt"/pro/{protocol,runner,egress}.mjs "$rt"/pro/config.toml "$dst/pro/"
+install -m644 ../runtime/pro/policy.mjs "$dst/pro/"
 install -m644 pro/{gate,turn,office,office.test}.mjs "$dst/pro/"
 install -m644 qa/worker.py "$dst/qa/"
 install -m644 ui/* "$dst/ui/"
 install -m644 gateway/* "$dst/gateway/"
-install -m644 {manager,quality,company,procedures,selection,selection.test,operations,lab}.mjs schema.sql registry.json intake.test.py "$dst/"
+install -m644 {manager,quality,company,procedures,selection,selection.test,operations,lab,mutations,mutations.test,evidence,panel,panel.test,insights,insights.test,probe,probe.test,probe-lab}.mjs schema.sql registry.json intake.test.py "$dst/"
 install -m644 clock/check.py "$dst/clock/"
 install -m644 clock/clock.conf /etc/systemd/system/bc-db.service.d/clock.conf
 install -m644 bc-manager.* qa/bc-* gateway/bc-* /etc/systemd/system/

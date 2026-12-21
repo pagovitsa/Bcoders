@@ -1,5 +1,7 @@
 import {comparison,compare} from './selection.mjs'
 export {compare}
+import {select} from './panel.mjs'
+import {release} from './evidence.mjs'
 import {readFileSync} from 'node:fs'
 import {hash} from '../current/runtime/rpc.mjs'
 import {roles} from '../current/runtime/db.mjs'
@@ -17,7 +19,7 @@ export const platforms={
  ios:'iOS · Safari, VoiceOver, περιστροφή, ασφαλείς περιοχές'
 }
 export const handbook={
- version:'R28.1', catalog:hash(JSON.stringify(registry)),
+ version:'R34.9', catalog:hash(JSON.stringify(registry)),
  hierarchy:['Ιδιοκτήτης · στόχος και όρια','GM · κριτήρια και απόφαση','Project Lead · κοινές εξαρτήσεις',
  'Επικεφαλής · χωριστό ερώτημα','Ειδικός · αναπαραγωγή και παραδοτέο'],
  rules:[
@@ -29,10 +31,10 @@ export const handbook={
  'Εσωτερικά συνθετικά έργα. Καμία επαφή με πελάτη. Χωρίς αλλαγή πολιτικής, αγορά, εξωτερικό API ή δημοσίευση.'
  ],
  sources:['R09','R19fix','R20','R23','R24fix','R26','Master Prompt §§5–12'],
- limits:{pro:1,apiEUR:0,teams:3,advisors:6,repairs:2},
+ limits:{pro:1,apiEUR:0,teams:3,advisors:6,repairs:2,polish:1,blindVotes:2},
  comparison
 }
-export const edition=hash(JSON.stringify(handbook))
+export const edition=hash(JSON.stringify([handbook,release]))
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
 export function intake(value={}){
  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!['platform','base','digest','scope'].includes(k)))return null
@@ -60,12 +62,18 @@ export function measured(result,source,attempt){
   verification:result.review,benefit:result.benefit===true?1:0,bytes:Buffer.byteLength(source)}
 }
 export function validReview(x){
- return x.critique?.verdict==='pass'&&x.reviewed===hash(x.author.source)&&x.reviewPolicy===edition
+ if(x.reviewed!==hash(x.author.source)||x.reviewPolicy!==edition)return false
+ if(x.critique?.verdict==='polish')return x.plan.mode==='A'&&
+   (x.polish?.phase==='baseline'||(x.polish?.phase==='reverted'&&x.reviewed===x.polish.baseline.source))
+ return x.critique?.verdict==='pass'
 }
 export function decisionGate(x,result){
  if(!x.file||x.file.edition!==edition||fingerprint(x.plan)!==x.criteriaHash||!validReview(x))return false
+ if(x.polish?.phase==='recheck'&&(!x.polish.baseline.eligible||result.qa<x.polish.baseline.qa||
+     result.sourceHash===x.polish.baseline.source||x.critique.verdict!=='pass'))return false
  if(x.plan.mode==='Z'){
-  const selection=compare([x.trial0,x.trial1])
+  const selection=select(x)
+  if(selection.hold||selection.winner!==x.selection?.winner)return false
   const winner=[x.trial0,x.trial1].find(e=>e.eligible&&e.source===selection.winner)
   if(!winner||winner.source!==result.sourceHash||winner.benefit!==Number(result.benefit===true))return false
  }

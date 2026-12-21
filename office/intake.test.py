@@ -22,6 +22,54 @@ for(const role of roles)await pool.query('INSERT INTO roles VALUES ($1,1,$2,fals
 createServer(http).listen(process.env.LAB_SOCKET,()=>console.log('READY'))
 """
 
+async def check_quality_view(page, state):
+    # Only the read response is synthetic. No job or delivery is created.
+    state['ops'].update(revision='lab', metrics=dict(workers=1, gaps=0, load=0, freeMiB=300, diskMiB=800),
+                        ai=dict(allowed=True, remaining=1))
+    state['assurance'] = dict(passed=False, killed=9, total=10, controls=2, current=3,
+                              stale=1, legacy=4, version='R34.9', fingerprint='ab' * 32)
+    state['insights'] = dict(days=30, projects=5, delivered=3, repairs=1, innovation=1,
+        opportunities=2, input=840, output=120, missing=1, modes=[
+            dict(mode='A', projects=2, delivered=1, innovation=0, opportunities=0),
+            dict(mode='Z', projects=3, delivered=2, innovation=1, opportunities=2)],
+        roles=[dict(role='Ελεγκτής', skill='<i>έλεγχος</i>', attempts=5, accepted=3, input=840, output=120)])
+    async def sample(route):
+        await route.fulfill(json=state)
+
+    await page.route('**/office/state', sample)
+    await page.reload()
+    view = page.get_by_role('region', name='Ποιότητα παραδόσεων')
+    await expect(view.get_by_role('status')).to_contain_text('Ο έλεγχος δεν πέρασε')
+    await page.get_by_text('Πόροι, όρια και αντίγραφα').click()
+    await expect(page.get_by_text('Τελευταία μέτρηση υπολοίπου Pro · 1%')).to_be_visible()
+    await expect(page.locator('#metrics')).not_to_contain_text('Στόχος αποθέματος')
+    await expect(page.locator('#health-pro')).to_have_text('Διαθέσιμο')
+    await expect(view).to_contain_text('9 / 10')
+    await expect(view.locator('dd')).to_have_text(['5', '3', '1', '1 / 2'])
+    first = view.get_by_text('Πιστοποιήσεις και έκδοση ελέγχου')
+    await first.focus()
+    for label in ('Πιστοποιήσεις και έκδοση ελέγχου', 'Αποτελέσματα ανά δομή', 'Ρόλοι, skills και χρήση Pro'):
+        summary = view.get_by_text(label, exact=True)
+        await expect(summary).to_be_focused()
+        await summary.press('Enter')
+        await expect(summary).to_be_focused()
+        await page.keyboard.press('Tab')
+    await expect(view.get_by_text('ab' * 32)).to_be_visible()
+    await expect(view.get_by_text('Δεν μετράται')).to_be_visible()
+    await expect(view.get_by_text('<i>έλεγχος</i>')).to_be_visible()
+    await expect(view.get_by_text('3 / 5')).to_be_visible()
+    await expect(view.get_by_text('840 / 120')).to_be_visible()
+    await expect(view.get_by_text('Προσπάθειες με ελλιπή καταγραφή 1', exact=False)).to_be_visible()
+    for width in (320, 768, 1024, 1440):
+        await page.set_viewport_size(dict(width=width, height=800))
+        await expect(view).to_be_visible()
+        assert await view.evaluate('el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth')
+    # The next poll must remove the private evidence when access is lost.
+    await page.route('**/office/state', lambda route: route.fulfill(status=403))
+    await expect(view.get_by_role('status')).to_contain_text('δεν είναι διαθέσιμος', timeout=9000)
+    await expect(view).not_to_contain_text('Ελεγκτής')
+    await expect(view).not_to_contain_text('ab' * 32)
+
 async def check(base):
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(channel="chromium", chromium_sandbox=True)
@@ -35,6 +83,7 @@ async def check(base):
         await expect(page.locator('#office-content details details')).to_have_count(51)
         await expect(page.locator('#levels li')).to_have_count(5)
         await expect(page.locator('#platforms p')).to_have_count(4)
+        await expect(page.get_by_text('Δεν υπάρχουν έργα προς μέτρηση.')).to_be_visible()
         await page.locator('button[data-page=catalog]').click()
         await page.locator('#role-search').fill('καινοτομια')
         await expect(page.locator('#office-content details details')).to_have_count(3)
@@ -91,9 +140,12 @@ async def check(base):
             await expect(page.locator('#project-draft')).to_be_visible()
             await page.keyboard.press('Escape')
             await page.locator('#design-tab').click()
+        prior_posts = posts.copy()
+        await check_quality_view(page, state)
+        assert posts == prior_posts
         assert not errors, errors[:1]
         await browser.close()
-        print('PASS design persisted, no GM, CSRF, explicit handoff, chat and cancellation, four viewports')
+        print('PASS design persisted, no GM, CSRF, explicit handoff, chat and cancellation, quality view, four viewports')
 
 async def main():
     db=sys.argv[1]
