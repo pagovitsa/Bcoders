@@ -48,8 +48,14 @@
       "commit": "e190273b9ee7c9219db97d6c0e1395e41f74b743",
       "evidence": "experiments/r38/comparison.md",
       "startedAt": "2026-12-21T16:33:53+02:00"
+    },
+    {
+      "step": "R38.6",
+      "verified": true,
+      "commit": "6998bcad33d7e1bb8c84a63c9308207e1f562662",
+      "evidence": "experiments/r38/coverage.md",
+      "startedAt": "2026-12-21T14:40:50Z"
     }
   ],
-  "active": "R38.6",
-  "startedAt": "2026-12-21T14:40:50Z"
+  "active": null
 }
