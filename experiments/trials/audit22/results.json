@@ -1,0 +1,184 @@
+{
+  "healthy": 48,
+  "faulty": 432,
+  "positive_submissions": 12,
+  "false_alarms": 0,
+  "unique_paths": {
+    "ui": 6,
+    "debug": 12,
+    "gate": 7
+  },
+  "pairs": [
+    {
+      "kind": "ui",
+      "round": 1,
+      "base": "wren",
+      "skill": "owl",
+      "shared": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "only_base": [],
+      "only_skill": [],
+      "neither": [],
+      "distinct": [
+        4,
+        4
+      ]
+    },
+    {
+      "kind": "ui",
+      "round": 2,
+      "base": "ibis",
+      "skill": "duck",
+      "shared": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "only_base": [],
+      "only_skill": [],
+      "neither": [],
+      "distinct": [
+        4,
+        4
+      ]
+    },
+    {
+      "kind": "debug",
+      "round": 1,
+      "base": "dove",
+      "skill": "swift",
+      "shared": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "only_base": [],
+      "only_skill": [
+        7
+      ],
+      "neither": [],
+      "distinct": [
+        4,
+        5
+      ]
+    },
+    {
+      "kind": "debug",
+      "round": 2,
+      "base": "lark",
+      "skill": "gull",
+      "shared": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "only_base": [],
+      "only_skill": [
+        7
+      ],
+      "neither": [],
+      "distinct": [
+        3,
+        3
+      ]
+    },
+    {
+      "kind": "gate",
+      "round": 1,
+      "base": "kite",
+      "skill": "hawk",
+      "shared": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "only_base": [],
+      "only_skill": [],
+      "neither": [
+        1,
+        4
+      ],
+      "distinct": [
+        4,
+        4
+      ]
+    },
+    {
+      "kind": "gate",
+      "round": 2,
+      "base": "tern",
+      "skill": "crane",
+      "shared": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "only_base": [],
+      "only_skill": [],
+      "neither": [
+        1,
+        4
+      ],
+      "distinct": [
+        4,
+        4
+      ]
+    }
+  ],
+  "gate_limits": {
+    "paths": 137256,
+    "patterns": 17,
+    "max_detected_with_positive": {
+      "4": 7,
+      "5": 8,
+      "6": 9
+    }
+  },
+  "swift_negative_control": {
+    "positive": true,
+    "false_alarms": 1,
+    "detected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "distinct": 4
+  }
+}
