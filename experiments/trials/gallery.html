@@ -167,6 +167,9 @@ function showApp(side){
  el(a+'Score').textContent=num(item.total)+' / 100'
  const notes=item.ballots.map((v,k)=>'<blockquote>'+esc(v[4])+'<br><small>Κριτής '+(k+1)+' · '+v.slice(0,4).join(' / ')+'</small></blockquote>').join('')
  el(a+'Info').innerHTML=detail('Βαθμολογία και κρίσεις',para('Ποιότητα '+num(item.q)+' / 76 · Καινοτομία '+num(item.i)+' / 24 · Αυτόματοι έλεγχοι '+num(item.mechanical)+' / 48.')+para('Κάθε σειρά δείχνει σαφήνεια, οπτική ποιότητα, πρωτοτυπία και πρακτική αξία σε κλίμακα 0–4.')+notes)+detail('Εντολή και επανεξέταση',para(data.packets[item.id].brief)+para('Παρέμβαση συνεργάτη')+para(data.advice[item.id]))+detail('Κόστος εκτέλεσης',para('Κωδικός '+item.mask+' · '+item.resources.chars+' χαρακτήρες TSX. Build '+num(item.resources.build.elapsedSec)+' s, browser '+num(item.resources.browser.elapsedSec)+' s.'))
+ if(!item.accepted){
+   el(a+'Info').insertAdjacentHTML('afterbegin','<p class="note warn">Αρχικό δείγμα που απέτυχε. Μετά από επαναφορά, το πλήκτρο διαστήματος μπορεί να αλλάξει την επιλογή δασκάλου χωρίς να αλλάξει το αποτέλεσμα. Η διόρθωση περιλαμβάνεται χωριστά στο πακέτο.</p>')
+ }
 }
 function loadApps(){showApp(0);showApp(1)}
 el('kind').onchange=el('round').onchange=loadApps
