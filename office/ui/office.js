@@ -352,6 +352,7 @@ function groupBy(rows, key) {
 function chart(catalog) {
   const titles = new Map(catalog.map(role => [role.id, role.name]))
   add(content, 'h4', 'Οργανόγραμμα · ' + catalog.length + ' ρόλοι')
+  add(content, 'p', 'R38 · 51/51 σωστές επιλογές με και χωρίς οδηγίες. Δεν αποδείχθηκε βελτίωση. Καμία νέα ενεργοποίηση.', 'note')
   const query=page==='catalog'?normalize($('#role-search').value):''
   const matches=catalog.filter(r=>!query||normalize([r.name,r.candidate,r.office,r.method,...r.skills].join(' ')).includes(query))
   if(query)add(content,'p',matches.length+' αποτελέσματα')
@@ -373,6 +374,10 @@ function chart(catalog) {
       add(card,'p','Αναπλήρωση · '+(titles.get(role.fallback)||'Δεν προβλέπεται'))
       add(card,'p','Ενδεικτικά εργαλεία · '+role.tools.join(' · '))
       add(card,'p','Υποψήφιο skill · '+role.candidate)
+      if (Number.isInteger(role.id) && role.id >= 1 && role.id <= 51) {
+        const sample = [1, 4, 5, 11, 13, 50].includes(role.id) ? 'προσχέδιο skill' : 'σύντομη οδηγία'
+        add(card, 'p', 'R38 · ' + sample + ' · ισοπαλία · σε αναμονή', 'note')
+      }
       add(card,'p','Δοκιμή επάρκειας · '+role.proof)
       if (role.accept) add(card, 'p', 'Κριτήριο · ' + role.accept)
       add(card, 'p', ['Έκδοση ' + role.version, role.scope==='consultation'?'Συμβουλευτική μέσω Pro':role.available ? 'Διαθέσιμος' : 'Μη διαθέσιμος',
