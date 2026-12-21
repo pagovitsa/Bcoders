@@ -1,0 +1,387 @@
+{
+ "summary": {
+  "file": {
+   "count": 6,
+   "base": 6,
+   "withSkill": 6,
+   "gains": [],
+   "losses": [],
+   "bytes": 17463
+  },
+  "guide": {
+   "count": 45,
+   "base": 45,
+   "withSkill": 45,
+   "gains": [],
+   "losses": [],
+   "bytes": 17336
+  },
+  "all": {
+   "count": 51,
+   "base": 51,
+   "withSkill": 51,
+   "gains": [],
+   "losses": [],
+   "bytes": 34799
+  }
+ },
+ "roles": [
+  {
+   "id": 1,
+   "kind": "file",
+   "base": true,
+   "with": true,
+   "bytes": 4159
+  },
+  {
+   "id": 2,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 352
+  },
+  {
+   "id": 3,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 348
+  },
+  {
+   "id": 4,
+   "kind": "file",
+   "base": true,
+   "with": true,
+   "bytes": 2362
+  },
+  {
+   "id": 5,
+   "kind": "file",
+   "base": true,
+   "with": true,
+   "bytes": 3109
+  },
+  {
+   "id": 6,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 367
+  },
+  {
+   "id": 7,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 397
+  },
+  {
+   "id": 8,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 356
+  },
+  {
+   "id": 9,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 438
+  },
+  {
+   "id": 10,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 400
+  },
+  {
+   "id": 11,
+   "kind": "file",
+   "base": true,
+   "with": true,
+   "bytes": 2362
+  },
+  {
+   "id": 12,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 337
+  },
+  {
+   "id": 13,
+   "kind": "file",
+   "base": true,
+   "with": true,
+   "bytes": 2362
+  },
+  {
+   "id": 14,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 470
+  },
+  {
+   "id": 15,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 402
+  },
+  {
+   "id": 16,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 334
+  },
+  {
+   "id": 17,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 386
+  },
+  {
+   "id": 18,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 311
+  },
+  {
+   "id": 19,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 321
+  },
+  {
+   "id": 20,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 276
+  },
+  {
+   "id": 21,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 318
+  },
+  {
+   "id": 22,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 359
+  },
+  {
+   "id": 23,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 297
+  },
+  {
+   "id": 24,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 322
+  },
+  {
+   "id": 25,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 367
+  },
+  {
+   "id": 26,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 393
+  },
+  {
+   "id": 27,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 314
+  },
+  {
+   "id": 28,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 343
+  },
+  {
+   "id": 29,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 386
+  },
+  {
+   "id": 30,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 373
+  },
+  {
+   "id": 31,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 345
+  },
+  {
+   "id": 32,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 367
+  },
+  {
+   "id": 33,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 379
+  },
+  {
+   "id": 34,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 362
+  },
+  {
+   "id": 35,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 384
+  },
+  {
+   "id": 36,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 379
+  },
+  {
+   "id": 37,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 431
+  },
+  {
+   "id": 38,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 410
+  },
+  {
+   "id": 39,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 429
+  },
+  {
+   "id": 40,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 429
+  },
+  {
+   "id": 41,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 470
+  },
+  {
+   "id": 42,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 458
+  },
+  {
+   "id": 43,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 445
+  },
+  {
+   "id": 44,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 458
+  },
+  {
+   "id": 45,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 473
+  },
+  {
+   "id": 46,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 489
+  },
+  {
+   "id": 47,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 384
+  },
+  {
+   "id": 48,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 395
+  },
+  {
+   "id": 49,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 440
+  },
+  {
+   "id": 50,
+   "kind": "file",
+   "base": true,
+   "with": true,
+   "bytes": 3109
+  },
+  {
+   "id": 51,
+   "kind": "guide",
+   "base": true,
+   "with": true,
+   "bytes": 442
+  }
+ ]
+}
