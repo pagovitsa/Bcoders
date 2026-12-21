@@ -1,0 +1,503 @@
+{
+  "difference": "Z - A",
+  "paired": {
+    "clarity": {
+      "Z": 0,
+      "tied": 11,
+      "A": 7,
+      "mean": -0.388889
+    },
+    "visual": {
+      "Z": 4,
+      "tied": 10,
+      "A": 4,
+      "mean": 0
+    },
+    "originality": {
+      "Z": 8,
+      "tied": 7,
+      "A": 3,
+      "mean": 0.277778
+    },
+    "benefit": {
+      "Z": 0,
+      "tied": 14,
+      "A": 4,
+      "mean": -0.222222
+    },
+    "quality": {
+      "Z": 4,
+      "tied": 6,
+      "A": 8,
+      "mean": -1.555556
+    },
+    "innovation": {
+      "Z": 8,
+      "tied": 3,
+      "A": 7,
+      "mean": 0.166667
+    },
+    "total": {
+      "Z": 5,
+      "tied": 1,
+      "A": 12,
+      "mean": -1.388889
+    }
+  },
+  "official": {
+    "clarity": {
+      "Z": 0,
+      "tied": 4,
+      "A": 2,
+      "mean": -0.333333
+    },
+    "visual": {
+      "Z": 1,
+      "tied": 3,
+      "A": 2,
+      "mean": -0.166667
+    },
+    "originality": {
+      "Z": 3,
+      "tied": 2,
+      "A": 1,
+      "mean": 0.333333
+    },
+    "benefit": {
+      "Z": 0,
+      "tied": 5,
+      "A": 1,
+      "mean": -0.166667
+    },
+    "quality": {
+      "Z": 1,
+      "tied": 2,
+      "A": 3,
+      "mean": -1.833333
+    },
+    "innovation": {
+      "Z": 3,
+      "tied": 1,
+      "A": 2,
+      "mean": 0.5
+    },
+    "total": {
+      "Z": 2,
+      "tied": 0,
+      "A": 4,
+      "mean": -1.333333
+    }
+  },
+  "maximum_grades": {
+    "A": {
+      "clarity": 18,
+      "visual": 12,
+      "originality": 9,
+      "benefit": 18
+    },
+    "Z": {
+      "clarity": 11,
+      "visual": 12,
+      "originality": 14,
+      "benefit": 14
+    }
+  },
+  "task_means": {
+    "shelf": {
+      "quality": {
+        "paired": -1.3333333333333333,
+        "official": -2
+      },
+      "innovation": {
+        "paired": -1.5,
+        "official": -1.5
+      },
+      "total": {
+        "paired": -2.8333333333333335,
+        "official": -3.5
+      }
+    },
+    "kiln": {
+      "quality": {
+        "paired": -1.8333333333333333,
+        "official": -1.5
+      },
+      "innovation": {
+        "paired": 0,
+        "official": 0
+      },
+      "total": {
+        "paired": -1.8333333333333333,
+        "official": -1.5
+      }
+    },
+    "choir": {
+      "quality": {
+        "paired": -1.5,
+        "official": -2
+      },
+      "innovation": {
+        "paired": 2,
+        "official": 3
+      },
+      "total": {
+        "paired": 0.5,
+        "official": 1
+      }
+    }
+  },
+  "task_mean_variance": {
+    "quality": {
+      "paired": 0.04321,
+      "official": 0.055556
+    },
+    "innovation": {
+      "paired": 2.055556,
+      "official": 3.5
+    },
+    "total": {
+      "paired": 1.950617,
+      "official": 3.388889
+    }
+  },
+  "first_in_order": {
+    "A": {
+      "Z": 1,
+      "tied": 0,
+      "A": 7,
+      "mean": -3.125
+    },
+    "Z": {
+      "Z": 4,
+      "tied": 1,
+      "A": 5,
+      "mean": 0
+    }
+  },
+  "pairs": [
+    {
+      "task": "shelf",
+      "round": 1,
+      "A": "Q44",
+      "Z": "Q57",
+      "judges": [
+        {
+          "judge": "shelf1",
+          "first": "A",
+          "clarity": -1,
+          "visual": 0,
+          "originality": 0,
+          "benefit": 0,
+          "quality": -4,
+          "innovation": 0,
+          "total": -4
+        },
+        {
+          "judge": "shelf2",
+          "first": "Z",
+          "clarity": 0,
+          "visual": 0,
+          "originality": 0,
+          "benefit": 0,
+          "quality": 0,
+          "innovation": 0,
+          "total": 0
+        },
+        {
+          "judge": "shelf3",
+          "first": "A",
+          "clarity": -1,
+          "visual": 0,
+          "originality": 0,
+          "benefit": 0,
+          "quality": -4,
+          "innovation": 0,
+          "total": -4
+        }
+      ],
+      "sign_disagreement": [
+        "clarity",
+        "quality",
+        "total"
+      ],
+      "official": {
+        "clarity": -1,
+        "visual": 0,
+        "originality": 0,
+        "benefit": 0,
+        "quality": -4,
+        "innovation": 0,
+        "total": -4
+      }
+    },
+    {
+      "task": "shelf",
+      "round": 2,
+      "A": "Q33",
+      "Z": "Q47",
+      "judges": [
+        {
+          "judge": "shelf1",
+          "first": "A",
+          "clarity": 0,
+          "visual": 0,
+          "originality": 0,
+          "benefit": -1,
+          "quality": 0,
+          "innovation": -3,
+          "total": -3
+        },
+        {
+          "judge": "shelf2",
+          "first": "Z",
+          "clarity": 0,
+          "visual": 0,
+          "originality": 0,
+          "benefit": -1,
+          "quality": 0,
+          "innovation": -3,
+          "total": -3
+        },
+        {
+          "judge": "shelf3",
+          "first": "Z",
+          "clarity": 0,
+          "visual": 0,
+          "originality": 0,
+          "benefit": -1,
+          "quality": 0,
+          "innovation": -3,
+          "total": -3
+        }
+      ],
+      "sign_disagreement": [],
+      "official": {
+        "clarity": 0,
+        "visual": 0,
+        "originality": 0,
+        "benefit": -1,
+        "quality": 0,
+        "innovation": -3,
+        "total": -3
+      }
+    },
+    {
+      "task": "kiln",
+      "round": 1,
+      "A": "Q41",
+      "Z": "Q50",
+      "judges": [
+        {
+          "judge": "kiln1",
+          "first": "A",
+          "clarity": 0,
+          "visual": 0,
+          "originality": -1,
+          "benefit": 0,
+          "quality": 0,
+          "innovation": -3,
+          "total": -3
+        },
+        {
+          "judge": "kiln2",
+          "first": "Z",
+          "clarity": -1,
+          "visual": -1,
+          "originality": -1,
+          "benefit": 0,
+          "quality": -7,
+          "innovation": -3,
+          "total": -10
+        },
+        {
+          "judge": "kiln3",
+          "first": "A",
+          "clarity": 0,
+          "visual": -1,
+          "originality": -1,
+          "benefit": 0,
+          "quality": -3,
+          "innovation": -3,
+          "total": -6
+        }
+      ],
+      "sign_disagreement": [
+        "clarity",
+        "visual",
+        "quality"
+      ],
+      "official": {
+        "clarity": 0,
+        "visual": -1,
+        "originality": -1,
+        "benefit": 0,
+        "quality": -3,
+        "innovation": -3,
+        "total": -6
+      }
+    },
+    {
+      "task": "kiln",
+      "round": 2,
+      "A": "Q37",
+      "Z": "Q45",
+      "judges": [
+        {
+          "judge": "kiln1",
+          "first": "A",
+          "clarity": -1,
+          "visual": 0,
+          "originality": 1,
+          "benefit": 0,
+          "quality": -4,
+          "innovation": 3,
+          "total": -1
+        },
+        {
+          "judge": "kiln2",
+          "first": "Z",
+          "clarity": 0,
+          "visual": 0,
+          "originality": 1,
+          "benefit": 0,
+          "quality": 0,
+          "innovation": 3,
+          "total": 3
+        },
+        {
+          "judge": "kiln3",
+          "first": "Z",
+          "clarity": 0,
+          "visual": 1,
+          "originality": 1,
+          "benefit": 0,
+          "quality": 3,
+          "innovation": 3,
+          "total": 6
+        }
+      ],
+      "sign_disagreement": [
+        "clarity",
+        "visual",
+        "quality",
+        "total"
+      ],
+      "official": {
+        "clarity": 0,
+        "visual": 0,
+        "originality": 1,
+        "benefit": 0,
+        "quality": 0,
+        "innovation": 3,
+        "total": 3
+      }
+    },
+    {
+      "task": "choir",
+      "round": 1,
+      "A": "Q55",
+      "Z": "Q32",
+      "judges": [
+        {
+          "judge": "choir1",
+          "first": "Z",
+          "clarity": 0,
+          "visual": 1,
+          "originality": 1,
+          "benefit": 0,
+          "quality": 3,
+          "innovation": 3,
+          "total": 6
+        },
+        {
+          "judge": "choir2",
+          "first": "A",
+          "clarity": 0,
+          "visual": 1,
+          "originality": 1,
+          "benefit": 0,
+          "quality": 3,
+          "innovation": 3,
+          "total": 6
+        },
+        {
+          "judge": "choir3",
+          "first": "Z",
+          "clarity": 0,
+          "visual": 1,
+          "originality": 1,
+          "benefit": 0,
+          "quality": 3,
+          "innovation": 3,
+          "total": 6
+        }
+      ],
+      "sign_disagreement": [],
+      "official": {
+        "clarity": 0,
+        "visual": 1,
+        "originality": 1,
+        "benefit": 0,
+        "quality": 3,
+        "innovation": 3,
+        "total": 6
+      }
+    },
+    {
+      "task": "choir",
+      "round": 2,
+      "A": "Q31",
+      "Z": "Q34",
+      "judges": [
+        {
+          "judge": "choir1",
+          "first": "A",
+          "clarity": -1,
+          "visual": -1,
+          "originality": 0,
+          "benefit": -1,
+          "quality": -7,
+          "innovation": -3,
+          "total": -10
+        },
+        {
+          "judge": "choir2",
+          "first": "Z",
+          "clarity": -1,
+          "visual": 0,
+          "originality": 1,
+          "benefit": 0,
+          "quality": -4,
+          "innovation": 3,
+          "total": -1
+        },
+        {
+          "judge": "choir3",
+          "first": "Z",
+          "clarity": -1,
+          "visual": -1,
+          "originality": 1,
+          "benefit": 0,
+          "quality": -7,
+          "innovation": 3,
+          "total": -4
+        }
+      ],
+      "sign_disagreement": [
+        "visual",
+        "originality",
+        "benefit",
+        "innovation"
+      ],
+      "official": {
+        "clarity": -1,
+        "visual": -1,
+        "originality": 1,
+        "benefit": 0,
+        "quality": -7,
+        "innovation": 3,
+        "total": -4
+      }
+    }
+  ]
+}
