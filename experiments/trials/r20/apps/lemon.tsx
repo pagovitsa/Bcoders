@@ -86,7 +86,7 @@ export default function Studio() {
           <div data-testid="extra" className="tip">
             <div className="edges">
               <span><strong>{left} mm</strong> αριστερά</span>
-              <span><strong>{rest-left} mm</strong> δεξιά{z && ', πριν από την εφεδρεία'}</span>
+              <span><strong>{rest-left} mm</strong> {z ? 'πριν από την εφεδρεία' : 'δεξιά'}</span>
             </div>
             <h2>Κεντράρισμα της σειράς</h2>
             {left ? `Άφησε ${left} mm από το αριστερό άκρο μέχρι τη ράχη του πρώτου βιβλίου. ` : 'Βάλε το πρώτο βιβλίο στο αριστερό άκρο. '}
@@ -110,7 +110,7 @@ button{font:inherit;background:none;color:inherit;gap:7px;border:1px solid #939f
 button:hover{background:#e2ebe2}
 h1,h2,b{font-family:Georgia,serif}
 h1{font-size:clamp(35px,5vw,56px);letter-spacing:-.04em;margin:28px 0}
-.page{display:grid;grid-template-columns:29% 1fr;gap:5%}
+.page{display:grid;grid-template-columns:29% minmax(0,1fr);gap:5%}
 section{padding-right:14%;border-right:1px solid #c5c6b8}
 label{display:block;font-weight:bold;margin-bottom:24px}
 label span{margin:8px 0 4px;background:#fffefa;border:1px solid #88978a;border-radius:6px;padding-right:14px}
@@ -131,11 +131,14 @@ b{font-size:clamp(44px,7vw,80px);line-height:1.15;letter-spacing:-.05em}
 .key span+span:before{display:inline-block;width:14px;height:14px;vertical-align:middle;margin-right:5px}
 .drawing{position:relative;border-bottom:5px solid #543626;background:#ece6da}
 .hatched:after{position:absolute;inset:0 0 0 90%}
+.hatched:before{content:'';position:absolute;left:90%;top:0;bottom:-15px;border-left:1px solid #993e24;z-index:1}
+.hatched~.tip .edges{width:90%}
 .shelf{height:110px}
 .scale{height:10px;background:linear-gradient(to right,#62796d 1px,transparent 1px) left/10% 100%;border-right:1px solid #62796d}
 .edges{align-items:start;margin:5px 0 18px}
 .key span+span,.edges span+span{text-align:right}
-.edges strong{white-space:nowrap}
+.edges span{width:50%}
+.edges strong{display:block;color:#993e24;font-size:17px}
 h2{font-size:23px;margin:0 0 6px;padding-top:14px;border-top:1px solid #c5c6b8}
 p{color:#932b17}
 @media(max-width:740px){

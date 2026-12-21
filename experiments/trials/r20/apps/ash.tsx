@@ -119,8 +119,8 @@ export default function Studio() {
                 Array.from({length:count},(_,i)=>{
                   const top = [7,11,5,4,9][i%5]
                   return <g key={i} transform={`translate(${start+i*spine} ${top})`}>
-                    <rect width={spine*.96} height={100-top} fill={colors[i%7]}/>
-                    <path d={`M0 9h${spine*.96}M0 13h${spine*.96}M0 ${88-top}h${spine*.96}`} stroke="#123f3b" opacity=".6" strokeWidth="2"/>
+                    <rect width={spine} height={100-top} fill={colors[i%7]} shapeRendering="crispEdges"/>
+                    <path d={`M0 9h${spine}M0 13h${spine}M0 ${88-top}h${spine}`} stroke="#123f3b" opacity=".6" strokeWidth="2"/>
                   </g>
                 })}
               <path d={`M0 101H${full}`} stroke="#fff9e9" strokeWidth="3"/>

@@ -19,7 +19,7 @@ function Plan({ count, size, sample }: { count: number, size: number, sample: bo
   return <>
     <div className="totals">
       <div><strong data-testid="main">{runs}</strong>Ελάχιστα ψησίματα</div>
-      <div><strong data-testid="secondary">{runs * capacity - count}</strong>Κενές θέσεις συνολικά</div>
+      <div><strong data-testid="secondary">{runs * capacity - count}</strong>Κενές θέσεις παραγωγής συνολικά</div>
     </div>
     <div data-testid="extra" className="plan">
       <h2>Σχέδιο φόρτωσης</h2>
@@ -45,7 +45,7 @@ function Plan({ count, size, sample }: { count: number, size: number, sample: bo
       <div className="key">
         <span><i className="full" />Πλακίδιο</span>
         <span><i />Κενή θέση</span>
-        {sample && <span><i className="sample" />Δείγμα</span>}
+        {sample && <span><i className="sample" />Δείγμα σε κάθε ψήσιμο</span>}
       </div>
     </div>
   </>
@@ -152,5 +152,9 @@ input[aria-invalid=true],[role=alert]{background:#fff1e9;color:#922d13;border-co
   h2{font-size:24px}
   .totals{font-size:14px}
   strong{font-size:48px}
+}
+@media(max-width:520px){
+  .dense{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+  .dense i{height:auto;aspect-ratio:1;border-radius:3px}
 }
 `

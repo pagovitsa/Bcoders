@@ -5,11 +5,11 @@ export default function Studio() {
   const [x, setX] = useState('37')
   const [y, setY] = useState('8')
   const [z, setZ] = useState(false)
-  const voices = Number(x), limit = Number(y)
-  const valid = (v:number, min:number, max:number) => Number.isInteger(v) && v >= min && v <= max
+  const voices = +x, limit = +y
+  const valid = (v:number,min:number,max:number) => Number.isInteger(v) && v>=min && v<=max
   const ok = valid(voices,3,240) && valid(limit,2,24)
-  const n = ok ? Math.ceil(voices / (limit - Number(z))) : 1
-  const more = voices % n, size = Math.floor(voices / n)
+  const n = ok ? Math.ceil(voices/(limit - +z)) : 1
+  const more = voices%n, size = Math.floor(voices/n)
   const missing = more ? n - more : 0
   const count = (v:number) => v === 1 ? '1 χορωδός' : v + ' χορωδοί'
   const range = (a:number,b:number) => a === b ? a : a + '–' + b
@@ -30,13 +30,13 @@ export default function Studio() {
   return <main lang="el">
     <style>{`
       body{background:#f8f5ee;color:#302339;font:16px/1.45 Arial,sans-serif}
-      main{max-width:1140px;margin:auto;padding:0 4% 48px;font-variant-numeric:tabular-nums}
+      main{max-width:1140px;margin:auto;padding:0 4% 48px}
       header,.row,.step,label,.stats>div{display:flex;align-items:center}
       header,label{justify-content:space-between}
       header{padding:36px 0 30px}
       h1,h2,p{margin:0}
       h1,h2,.stats strong{font-family:Georgia,serif;line-height:1.1}
-      h1{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em}
+      h1{font-size:clamp(34px,4.4vw,56px)}
       h2{font-size:26px}
       header svg{width:32%;color:#c84a36}
       .layout{display:grid;grid-template-columns:32% 1fr;gap:4%;align-items:start}
@@ -48,28 +48,28 @@ export default function Studio() {
       button:hover:enabled{background:#fae3d8}
       button:disabled{opacity:.35;cursor:default}
       :focus-visible{outline:3px solid #2763bb;outline-offset:-3px}
-      .field{margin:23px 0}
+      .field{margin:18px 0}
       label{font-weight:bold;gap:8px}
       small,.desc{font-size:14px;color:#6b6069;font-weight:400}
-      .step{margin-top:8px;border:1px solid #cfc6c7;border-radius:12px;background:#fcfaf6}
+      .step{margin-top:8px;border:1px solid #cfc6c7;border-radius:12px}
       .step button{font-size:26px;width:50px;height:50px;border-radius:11px}
-      input[type=number]{width:0;flex:1;text-align:center;font-size:24px;font-weight:bold;appearance:textfield;height:50px}
+      input[type=number]{width:0;flex:1;text-align:center;font:bold 24px Arial;appearance:textfield;height:50px}
       input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
       input[aria-invalid=true]{background:#ffdfde}
-      .teacher{justify-content:start;cursor:pointer;font-size:15px;align-items:flex-start}
+      .teacher{justify-content:start;cursor:pointer;align-items:start}
       input[type=checkbox]{margin:0;width:21px;height:21px;accent-color:#753055;flex:none}
-      .reset{margin-top:20px;border-radius:8px;border:1px solid #ddd6cf;width:100%;padding:10px;font-size:15px}
+      .reset{margin-top:20px;border-radius:8px;border:1px solid #ddd6cf;width:100%;padding:10px}
       .tip{background:#f9dfd1}
       .tip h2{color:#8e3020;font-size:22px;margin-bottom:10px}
       .stats{display:grid;grid-template-columns:1fr 1fr;background:#36243f;color:white;padding:22px 0}
       .stats>div{padding:0 9%;gap:16px;font-weight:bold;line-height:1.25}
       .stats>div+div{border-left:1px solid #796483}
-      .stats strong{font-size:58px;color:#ffb298;font-weight:normal}
+      .stats strong{font-size:56px;color:#ffb298}
       section h2{margin:26px 0 6px}
       ol{list-style:none;padding:0;margin:16px 0}
       .row{padding:14px 18px;border-radius:12px;margin:8px 0;gap:14px}
       .tag{font-weight:bold;font-size:14px;border-radius:7px;padding:7px 10px;background:#efe8f4}
-      .row b{font-size:22px;white-space:nowrap}
+      .row b{font-size:22px}
       .people{display:flex;gap:3px;margin-left:auto;color:#614578;max-width:44%}
       .people svg{width:15px;min-width:0}
       .big .tag{background:#fbe2d7;color:#9e3523}
@@ -87,7 +87,6 @@ export default function Studio() {
         header{padding:22px 0}
         header svg{width:27%}
         .layout{display:flex;flex-direction:column;align-items:stretch;gap:16px}
-        .field{margin:15px 0}
         .stats{padding:14px 0;font-size:14px}
         .stats strong{font-size:44px}
       }
@@ -118,9 +117,9 @@ export default function Studio() {
         </div>
         {ok && <div className="tip" data-testid="extra">
           <h2>Για ίσα μεγέθη</h2>
-          {!missing ? <>Δεν χρειάζεται καμία πρόσκληση. Σε κάθε ομάδα {size === 1 ? 'είναι' : 'είναι'} {count(size)}.</> :
-           voices + missing > 240 ? <>Η εξίσωση θα απαιτούσε {voices + missing} χορωδούς, πάνω από το όριο των 240.</> :
-           <>Κάλεσε <b>{missing===1?'1 εφεδρικό':missing+' εφεδρικούς'}</b>, έναν για κάθε μικρότερη ομάδα ({range(more+1,n)}). Έτσι κάθε ομάδα θα έχει {size+1} χορωδούς χωρίς νέα ομάδα ή αλλαγή αρίθμησης.</>}
+          {!missing ? <>{count(size)} ανά ομάδα. Χρειάζονται 0 προσκλήσεις.</> :
+           voices + missing > 240 ? <>Θα χρειάζονταν {voices + missing} χορωδοί, πάνω από το όριο των 240.</> :
+           <>Κράτησε την αρχική λίστα. Κάλεσε <b>{missing===1?'1 εφεδρικό':missing+' εφεδρικούς'}</b> χωριστά, έναν ανά μικρότερη ομάδα ({range(more+1,n)}), ώστε όλες να έχουν {size+1} χορωδούς. Η αλλαγή του πλήθους υπολογίζει νέα κατανομή.</>}
         </div>}
       </aside>
       <section aria-live="polite">

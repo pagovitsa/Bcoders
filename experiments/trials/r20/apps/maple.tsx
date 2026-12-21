@@ -24,7 +24,7 @@ export default function Studio() {
     return <div className="row">
       <div className="line">
         <span>{start === end ? 'Ψήσιμο ' + start : 'Ψησίματα ' + start + '–' + end}</span>
-        <strong>{pieces(load)}</strong>
+        <strong>{pieces(load)} <span>ανά ψήσιμο</span></strong>
       </div>
       <div className="rack" aria-hidden="true" style={{ gridTemplateColumns: 'repeat(' + Number(y) + ', 1fr)' }}>
         {Array.from({ length: +y }, (_, i) =>
@@ -77,14 +77,14 @@ export default function Studio() {
         </div> : <>
           <div className="stats">
             <div>Ελάχιστα ψησίματα<b data-testid="main">{runs}</b></div>
-            <div>Κενές θέσεις παραγωγής<b data-testid="secondary">{runs * capacity - +x}</b></div>
+            <div>Κενές θέσεις παραγωγής συνολικά<b data-testid="secondary">{runs * capacity - +x}</b></div>
           </div>
           <div data-testid="extra">
             <h2>Πρόγραμμα φόρτωσης</h2>
             <div className="legend">
               <span><i className="tile"/>Πλακίδια</span>
               <span><i/>Κενές θέσεις</span>
-              {z && <span><i className="sample"/>Δείγμα</span>}
+              {z && <span><i className="sample"/>Τελευταία θέση · δείγμα</span>}
             </div>
             {bonus > 0 && row(1, bonus, base + 1)}
             {row(bonus + 1, runs, base)}
@@ -142,8 +142,10 @@ b{font:normal clamp(48px,7vw,80px)/1 Georgia,serif;margin-top:8px}
 i{background:#896765;border-radius:3px}
 .legend i{width:13px;height:13px}
 .tile{background:#ffa476}
-.sample{background:repeating-linear-gradient(45deg,#ffe4a3 0 3px,#86564a 3px 5px)}
+.sample{box-shadow:inset 0 0 0 1px #ffefbf;background:repeating-linear-gradient(45deg,#ffe4a3 0 3px,#86564a 3px 5px)}
 .row{margin-top:20px}
+.row strong{text-align:right}
+.row strong span{display:block;font-size:14px;font-weight:normal}
 .rack{display:grid;gap:clamp(1px,.24vw,3px);height:26px;margin-top:7px}
 p{margin:26px 0 0;padding-left:14px;border-left:3px solid #ffa476}
 @media(max-width:760px){

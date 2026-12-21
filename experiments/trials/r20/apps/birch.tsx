@@ -27,7 +27,7 @@ function Roll({ total, capacity }: { total: number, capacity: number }) {
       <div><strong data-testid="main">{count}</strong>Ελάχιστος αριθμός ομάδων</div>
       <div><strong data-testid="secondary">{big}</strong>Μεγαλύτερες ομάδες</div>
       <p>Μέχρι {capacity} {capacity === 1 ? 'χορωδός' : 'χορωδοί'} ανά ομάδα.
-        {' '}{big ? <>Οι πρώτες <b>{big}</b> έχουν από <b>{small + 1}</b> και οι υπόλοιπες από <b>{small}</b>.</> :
+        {' '}{big ? <>{big === 1 ? 'Η πρώτη έχει' : 'Οι πρώτες ' + big + ' έχουν από'} <b>{small + 1}</b> και οι υπόλοιπες από <b>{small}</b>.</> :
           <>Όλες οι ομάδες έχουν το ίδιο μέγεθος, <b>{small}</b> {small === 1 ? 'χορωδό' : 'χορωδούς'} η καθεμία.</>}
       </p>
     </section>
@@ -44,7 +44,7 @@ function Roll({ total, capacity }: { total: number, capacity: number }) {
           const marked = called.includes(i)
           return <button key={i} className={i < big ? 'large' : ''} aria-pressed={marked}
             onClick={() => setCalled(marked ? called.filter(k => k !== i) : [...called, i])}>
-            Ομάδα {i + 1} <i aria-hidden="true">{marked && '✓'}</i>
+            Ομάδα {i + 1} {marked && <i aria-hidden="true">✓</i>}
             <strong>{first}{size > 1 && '–' + (first + size - 1)}</strong>
             {size} {size === 1 ? 'χορωδός' : 'χορωδοί'}
             {notes(size)}
@@ -92,16 +92,16 @@ export default function Studio() {
       strong{display:block;font:normal clamp(52px,6vw,78px)/1 Georgia,serif;margin-bottom:8px;color:#ffda8b}
       section p{margin:0;font-size:18px}
       article{margin-top:36px}
+      article header{position:sticky;top:0;z-index:1;background:#f8f6ef;padding:8px 0;border-bottom:1px solid #81948a}
       article p{max-width:76ch;color:#425853;margin:12px 0 20px}
       article b{padding-left:6px}
       .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
-      .cards button{text-align:left;padding:16px;border:1px solid #ccd3c8;border-top:5px solid currentColor;border-radius:7px;background:#fffefa;font-size:15px}
+      .cards button{scroll-margin-top:7rem;text-align:left;padding:16px;border:1px solid #ccd3c8;border-top:5px solid currentColor;border-radius:7px;background:#fffefa;font-size:15px}
       .cards button.large{color:#a53a1a}
       .cards button:hover{border-color:currentColor}
       .cards button[aria-pressed=true]{background:#e2ece3}
-      i{float:right;width:22px;height:22px;border:1px solid;border-radius:50%;text-align:center;font-style:normal}
-      [aria-pressed=true] i{background:#143d38;color:white}
-      .cards strong{color:inherit;font:bold clamp(28px,3.2vw,40px)/1.15 Arial,sans-serif;letter-spacing:-.045em;margin:17px 0 2px}
+      i{float:right;width:22px;height:22px;border-radius:50%;text-align:center;font-style:normal;background:#143d38;color:white}
+      .cards strong{color:inherit;font:bold clamp(28px,3.2vw,40px)/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;margin:17px 0 2px}
       .cards svg{display:block;width:100%;margin-top:14px}
       @media(max-width:850px){
         form,section{grid-template-columns:1fr 1fr}

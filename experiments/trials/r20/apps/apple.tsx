@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 const css = `
 body{background:#f8f6ee}
@@ -67,6 +67,7 @@ input[type=number]{padding:10px 6px;font-size:20px}
 `
 
 export default function Studio() {
+  const lengthInput = useRef<HTMLInputElement>(null)
   const [x,setX] = useState('237')
   const [y,setY] = useState('32')
   const [z,setZ] = useState(false)
@@ -82,10 +83,17 @@ export default function Studio() {
   const gain = Math.floor(next*rate/thickness) - books
   const group = scale*rate/thickness > 100 ? 10 : 1
 
+  function applyLength() {
+    setX(String(next))
+    if (books + gain === Math.floor(600*rate/thickness)) {
+      requestAnimationFrame(() => lengthInput.current?.focus())
+    }
+  }
+
   function row(cm:number, alt=false) {
     const n = Math.floor(cm*rate/thickness)
     const rest = cm*rate%thickness
-    return <div className={alt ? 'row alt' : 'row'}>
+    return <div className={alt ? 'row alt' : 'row'} aria-live={alt ? undefined : 'polite'} aria-atomic="true">
       <div>{alt ? 'Πρόταση' : 'Τώρα'}<b>{cm} cm</b></div>
       <div className="shelf" aria-hidden="true" style={{width:100*cm/scale+'%'}}>
         {Array.from({length:Math.ceil(n/group)},(_,i)=>
@@ -113,7 +121,7 @@ export default function Studio() {
     <h1>Χωρητικότητα ραφιού</h1>
     <div className="controls">
       <label>Μήκος ραφιού<span className="measure">
-        <input data-testid="x" required type="number" step="1" min="40" max="600" value={x} aria-invalid={badX} onChange={e=>setX(e.target.value)}/>cm
+        <input ref={lengthInput} data-testid="x" required type="number" step="1" min="40" max="600" value={x} aria-invalid={badX} onChange={e=>setX(e.target.value)}/>cm
       </span></label>
       <label>Πάχος βιβλίου<span className="measure">
         <input data-testid="y" required type="number" step="1" min="5" max="120" value={y} aria-invalid={badY} onChange={e=>setY(e.target.value)}/>mm
@@ -122,7 +130,7 @@ export default function Studio() {
     </div>
     {badX || badY ? <div data-testid="error" role="alert">
       {badX && 'Δώσε ακέραιο μήκος από 40 έως 600 cm. '}{badY && 'Δώσε ακέραιο πάχος από 5 έως 120 mm.'}
-    </div> : <section aria-live="polite">
+    </div> : <section>
       {row(length)}
       <div data-testid="extra">
         {possible && row(next,true)}
@@ -137,7 +145,7 @@ export default function Studio() {
             <p>Για το επόμενο βιβλίο {missing===1?'λείπει':'λείπουν'} {missing} mm.
               {possible ? ` Κάθε επιπλέον cm δίνει ${rate} ωφέλιμα mm.` : ` Θα χρειαζόταν ράφι τουλάχιστον ${next} cm.`}</p>
           </div>
-          {possible && <button data-testid="apply" onClick={()=>setX(String(next))}>Εφαρμογή στα {next} cm →</button>}
+          {possible && <button data-testid="apply" onClick={applyLength}>Εφαρμογή στα {next} cm →</button>}
         </div>
       </div>
     </section>}

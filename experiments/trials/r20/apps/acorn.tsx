@@ -22,13 +22,18 @@ function Results({tiles, seats, sample}: {tiles: number, seats: number, sample: 
       </div>
       <div className="load">
         <h2>Τελευταίο ψήσιμο</h2>
-        <span>{last} {last === 1 ? 'πλακίδιο' : 'πλακίδια'} · {empty} {empty === 1 ? 'κενή θέση' : 'κενές θέσεις'}</span>
+        <div className="key">
+          <small><i className="full"/>Πλακίδιο</small>
+          <small><i/>Κενή θέση</small>
+          {sample && <small><i className="sample"/>Δείγμα</small>}
+        </div>
       </div>
       <div className="tiles" aria-hidden="true">
         {Array.from({length: seats}, (_, i) =>
           <i key={i} className={i < last ? 'full' : i < capacity ? '' : 'sample'} />)}
       </div>
-      {sample && <small><i className="sample"/> Μία επιπλέον θέση για δείγμα σε κάθε ψήσιμο</small>}
+      <p>{last} {last === 1 ? 'πλακίδιο' : 'πλακίδια'} · {empty} {empty === 1 ? 'κενή θέση' : 'κενές θέσεις'}</p>
+      {sample && <small>Μία από τις {seats} θέσεις προορίζεται για δείγμα σε κάθε ψήσιμο.</small>}
     </section>
     <section className="compare" data-testid="extra">
       <div>
@@ -116,17 +121,20 @@ strong{display:block;font: bold clamp(52px,7vw,80px)/1.1 Georgia,serif;margin-bo
 i{aspect-ratio:1;border:1px dashed #d0a394;border-radius:3px}
 .full{background:#ffbd83;border:none;box-shadow:inset 0 -3px #d9774c}
 .sample{background:repeating-linear-gradient(45deg,#fff3cf 0 3px,transparent 3px 6px);border:1px solid #fff3cf}
-small{margin-top:16px;gap:8px}
+.key{display:flex;flex-wrap:wrap;gap:12px}
+small{gap:6px}
 small i{width:16px;flex:none}
+p{margin:12px 0 4px}
 .compare{grid-column:1/-1;display:flex;gap:32px;align-items:center;border-top:1px solid var(--line)}
 .compare h2,[role=alert]{color:var(--clay);margin-bottom:12px}
 table{border-collapse:collapse;min-width:52%;text-align:right}
 th,td{padding:10px}
+td:nth-child(3){font-weight:bold}
 th:first-child{text-align:left}
 thead{font-size:14px;color:#735d50}
 tr{border-bottom:1px solid var(--line)}
 tbody tr:last-child{background:#f9e4ce;color:#802c14;font-weight:bold}
 @media(max-width:920px){section{padding:20px}article{grid-template-columns:300px 1fr}.compare{gap:20px}th,td{padding:8px 5px}}
 @media(max-width:740px){article{display:block}.compare{display:grid}header{margin-bottom:20px}.check{margin-bottom:8px}}
-@media(max-width:440px){main{padding:20px 12px}section{padding:16px}svg{width:44px}header b{font-size:10px}.totals div+div{padding-left:12px}.totals{font-size:14px}th,td,thead{font-size:13px;padding:8px 2px}.tiles{grid-template-columns:repeat(auto-fill,minmax(20px,1fr))}}
+@media(max-width:440px){main{padding:20px 12px}section{padding:16px}svg{width:44px}header b{font-size:10px}.totals div+div{padding-left:12px}.totals{font-size:14px}th,td,thead{font-size:13px;padding:8px 2px}.tiles{gap:3px;grid-template-columns:repeat(auto-fill,minmax(18px,1fr))}.key{width:100%}}
 `

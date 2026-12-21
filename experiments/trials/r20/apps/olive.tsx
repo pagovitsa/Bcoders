@@ -7,6 +7,7 @@ function Shelf({ count, thickness, length, reserve }: {
 }) {
   const group = Math.ceil(count / 90)
   const width = 1000 * thickness / length
+  const gap = length-(reserve ? length/10 : 0)-count*thickness
   const inks = ['#245854','#bf4c34','#d5963a','#243c43','#40746a','#932f28','#243c43']
   return <figure>
     <svg aria-hidden="true" viewBox="0 0 1000 193" width="100%" display="block">
@@ -15,7 +16,7 @@ function Shelf({ count, thickness, length, reserve }: {
           <path d="M0 12L12 0" stroke="#68827a" strokeWidth="2"/>
         </pattern>
       </defs>
-      <rect x={count*width} y="14" width={(reserve ? 900 : 1000)-count*width+0.001} height="150" fill="#eed4ad"/>
+      <rect x={count*width} y="14" width={1000*gap/length} height="150" fill="#eed4ad"/>
       {reserve && <rect x="900" y="14" width="100" height="150" fill="url(#lines)"/>}
       {Array.from({ length: Math.ceil(count / group) }, (_, i) => {
         const w = Math.min(group, count-i*group) * width
@@ -31,8 +32,10 @@ function Shelf({ count, thickness, length, reserve }: {
       <path d="M0 170H1000" stroke="currentColor" strokeWidth="18" strokeDasharray="2 8"/>
       <path d="M0 170H1000" stroke="currentColor" strokeWidth="36" strokeDasharray="2 98"/>
     </svg>
-    <figcaption>Βιβλία {count*thickness} mm · Κενό {length-(reserve ? length/10 : 0)-count*thickness} mm
-      {reserve && <> · Εφεδρεία {length/10} mm</>}
+    <figcaption>
+      <span>Βιβλία {count*thickness} mm</span>
+      <span>Ωφέλιμο κενό {gap} mm</span>
+      {reserve && <span>Εφεδρεία {length/10} mm</span>}
       {group>1 && <div>Κάθε ράχη αντιστοιχεί σε {group} βιβλία{count%group ? ` και η τελευταία σε ${count%group}` : ''}.</div>}
     </figcaption>
   </figure>
@@ -74,7 +77,12 @@ export default function Studio() {
       .values b{display:block;font-size:clamp(48px,6vw,80px);margin:0}
       .values div:nth-child(2),[role=alert]{color:#993923}
       figure{margin:24px 0}
-      figcaption{display:block;margin-top:8px}
+      figcaption{flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+      figcaption div{flex-basis:100%}
+      figcaption span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+      figcaption span:before{content:'';width:14px;height:14px;background:#eed4ad;border:1px solid}
+      figcaption span:first-child:before{background:linear-gradient(90deg,#245854 33%,#bf4c34 33% 66%,#d5963a 66%)}
+      figcaption span:nth-child(3):before{background:repeating-linear-gradient(135deg,#68827a 0 1px,transparent 1px 5px)}
       aside{padding:20px 24px;background:#e6ecdf;border-left:4px solid}
       h2{font-size:26px;margin:0;letter-spacing:-.02em}
       p{margin:8px 0}
@@ -130,7 +138,7 @@ export default function Studio() {
               <h2>+{next-cm} cm για {gain===1?'ένα ακόμη βιβλίο':'δύο ακόμη βιβλία'}</h2>
               <p>Λείπουν {mm-useful%mm} mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει {rate} ωφέλιμα mm{reserve?' με την ίδια εφεδρεία':''}.</p>
               <table aria-label="Σύγκριση με το ελάχιστο μεγαλύτερο ράφι που χωρά επιπλέον βιβλίο">
-                <thead><tr><th>Μήκος</th><th>Βιβλία</th><th>Κενό</th></tr></thead>
+                <thead><tr><th>Μήκος</th><th>Βιβλία</th><th>Ωφέλιμο κενό</th></tr></thead>
                 <tbody>
                   <tr><td>{cm} cm</td><td>{count}</td><td>{useful%mm} mm</td></tr>
                   <tr><td>{next} cm</td><td>{count+gain}</td><td>{next*rate%mm} mm</td></tr>

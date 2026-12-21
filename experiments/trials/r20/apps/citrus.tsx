@@ -30,8 +30,8 @@ const css = `
 .note p{margin:0}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:0 8px;flex-wrap:wrap;font-size:15px;margin:20px 0 4px}
 .row strong{font-size:19px}
-.rail{height:44px;background:#ece9dc;border-bottom:3px solid var(--ink)}
-.rail svg{display:block;height:100%}
+.rail{height:44px;border-bottom:2px dashed var(--red)}
+.rail svg{display:block;height:44px;background:#ece9dc;border-bottom:3px solid var(--ink)}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin-top:16px}
 .key span:before{content:'';display:inline-block;width:12px;height:12px;background:var(--ink);margin-right:6px}
 .key span:nth-child(2):before{background:#eeb355}
@@ -69,7 +69,10 @@ export default function Studio() {
     const books = n * y
     const total = cm * 10
     return <>
-      <div className="row"><strong>{cm} cm</strong><span>{n} βιβλία · υπόλοιπο {cm * unit - books} mm</span></div>
+      <div className="row">
+        <strong>{cm === x ? 'Τώρα' : cm > 600 ? 'Εκτός ορίου' : 'Ελάχιστο'} · {cm} cm</strong>
+        <span>{n} βιβλία · υπόλοιπο {cm * unit - books} mm</span>
+      </div>
       <div className="rail" aria-hidden="true">
         <svg width={100 * cm / next + '%'} viewBox={`0 0 ${total} 40`} preserveAspectRatio="none">
           <defs>
@@ -123,7 +126,7 @@ export default function Studio() {
               <div><strong data-testid="secondary">{x * unit % y}</strong>Ελεύθερα mm{reserve && ' εκτός εφεδρείας'}</div>
             </div>
             <section className="note" data-testid="extra">
-              <h2>Για ένα ακόμη βιβλίο <mark>+{next - x} cm</mark></h2>
+              <h2>{next > 600 ? 'Δεν χωρά άλλο βιβλίο εντός ορίου' : 'Για ένα ακόμη βιβλίο'} <mark>+{next - x} cm</mark></h2>
               <p>Για {count+1} βιβλία χρειάζονται {target} ωφέλιμα mm. Το ελάχιστο μήκος είναι <b>{next} cm</b>
                 {reserve && ' με εφεδρεία 10%'}. Στα {next-1} cm λείπουν {target-(next-1)*unit} mm.
                 {next > 600 && <b> Το μήκος ξεπερνά το όριο των 600 cm. Εντός ορίων χωρούν έως {count} βιβλία.</b>}

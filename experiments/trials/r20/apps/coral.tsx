@@ -31,14 +31,14 @@ article,[role=alert]{flex:1;min-width:0;background:#222644;color:#fffbef;border-
 .results div+div{padding:0 0 0 6%;border-left:1px solid #555770}
 .results strong{display:block;font:normal clamp(52px,6vw,78px)/1 Georgia,serif;margin-bottom:8px}
 .results span{color:#d8d9ea}
-.row{border-top:1px solid #555770;gap:10px;padding:20px 0}
+.row{align-items:flex-start;border-top:1px solid #555770;gap:10px;padding:20px 0}
 .row h2{font-size:17px;width:24%}
 .row span{display:block;color:#d8d9ea;font-weight:normal;font-size:15px}
-.pair{flex:1;gap:12px}
-.group{flex:1;text-align:center;font-size:15px}
-.people{display:grid;grid-template-columns:repeat(var(--cols),1fr);margin:0 auto 6px;max-width:var(--width);gap:2px}
+.pair{flex:1;gap:12px;align-items:flex-start}
+.group{flex:1;min-width:0;text-align:center;font-size:15px}
+.people{display:grid;margin:7px auto;gap:2px}
 .people svg{width:100%;fill:currentColor}
-.plus{color:#ffb179}
+.plus{display:block;color:#ffb179}
 aside{padding:16px 19px;background:#383c5c;border-radius:12px}
 aside b{display:block;color:#ffb179;margin-bottom:4px;font-size:18px}
 @media(max-width:950px){
@@ -61,16 +61,16 @@ function Group({ count, size, add = false }: { count: number; size: number; add?
   const people = size + Number(add)
   const cols = Math.min(people, 8)
   return <div className="group">
+    {count} {count === 1 ? 'ομάδα' : 'ομάδες'} × <b>{people}</b> {people === 1 ? 'χορωδός' : 'χορωδοί'}
     <div className="people" aria-hidden="true"
-      style={{ '--cols': cols, '--width': cols * 19 + 'px' } as React.CSSProperties}>
+      style={{ gridTemplateColumns: `repeat(${cols},1fr)`, maxWidth: cols * 19 }}>
       {Array.from({ length: people }, (_, i) =>
         <svg key={i} viewBox="0 0 16 22" className={i === size ? 'plus' : ''}>
           <circle cx="8" cy="5" r="4.3"/>
           <path d="M1 21v-4a7 7 0 0 1 14 0v4z"/>
         </svg>)}
     </div>
-    {count} {count === 1 ? 'ομάδα' : 'ομάδες'} των <b>{people}</b>
-    {add && <b className="plus"> (+1)</b>}
+    {add && <b className="plus">+1 ανά ομάδα</b>}
   </div>
 }
 
@@ -125,7 +125,7 @@ export default function Studio() {
           <div><strong data-testid="main">{n}</strong><span>Ελάχιστος αριθμός ομάδων</span></div>
           <div><strong data-testid="secondary">{large}</strong><span>Μεγαλύτερες ομάδες</span></div>
         </div>
-        {[false,true].map(plan => <div className="row" key={String(plan)}>
+        {(invites ? [false,true] : [false]).map(plan => <div className="row" key={String(plan)}>
           <h2>{plan ? 'Πρόταση' : 'Τώρα'}<span>{x + (plan ? invites : 0)} χορωδοί</span></h2>
           <div className="pair">
             {large > 0 && <Group count={large} size={size + 1}/>}

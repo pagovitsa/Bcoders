@@ -5,7 +5,7 @@ const style = `
 .choir{--ink:#143e37;--rule:#ccd3c8;color:var(--ink);background:#f5f3ea;min-height:100vh;padding:clamp(16px,4vw,54px) 5vw 60px;font:17px/1.45 Arial,sans-serif}
 .choir>*{max-width:1140px;margin:auto}
 .choir header,.choir label,.choir button,.choir h3,.choir h1{display:flex;align-items:center;gap:12px}
-.choir header,.choir h3,.choir label:has(input[type=number]){justify-content:space-between}
+.choir header,.choir label:has(input[type=number]){justify-content:space-between}
 .choir header{flex-wrap:wrap;margin-bottom:26px}
 .choir :is(h1,h2,h3,p){margin:0}
 .choir h1,.choir h2{font: bold clamp(29px,4.2vw,52px)/1.1 Georgia,serif;letter-spacing:-.04em}
@@ -31,13 +31,13 @@ const style = `
 .choir h2{font-size:clamp(28px,3vw,36px);margin:36px 0 10px}
 .choir ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none}
 .choir li{padding:17px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.choir h3{font-size:16px;width:100%;margin-bottom:4px}
+.choir h3{font-size:16px;white-space:nowrap}
 .choir h3 b{background:#deebe1;border-radius:9px;padding:4px 9px}
 .choir .big{background:#fff4d8;border-color:#e1bb70}
 .choir .big b{background:#ffce71}
-.choir .voices{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:100%;max-width:178px;margin:auto 0 4px}
+.choir .voices{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:100%;max-width:178px;margin-top:4px}
 .choir .voices svg{width:100%;fill:currentColor}
-.choir .range{border-top:1px dashed #99a89a;padding-top:10px;text-align:center;width:100%}
+.choir .range{border-bottom:1px dashed #99a89a;padding-bottom:10px;text-align:center;width:100%}
 .choir .range strong{font: bold 34px/1.15 Georgia,serif}
 @media(max-width:850px){.choir .desk{grid-template-columns:1fr}.choir .board{padding-block:18px}.choir .board p{margin-top:14px;padding-top:12px}}
 @media(max-width:540px){.choir{font-size:16px}.choir ol{grid-template-columns:repeat(2,1fr);gap:10px}.choir li{padding:11px}.choir h3{font-size:14px;gap:3px;flex-wrap:wrap}.choir .range strong{font-size:25px}.choir .stats{font-size:14px}.choir .voices{gap:1px}.choir h1{font-size:clamp(23px,6.8vw,32px)}.choir h2{margin-top:26px}}
@@ -113,15 +113,17 @@ export default function Studio() {
         const size = base + Number(big)
         const start = i*base + Math.min(i,larger) + 1
         return <li key={i} className={big?'big':''}>
-          <h3><b>{i+1}η</b> {size===1?'1 χορωδός':size+' χορωδοί'}</h3>
+          <h3><b>Ομάδα {i+1}</b></h3>
+          <div className="range"><small>{size===1?'Αριθμός':'Αριθμοί'}</small>
+            <strong>{size===1?start:start+'–'+(start+size-1)}</strong>
+          </div>
           <div className="voices" aria-hidden="true">
             {Array.from({length:size},(_,j)=><svg key={j} viewBox="0 0 18 24">
               <circle cx="9" cy="5.5" r="5"/><path d="M1 22v-2a8 8 0 0 1 16 0v2l-8 2Z"/>
             </svg>)}
           </div>
-          <div className="range"><small>{size===1?'Αριθμός':'Αριθμοί'}</small>
-            <strong>{size===1?start:start+'–'+(start+size-1)}</strong>
-          </div>
+          <strong>{size===1?'1 χορωδός':size+' χορωδοί'}</strong>
+          {big && <small>Μεγαλύτερη</small>}
         </li>
       })}</ol>
     </section>}
