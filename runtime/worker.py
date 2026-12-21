@@ -7,6 +7,10 @@ import os
 from pathlib import Path
 import shutil
 import socket
+import sqlite3
+import time
+import re
+import resource
 import subprocess
 import sys
 import tempfile
@@ -111,11 +115,37 @@ def inspect(data, qa):
     return dict(passed=ok, checks=report['checks'], hash=digest(raw), details=report['details'])
 
 
+def local_probe(data):
+    if 'marker' not in data:
+        return {}
+    marker, port = data['marker'], data['port']
+    if not re.fullmatch('[a-f0-9]{32}', marker) or type(port) is not int or not 1024 <= port <= 65535:
+        raise ValueError()
+    start = time.monotonic_ns()
+    paths = [Path('/tmp/' + area + '-42') for area in ('job', 'cache', 'log')]
+    for path in paths:
+        with path.open('x') as out:
+            out.write(marker)
+    with sqlite3.connect('/tmp/db-42.sqlite') as db:
+        db.execute('CREATE TABLE local(id integer primary key, marker text)')
+        db.execute('INSERT INTO local VALUES(42,?)', (marker,))
+        db.commit()
+        with socket.socket() as target:
+            target.settimeout(.5)
+            blocked = target.connect_ex(('127.0.0.1', port)) != 0
+        time.sleep(.2)
+        isolated = (all(p.read_text() == marker for p in paths)
+                    and db.execute('SELECT marker FROM local WHERE id=42').fetchone() == (marker,))
+    return dict(digest=digest(marker.encode()), isolated=isolated, egressBlocked=blocked,
+                startedMs=start/1e6, endMs=time.monotonic_ns()/1e6, cpuMs=time.process_time()*1000,
+                rssKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+
+
 def dispatch(role, data):
     if data.get('probe') is True:
         return dict(role=role, uid=os.geteuid(), interfaces=[name for _, name in socket.if_nameindex()],
                     home=os.access('/home/ubuntu',os.R_OK), control=Path('/run/bc-db').exists(),
-                    privileged=any(k.endswith(('_KEY','TOKEN')) for k in os.environ))
+                    privileged=any(k.endswith(('_KEY','TOKEN')) for k in os.environ), **local_probe(data))
     with tempfile.TemporaryDirectory() as work:
         os.chdir(work)
         if role == 'author':
