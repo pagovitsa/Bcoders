@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "triggered": 18,
+    "negative_controls": 36,
+    "builds": 45,
+    "passed": 540,
+    "two_pages": 90,
+    "gm_D": 7,
+    "same_image": 36,
+    "gm_B": 2
+  },
+  "budgets": {
+    "1": {
+      "mix": {
+        "ui": 148,
+        "owner_words": 55,
+        "bid_words": 56,
+        "owner": 52,
+        "research": 49
+      },
+      "moon": {
+        "ui": 170,
+        "owner_words": 58,
+        "bid_words": 55,
+        "owner": 59,
+        "research": 54
+      },
+      "front": {
+        "ui": 157,
+        "owner_words": 58,
+        "bid_words": 57,
+        "owner": 44,
+        "research": 50
+      },
+      "css": 45
+    },
+    "2": {
+      "mix": {
+        "ui": 158,
+        "owner_words": 58,
+        "bid_words": 55,
+        "owner": 49,
+        "research": 49
+      },
+      "moon": {
+        "ui": 148,
+        "owner_words": 57,
+        "bid_words": 61,
+        "owner": 50,
+        "research": 54
+      },
+      "front": {
+        "ui": 155,
+        "owner_words": 63,
+        "bid_words": 57,
+        "owner": 50,
+        "research": 47
+      },
+      "css": 52
+    },
+    "3": {
+      "mix": {
+        "ui": 156,
+        "owner_words": 60,
+        "bid_words": 57,
+        "owner": 46,
+        "research": 52
+      },
+      "moon": {
+        "ui": 145,
+        "owner_words": 57,
+        "bid_words": 55,
+        "owner": 45,
+        "research": 49
+      },
+      "front": {
+        "ui": 155,
+        "owner_words": 62,
+        "bid_words": 59,
+        "owner": 49,
+        "research": 45
+      },
+      "css": 50
+    }
+  }
+}
