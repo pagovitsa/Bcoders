@@ -1,0 +1,50 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+root=/opt/bcoders/current/runtime
+node=/opt/bcoders/node/bin/node
+cd "$root"
+core(){ sudo -n -u bc-core /usr/bin/env -i PATH=/opt/bcoders/node/bin:/usr/bin:/bin "$node" cli.mjs "$@"; }
+units=(bc-db.service bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-owner.socket bc-pro.socket bc-core.service bc-web.service bc-watch.timer bc-backup.timer)
+case "$*" in
+ 'setup --profile local-test') bash ops/lab.sh;;
+ install-service) sudo -n /bin/bash "$root/ops/sockets.sh"; sudo -n systemctl enable --now bc-db; sudo -n /bin/bash "$root/ops/activate.sh";;
+ up) sudo -n systemctl start "${units[@]}";;
+ down|uninstall-service)
+  if systemctl is-active --quiet bc-core;then core pause --all;fi
+  sudo -n systemctl stop bc-backup.timer bc-watch.timer bc-watch.service bc-backup.service bc-web.service bc-owner.socket bc-owner.service bc-core.service
+  sudo -n systemctl stop bc-pro.socket bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-db.service
+  if [[ $1 == uninstall-service ]];then
+    sudo -n systemctl disable "${units[@]}"
+    for u in "${units[@]}" bc-watch.service bc-backup.service bc-owner.service bc-{pro,author,build,qa,review}@.service;do
+       sudo -n /usr/bin/unlink "/etc/systemd/system/$u"
+    done
+    sudo -n systemctl daemon-reload
+  fi;;
+ access)
+  test -t 1 || { echo "Private TTY required" >&2; exit 1; }
+  echo 'http://127.0.0.1:39270/'
+  sudo -n -u bc-web cat /var/lib/bc-web/key;;
+ 'pro login')
+  [[ ! -e /etc/bcoders/installer ]] || { echo INSTALLER_ACTIVE; exit 1; }
+  sudo -u bc-pro /usr/bin/env -i HOME=/var/lib/bc-pro CODEX_HOME=/var/lib/bc-pro/codex CODEX_BIN="$root/node_modules/.bin/codex" PATH=/opt/bcoders/node/bin:/usr/bin:/bin /usr/bin/flock -n /var/lib/bc-pro/cli.lock "$node" "$root/pro/login.mjs";;
+ 'handoff --installer-closed')
+  test -t 0 && test -t 1 || exit 1
+  if [[ -f /etc/bcoders/installer ]];then sudo -n unlink /etc/bcoders/installer;fi
+  core pro check;;
+ 'continue --installer-closed --no-auto-reload --no-credits')
+  test -t 0 && test -t 1 || exit 1
+  if [[ -f /etc/bcoders/installer ]];then sudo -n unlink /etc/bcoders/installer;fi
+  core pro confirm --no-auto-reload --no-credits
+  core pro enable
+  core pilot start;;
+ 'pro confirm --no-auto-reload --no-credits')
+  test -t 0 && test -t 1 || exit 1
+  core "$@";;
+ 'verify --suite local'|'verify --suite recovery'|'verify --suite pro-guards')
+  exec /usr/bin/python3 -B ops/verify.py "$3";;
+ backup|restore-test|standby)
+  sudo -n -u bc-pg bash "$root/ops/backup.sh" "$1";;
+ 'status'|'doctor'|'history'|'pilot start'|'pilot status'|'pilot report'|'pilot plan --duration 72h'|'pro check'|'pro pause'|'pro resume'|'pro enable'|'pause --all'|'resume --all'|'submit --fixture hotel'|'submit --fixture hotel-full') core "$@";;
+ *) echo 'Unknown command' >&2; exit 64;;
+esac

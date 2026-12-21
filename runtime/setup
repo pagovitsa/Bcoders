@@ -1,0 +1,15 @@
+#!/bin/bash
+# Run as the existing guest operator from a clean Git checkout.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[[ $* == '--profile local-test' ]] || exit 64
+git diff --quiet HEAD -- runtime experiments/offices/base experiments/offices/lab/portable.mjs experiments/parallel/r09/roles.json
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+git archive HEAD runtime experiments/offices/base experiments/offices/lab/portable.mjs experiments/parallel/r09/roles.json | tar -xf - -C "$stage"
+git rev-parse HEAD > "$stage/runtime/revision"
+cd "$stage"
+cp -R experiments/offices/base runtime/template
+cp experiments/offices/lab/portable.mjs runtime/
+cp experiments/parallel/r09/roles.json runtime/
+bash runtime/ops/bootstrap.sh

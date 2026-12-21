@@ -1,0 +1,101 @@
+import {randomUUID} from 'node:crypto'
+import {readFileSync} from 'node:fs'
+import {one,pool,tx,event,revision,lab} from './db.mjs'
+import {submit,freshAI} from './queue.mjs'
+import {stamp,interval} from './watch.mjs'
+export function level(){
+ try{
+  const result=JSON.parse(readFileSync('/etc/bcoders/verified.json','utf8'))
+  if(result.revision===revision&&result.tests?.length===24&&result.tests[0].status==='PASS'){
+    return result.tests.every((row,i)=>row.id==='T'+String(i+1).padStart(2,'0')&&(i===11||row.status==='PASS'))?'L1':'L0'
+  }
+ }catch{}
+ return 'Μη επαληθευμένη εγκατάσταση'
+}
+const active=ctrl=>!ctrl.paused&&!ctrl.ai_paused&&!ctrl.active_ai&&ctrl.profile==='local-pro'&&freshAI(ctrl)&&
+  ctrl.heartbeat&&Date.now()-ctrl.heartbeat<30000&&ctrl.backup&&Date.now()-ctrl.backup<900000
+export async function plan(){
+ const ctrl=await one(pool,'select * from control')
+ return {revision,title:'R27 · Αυτόνομος πιλότος του studio',level:level(),clock:stamp(),
+  eligibleForSmoke:!!active(ctrl)&&level()==='L1'&&!lab,measured:ctrl.measured_at,remaining:ctrl.ai.remaining,
+  reasons:ctrl.ai.reasons,paused:ctrl.paused,aiPaused:ctrl.ai_paused,
+  stages:['hotel Pro smoke','hotel-full Pro synthetic data','local secondary','urgent local during research'],
+  resources:{local:2,ai:1,reserve:10,api:0},checks:'booking-v1, 17+4, one receipt, no chargeable action',
+  durationHours:[72,168,720],target:0.99,intervalSec:300,pause:'bcoders pause --all'}
+}
+export async function arm(){
+ const p=await plan()
+ if(!p.eligibleForSmoke)throw Error('PILOT_BLOCKED')
+ return tx(async c=>{
+  const ctrl=await one(c,'SELECT * FROM control FOR UPDATE')
+  if(!active(ctrl))throw Error('PILOT_BLOCKED')
+  const old=await one(c,"SELECT * FROM cycles WHERE kind='smoke' AND slot=$1",[revision])
+  if(old)return old.info
+  const project=await submit(c,ctrl,{fixture:'hotel',requestId:randomUUID()})
+  await c.query("INSERT INTO cycles(kind,slot,info) VALUES ('smoke',$1,$2)",[revision,{project,plan:p}])
+  await c.query('UPDATE control SET version=version+1')
+  return {project,plan:p}
+ })
+}
+export async function advance(){
+ if(lab||level()!=='L1')return
+ await tx(async c=>{
+  const ctrl=await one(c,'SELECT * FROM control FOR UPDATE')
+  if(ctrl.paused||ctrl.ai_paused)return
+  const smoke=await one(c,"SELECT * FROM cycles WHERE kind='smoke' AND slot=$1",[revision])
+  if(!smoke)return
+  const live=await one(c,'SELECT * FROM observation WHERE closed IS NULL')
+  if(live){
+   if(live.revision!==revision)return
+   if(new Date()-live.started>=720*3600000){
+     await c.query('UPDATE observation SET closed=now() WHERE id=$1',[live.id])
+     return
+   }
+   if(new Date()-live.started>3600000&&!await one(c,"SELECT 1 FROM cycles WHERE kind='arrival' AND slot=$1",[live.id])){
+    const project=await submit(c,{...ctrl,profile:'local-test'},{fixture:'hotel',priority:9,requestId:randomUUID()})
+    await c.query("INSERT INTO cycles(kind,slot,info) VALUES ('arrival',$1,$2)",[live.id,{project}])
+    await c.query('UPDATE control SET version=version+1')
+   }
+   return
+  }
+  if(smoke.completed||!active(ctrl))return
+  const row=await one(c,`SELECT d.manifest FROM deliveries d JOIN briefs b USING(project,version)
+    WHERE d.project=$1 AND b.profile='local-pro' AND d.manifest->>'revision'=$2`,[smoke.info.project,revision])
+  if(!row||row.manifest.origin!=='CODEX_PRO')return
+  const id=randomUUID()
+  const plan={...smoke.info.plan,clock:stamp(),remaining:ctrl.ai.remaining,smoke:row.manifest.receipt}
+  plan.primary=await submit(c,ctrl,{fixture:'hotel-full',requestId:randomUUID()})
+  plan.secondary=await submit(c,{...ctrl,profile:'local-test'},{fixture:'hotel',requestId:randomUUID()})
+  await c.query("INSERT INTO observation(id,revision,deadline,plan) VALUES ($1,$2,now()+interval '72 hours',$3)",[id,revision,plan])
+  await c.query("UPDATE cycles SET completed=now() WHERE kind='smoke' AND slot=$1",[revision])
+  await c.query('UPDATE control SET version=version+1')
+  await event(c,plan.primary,'pilot','Έναρξη μέτρησης',{id})
+ })
+}
+export async function report(){
+ const o=await one(pool,'SELECT * FROM observation ORDER BY started DESC LIMIT 1')
+ const smoke=await one(pool,"SELECT info->>'project' AS project FROM cycles WHERE kind='smoke' AND slot=$1",[revision])
+ if(!o)return {revision,smoke:smoke||null,measurement:'NOT_RUN'}
+ const rows=(await pool.query("SELECT info FROM cycles WHERE kind='watch' AND started >= $1 AND started <= coalesce($2,now()) ORDER BY started",[o.started,o.closed])).rows.map(r=>r.info)
+ const windows=[]
+ for(const hours of [72,168,720]){
+  const end=Math.min(+o.started+hours*3600000,+(o.closed||new Date()))
+  const samples=rows.filter(s=>s.utc<=end&&s.revision===o.revision)
+  let prev=o.plan.clock,confirmed=0,unknown=0,longest=0,ai=0
+  for(const sample of samples){
+   const d=interval(prev,sample)
+   confirmed+=d.verified
+   unknown+=d.unknown
+   longest=Math.max(longest,d.unknown)
+   ai+=d.ai
+   prev=sample
+  }
+  const elapsed=end-o.started,expected=Math.floor(elapsed/300000),ok=samples.filter(s=>s.ok).length
+  const tail=Math.max(0,end-prev.utc)
+  windows.push({hours,elapsed,expected,ok,gross:expected?Math.min(1,ok/expected):null,
+   confirmed,unknown:unknown+tail,longest:Math.max(longest,tail),ai,complete:elapsed>=hours*3600000})
+ }
+ const attempts=await one(pool,`SELECT count(*)::int attempts, sum(a.seconds) FILTER (WHERE t.step='produce' AND b.profile='local-pro') AS ai_seconds,
+   count(*) FILTER(WHERE a.outcome='failed')::int failures FROM attempts a JOIN tasks t ON t.id=a.task JOIN briefs b USING(project,version) WHERE a.started>=$1`,[o.started])
+ return {...o,windows,attempts,overlap:true,verdict:'Απαιτείται ανεξάρτητη αξιολόγηση'}
+}

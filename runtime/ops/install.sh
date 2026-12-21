@@ -9,6 +9,9 @@ release="$prefix/releases/$rev"
 if [[ -d "$prefix" && ! -f "$prefix/.owned" ]];then echo "Existing unrelated directory";exit 1;fi
 install -d "$prefix" "$release" "$prefix/pg" "$prefix/browsers/chromium-1260" /etc/bcoders
 mac=/etc/bcoders/installer
+if [[ -L $prefix/current && ! -f $mac ]] && systemctl is-active --quiet bc-core; then
+ echo "Current service has been handed off. Pause and stop before setup.";exit 1
+fi
 if [[ -L $prefix/current && $(readlink -f "$prefix/current") != "$release" ]] && systemctl is-active --quiet bc-core; then
  echo "Pause, back up and stop bc-core first";exit 1
 fi
