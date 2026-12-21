@@ -1,0 +1,123 @@
+body:has(.erma) { margin: 0; background: #f5f4ed; }
+.erma {
+  --paper: #fffefa; --ink: #102f44; --muted: #526971; --rule: #d7dfdc;
+  --signal: #f86229; --accent: #095b61; --warning: #a23813; --sea: #cce8e7;
+  --step: 44px; --pad: clamp(20px, 2.7vw, 36px);
+  width: min(1120px, 93%); margin: auto; padding: clamp(20px, 5vh, 60px) 0;
+  color: var(--ink); font: 16px/1.45 Arial, sans-serif; font-variant-numeric: tabular-nums;
+}
+.erma *, .erma *::after, .erma *::before { box-sizing: border-box; }
+.erma :is(h1, h2, p) { margin: 0; }
+.erma button {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: transparent; color: inherit; border: 0; padding: 0; min-height: 44px;
+  font: inherit; cursor: pointer; touch-action: manipulation;
+}
+.erma button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.erma button:disabled { cursor: not-allowed; }
+.erma .masthead { display: flex; align-items: center; gap: 12px; margin-bottom: var(--pad); }
+.erma h1 { font: bold italic 52px/1 Georgia, serif; letter-spacing: -.05em; }
+.erma .masthead p { margin-left: 12px; border-left: 1px solid #afbfbe; padding-left: 24px; font-size: 19px; }
+.erma .masthead button {
+  margin-left: auto; padding: 0 16px; border: 1px solid #afbfbe; border-radius: 10px;
+  font-size: 15px; font-weight: bold;
+}
+.erma [role="alert"] { color: var(--warning); margin-bottom: 16px; font-weight: bold; }
+.erma .hold {
+  display: grid; grid-template-columns: 46% 54%; background: var(--paper);
+  border-radius: 20px; box-shadow: 0 0 0 1px var(--rule), 0 8px 20px #153d4510;
+}
+.erma .vessel { display: flex; flex-direction: column; border-radius: 20px 0 0 20px; overflow: hidden; }
+.erma .chart {
+  display: grid; place-items: center; flex: 1; background-color: var(--sea);
+  background-image: linear-gradient(#ffffff45 1px, transparent 1px), linear-gradient(90deg, #ffffff45 1px, transparent 1px);
+  background-size: 32px 32px; background-position: center;
+}
+.erma .chart svg { display: block; width: 100%; height: auto; aspect-ratio: 2; }
+.erma .gauges { background: var(--ink); color: white; padding: 20px var(--pad); }
+.erma .gauges p { display: flex; align-items: baseline; justify-content: space-between; font-weight: bold; }
+.erma .gauges span { font-size: 15px; font-weight: normal; color: var(--sea); }
+.erma .gauges b { color: white; font-size: 24px; }
+.erma .berths { display: flex; gap: 5px; margin: 6px 0 14px; }
+.erma .berths i, .erma progress { height: 10px; background: #365367; border-radius: 3px; }
+.erma .berths i { flex: 1; }
+.erma .berths .loaded { background: #65ddd0; }
+.erma progress { display: block; width: 100%; margin-top: 6px; border: none; appearance: none; overflow: hidden; }
+.erma progress::-webkit-progress-bar { background: transparent; }
+.erma progress::-webkit-progress-value { background: #ff955d; }
+.erma progress::-moz-progress-bar { background: #ff955d; }
+.erma .balance { font-size: 14px; color: var(--sea); margin-top: 18px; }
+.erma .manifest { display: grid; grid-template-rows: auto repeat(4, 1fr); padding: 0 var(--pad) 8px; }
+.erma .headings, .erma .cargo-row { display: flex; align-items: center; gap: 16px; }
+.erma .headings {
+  padding: 26px 0 16px; border-bottom: 2px solid var(--ink);
+  font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: .09em;
+}
+.erma h2 { font: inherit; }
+.erma .headings span { margin-left: auto; width: calc(3 * var(--step)); text-align: center; }
+.erma .cargo-row { min-height: 94px; padding: 10px 0; }
+.erma .cargo-row + .cargo-row { border-top: 1px solid var(--rule); }
+.erma .cargo-row > svg { width: 56px; padding: 11px; border-radius: 14px; background: #e6efd9; color: #446522; }
+.erma .cargo-row:nth-child(3) > svg { color: #1b5979; background: #dcecf4; }
+.erma .cargo-row:nth-child(4) > svg { color: #8c5a15; background: #fbefcd; }
+.erma .cargo-row:nth-child(5) > svg { color: #a24221; background: #fae3d8; }
+.erma .item { font-size: 14px; color: var(--muted); }
+.erma .item strong { display: block; color: var(--ink); font-size: 20px; letter-spacing: -.02em; }
+.erma .item small { display: block; font-size: 13px; font-weight: bold; color: var(--warning); }
+.erma .stepper { display: flex; margin-left: auto; align-items: center; }
+.erma .stepper output { width: var(--step); text-align: center; font-size: 21px; font-weight: bold; }
+.erma .stepper button {
+  width: var(--step); min-height: var(--step); border: 1px solid var(--ink); border-radius: 50%; font: 26px/1 Arial, sans-serif;
+}
+.erma .stepper button:last-child { background: var(--ink); color: white; }
+.erma .stepper button:disabled { color: #8c9c9e; background: #f5f6f2; border-color: var(--rule); }
+.erma .insight { margin-top: 20px; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; }
+.erma .insight > button {
+  justify-content: start; gap: 16px; width: 100%; padding: 20px var(--pad);
+  font-size: 18px; font-weight: bold; text-align: left; border-radius: inherit;
+}
+.erma .insight > button::before { content: "✦"; color: var(--signal); font-size: 28px; line-height: 1; }
+.erma .insight > button::after {
+  content: ""; flex: 0 0 11px; height: 11px; margin-left: auto;
+  border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.erma .insight > button[aria-expanded=true]::after { transform: rotate(225deg); }
+.erma [data-testid="answer"] { padding: 0 var(--pad) 24px; line-height: 1.65; overflow-wrap: anywhere; }
+.erma [data-testid="answer"] p + p { margin-top: 10px; }
+.erma [data-testid="answer"] strong { color: var(--accent); }
+@media (hover: hover) {
+  .erma .stepper button:hover:enabled { color: white; border-color: var(--accent); background: var(--accent); }
+  .erma .masthead button:hover, .erma .insight > button:hover { color: var(--accent); background: #e4f2ee; }
+}
+@media (max-width: 940px) {
+  .erma { --step: 40px; --pad: 20px; }
+  .erma .cargo-row { gap: 10px; }
+  .erma .cargo-row > svg { width: 44px; padding: 8px; }
+  .erma .item strong { font-size: 18px; }
+}
+@media (max-width: 760px) {
+  .erma { width: min(94%, 560px); padding: 18px 0 36px; --pad: 16px; }
+  .erma .masthead { display: grid; grid-template-columns: auto 1fr auto; gap: 0 8px; }
+  .erma h1 { font-size: 36px; }
+  .erma .masthead p { font-size: 14px; border: 0; padding: 0; margin: 0; grid-column: 2; }
+  .erma .masthead > svg { width: 38px; grid-row: 1 / 3; }
+  .erma .masthead button { padding: 0 10px; font-size: 13px; gap: 6px; grid-area: 1 / 3 / 3 / 4; }
+  .erma .hold { grid-template-columns: 100%; }
+  .erma .vessel { border-radius: 20px 20px 0 0; }
+  .erma .chart svg { max-width: 380px; }
+  .erma .gauges { padding: 12px var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+  .erma .gauges p, .erma .gauges span { font-size: 13px; }
+  .erma .gauges b { font-size: 18px; }
+  .erma .berths { grid-area: 2 / 1; margin: 0; gap: 3px; }
+  .erma progress { margin: 0; }
+  .erma .balance { grid-column: 1 / -1; margin-top: 4px; font-size: 13px; text-align: center; }
+  .erma .headings { padding: 18px 0 12px; font-size: 12px; }
+  .erma .cargo-row { min-height: 76px; }
+  .erma .insight { margin-top: 12px; }
+  .erma .insight > button { padding: 16px; font-size: 16px; gap: 12px; }
+}
+@media (max-width: 380px) {
+  .erma { --step: 36px; --pad: 12px; }
+  .erma .cargo-row > svg { display: none; }
+  .erma .item, .erma .item small { font-size: 13px; }
+}
