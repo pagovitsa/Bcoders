@@ -1,0 +1,240 @@
+{
+  "workloads": 120,
+  "jobs_per_run": 12,
+  "urgent_per_run": 3,
+  "groups": {
+    "steady": {
+      "fifo": {
+        "delivered": 480,
+        "timely": 450,
+        "urgent": 91,
+        "startWait": 685,
+        "duration": 2597,
+        "work": 5052,
+        "overhead": 0,
+        "vsPriority": [
+          1,
+          26,
+          13
+        ]
+      },
+      "priority": {
+        "delivered": 480,
+        "timely": 465,
+        "urgent": 110,
+        "startWait": 587,
+        "duration": 2601,
+        "work": 5052,
+        "overhead": 0,
+        "vsPriority": [
+          0,
+          40,
+          0
+        ]
+      },
+      "borrow": {
+        "delivered": 480,
+        "timely": 471,
+        "urgent": 113,
+        "startWait": 319,
+        "duration": 2574,
+        "work": 5994,
+        "overhead": 942,
+        "vsPriority": [
+          10,
+          26,
+          4
+        ]
+      },
+      "expensive": {
+        "delivered": 480,
+        "timely": 259,
+        "urgent": 46,
+        "startWait": 1777,
+        "duration": 3168,
+        "work": 8097,
+        "overhead": 3045,
+        "vsPriority": [
+          1,
+          0,
+          39
+        ]
+      }
+    },
+    "burst": {
+      "fifo": {
+        "delivered": 480,
+        "timely": 325,
+        "urgent": 35,
+        "startWait": 3036,
+        "duration": 2345,
+        "work": 5066,
+        "overhead": 0,
+        "vsPriority": [
+          4,
+          9,
+          27
+        ]
+      },
+      "priority": {
+        "delivered": 480,
+        "timely": 385,
+        "urgent": 111,
+        "startWait": 2857,
+        "duration": 2357,
+        "work": 5066,
+        "overhead": 0,
+        "vsPriority": [
+          0,
+          40,
+          0
+        ]
+      },
+      "borrow": {
+        "delivered": 480,
+        "timely": 411,
+        "urgent": 107,
+        "startWait": 2389,
+        "duration": 2291,
+        "work": 6251,
+        "overhead": 1185,
+        "vsPriority": [
+          17,
+          11,
+          12
+        ]
+      },
+      "expensive": {
+        "delivered": 480,
+        "timely": 81,
+        "urgent": 18,
+        "startWait": 5686,
+        "duration": 3123,
+        "work": 8729,
+        "overhead": 3663,
+        "vsPriority": [
+          0,
+          0,
+          40
+        ]
+      }
+    },
+    "specialist": {
+      "fifo": {
+        "delivered": 480,
+        "timely": 175,
+        "urgent": 25,
+        "startWait": 381,
+        "duration": 4085,
+        "work": 6952,
+        "overhead": 0,
+        "vsPriority": [
+          8,
+          9,
+          23
+        ]
+      },
+      "priority": {
+        "delivered": 480,
+        "timely": 196,
+        "urgent": 92,
+        "startWait": 367,
+        "duration": 4081,
+        "work": 6952,
+        "overhead": 0,
+        "vsPriority": [
+          0,
+          40,
+          0
+        ]
+      },
+      "borrow": {
+        "delivered": 480,
+        "timely": 368,
+        "urgent": 100,
+        "startWait": 2307,
+        "duration": 3103,
+        "work": 8045,
+        "overhead": 1093,
+        "vsPriority": [
+          39,
+          1,
+          0
+        ]
+      },
+      "expensive": {
+        "delivered": 480,
+        "timely": 112,
+        "urgent": 22,
+        "startWait": 5141,
+        "duration": 3891,
+        "work": 10324,
+        "overhead": 3372,
+        "vsPriority": [
+          1,
+          1,
+          38
+        ]
+      }
+    }
+  },
+  "total": {
+    "fifo": {
+      "delivered": 1440,
+      "timely": 950,
+      "urgent": 151,
+      "startWait": 4102,
+      "duration": 9027,
+      "work": 17070,
+      "overhead": 0,
+      "vsPriority": [
+        13,
+        44,
+        63
+      ]
+    },
+    "priority": {
+      "delivered": 1440,
+      "timely": 1046,
+      "urgent": 313,
+      "startWait": 3811,
+      "duration": 9039,
+      "work": 17070,
+      "overhead": 0,
+      "vsPriority": [
+        0,
+        120,
+        0
+      ]
+    },
+    "borrow": {
+      "delivered": 1440,
+      "timely": 1250,
+      "urgent": 320,
+      "startWait": 5015,
+      "duration": 7968,
+      "work": 20290,
+      "overhead": 3220,
+      "vsPriority": [
+        66,
+        38,
+        16
+      ]
+    },
+    "expensive": {
+      "delivered": 1440,
+      "timely": 452,
+      "urgent": 86,
+      "startWait": 12604,
+      "duration": 10182,
+      "work": 27150,
+      "overhead": 10080,
+      "vsPriority": [
+        2,
+        1,
+        117
+      ]
+    }
+  },
+  "recommend": false
+}
