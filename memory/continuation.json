@@ -34,8 +34,14 @@
       "commit": "277cea9005deb1176bd7f27e8a271db03249c7ec",
       "evidence": "experiments/r38/screen.md",
       "startedAt": "2026-12-21T16:11:29+02:00"
+    },
+    {
+      "step": "R38.4",
+      "verified": true,
+      "commit": "4ff43b3e6eb38e63947edfdd0e514cab52d54730",
+      "evidence": "experiments/r38/loader.md",
+      "startedAt": "2026-12-21T16:26:29+02:00"
     }
   ],
-  "active": "R38.4",
-  "startedAt": "2026-12-21T16:26:29+02:00"
+  "active": null
 }
