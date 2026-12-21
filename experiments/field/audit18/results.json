@@ -1,0 +1,162 @@
+{
+  "totals": {
+    "gm": {
+      "active": 13,
+      "units": 108,
+      "checks": 114
+    },
+    "control": {
+      "active": 13,
+      "units": 88,
+      "checks": 108
+    }
+  },
+  "disagreements": [
+    "overrides-team",
+    "overrides-reuse",
+    "tie-plus-two"
+  ],
+  "errors": [],
+  "rows": {
+    "exact": {
+      "gm": "pilot",
+      "control": "pilot"
+    },
+    "low-demand": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "one-project": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "small-sample": {
+      "gm": "team",
+      "control": "team"
+    },
+    "no-reviewer": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "no-project": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "no-demand": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "no-budget": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "over": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "none-pass": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "existing-over": {
+      "gm": "pilot",
+      "control": "pilot"
+    },
+    "pilot-dominates": {
+      "gm": "reuse",
+      "control": "reuse"
+    },
+    "team-blocks": {
+      "gm": "team",
+      "control": "team"
+    },
+    "overrides-team": {
+      "gm": "team",
+      "control": "reuse"
+    },
+    "overrides-reuse": {
+      "gm": "reuse",
+      "control": "team"
+    },
+    "tie-plus-two": {
+      "gm": "team",
+      "control": "reuse"
+    },
+    "tie-plus-one": {
+      "gm": "reuse",
+      "control": "reuse"
+    },
+    "one-more": {
+      "gm": "team",
+      "control": "team"
+    },
+    "overrides-blocked": {
+      "gm": "team",
+      "control": "team"
+    },
+    "equal-quality": {
+      "gm": "team",
+      "control": "team"
+    },
+    "same-cheaper": {
+      "gm": "reuse",
+      "control": "reuse"
+    },
+    "boolean-count": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "int-reviewer": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "text-reviewer": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "fractional-count": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "negative": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "invalid-unused": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "zero-unused": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "bool-unused": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "incomplete-cost": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "extra-quality": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "nested": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "null": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "extra": {
+      "gm": "pause",
+      "control": "pause"
+    },
+    "missing": {
+      "gm": "pause",
+      "control": "pause"
+    }
+  }
+}

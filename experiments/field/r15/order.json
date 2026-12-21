@@ -1,0 +1,20 @@
+[
+  {
+    "base": "rho",
+    "added": "eta",
+    "order": [
+      "web",
+      "debug",
+      "gate"
+    ]
+  },
+  {
+    "base": "phi",
+    "added": "tau",
+    "order": [
+      "gate",
+      "debug",
+      "web"
+    ]
+  }
+]
