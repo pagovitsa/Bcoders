@@ -1,0 +1,19 @@
+# R35 · πρωτόκολλο πριν από τις απαντήσεις
+
+Βάση f96c3d6. Μία άγνωστη εφαρμογή, δύο ανεξάρτητοι χώροι, τρεις ανεξάρτητοι συντάκτες Astra 6.3 ultra με μία υποβολή έκαστος. Καμία πρόσβαση σε έτοιμα παραδείγματα, άλλες λύσεις, δοκιμές ή δεύτερο γύρο. Ίδια όρια εργαλείων και παραδοτέου, ίδιος compiler, ένα build ανά παραλλαγή, ίδιοι έλεγχοι ακεραιότητας και κρυφός κριτής. Δεν ελέγχουμε φυσική ισότητα εσωτερικών tokens ή διακύμανση υπηρεσίας. Κάθε υλοποίηση στο ίδιο μηχάνημα, με τρεις ίδιες διαστάσεις, έναν browser ανά εκτέλεση και μία εργασία κάθε φορά. Αν αστοχήσει η υποδομή, αναφέρεται και επαναλαμβάνεται ολόκληρη η αντίστοιχη φάση με τις ίδιες πηγές.
+
+## Κοινή εντολή
+
+Authorized Bcoders R35 equal-resource hidden benchmark. Implement exactly one Greek UI as a Next.js 16.5.3 / React 19.3.1 "use client" TSX component, export default function Studio(). Maximum 12288 UTF-8 bytes. Strict tsc, noUncheckedIndexedAccess, exactOptionalPropertyTypes. Imports only from react. Inline CSS, no URLs, SVG, remote data, eval, network, files or external assets. SSR-safe. Use only apply_patch to create your single designated file, no other tool except reading relevant installed skills if needed, NO tests, reading repo, other solutions or judging material, communication or delegation. Parent will build on Ubuntu HQ per ubuntu-vm. Output code, no markdown in file. No further revisions. One ultra agent with identical tool limits. Brief: design a polished Greek accessible inventory of returnable containers, two totally separate modes via URL ?site=port or ?site=park. Each site starts 4 available out of 6. Button data-testid='take' subtract 1, 'give' add 1, 'undo' undoes most recent successful change once. data-testid='stock' shows only decimal available integer. Reject out of bounds. Persist per site incl reload, simultaneous open tabs same site must converge after sequential edits; after a new successful edit in another tab stale undo must not overwrite it. Use both touch and native keyboard. Optional innovation: data-testid='hint' context-specific Greek actionable suggestion at BOTH bounds incl direction, not just restating count, judged separately from required functionality.
+
+## Παραλλαγές
+
+- Βάση · Διατήρησε τη λειτουργικότητα που δεν αλλάζει. Πρόσεξε την κύρια πράξη και την ορατή επιβεβαίωση.
+- Συγχρονισμός · Έλεγξε διαδοχικά ενέργεια, ανανέωση και δεύτερη καρτέλα. Απομόνωσε αποθήκευση ανά χώρο, διάβασε την τελευταία έκδοση πριν από εγγραφή και ακύρωσε αναίρεση παλιάς έκδοσης.
+- Όρια · Σχεδίασε από το λάθος προς τη λύση. Δώσε μία συγκεκριμένη επόμενη ενέργεια σε κάθε όριο, ευδιάκριτο αποτέλεσμα και ισότιμη πρόσβαση με αφή και πληκτρολόγιο.
+
+Η αντιστοίχιση με τα ανώνυμα ονόματα αποκαλύπτεται μετά τις μετρήσεις. Μόνο έκδοση με επιτυχία σε όλες τις υποχρεωτικές συνθήκες και σε κάθε πλάτος είναι επιλέξιμη. Η χρηστική καινοτομία μετρά ξεχωριστά σε επιλέξιμες λύσεις. Ισοπαλία παραμένει ισοπαλία. Αποτυχία διάκρισης σκόπιμα κακής υλοποίησης ακυρώνει το πείραμα. Οι μετρήσεις εφαρμογών είναι ενδεικτικές. Οι επαναλήψεις στις ίδιες πηγές δεν είναι νέες ανεξάρτητες παραγωγές. Για περιορισμένη χρήση νέας οδηγίας απαιτούνται τουλάχιστον δύο πεδία εφαρμογής, άγνωστο έργο μεταφοράς, εντοπισμός αρνητικού δείγματος και όφελος χωρίς υποχώρηση σε καμία υποχρεωτική διάσταση. Κανένα αποτέλεσμα του ενός έργου δεν αρκεί από μόνο του.
+
+## Γράφος
+
+Σύγκριση ίδιας συλλογής, ίδιας χρονικής στιγμής και ίδιου ορίου εξόδου. Αφετηρία η ειδικότητα και η κατηγορία αστοχίας. Αναμενόμενα χρήσιμα τεκμήρια είναι τα άμεσα και όσα επιβεβαιώνουν το ίδιο πρόβλημα μέσω της ίδιας μεθόδου άλλου ρόλου στο ίδιο έργο. Έλεγχοι για άλλο έργο, τυχαία κοινή λέξη, παλιά έκδοση, λήξη, ανάκληση, επαναχρησιμοποίηση, ανύπαρκτη διαδρομή. Αποκλείεται ανάκτηση αν διαφύγει έστω ένα ξένο ή ανακλημένο τεκμήριο. Τυχόν αύξηση κάλυψης αφορά την προκαθορισμένη σχέση, χωρίς ισχυρισμό για γενική σημασιολογική αναζήτηση ή αύξηση παραγωγικότητας.
