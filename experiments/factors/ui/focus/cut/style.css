@@ -1,0 +1,126 @@
+:root {
+  color-scheme: dark;
+  --desk: #101316;
+  --paper: #1b2025;
+  --edge: #323940;
+  --ink: #f5f7f5;
+  --muted: #acb6be;
+  --accent: #c9fc78;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 1rem/1.45 Arial, sans-serif }
+main { width: min(91%, 76rem); margin: auto; padding-bottom: 3rem; font-variant-numeric: tabular-nums }
+h1, h2, h3, ol, p { margin: 0; padding: 0 }
+ol { list-style: none }
+h1, h3, button, .line, .goal { display: flex; align-items: center; gap: .625rem }
+.line { justify-content: space-between }
+button {
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+  border: 0; border-radius: .5rem; min-height: 2.75rem; justify-content: center;
+}
+button:disabled { opacity: .33; cursor: default }
+button:enabled:hover { background-color: var(--edge); color: var(--accent) }
+button:enabled:active { background-color: var(--accent); color: var(--desk) }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+header { padding: 1.25rem 0; border-bottom: 1px solid var(--edge) }
+h1 { font-size: 1.875rem; letter-spacing: -.05em }
+h1 svg, .time .hit, .goal { color: var(--accent) }
+.reset { padding: 0 1rem; border: 1px solid #49515a; font-size: .9rem }
+[role="alert"] { color: #ffcd93; margin-top: 1rem }
+.intro { margin: 2rem 0 1.5rem }
+.intro h2, .time strong { font-size: clamp(2rem, 3.4vw, 2.875rem); letter-spacing: -.04em; line-height: 1.2 }
+.intro p, .time span { display: block; color: var(--muted); margin-top: .5rem }
+.time { text-align: right }
+.time small { font-size: .5em; letter-spacing: -.02em }
+.time span { color: #ffcd93; font-size: .9375rem }
+[data-tone="0"] { --tone: #ffb595 }
+[data-tone="1"] { --tone: #7de1de }
+[data-tone="2"] { --tone: #f6d477 }
+[data-tone="3"] { --tone: #a9b5ff }
+.scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem }
+.scenes li, .insight { background: var(--paper); border-radius: .875rem; border: 1px solid var(--edge) }
+.scenes li:focus-within { border-color: var(--tone) }
+.frame { aspect-ratio: 16/9; overflow: hidden; border-radius: .8rem .8rem 0 0 }
+.frame svg { display: block; width: 100%; height: auto }
+.controls { padding: .625rem .875rem .875rem; display: grid; grid-template-columns: 1fr auto; row-gap: .5rem }
+h3 { font-size: 1.125rem; gap: .5rem; letter-spacing: -.02em }
+h3 span { background: var(--tone); color: var(--desk); border-radius: .25rem; padding: .25rem .375rem; font: bold .8125rem monospace }
+.arrows, .stepper { display: flex; align-items: center }
+.controls button { width: 2.75rem; padding: 0; font-size: 1.375rem }
+.stepper {
+  grid-column: 1 / -1; justify-content: space-between; background: var(--desk);
+  border-radius: .5625rem; border: 1px solid var(--edge); white-space: nowrap; font-size: .9375rem;
+}
+.arrows button { font-size: 1.625rem }
+.timeline { position: relative; margin: 2rem 0 }
+.timeline h2 { font-size: 1.125rem; letter-spacing: -.02em }
+.goal { font-size: .875rem; gap: .5rem }
+.goal::before, .marker::before {
+  content: ""; width: .75rem; height: .875rem; background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+}
+.ruler { margin-top: 1rem; display: flex; justify-content: space-between; height: 2rem; align-items: end }
+.ruler span { width: 1px; background: #505961; height: .375rem; font: .75rem monospace; color: var(--muted) }
+.ruler .major {
+  height: 2rem; text-indent: -2.5ch;
+  background: linear-gradient(currentColor 0 0) bottom / 1px .75rem no-repeat;
+}
+.ruler .major:first-child { text-indent: 0 }
+.ruler .major:last-child { text-indent: -5ch }
+.track { display: flex; margin-top: .375rem; background: repeating-linear-gradient(120deg, #21262c 0 4px, #191d22 4px 8px); border-radius: .5rem }
+.track li {
+  display: flex; height: 3rem; align-items: center; justify-content: center; gap: .5rem;
+  color: var(--desk); background: var(--tone); border: 1px solid var(--desk); border-radius: .5rem;
+  font-size: .9rem; font-weight: 600; container-type: inline-size;
+}
+.track b { font: bold .875rem monospace }
+@container (width < 7rem) { .track span { display: none } }
+@container (width < 1.75rem) { .track b { display: none } }
+.marker {
+  pointer-events: none; position: absolute; bottom: -.375rem; height: 4.375rem;
+  width: 2px; margin-left: -1px; background: var(--accent); box-shadow: 0 0 0 1px #10131699;
+}
+.marker::before { position: absolute; top: -.5rem; left: 50%; transform: translateX(-50%) }
+.insight { overflow-wrap: anywhere }
+.insight > button { width: 100%; text-align: left; padding: 1rem 1.25rem; font-weight: 600; border-radius: .875rem }
+.insight > button::before { content: "✦"; color: var(--accent); font-size: 1.25rem }
+.insight > button::after {
+  content: ""; width: .5rem; height: .5rem; flex: none; margin: 0 .25rem .25rem auto;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.insight > [aria-expanded="true"]::after { transform: rotate(225deg); margin-bottom: -.25rem }
+[data-testid="answer"] { padding: 1rem 1.25rem; border-top: 1px solid var(--edge); line-height: 1.65 }
+[data-testid="answer"] p + p { margin-top: .625rem }
+[data-testid="answer"] strong { color: var(--accent) }
+@media (max-width: 62rem) {
+  .scenes { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 42rem) {
+  main { width: calc(100% - 1.5rem); padding-bottom: 1.5rem }
+  header { padding: .75rem 0 }
+  h1 { font-size: 1.5rem }
+  h1 svg { width: 2rem }
+  .intro { flex-direction: column; align-items: stretch; margin: 1rem 0 }
+  .intro h2 { font-size: 1.5rem }
+  .intro p { font-size: .875rem; margin-top: .25rem }
+  .time { display: flex; align-items: center; justify-content: space-between; text-align: left }
+  .time strong { font-size: 1.625rem }
+  .time span { font-size: .8125rem; margin: 0 }
+  .scenes { gap: .625rem }
+  .timeline { margin: 1.25rem 0 }
+  .timeline h2 { font-size: 1rem }
+  .goal { font-size: .8125rem }
+  .ruler { margin-top: .5rem }
+  .ruler span { font-size: .625rem }
+  .ruler .major:nth-child(10n+6) { font-size: 0 }
+  .track li { height: 2.5rem }
+  .marker { height: 3.875rem }
+  .insight > button, [data-testid="answer"] { padding: .875rem }
+}
+@media (max-width: 30rem) {
+  .controls { grid-template-columns: 1fr; gap: 0; padding: .625rem .375rem .375rem }
+  h3 { font-size: 1rem; justify-content: center }
+  .arrows button { flex: 1 }
+  .stepper { font-size: .8125rem }
+  .stepper button { width: 2.375rem }
+}
