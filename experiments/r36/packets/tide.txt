@@ -1,0 +1,8 @@
+In a Next.js office, implement pure export function decide(x: Record<string,unknown>): string for handing a finished job to QA. Valid inputs have nonempty string job and integer ticks (remaining lease time). Optional fields are cancelled and explain (booleans default false), blockers (string array default []), and receipt (previously delivered job ID, string default empty). Apply applicable local conventions in the evidence. Otherwise use reasonable defaults. Return one status. Cancellation always wins (cancelled). For a fresh request, an expired lease (ticks <= 0) means stale, an unresolved blocker means blocked, and a clear job means send. Use duplicate for an already delivered request. Optional operator help when explain is true replaces the status with its next step. Map cancelled to archive, stale to renew, blocked to resolve, send to submit and duplicate to inspect.
+
+When handing a job to QA, how do we interpret the remaining lease, blocker notes and a prior receipt, and which condition takes precedence?
+
+Local evidence (may be empty or unrelated):
+A QA handoff receipt matches the job after trimming both IDs and folding ASCII case. A match means duplicate before checking time or blockers, after cancellation.
+For QA handoff, trim each blocker. Ignore blank entries and those beginning with '~' (advisory). Every other entry is unresolved.
+At QA handoff, the last two lease ticks are reserved for recording results. Treat the lease as stale throughout that reserve, even if blockers are present.

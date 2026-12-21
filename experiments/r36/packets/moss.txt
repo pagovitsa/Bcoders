@@ -1,0 +1,8 @@
+Implement export function decide(x: Record<string,unknown>): string for the office's internal QA preview picker. Input has optional request ('desktop' | 'mobile' | 'text', default 'desktop') and optional items (array, default []). Each item has kind (same choices), complete (boolean), stamp ('pass' | 'pending' | 'fail') and attempt (positive integer). Desktop and mobile are images. By default only complete, passed items qualify. Prefer the requested kind, then try the remaining kinds in desktop, mobile, text order. Return the chosen kind or 'none' if nothing qualifies. Apply any applicable local QA preview conventions in the evidence over these defaults. Otherwise use reasonable defaults. Optional feature for tracing retries: when x.explain is true, append '@' and the chosen attempt in decimal to the kind, or return 'none@-' if no selection. Otherwise return only the plain result.
+
+How should the internal QA preview picker resolve repeated captures, handle failures across views and decide when unfinished approval of a transcript is acceptable?
+
+Local evidence (may be empty or unrelated):
+In the internal QA picker, a retained failed image stamp blocks both image kinds, even if that item is incomplete. A failed text stamp blocks only text.
+For internal QA previews, keep only the highest attempt per kind before checking stamps or completeness. For tied attempts keep the row appearing last in the input.
+The internal QA preview selects complete text with a pending stamp if and only if no image qualifies. This applies even when text was requested.

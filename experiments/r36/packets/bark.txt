@@ -1,0 +1,6 @@
+Implement export function decide(x: Record<string,unknown>): string for a Next.js office design panel choosing A or B. Valid JSON input has votes (unordered array, possibly empty, of {seat: 'ux'|'qa'|'art'|'ops', rev: positive integer, pick: 'A'|'B'}), optional baseline ('A'|'B', absent means none) and optional explain (boolean, default false). Give each seat one vote. Return 'WAIT' without quorum, 'CONFLICT' for unresolved ballot disputes, otherwise the majority 'A' or 'B', or 'TIE' for an unresolved draw. Follow applicable local conventions in the evidence for retries, precedence, quorum and draws. In their absence use reasonable defaults. An empty panel waits and a full undisputed majority wins. Optional feature: for explain=true append |a,b to the result, substituting the decimal counts of seats voting A and B after resolving revisions, excluding disputed seats.
+
+How should the design panel decide between two variants with missing ballots, revised or contradictory votes, or a dead heat?
+
+Local evidence (may be empty or unrelated):
+
