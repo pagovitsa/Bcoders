@@ -1,0 +1,38 @@
+[Unit]
+Description=Bcoders private manager and view-only Ubuntu console
+Requires=bc-office-http.socket
+After=bc-office-http.socket
+
+[Service]
+User=bc-web
+Group=bc-web
+SupplementaryGroups=bc-screen
+Sockets=bc-office-http.socket
+WorkingDirectory=/opt/bcoders/office/gateway
+ExecStart=/usr/bin/python3 -I -B /opt/bcoders/office/gateway/gateway.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+PrivateDevices=yes
+PrivateTmp=yes
+PrivateIPC=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+InaccessiblePaths=-/var/lib/bc-pro -/var/lib/bc-pg -/var/lib/bc-core -/var/lib/bc-web -/run/bc-db
+CapabilityBoundingSet=
+TasksMax=32
+MemoryMax=256M
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

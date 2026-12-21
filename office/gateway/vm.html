@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Οθόνη Ubuntu · Bcoders</title>
+  <link rel="stylesheet" href="/vm/vm.css">
+  <script type="module" src="/vm/vm.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/">← General Manager</a>
+    <span>Μόνο προβολή</span>
+    <button id="leave" type="button" hidden>Αποσύνδεση</button>
+  </header>
+  <main>
+    <div id="screen" aria-label="Οθόνη Ubuntu" role="img"></div>
+    <form>
+      <h1>Οθόνη Ubuntu</h1>
+      <p role="status">Πληκτρολόγησε τον κωδικό προβολής της οθόνης.</p>
+      <label for="password">Κωδικός VNC</label>
+      <input id="password" type="password" autocomplete="off" maxlength="8" required>
+      <button disabled>Προβολή οθόνης</button>
+      <noscript>Η προβολή χρειάζεται ενεργή JavaScript.</noscript>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bcoders
+Comment=Άνοιγμα του τοπικού Manager
+Icon=applications-development
+Exec=/usr/local/bin/bcoders-desk
+Terminal=false
+StartupNotify=false
+Categories=Development;

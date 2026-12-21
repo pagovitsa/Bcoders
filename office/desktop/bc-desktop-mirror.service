@@ -1,0 +1,44 @@
+[Unit]
+Description=Bcoders HQ local read-only mirror of the XFCE console
+After=display-manager.service
+PartOf=display-manager.service
+StartLimitIntervalSec=120
+StartLimitBurst=30
+
+[Service]
+Type=exec
+DynamicUser=yes
+LoadCredential=rfbauth:/etc/bcoders/monitor/passwd
+LoadCredential=xauth:/home/bc-desk/.Xauthority
+ExecStartPre=/usr/bin/pgrep -u bc-desk -x xfce4-session
+ExecStartPre=/usr/bin/test -s %d/xauth
+ExecStartPre=/usr/bin/test -s %d/rfbauth
+ExecStart=/usr/bin/env -i HOME=/tmp PATH=/usr/bin:/bin /usr/bin/x11vnc -norc -display :0 -auth %d/xauth -rfbauth %d/rfbauth -viewonly -nosel -noclipboard -nosetclipboard -noprimary -nosetprimary -safer -nocmds -localhost -listen 127.0.0.1 -no6 -noipv6 -rfbport 5909 -shared -forever -noshm -nobell -quiet
+Restart=always
+RestartSec=6
+TimeoutStopSec=5
+UMask=0077
+StandardOutput=null
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+PrivateDevices=yes
+PrivateTmp=yes
+BindReadOnlyPaths=-/tmp/.X11-unix
+InaccessiblePaths=/etc/bcoders
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+SocketBindDeny=any
+SocketBindAllow=ipv4:tcp:5909
+MemoryMax=350M
+CPUQuota=80%
+TasksMax=48
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,57 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: #101a16;
+  color: #f9faf7;
+  font: 1rem/1.5 "Segoe UI", Arial, sans-serif;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: #192923;
+  gap: .45rem;
+  padding: .3rem clamp(.75rem, 3vw, 2rem);
+  font-size: .875rem;
+}
+a, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  color: #b6e8cd;
+  text-underline-offset: .25em;
+}
+main { position: relative; overflow: auto }
+#screen { position: absolute; inset: 0; overflow: hidden }
+form {
+  position: relative;
+  width: min(25rem, 100% - 2rem);
+  padding: 1.5rem;
+  margin: clamp(.5rem, (100dvh - 26rem) / 2, 35vh) auto;
+  border: 1px solid #41594d;
+  border-radius: 1rem;
+  background: #1b2f26;
+}
+h1 { margin: 0; font-size: 1.55rem }
+p { color: #cee3d7; margin: .55rem 0 1.25rem }
+input, button {
+  padding: .65rem;
+  border-radius: .55rem;
+  font: inherit;
+  border: 1px solid #8eaa9b;
+}
+input { width: 100%; margin: .35rem 0 1rem; background: #101a16; color: white }
+button { cursor: pointer; background: #b6e8cd; color: #10251c; font-weight: 600 }
+form button { width: 100% }
+button:disabled { opacity: .7; cursor: wait }
+:focus-visible { outline: 3px solid #ffd493; outline-offset: 3px }
+@media (max-width: 430px) {
+  header:has(button:not([hidden])) a { display: none }
+}

@@ -1,0 +1,34 @@
+[Unit]
+Description=Bcoders office disposable browser QA
+
+[Service]
+DynamicUser=yes
+PrivateNetwork=yes
+IPAddressDeny=any
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectProc=invisible
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+InaccessiblePaths=/var/lib /var/log /etc/bcoders
+TemporaryFileSystem=/run:ro /opt:ro /tmp:rw,size=700M,mode=1777
+BindReadOnlyPaths=/opt/bcoders/office/qa/worker.py /opt/bcoders/python /opt/bcoders/tools/node_modules/axe-core/axe.min.js /opt/bcoders/browsers /opt/codex-chromium
+UMask=0077
+MemoryMax=1500M
+CPUQuota=160%
+TasksMax=256
+RuntimeMaxSec=135
+TimeoutStopSec=5
+KillMode=control-group
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+WorkingDirectory=/tmp
+ExecStart=/usr/bin/env -i HOME=/tmp PATH=/usr/bin:/bin LANG=C.UTF-8 PLAYWRIGHT_BROWSERS_PATH=/opt/bcoders/browsers TOOL_NODE_MODULES=/opt/bcoders/tools/node_modules /usr/bin/python3 -I -B /opt/bcoders/office/qa/worker.py

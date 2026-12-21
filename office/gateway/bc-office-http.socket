@@ -1,0 +1,12 @@
+[Unit]
+Description=Bcoders private HTTP connection from the guest SSH tunnel
+
+[Socket]
+ListenStream=/run/bc-office-http.sock
+SocketUser=ubuntu
+SocketMode=0600
+Accept=no
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

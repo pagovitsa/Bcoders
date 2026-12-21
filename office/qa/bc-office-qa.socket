@@ -1,0 +1,13 @@
+[Unit]
+Description=Bcoders office private QA input
+
+[Socket]
+ListenStream=/run/bc-office-qa.sock
+SocketUser=bc-core
+SocketMode=0600
+Accept=yes
+MaxConnections=2
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

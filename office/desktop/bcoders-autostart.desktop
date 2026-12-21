@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Bcoders
+Exec=/usr/local/bin/bcoders-desk --session
+Terminal=false
+StartupNotify=false
+OnlyShowIn=XFCE;

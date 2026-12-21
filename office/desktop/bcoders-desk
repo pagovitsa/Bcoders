@@ -1,0 +1,33 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/bin:/bin
+export LANG=el_GR.UTF-8 LANGUAGE=el
+umask 077
+[[ $(id -un) == bc-desk && (${DISPLAY:-} == :0 || ${DISPLAY:-} == :0.0) ]] || exit 1
+[[ $# == 0 || ($# == 1 && $1 == --session) ]] || exit 64
+runtime=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+[[ -d $runtime && -O $runtime ]] || exit 1
+
+if (( $# )); then
+    # Change only the primary (or first connected) output and only to a mode it advertises.
+    modes=$(xrandr --query 2>/dev/null || true)
+    output=$(awk '$2=="connected" {if (!first) first=$1; if ($3=="primary") primary=$1}
+                  END {print primary ? primary : first}' <<< "$modes")
+    if [[ -n $output ]] && awk -v out="$output" '
+        /^[^[:space:]]/ {active=($1==out && $2=="connected")}
+        active && $1=="1440x900" {found=1}
+        END {exit !found}' <<< "$modes"; then
+        xrandr --output "$output" --mode 1440x900 || true
+    fi
+    xset s off -dpms || true
+    # The Manager may start after LightDM. No HTTP body, token, external URL or shell input.
+    until (exec 3<>/dev/tcp/127.0.0.1/39185) 2>/dev/null; do sleep 3; done
+fi
+
+exec /opt/codex-chromium/chrome \
+    --user-data-dir="$runtime/bcoders-chrome" \
+    --lang=el --accept-lang=el-GR,el,en --disable-features=Translate --no-first-run --no-default-browser-check --disable-search-engine-choice-screen \
+    --disable-infobars --test-type \
+    --disable-background-networking --disable-sync --disable-extensions \
+    --disable-default-apps --disable-component-update --disable-session-crashed-bubble \
+    --no-proxy-server --start-maximized --app=http://127.0.0.1:39185/

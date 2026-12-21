@@ -1,0 +1,26 @@
+[Unit]
+Description=Bcoders General Manager
+Requires=bc-manager.socket
+Wants=bc-core.service bc-office-qa.socket
+After=bc-manager.socket bc-core.service bc-office-qa.socket
+[Service]
+User=bc-core
+Group=bc-core
+Sockets=bc-manager.socket
+WorkingDirectory=/opt/bcoders/office
+ExecStart=/opt/bcoders/node/bin/node /opt/bcoders/office/manager.mjs
+Restart=on-failure
+RestartSec=8
+KillMode=control-group
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=600M
+CPUQuota=70%
+UMask=0077
+[Install]
+WantedBy=multi-user.target
