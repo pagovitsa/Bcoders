@@ -1,0 +1,22 @@
+[Unit]
+Description=Bcoders loopback owner dashboard
+After=bc-owner.socket
+Requires=bc-owner.socket
+[Service]
+User=bc-web
+ExecStart=/opt/bcoders/node/bin/node web.mjs
+WorkingDirectory=/opt/bcoders/current/runtime
+IPAddressDeny=any
+IPAddressAllow=localhost
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectProc=invisible
+NoNewPrivileges=yes
+PrivateDevices=yes
+MemoryMax=256M
+CPUQuota=50%
+Restart=on-failure
+UMask=0077
+[Install]
+WantedBy=multi-user.target

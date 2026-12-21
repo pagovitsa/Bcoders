@@ -1,0 +1,9 @@
+[Unit]
+Description=Bcoders private owner API
+[Socket]
+ListenStream=/run/bc-owner.sock
+SocketUser=bc-web
+SocketMode=0600
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target
