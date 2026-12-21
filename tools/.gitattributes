@@ -1,4 +1,5 @@
 l2-device text eol=lf
 l2-device.mjs text eol=lf
+l2-browser.mjs text eol=lf
 bcoders_l2.py text eol=lf
 test_bcoders_l2.py text eol=lf

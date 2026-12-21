@@ -2,11 +2,14 @@
 set -euo pipefail
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 [[ -t 0 && -t 1 && -t 2 && -f /etc/bcoders/installer ]] || exit 1
-[[ $# == 0 || ( $# == 1 && $1 == --check ) ]] || exit 1
+[[ $# == 0 || ( $# == 1 && ( $1 == --check || $1 == --browser ) ) ]] || exit 1
 root=/opt/bcoders/current/runtime
-sudo -n /usr/bin/flock -n /etc/bcoders/setup.lock /usr/bin/systemd-run --quiet --pty --wait --collect \
+if [[ ${1:-} == --browser && ! -d /run/bcoders-l2 ]]; then
+  sudo -n /usr/bin/install -d -o bc-pro -g ubuntu -m 2710 /run/bcoders-l2
+fi
+sudo -n /usr/bin/flock -n /etc/bcoders/setup.lock /usr/bin/systemd-run --quiet --pipe --wait --collect \
   --uid=bc-pro --working-directory=/var/lib/bc-pro -p PrivateNetwork=yes -p PrivateTmp=yes \
-  -p ProtectHome=yes -p NoNewPrivileges=yes -p ProtectSystem=strict -p ReadWritePaths=/var/lib/bc-pro \
+  -p ProtectHome=yes -p NoNewPrivileges=yes -p ProtectSystem=strict -p ReadWritePaths=/var/lib/bc-pro -p ReadWritePaths=-/run/bcoders-l2 \
   -p RuntimeMaxSec=990 -p UMask=0077 -p InaccessiblePaths="/run/bc-db /var/lib/bc-core /var/lib/bc-pg /var/lib/bc-web" \
   /usr/bin/env -i HOME=/var/lib/bc-pro CODEX_HOME=/var/lib/bc-pro/codex CODEX_BIN="$root/node_modules/.bin/codex" \
   PATH=/opt/bcoders/node/bin:/usr/bin:/bin /usr/bin/flock -n /var/lib/bc-pro/cli.lock \

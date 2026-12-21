@@ -9,6 +9,7 @@ import { lockDescriptor } from '/opt/bcoders/current/runtime/pro/runner.mjs'
 
 const root = '/opt/bcoders/current/runtime'
 const check = process.argv[2] === '--check'
+const browser = process.argv[2] === '--browser'
 const marker = '/etc/bcoders/installer'
 function need(ok) {
   if (!ok) throw Error('HOLD')
@@ -17,11 +18,11 @@ function need(ok) {
 async function provision() {
   process.umask(0o077)
   verifyEnvironment(process.env)
-  need(process.execArgv.length === 0 && process.argv.length === (check ? 3 : 2))
+  need(process.execArgv.length === 0 && process.argv.length === (check || browser ? 3 : 2))
   need([process.stdin, process.stdout, process.stderr].every(s => s.isTTY))
   need(userInfo().username === 'bc-pro' && Object.keys(networkInterfaces()).join() === 'lo')
   need(existsSync(marker) && !existsSync(env.HOME + '/active-group'))
-  need(readFileSync(root + '/revision','utf8').trim() === 'a5e06fe2222c9b8dbb590c3b69aa1b480669974f')
+  need(readFileSync(root + '/revision','utf8').trim() === '8a506f39da38520cf8d318db97e16a084995d09c')
   const fd = lockDescriptor(env.HOME + '/cli.lock')
   for (const dir of [env.HOME, env.CODEX_HOME]) {
     const s = lstatSync(dir)
@@ -55,10 +56,23 @@ async function provision() {
   const proxy = await bridge()
   try {
     need(existsSync(marker))
-    const child = spawn(bin, ['login', '--device-auth'], {cwd:env.HOME, stdio:[0,1,2,fd],
-      env:{...clean, HTTPS_PROXY:proxy.url, HTTP_PROXY:proxy.url}})
-    const [exit] = await once(child, 'close')
-    need(exit === 0 && loggedIn())
+    const childEnv = {...clean, HTTPS_PROXY:proxy.url, HTTP_PROXY:proxy.url}
+    if (browser) {
+      // One boot, one login. Only an administrator can provision this optional public CA file.
+      const ca = '/run/bcoders-owner-login.pem'
+      if (existsSync(ca)) {
+        const s = lstatSync(ca)
+        need(s.isFile() && s.uid === 0 && !(s.mode & 0o022) && s.nlink === 1 && realpathSync(ca) === ca)
+        childEnv.CODEX_CA_CERTIFICATE = ca
+      }
+      const {browserLogin} = await import('./l2-browser.mjs')
+      await browserLogin(bin,childEnv,fd)
+    } else {
+      const child = spawn(bin, ['login', '--device-auth'], {cwd:env.HOME, stdio:[0,1,2,fd], env:childEnv})
+      const [exit] = await once(child, 'close')
+      need(exit === 0)
+    }
+    need(loggedIn())
     console.log('CHATGPT_SESSION_PRESENT')
   } finally { await proxy.close() }
 }

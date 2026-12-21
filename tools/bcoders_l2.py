@@ -1,16 +1,68 @@
 """Private Windows handoff for the installed R27. Only the operator sees the device flow."""
 import importlib.util
+from datetime import datetime
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 import time
+from urllib.parse import urlsplit, parse_qs
 
 
-REVISION = "a5e06fe2222c9b8dbb590c3b69aa1b480669974f"
+REVISION = "8a506f39da38520cf8d318db97e16a084995d09c"
 HANDOFF = "handoff --installer-closed"
 CONTINUE = "continue --installer-closed --no-auto-reload --no-credits"
+
+
+def title(status):
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.kernel32.SetConsoleTitleW("Bcoders | Ubuntu | " + status)
+
+
+def trusted_login(url):
+    parts = urlsplit(url)
+    if parts.scheme != "https" or parts.netloc not in ("auth.openai.com", "chatgpt.com"):
+        return False
+    fields = parse_qs(parts.query, keep_blank_values=True)
+    return (not parts.fragment and len(url) <= 8192 and url.isascii()
+            and all(32 < ord(c) < 127 and c not in '"\\' for c in url)
+            and fields.get("redirect_uri") in (["http://127.0.0.1:1455/auth/callback"],
+                                                ["http://localhost:1455/auth/callback"])
+            and fields.get("code_challenge_method") == ["S256"]
+            and bool(fields.get("code_challenge")) and bool(fields.get("state")))
+
+
+def browser_sign_in(ssh, dest):
+    local = "/run/bcoders-l2/login.sock"
+    cmd = [*ssh, "-o", "ExitOnForwardFailure=yes", "-tt",
+           "-L", "127.0.0.1:1455:" + local, "-L", "[::1]:1455:" + local,
+           dest, "/opt/bcoders/tools/l2-device --browser"]
+    opened = False
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as child:
+        try:
+            for line in child.stdout:
+                if line.strip() == b"CHATGPT_SESSION_PRESENT":
+                    title("ChatGPT connected")
+                    return child.wait(timeout=10)
+                if line.strip() in (b"LOGIN_START", b"CONFIG_CHECK", b"SERVER_READY", b"LINK_CHECK"):
+                    title(line.decode().strip())
+                    continue
+                if opened or len(line) > 16384:
+                    break
+                url = json.loads(line).get("open")
+                if not isinstance(url, str) or not trusted_login(url):
+                    break
+                os.startfile(url)
+                opened = True
+                title("OpenAI approval")
+                print("Άνοιξε η σελίδα της OpenAI στον browser σου. Ενέκρινε εκεί την είσοδο στο Codex.")
+                print("Το παράθυρο αυτό περιμένει την επίσημη επιβεβαίωση. Δεν χρειάζεται κωδικός συσκευής.")
+        finally:
+            if child.poll() is None:
+                child.terminate()
+    return 1
 
 
 def connect():
@@ -21,10 +73,11 @@ def connect():
     dest = vm.connect()
 
     def run(action):
-        interactive = action in (HANDOFF, "pro login", CONTINUE, "device")
-        command = "/opt/bcoders/tools/l2-device" if action == "device" else "/usr/local/bin/bcoders " + action
-        cmd = [vm.OPENSSH / "ssh.exe", *vm.SSH, "-o", "ForwardAgent=no",
-               "-tt" if interactive else "-T", dest, command]
+        ssh = [vm.OPENSSH / "ssh.exe", *vm.SSH, "-o", "ForwardAgent=no"]
+        if action == "device":
+            return browser_sign_in(ssh, dest)
+        interactive = action in (HANDOFF, "pro login", CONTINUE)
+        cmd = [*ssh, "-tt" if interactive else "-T", dest, "/usr/local/bin/bcoders " + action]
         if interactive:
             # Inherit the console. No credential, device code or login transcript in Python.
             return subprocess.call(cmd)
@@ -91,13 +144,14 @@ def activate(run, ask=input):
     provisioning = ready(run)["installer"] is True
     if provisioning:
         print("Σύνδεση στην Ubuntu VM. Το Codex στα Windows μπορεί να παραμείνει ανοιχτό τώρα.")
-        print("Χρησιμοποίησε τον δικό σου λογαριασμό στον επίσημο σύνδεσμο που θα εμφανιστεί.")
-        print("Κράτησε τον κωδικό ιδιωτικό. Η υπηρεσία AI παραμένει κλειδωμένη.")
+        print("Ζητώ είσοδο από τον browser χωρίς κωδικό συσκευής. Το AI παραμένει κλειδωμένο.")
         if run("device") != 0:
             raise ValueError("Η σύνδεση δεν επιβεβαιώθηκε. Καμία αυτόματη επανάληψη.")
         if ready(run)["installer"] is not True:
             raise ValueError("Η κατάσταση του εγκαταστάτη άλλαξε.")
         print("Υπάρχει σύνδεση ChatGPT. Ο έλεγχος Pro και υπολοίπου εκκρεμεί.")
+    print("Έλεγξε πρώτα ChatGPT → Settings → Usage. Συνέχισε μόνο με προσωπικό Pro,")
+    print("Automatic Reload κλειστό ή μη διαθέσιμο και μηδέν πρόσθετα credits.")
     print("Μόνο για την ανεξάρτητη δοκιμή, κλείσε το αρχικό παράθυρο Codex, τον browser και το Dashboard.")
     print("Άφησε την Ubuntu VM και αυτό το παράθυρο ανοικτά. Δεν χρειάζεται αποσύνδεση.")
     if ask("Μόνο αν τα έκλεισες, γράψε CLOSED και πάτησε Enter. ").strip() != "CLOSED":
@@ -123,15 +177,21 @@ def activate(run, ask=input):
             or type(a["remaining"]) is not int or not 20 <= a["remaining"] <= 100):
         raise ValueError("Χρειάζεται έλεγχος ταυτότητας ή ορίων. " + str(a["reasons"]))
     print("ChatGPT Pro · ελάχιστο διαθέσιμο υπόλοιπο", a["remaining"], "%")
-    print("Έλεγξε τώρα ChatGPT → Settings → Usage. Επιβεβαίωσε μόνο αν ισχύουν ΟΛΑ.")
+    print("Με το Codex, τον browser και το Dashboard κλειστά, επιβεβαίωσε μόνο αν έλεγξες ΟΛΑ.")
     print("Δικό μου προσωπικό Pro, Automatic Reload κλειστό ή μη διαθέσιμο, μηδέν πρόσθετα credits.")
     print("Η δήλωση ισχύει 24 ώρες. Επιτρέπω τη δοκιμή Pro και το 72ωρο μόλις πληρούνται οι όροι.")
     if ask("Γράψε PRO 0 για επιβεβαίωση. Enter για έξοδο χωρίς ενεργοποίηση. ").strip() != "PRO 0":
         return
     ready(run)
+    state = run("status")
+    backup = state["metrics"]["backupAt"]
+    if not backup or not 0 <= (datetime.fromisoformat(state["generatedAt"]) -
+                                datetime.fromisoformat(backup)).total_seconds() < 840:
+        raise ValueError("Το αντίγραφο ασφαλείας δεν είναι πρόσφατο. Δεν έγινε ενεργοποίηση.")
     if run(CONTINUE) != 0:
         print("Δεν επιβεβαιώθηκε η ενεργοποίηση. Δεν επαναλαμβάνω καμία εντολή.")
-        print(run("doctor")["ai"]["reasons"])
+        d, p = run("doctor"), run("pilot status")
+        print(d["profile"], d["ai"]["reasons"], p.get("smoke"), p.get("id"))
         return
     follow(run)
 
@@ -143,8 +203,7 @@ if __name__ == "__main__":
         sys.exit("Απαιτείται ιδιωτικό τερματικό Windows.")
     try:
         if not check:
-            import ctypes
-            ctypes.windll.kernel32.SetConsoleTitleW("Bcoders | Ubuntu | ChatGPT Pro")
+            title("Pro Login")
         if check:
             ready(connect())
         else:
