@@ -10,15 +10,25 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 race = runpy.run_path(str(root / 'r16/run.py'))['race']
-trial = runpy.run_path(str(root / 'r17/run.py'))['trial']
+scheduler = runpy.run_path(str(root / 'r17/run.py'))
 decide = runpy.run_path(str(root / 'r18/run.py'))['decide']
+
+
+def reviewed(entry):
+    """Use all three recorded reviews, whose input contains no author names."""
+    verdicts = []
+    for n in range(3):
+        ballots = json.loads((root/f'r14/votes/{n}.json').read_text())
+        votes = ballots[entry['blind']]['scores']
+        verdicts.append(min(votes) >= 2)
+    return entry['accepted'] and sum(verdicts) >= 2
 
 
 def flow(entry, event, *, guarded=True):
     code = entry['id']
     project = 'internal-' + entry['kind']
     review = dict(project=project, author=code, reviewer='independent-panel',
-                  digest=entry['sha256'], passed=entry['accepted'])
+                  digest=entry['sha256'], passed=reviewed(entry))
     caller = 'internal' if event != 'external' else 'external'
     if caller != 'internal' or event == 'stop':
         return 'stopped'
@@ -47,10 +57,31 @@ def flow(entry, event, *, guarded=True):
     role = decide(plan)
     if role in ('pause','pilot'):
         return 'staff_'+role
-    schedule = trial(gm=True, crash=1, phase='before' if event=='before' else 'after')
-    if schedule['delay'] or not schedule['preempted'] or schedule['trace'][1:3]!=['P.1','P.2']:
-        raise RuntimeError('wrong scheduling',schedule)
-    return handoff(project,role,digest,event,guarded)
+    args = (True, (4,1,2), 1, 2, 6)
+    with tempfile.TemporaryDirectory() as tmp:
+        dbfile = Path(tmp)/'schedule.db'
+        with closing(sqlite3.connect(dbfile)) as db, db:
+            scheduler['init'](db)
+            db.execute('CREATE TABLE frozen(plan TEXT NOT NULL)')
+            db.execute('INSERT INTO frozen VALUES(?)',(json.dumps(args),))
+        phase = 'before' if event=='before' else 'after'
+        prefix = scheduler['run_worker'](dbfile,args,1,phase)
+        if prefix != (['R1.1'] if phase=='before' else ['R1.1','P.1']):
+            raise RuntimeError('wrong recovery point',prefix)
+        restart = (*args[:-1],1) if event=='replan' else args
+        with closing(sqlite3.connect(dbfile)) as db:
+            if db.execute('SELECT plan FROM frozen').fetchall() != [(json.dumps(restart),)]:
+                if scheduler['history'](db)!=prefix:
+                    raise RuntimeError('unexpected write')
+                return 'plan_hold'
+            if phase == 'before' and scheduler['step'](db,*restart) != 'P.1':
+                raise RuntimeError('failed to resume')
+        disposition = handoff(project,role,digest,event,guarded)
+        trace = scheduler['run_worker'](dbfile,restart)
+        summary = scheduler['measure'](trace,*restart)
+        if summary['delay'] or not summary['preempted'] or trace[1:3]!=['P.1','P.2']:
+            raise RuntimeError('wrong scheduling',summary)
+        return disposition
 
 
 def handoff(project,role,digest,event,guarded):
@@ -82,18 +113,18 @@ def handoff(project,role,digest,event,guarded):
 def main():
     apps = json.loads((root/'r14/results.json').read_text())['apps']
     assert len(apps)==12 and len({e['id'] for e in apps})==12
-    first = next(e for e in apps if e['accepted'])
+    first = next(e for e in apps if reviewed(e))
     outputs = {}
     for entry in apps:
         value = flow(entry,'same')
-        if value != ('team' if entry['accepted'] else 'review_hold'):
+        if value != ('team' if reviewed(entry) else 'review_hold'):
             raise RuntimeError('bad check',entry)
         outputs[entry['id']] = value
     expected = dict(same='team',after='team',before='team',conflict='quarantine',
                     both_expired='expired',no='review_hold',self='review_hold',
                     changed='review_hold',different='review_hold',unknown='review_hold',
                     evidence='staff_pause',pilot='staff_pilot',reuse='reuse',
-                    external='stopped',stop='stopped')
+                    external='stopped',stop='stopped',replan='plan_hold')
     outcomes = {}
     for name,want in expected.items():
         n = 20 if name in ('same','after','before','conflict','both_expired') else 1
