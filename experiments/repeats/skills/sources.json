@@ -1,0 +1,219 @@
+[
+  {
+    "candidate": "summarize-interview",
+    "url": "https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/summarize-interview/SKILL.md",
+    "bytes": 2036,
+    "status": 200,
+    "sha256": "5a2a0c8257f5e2f7ef098d4531acbbcd3087bb07bb87d4cabfe1a97ef1ad037c"
+  },
+  {
+    "candidate": "customer-journey-map",
+    "url": "https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-market-research/skills/customer-journey-map/SKILL.md",
+    "bytes": 3268,
+    "status": 200,
+    "sha256": "656c0e16318b3b24870065a8eabb8a116b72e47c167472836ce76ea97ec5c75e"
+  },
+  {
+    "candidate": "site-architecture",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/90606af73c0848bc7d86e011a2e305c83961e0b3/skills/site-architecture/SKILL.md",
+    "bytes": 13554,
+    "status": 200,
+    "sha256": "0c71871aea12689012b4d85aaaf24a4752d3f0e985603c4992d5c0bf0fce57ea"
+  },
+  {
+    "candidate": "copywriting",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/90606af73c0848bc7d86e011a2e305c83961e0b3/skills/copywriting/SKILL.md",
+    "bytes": 18615,
+    "status": 200,
+    "sha256": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1"
+  },
+  {
+    "candidate": "canvas-design",
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/SKILL.md",
+    "bytes": 11939,
+    "status": 200,
+    "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b"
+  },
+  {
+    "candidate": "frontend-design",
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md",
+    "bytes": 9390,
+    "status": 200,
+    "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+  },
+  {
+    "candidate": "stitch::extract-design-md",
+    "url": "https://github.com/google-labs-code/stitch-skills/blob/10b1e077b1f59054af29a3bce87988741f4784e3/plugins/stitch-design/skills/extract-design-md/SKILL.md",
+    "bytes": 19780,
+    "status": 200,
+    "sha256": "479b62716bcd90e239a0e6766d490050b2281e12f6cd2cd58f86b29fe6a323ba"
+  },
+  {
+    "candidate": "Impeccable",
+    "url": "https://github.com/pbakaus/impeccable/blob/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f/.agents/skills/impeccable/SKILL.md",
+    "bytes": 7834,
+    "status": 200,
+    "sha256": "13a9adb502237d409e1341df034d020df6206bd44f6879d80b4ded48d751d20b"
+  },
+  {
+    "candidate": "web-design-guidelines",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md",
+    "bytes": 2077,
+    "status": 200,
+    "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070"
+  },
+  {
+    "candidate": "accessibility",
+    "url": "https://github.com/addyosmani/web-quality-skills/blob/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/accessibility/SKILL.md",
+    "bytes": 14358,
+    "status": 200,
+    "sha256": "267fb2a0707d6142f2871f22688203a42ba21291a2aa200fb740936e41362b5d"
+  },
+  {
+    "candidate": "dispatching-parallel-agents",
+    "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md",
+    "bytes": 6078,
+    "status": 200,
+    "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c"
+  },
+  {
+    "candidate": "prioritize-features",
+    "url": "https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/prioritize-features/SKILL.md",
+    "bytes": 2497,
+    "status": 200,
+    "sha256": "d05c001ea9d71ccf6aca975e0530a2a85545192b1eec9e06cc6d1339156c0f87"
+  },
+  {
+    "candidate": "brainstorm-experiments-existing",
+    "url": "https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/brainstorm-experiments-existing/SKILL.md",
+    "bytes": 2408,
+    "status": 200,
+    "sha256": "d72da1f4f08d5514662d7bad37dfc3ed4ef11fcc5b5ddec6ca5a8ac0e47f45c5"
+  },
+  {
+    "candidate": "systematic-debugging",
+    "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md",
+    "bytes": 9536,
+    "status": 200,
+    "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+  },
+  {
+    "candidate": "webapp-testing",
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md",
+    "bytes": 3913,
+    "status": 200,
+    "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"
+  },
+  {
+    "candidate": "gh-fix-ci",
+    "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/SKILL.md",
+    "bytes": 3651,
+    "status": 200,
+    "sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26"
+  },
+  {
+    "candidate": "verification-before-completion",
+    "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md",
+    "bytes": 3646,
+    "status": 200,
+    "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+  },
+  {
+    "candidate": "playwright-best-practices",
+    "url": "https://github.com/currents-dev/playwright-best-practices-skill/blob/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/playwright-best-practices/SKILL.md",
+    "bytes": 26306,
+    "status": 200,
+    "sha256": "42684b93abd595551d6f4b6949b951645503baa445aefa76aa2f0d52ddda2bf7"
+  },
+  {
+    "candidate": "vercel-react-best-practices",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md",
+    "bytes": 7254,
+    "status": 200,
+    "sha256": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5"
+  },
+  {
+    "candidate": "next-cache-components-optimizer",
+    "url": "https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/skills/next-cache-components-optimizer/SKILL.md",
+    "bytes": 23768,
+    "status": 200,
+    "sha256": "437c9c21bc15804050ffc2f423ef041c4b705997a811f9a496ab64e3ceccceec"
+  },
+  {
+    "candidate": "openapi-to-application-code",
+    "url": "https://github.com/github/awesome-copilot/blob/ff621dadd3b03a0494ee6cc1ed6a51972288839f/skills/openapi-to-application-code/SKILL.md",
+    "bytes": 4744,
+    "status": 200,
+    "sha256": "4ac9c35e14140129df922091b62288258887e5d0efc0760ab390b3b248a35c16"
+  },
+  {
+    "candidate": "supabase-postgres-best-practices",
+    "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md",
+    "bytes": 3231,
+    "status": 200,
+    "sha256": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855"
+  },
+  {
+    "candidate": "security-best-practices",
+    "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/SKILL.md",
+    "bytes": 8612,
+    "status": 200,
+    "sha256": "7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f"
+  },
+  {
+    "candidate": "performance",
+    "url": "https://github.com/addyosmani/web-quality-skills/blob/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/performance/SKILL.md",
+    "bytes": 13811,
+    "status": 200,
+    "sha256": "b0c220185d88c61f7770eb127d8facf86c86d2dd1fd82b86e15a4965a0137265"
+  },
+  {
+    "candidate": "skill-creator",
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+    "bytes": 33168,
+    "status": 200,
+    "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf"
+  },
+  {
+    "candidate": "doc-coauthoring",
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md",
+    "bytes": 15815,
+    "status": 200,
+    "sha256": "2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4"
+  },
+  {
+    "candidate": "requesting-code-review",
+    "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md",
+    "bytes": 2522,
+    "status": 200,
+    "sha256": "945314838339f49893344b64a86a3efc6cefba961a369595d46d7c16ca82d331"
+  },
+  {
+    "candidate": "receiving-code-review",
+    "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md",
+    "bytes": 6203,
+    "status": 200,
+    "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438"
+  },
+  {
+    "candidate": "market-sizing",
+    "url": "https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-market-research/skills/market-sizing/SKILL.md",
+    "bytes": 4424,
+    "status": 200,
+    "sha256": "96d1250ba0ab7e5b64c9be8278f63f9661b510237e423b42ef70ab914184faf8"
+  },
+  {
+    "candidate": "seo",
+    "url": "https://github.com/addyosmani/web-quality-skills/blob/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/seo/SKILL.md",
+    "bytes": 13977,
+    "status": 200,
+    "sha256": "57cd16566c2c706186b643644dec2884da89c42f296843364c65a40a4d566ae6"
+  },
+  {
+    "candidate": "seo-audit",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/90606af73c0848bc7d86e011a2e305c83961e0b3/skills/seo-audit/SKILL.md",
+    "bytes": 13012,
+    "status": 200,
+    "sha256": "050b9f238dc28061f76dc6645cd43b628f3adbc9de53983d6cc1d55a9692fcde"
+  }
+]
