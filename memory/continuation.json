@@ -41,8 +41,14 @@
       "commit": "4ff43b3e6eb38e63947edfdd0e514cab52d54730",
       "evidence": "experiments/r38/loader.md",
       "startedAt": "2026-12-21T16:26:29+02:00"
+    },
+    {
+      "step": "R38.5",
+      "verified": true,
+      "commit": "e190273b9ee7c9219db97d6c0e1395e41f74b743",
+      "evidence": "experiments/r38/comparison.md",
+      "startedAt": "2026-12-21T16:33:53+02:00"
     }
   ],
-  "active": "R38.5",
-  "startedAt": "2026-12-21T16:33:53+02:00"
+  "active": null
 }
