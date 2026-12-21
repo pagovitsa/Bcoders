@@ -1,0 +1,46 @@
+{
+  "rejected_before_schema": [
+    "b'writer'",
+    "b'one'",
+    "b' '"
+  ],
+  "trusted": {
+    "matched": {
+      "before_pending": 20,
+      "after_pending": 20
+    },
+    "blocked_callers_each_phase": 6,
+    "editor_at_deadline": "roster_hold",
+    "owner_at_deadline": "confirmed",
+    "receipts": [
+      [
+        "west",
+        "scan",
+        3,
+        "same"
+      ],
+      [
+        "east",
+        "print",
+        3,
+        "same"
+      ]
+    ]
+  },
+  "numeric_text_id": {
+    "1": [
+      "stale_hold",
+      "confirmed"
+    ],
+    "True": [
+      "stale_hold",
+      "confirmed"
+    ]
+  },
+  "second_writer": {
+    "'backup'": [
+      "stale_hold",
+      "confirmed"
+    ]
+  }
+}
