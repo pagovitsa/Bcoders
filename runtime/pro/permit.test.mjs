@@ -3,6 +3,18 @@ import assert from 'node:assert/strict'
 import {Duplex} from 'node:stream'
 import {currentGrant} from './gate.mjs'
 import {exchange} from '../permit.mjs'
+import {readFileSync} from 'node:fs'
+import {turnTimeout} from './gate.mjs'
+import {transportTimeout} from '../permit.mjs'
+
+test('T22 · a long turn still fits both account checks, service lifetime and queue lease',()=>{
+ const lifetime=name=>Number(readFileSync(new URL('../ops/bc-'+name+'@.service',import.meta.url),'utf8')
+   .match(/^RuntimeMaxSec=(\d+)$/m)[1])*1000
+ const pro=lifetime('pro'), egress=lifetime('egress')
+ assert.ok(turnTimeout>170000)
+ assert.ok(turnTimeout+2*(3500+5000+15000)+15000<=pro)
+ assert.ok(pro<egress&&egress<transportTimeout&&transportTimeout<600000)
+})
 
 const pre=['--version','login','app-server']
 const flow=[...pre,'exec',...pre]

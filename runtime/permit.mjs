@@ -55,9 +55,10 @@ export async function exchange(socket,input,authorize){
  }
  throw Error('too many operations')
 }
+export const transportTimeout=510000
 export async function sendPro(req){
  const sock=createConnection('/run/bc-pro.sock')
- sock.setTimeout(245000,()=>sock.destroy(Error('timeout')))
+ sock.setTimeout(req.action==='exec'?transportTimeout:45000,()=>sock.destroy(Error('timeout')))
  try{
   await once(sock,'connect')
   return await exchange(sock,req,permission)

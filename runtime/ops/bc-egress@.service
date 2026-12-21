@@ -20,6 +20,6 @@ ProtectKernelModules=yes
 ProtectControlGroups=yes
 TasksMax=24
 MemoryMax=96M
-RuntimeMaxSec=240
+RuntimeMaxSec=500
 TimeoutStopSec=3
 KillMode=control-group

@@ -22,5 +22,5 @@ InaccessiblePaths=/run/bc-db /var/lib/bc-core /var/lib/bc-pg /var/lib/bc-web
 TasksMax=90
 CPUQuota=100%
 MemoryMax=800M
-RuntimeMaxSec=235
+RuntimeMaxSec=490
 KillMode=control-group

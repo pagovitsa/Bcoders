@@ -11,6 +11,22 @@ import { clearInactiveGroup, lockDescriptor, runChild } from './runner.mjs'
 const cli = {
   codexHome: env.CODEX_HOME, platformOs: 'linux', userAgent: 'bcoders/0.179.0 (Ubuntu)',
 }
+test('T22 · interrupted turn retains only its last validated phase and the handle', async () => {
+  const thread_id='12345678-0000-0000-0000-000000000001'
+  const rows=[{type:'thread.started',thread_id},{type:'turn.started'},
+    {type:'item.completed',item:{type:'agent_message',text:'untrusted partial result'}}]
+  const record={}
+  await assert.rejects(readTurn({end(){},next:async()=>rows.shift()??null},'fixture',record), /INVALID_OUTPUT/)
+  assert.deepEqual(record,{thread:thread_id,phase:'message'})
+})
+test('T22 · malformed usage never enters failure diagnostics', async () => {
+  const rows=[{type:'thread.started',thread_id:'12345678-0000-0000-0000-000000000001'},
+    {type:'turn.started'},{type:'turn.completed',usage:{input_tokens:'untrusted'}}]
+  const record={usage:null}
+  await assert.rejects(readTurn({end(){},next:async()=>rows.shift()??null},'fixture',record), /INVALID_OUTPUT/)
+  assert.equal(record.usage,null)
+  assert.equal(record.phase,'turn')
+})
 const current = {
   layers: [{ name: { type: 'user', file: env.CODEX_HOME + '/config.toml' } }, { name: { type: 'system' }, config: {} }],
   config: {

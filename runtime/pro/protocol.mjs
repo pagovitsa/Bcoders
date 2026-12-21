@@ -106,7 +106,7 @@ export function proposal(text) {
   return source
 }
 
-// Events never go to logs. Retain the last public result, thread handle and usage counters only.
+// Persist only a validated phase label, thread handle and usage counters on failure.
 export async function readTurn({ next, end }, goal, record) {
   end('Produce one strict TypeScript Next.js 16.5.3 React 19.3.1 client component. Return only JSON with source. '
     + 'Begin with "use client". Export default function Studio(). Only imports from react. '
@@ -128,17 +128,24 @@ export async function readTurn({ next, end }, goal, record) {
         requireSafe(typeof event.thread_id === 'string'
           && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(event.thread_id), 'INVALID_OUTPUT')
         record.thread = event.thread_id
+        record.phase = 'thread'
         state = 'start'
       } else if (state === 'start' && event.type === 'turn.started') {
+        record.phase = 'turn'
         state = 'turn'
       } else if (state === 'turn' && ['item.started', 'item.completed', 'item.updated'].includes(event.type)) {
         const item = event.item
         requireSafe(['agent_message', 'reasoning'].includes(item?.type), 'APPROVAL_HOLD')
-        if (item.type === 'agent_message' && event.type === 'item.completed') last = item.text
+        if (item.type === 'agent_message' && event.type === 'item.completed') {
+          record.phase = 'message'
+          last = item.text
+        }
       } else if (state === 'turn' && event.type === 'turn.completed') {
         const counters = ['input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens']
-        record.usage = Object.fromEntries(counters.map(k => [k, event.usage?.[k] ?? null]))
-        requireSafe(Object.values(record.usage).every(n => n === null || (Number.isSafeInteger(n) && n >= 0)), 'INVALID_OUTPUT')
+        const usage = Object.fromEntries(counters.map(k => [k, event.usage?.[k] ?? null]))
+        requireSafe(Object.values(usage).every(n => n === null || (Number.isSafeInteger(n) && n >= 0)), 'INVALID_OUTPUT')
+        record.usage = usage
+        record.phase = 'completed'
         state = 'done'
       } else throw new Error('INVALID_OUTPUT')
     }

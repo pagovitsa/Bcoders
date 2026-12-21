@@ -203,7 +203,8 @@ export async function finish(t,result){
       [unconfirmed?t.lease:null,status,ok])
    if(!ok){
      await c.query("UPDATE attempts SET usage=$2,seconds=extract(epoch from clock_timestamp()-started) WHERE lease=$1",
-       [t.lease,{thread:thread||null,usage:usage||null,reasons:status.reasons||['UNCERTAIN']}])
+       [t.lease,{thread:thread||null,usage:usage||null,reasons:status.reasons||['UNCERTAIN'],
+         failureCode:probe.failureCode,phase:probe.phase,elapsedMs:probe.elapsedMs,resultPresent:probe.resultPresent}])
      await hold(c,t,status.reason||'Αβέβαιη έκβαση Codex',unconfirmed)
      return
    }

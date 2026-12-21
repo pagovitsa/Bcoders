@@ -13,6 +13,8 @@ const home = env.HOME
 const receiptPath = join(home, 'confirmation.json')
 const marker = join(home, 'active-group')
 let started = false
+// Leave space for both account checks and teardown inside the service lifetime.
+export const turnTimeout = 420000
 
 export function currentGrant(line,now=Number(process.hrtime.bigint()/1000000n)){
   const {until}=JSON.parse(line)
@@ -126,7 +128,7 @@ async function invoke(request, cwd, fd, lines, url) {
   try {
     const fromStream = await run(['exec', '--strict-config', '--json', '--ephemeral', '--no-subagents',
       '--skip-git-repo-check', '--sandbox', 'read-only', '--output-schema', schemaFile,
-      '--output-last-message', resultFile, '-'], 170000, 'INVALID_OUTPUT', io => readTurn(io, request.goal, record))
+      '--output-last-message', resultFile, '-'], turnTimeout, 'INVALID_OUTPUT', io => readTurn(io, request.goal, record))
     const stat = lstatSync(resultFile)
     requireSafe(stat.isFile() && stat.size <= 131072, 'INVALID_OUTPUT')
     const fromFile = proposal(readFileSync(resultFile, 'utf8'))
@@ -134,6 +136,8 @@ async function invoke(request, cwd, fd, lines, url) {
     source = fromFile
   } catch (e) {
     error = failure(e, 'INVALID_OUTPUT')
+    record.failureCode = error
+    record.resultPresent = existsSync(resultFile)
   }
   record.elapsedMs = Math.round(performance.now() - t0)
   try {
