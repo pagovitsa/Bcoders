@@ -23,7 +23,7 @@ if [ ! -f "$prefix/.dependencies" ]; then
  install -m 0755 "$base/node/bin/node" "$prefix/node/bin/node"
  cp -a "$base/base/node_modules" "$prefix/base/"
  cp -a "$base/tools/node_modules" "$prefix/tools/"
- for pkg in playwright greenlet pyee typing_extensions.py;do cp -a "$browser/lib/python3.12/site-packages/$pkg" "$prefix/python/";done
+ for pkg in playwright greenlet;do cp -a "$browser/lib/python3.12/site-packages/$pkg" "$prefix/python/";done
  chown -R root:root "$prefix/base" "$prefix/tools" "$prefix/python"
  chmod -R a+rX,go-w "$prefix/base" "$prefix/tools" "$prefix/python"
  ln -sfn /opt/codex-chromium "$prefix/browsers/chromium-1260/chrome-linux64"
