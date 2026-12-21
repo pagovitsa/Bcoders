@@ -1,0 +1,102 @@
+{
+  "controls": {
+    "valid_receipts": [
+      [
+        "west",
+        "scan",
+        3,
+        "same"
+      ],
+      [
+        "east",
+        "print",
+        3,
+        "same"
+      ]
+    ],
+    "replay": "confirmed",
+    "changed_payload": "conflict",
+    "wrong_caller_before": "stale_hold",
+    "wrong_caller_after": "confirmed",
+    "deadline": [
+      "expired",
+      "expired"
+    ],
+    "mutation": "unexpected_archive_row_detected"
+  },
+  "trusted": {
+    "before_pending": {
+      "empty_author": "roster_hold",
+      "unknown_author": "roster_hold",
+      "empty": "roster_hold",
+      "space": "roster_hold",
+      "alias": "roster_hold",
+      "self": "review_hold",
+      "padded_self": "roster_hold",
+      "case": "roster_hold",
+      "nul": "roster_hold",
+      "blob_self": "roster_hold",
+      "blob_duplicate": "roster_hold",
+      "blob_space": "roster_hold",
+      "rejected": "review_hold",
+      "different_payload": "review_hold",
+      "project_judge": "roster_hold",
+      "project_writer": "roster_hold",
+      "task_judge": "roster_hold",
+      "task_writer": "roster_hold",
+      "generation_judge": "roster_hold",
+      "generation_writer": "roster_hold"
+    },
+    "after_pending": {
+      "empty_author": "roster_hold",
+      "unknown_author": "roster_hold",
+      "empty": "roster_hold",
+      "space": "roster_hold",
+      "alias": "roster_hold",
+      "self": "review_hold",
+      "padded_self": "roster_hold",
+      "case": "roster_hold",
+      "nul": "roster_hold",
+      "blob_self": "roster_hold",
+      "blob_duplicate": "roster_hold",
+      "blob_space": "roster_hold",
+      "rejected": "review_hold",
+      "different_payload": "review_hold",
+      "project_judge": "roster_hold",
+      "project_writer": "roster_hold",
+      "task_judge": "roster_hold",
+      "task_writer": "roster_hold",
+      "generation_judge": "roster_hold",
+      "generation_writer": "roster_hold"
+    }
+  },
+  "malformed_roster_v2": {
+    "blob_self": {
+      "judge_storage": "blob",
+      "unexpected_receipt": [
+        "west",
+        "scan",
+        3,
+        "same"
+      ]
+    },
+    "blob_duplicate": {
+      "judge_storage": "blob",
+      "unexpected_receipt": [
+        "west",
+        "scan",
+        3,
+        "same"
+      ]
+    },
+    "blob_space": {
+      "judge_storage": "blob",
+      "unexpected_receipt": [
+        "west",
+        "scan",
+        3,
+        "same"
+      ]
+    }
+  }
+}
