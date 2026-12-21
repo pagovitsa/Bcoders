@@ -10,7 +10,11 @@ export function call(role, input, timeout=165_000) {
     socket.setEncoding('utf8')
     socket.setTimeout(timeout,()=>socket.destroy(Error('timeout')))
     socket.on('error',reject)
-    socket.on('connect',()=>socket.write(JSON.stringify(input)+'\n'))
+    socket.on('connect',()=>{
+      const msg=JSON.stringify(input)+'\n'
+      if(role==='pro')socket.end(msg)
+      else socket.write(msg)
+    })
     socket.on('data',data=>{
       buffer+=data
       if(buffer.length>12_000_000) socket.destroy(Error('oversize'))

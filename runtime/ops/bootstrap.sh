@@ -22,4 +22,5 @@ mkdir -p "$labs/pgpkg"
 )
 test -s "$src/revision"
 npm ci --ignore-scripts --no-audit --no-fund --prefer-offline
+bash ops/view.sh
 sudo -n /bin/bash "$src/ops/install.sh" "$src" "$base" "$labs" "$HOME/browser"

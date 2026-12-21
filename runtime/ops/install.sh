@@ -8,6 +8,17 @@ rev=$(cat "$src/revision")
 release="$prefix/releases/$rev"
 if [[ -d "$prefix" && ! -f "$prefix/.owned" ]];then echo "Existing unrelated directory";exit 1;fi
 install -d "$prefix" "$release" "$prefix/pg" "$prefix/browsers/chromium-1260" /etc/bcoders
+mac=/etc/bcoders/installer
+if [[ -L $prefix/current && $(readlink -f "$prefix/current") != "$release" ]] && systemctl is-active --quiet bc-core; then
+ echo "Pause, back up and stop bc-core first";exit 1
+fi
+exec 8>/etc/bcoders/setup.lock
+flock -n 8
+if [[ -L $prefix/current && $(readlink -f "$prefix/current") != "$release" ]]; then
+ systemctl stop bc-web.service bc-owner.service bc-watch.timer bc-backup.timer 2>/dev/null || true
+fi
+touch "$mac"
+
 touch "$prefix/.owned"
 for svc in bc-core bc-pg bc-web bc-pro bc-watch;do
  if ! id "$svc" >/dev/null 2>&1;then useradd --system --no-create-home --user-group --home-dir /var/lib/"$svc" --shell /usr/sbin/nologin "$svc";fi
@@ -58,4 +69,5 @@ SELECT 'CREATE DATABASE studio OWNER "bc-core"' WHERE NOT EXISTS (SELECT FROM pg
 REVOKE ALL ON DATABASE studio FROM PUBLIC;
 SQL
 bash "$src/ops/sockets.sh"
+bash "$prefix/current/runtime/ops/activate.sh"
 echo "Prepared $rev"

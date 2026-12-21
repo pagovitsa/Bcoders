@@ -1,0 +1,11 @@
+[Unit]
+Description=Bcoders exclusive account transport
+[Socket]
+ListenStream=/run/bc-pro.sock
+SocketUser=bc-core
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

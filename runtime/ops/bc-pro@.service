@@ -1,0 +1,25 @@
+[Unit]
+Description=Restricted single Pro CLI
+ConditionPathExists=!/etc/bcoders/installer
+[Service]
+User=bc-pro
+Group=bc-pro
+WorkingDirectory=/var/lib/bc-pro
+ExecStart=/usr/bin/env -i HOME=/var/lib/bc-pro CODEX_HOME=/var/lib/bc-pro/codex CODEX_BIN=/opt/bcoders/current/runtime/node_modules/.bin/codex PATH=/opt/bcoders/node/bin:/usr/bin:/bin /usr/bin/flock -n /var/lib/bc-pro/cli.lock /opt/bcoders/node/bin/node /opt/bcoders/current/runtime/pro/gate.mjs
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+UMask=0077
+ProtectProc=invisible
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+ReadWritePaths=/var/lib/bc-pro
+InaccessiblePaths=/run/bc-db /var/lib/bc-core /var/lib/bc-pg /var/lib/bc-web
+TasksMax=90
+CPUQuota=100%
+MemoryMax=800M
+RuntimeMaxSec=235
+KillMode=control-group
