@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bcoders · Δοκιμή Ζ · R20–R26</title>
+<style>
+:root{--ink:#152939;--paper:#f6f5f0;--weak:#4b606c;--rule:#c7cfcd;--g:#006f5d;--blue:#193a49;--lime:#d3fb7a;--terr:#a74129;--focus:#116bbd}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.53 system-ui,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main,body>header,footer{max-width:1390px;padding-inline:4%;margin:auto}
+body>header{display:flex;align-items:center;justify-content:space-between;padding-block:22px;gap:12px}
+.brand{font-size:23px;letter-spacing:-1.1px;font-weight:840;display:flex;align-items:center;gap:9px}
+.mark{display:inline-block;width:25px;height:20px;transform:skew(-20deg);background:linear-gradient(to right,#ff7738 0 34%,transparent 34% 45%,var(--g) 45% 100%)}
+.small,small,footer{font-size:14px;color:var(--weak)}
+nav,.controls,.compact,.metrics,.row,.summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{border-top:1px solid var(--rule);padding-block:14px;gap:7px}
+button,input,select{font:inherit;color:inherit}
+button,select{font-size:15px;cursor:pointer;background:white;font-weight:670;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;min-height:44px;max-width:100%}
+button[aria-pressed=true],button.dark{color:white;background:var(--blue);border-color:var(--blue)}
+button:hover,select:hover{border-color:var(--g);box-shadow:0 2px 3px #15293916}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.7vw,68px);line-height:1.04;letter-spacing:-.043em;font-weight:760;text-wrap:balance}
+h2{font-size:clamp(24px,2.4vw,36px);line-height:1.15;letter-spacing:-.025em}
+h3{font-size:19px;letter-spacing:-.012em}
+.section{padding:26px 0;display:grid;gap:18px}
+.summary{justify-content:space-between;align-items:end;margin:15px 0 28px}
+.summary p{max-width:460px;color:var(--weak)}
+.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.grid>*{min-width:0}
+.card{padding:24px;border:1px solid var(--rule);background:#fff;border-radius:16px}
+.hero{background:#123942;color:#f8fff8;display:flex;flex-direction:column;gap:20px;border:0;justify-content:space-between}
+.hero h2,.hero .key{color:var(--lime)}
+.hero h2{font-size:clamp(30px,3vw,42px)}
+.hero small,.hero .small{color:#c4dfdf}
+.hero button{color:var(--ink);background:var(--lime);border-color:var(--lime);align-self:flex-start}
+.key{font-size:clamp(48px,5vw,68px);font-weight:770;letter-spacing:-.042em;line-height:1.1}
+.controls label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--weak);min-width:0}
+.controls select{color:var(--ink)}
+.controls{gap:10px;align-items:end}
+.row{justify-content:space-between;gap:6px;line-height:1.4}
+input[type=range]{accent-color:var(--g);width:100%;margin:12px 0 18px;cursor:pointer}
+#bars{display:grid;gap:15px;margin-top:18px}
+.bar strong{font-size:18px}
+.track{display:flex;margin-top:5px;height:11px;width:100%;background:#e8eeed;border-radius:4px;overflow:hidden}
+.track i,.legend i{background:var(--g)}
+.track i+i,.legend i+i{background:#ee8752}
+.legend i{width:12px;height:12px;display:inline-block;border-radius:3px}
+.legend{margin-top:14px}
+.note{padding:14px 18px;background:#e4eee6;border-radius:9px}
+.warn{background:#fce9dc}
+.scroll{overflow:auto;border:1px solid var(--rule);border-radius:12px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;background:white;text-align:right}
+td,th{padding:12px 14px;border-bottom:1px solid #dfe5e3}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:left}
+th{font-size:14px;color:var(--weak);background:#eef1ed}
+tr.z td{background:#e6f4d0;font-weight:730}
+details{border-top:1px solid var(--rule);padding:14px 0}
+summary{font-weight:740;cursor:pointer}
+summary+*,.card p+p,.card h3+p,.card h2+p{margin-top:12px}
+.metric{flex:1;background:#edf3f1;border-radius:10px;padding:12px 16px;min-width:128px}
+.metric strong{display:block;font-size:26px;color:var(--g)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo article{min-width:0}
+iframe{width:100%;height:800px;border:1px solid var(--rule);border-radius:10px;background:white;display:block;margin:10px auto}
+#stage.single{grid-template-columns:1fr}
+#stage.narrow iframe{max-width:360px}
+#stage.single article:nth-child(2){display:none}
+blockquote{margin:14px 0 0;padding-left:12px;border-left:3px solid var(--g)}
+.meta{font-size:13px;letter-spacing:.08em;font-weight:750}
+footer{padding-block:24px 36px;margin-top:25px;border-top:1px solid var(--rule)}
+@media(max-width:930px){.grid,.duo{grid-template-columns:1fr}.summary p{max-width:none}.summary{gap:15px}.card{padding:19px}}
+@media(max-width:550px){body{font-size:15px}body>header{padding-block:15px}.brand{font-size:19px}.small,small{font-size:13px}.card{padding:15px}.controls label{flex:1 0 43%}nav button{font-size:14px;flex:1;padding:7px}iframe{height:740px}.row b{font-size:14px}.section{gap:14px}.key{font-size:44px}body>header small{display:none}.summary{margin-top:8px}}
+</style></head>
+<body>
+<header><div class="brand"><i class="mark"></i>bcoders / lab</div><small>Εσωτερική έρευνα · 21 Δεκεμβρίου 2026</small><b class="meta">R20–R26</b></header>
+<main>
+<nav aria-label="Ενότητες"><button data-go="home" aria-pressed="true">Σύγκριση</button><button data-go="apps" aria-pressed="false">30 εφαρμογές</button><button data-go="lab" aria-pressed="false">Οι δοκιμές</button></nav>
+<section id="home">
+<div class="summary"><h1>Υπερέχει η Ζ;</h1><p>Πέντε δομές έλυσαν τρία προβλήματα δύο φορές. Δοκίμασε πόσο αλλάζει το αποτέλεσμα αν μετρήσεις διαφορετικά την καινοτομία.</p></div>
+<div class="grid">
+<article class="card hero"><div><p class="meta">ΑΡΧΙΚΗ ΜΕΤΡΗΣΗ · 76 / 24</p><h2 id="decision"></h2></div>
+<div><div class="key" id="margin"></div><small id="diff"></small></div>
+<p id="verdict"></p>
+<button data-go="apps">Δοκίμασε τις λύσεις δίπλα δίπλα ↗</button></article>
+<article class="card">
+<div class="row"><label for="weight"><b>Ποιότητα / Καινοτομία</b></label><output id="pct" for="weight"></output></div><input id="weight" type="range" min="0" max="100" step="1" value="76">
+<div class="controls">
+<label>Δείγμα<select id="omit"><option value="">Όλα τα έργα</option><option value="shelf">Χωρίς ράφι</option><option value="kiln">Χωρίς κλίβανο</option><option value="choir">Χωρίς χορωδία</option></select></label>
+<label>Παραγωγή<select id="repeat"><option value="">Και οι δύο</option><option value="1">Πρώτη</option><option value="2">Δεύτερη</option></select></label>
+<label>Κριτές<select id="judge"><option value="0">Όλοι</option><option value="1">Χωρίς 1ο</option><option value="2">Χωρίς 2ο</option><option value="3">Χωρίς 3ο</option></select></label>
+<button id="reset">Αρχικά</button></div><div id="bars" aria-live="polite"></div><div class="legend small"><i></i> Ποιότητα &nbsp; <i></i> Καινοτομία · κλίμακα 0–100</div>
+</article></div>
+<div class="section"><h2>Η αρχική κατάταξη</h2><p>Κάθε αποτέλεσμα έργου είναι ο μέσος όρος των δύο παραγωγών. Η πράσινη γραμμή δείχνει την υπό εξέταση δομή.</p><div id="scores" class="scroll" tabindex="0"></div>
+<div class="note" id="criteria"></div>
+<details><summary>Πώς έγινε η σύγκριση</summary>
+<p>Ανά ομάδα και επανάληψη έγιναν οκτώ αναθέσεις. Μία απόφαση, τρεις υλοποιήσεις, μία θέση παραγωγής ή ανεξάρτητης κριτικής και τρεις επανεξετάσεις. Η Ζ συνδύασε την άμεση ενέργεια της ομάδας προϊόντος με μια πρόταση έρευνας. Η Α χρησιμοποίησε προϊόν, η Γ έρευνα. Οι Ε και ΣΤ επέλεξαν ελεύθερα μία από τις δύο προτάσεις.</p>
+<p>Οι 48 μονάδες προκύπτουν από ελέγχους σε Chromium. Οι κριτές δίνουν 28 για χρηστικότητα και εμφάνιση, 24 για πρωτοτυπία και πρακτική αξία. Το φίλτρο κριτή αφαιρεί μία από τις τρεις θέσεις ανά έργο. Οι εννέα συνεδρίες ανήκουν στο ίδιο μοντέλο. Τα φίλτρα δεν αλλάζουν την αρχική μέτρηση.</p>
+</details></div>
+</section>
+<section id="apps" hidden>
+<div class="summary"><h1>Δοκίμασε τις λύσεις</h1><p>Διάλεξε κοινό έργο και επανάληψη. Οι δύο εφαρμογές λειτουργούν ανεξάρτητα. Για σύγκριση, πληκτρολόγησε τις ίδιες τιμές και στις δύο.</p></div>
+<div class="controls"><label>Εργαλείο<select id="kind"><option value="shelf">Ράφι βιβλίων</option><option value="kiln">Κλίβανος</option><option value="choir">Χορωδία</option></select></label>
+<label>Παραγωγή<select id="round"><option value="1">Πρώτη</option><option value="2">Δεύτερη</option></select></label>
+<label>Προβολή<select id="mode"><option value="duo">Δύο εφαρμογές</option><option value="single">Μία σε πλήρες πλάτος</option><option value="narrow">Δύο σε πλάτος κινητού</option></select></label>
+</div>
+<div class="section"><div id="stage" class="duo">
+<article><div class="row"><select id="left" aria-label="Αριστερή δομή"></select><b id="aScore"></b></div>
+<iframe sandbox="allow-scripts" title="Πρώτη εφαρμογή"></iframe><div id="aInfo"></div></article>
+<article><div class="row"><select id="right" aria-label="Δεξιά δομή"></select><b id="bScore"></b></div>
+<iframe sandbox="allow-scripts" title="Δεύτερη εφαρμογή"></iframe><div id="bInfo"></div></article>
+</div></div></section>
+<section id="lab" hidden>
+<div class="summary"><h1>Τα πειράματα</h1><p>Οι δοκιμές εξετάζουν διαφορετικά ερωτήματα. Καμία από τις μετρήσεις R21–R26 δεν προσθέτει μονάδες στη βαθμολογία της Ζ.</p></div>
+<div class="compact" id="rounds"></div><div class="section" id="findings"></div>
+</section>
+</main><footer>Συνθετικές εργασίες στην Ubuntu VM · Οι οθόνες λειτουργούν εκτός σύνδεσης. Οι κριτές είναι συνεδρίες AI. Οι δοκιμές δεν πιστοποιούν εμπειρία ανθρώπων, πραγματική οικονομική επιβάρυνση ή ετοιμότητα για παραγωγή.</footer>
+<script>
+const data=__DATA__,study=data.study
+const el=id=>document.getElementById(id)
+const labels={A:'Α · Προϊόν και παραγωγή',G:'Γ · Έρευνα και παραγωγή',E:'Ε · GM και κριτική',ST:'ΣΤ · GM και παραγωγή',Z:'Ζ · Σύνθεση και κριτική'}
+const names=Object.keys(labels),titles={shelf:'Ράφι',kiln:'Κλίβανος',choir:'Χορωδία'}
+const num=(n,k=2)=>Number(n).toLocaleString('el-GR',{minimumFractionDigits:k,maximumFractionDigits:k})
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const detail=(t,s)=>'<details><summary>'+esc(t)+'</summary>'+s+'</details>'
+const para=s=>'<p>'+esc(s)+'</p>'
+function table(head,rows){
+ return '<table><thead><tr>'+head.map(t=>'<th scope="col">'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr class="'+(row[0]===labels.Z?'z':'')+'">'+row.map(t=>'<td>'+esc(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const lead=study.ranking[0],margin=study.margin
+el('margin').textContent=(margin>0?'+':'')+num(margin)
+el('diff').textContent='μονάδες της Ζ έναντι του καλύτερου αντιπάλου'
+el('decision').textContent=study.superior?'Η Ζ πέρασε τα κριτήρια':'Δεν τεκμηριώνεται υπεροχή της Ζ'
+el('verdict').textContent=data.verdict
+const criteria=['Έξι αποδεκτές παραδόσεις','Προβάδισμα 2 μονάδων','Πρωτιά και στις δύο παραγωγές','Πρωτιά χωρίς ένα έργο','Πρωτιά χωρίς έναν κριτή ανά έργο']
+el('criteria').innerHTML='<b>Κριτήρια της Ζ</b><ul>'+Object.values(study.criteria).map((v,i)=>'<li>'+criteria[i]+' · '+(v?'Ναι':'Όχι')+'</li>').join('')+'</ul>'
+el('scores').innerHTML=table(['Δομή',...Object.values(titles),'Ποιότητα /76','Καινοτομία /24','Σύνολο /100','Αποδεκτές'],study.ranking.map(r=>[labels[r.team],...Object.keys(titles).map(k=>num(avg(study.rows.filter(d=>d.team===r.team&&d.kind===k).map(d=>d.total)))),num(r.q),num(r.i),num(r.total),r.accepted+'/6']))
+function update(){
+ const w=+el('weight').value,j=+el('judge').value
+ el('pct').value=w+'% / '+(100-w)+'%'
+ const rows=study.rows.filter(r=>r.kind!==el('omit').value&&(!el('repeat').value||r.round===+el('repeat').value))
+ const bars=names.map(team=>{
+  const scores=rows.filter(r=>r.team===team).map(r=>{
+   const votes=r.ballots.filter((v,i)=>i+1!==j)
+   const med=k=>{const values=votes.map(v=>v[k]).sort((a,b)=>a-b);return values.length===3?values[1]:avg(values)}
+   return [(r.mechanical+4*med(0)+3*med(1))*w/76,r.active?(3*med(2)+3*med(3))*(100-w)/24:0]
+  })
+  let q=avg(scores.map(d=>d[0])),i=avg(scores.map(d=>d[1]));return {team,q,i,total:q+i}
+ }).sort((a,b)=>Math.round((b.total-a.total)*1e9))
+ el('bars').innerHTML=bars.map(d=>'<div class="bar"><div class="row"><b>'+labels[d.team]+'</b><strong>'+num(d.total)+'</strong></div><div class="track"><i style="width:'+d.q+'%"></i><i style="width:'+d.i+'%"></i></div></div>').join('')
+}
+for(let id of ['weight','omit','judge','repeat'])el(id).oninput=update
+el('reset').onclick=()=>{el('weight').value=76;for(const k of ['omit','judge','repeat'])el(k).selectedIndex=0;update()}
+update()
+const frames=document.querySelectorAll('iframe')
+for(const id of ['left','right']){
+ el(id).innerHTML=names.map(t=>'<option value="'+t+'">'+labels[t]+'</option>').join('')
+}
+el('left').value='Z';el('right').value=study.ranking.find(r=>r.team!=='Z').team
+function showApp(side){
+ const a=side===0?'a':'b',team=el(side===0?'left':'right').value
+ const item=study.rows.find(r=>r.kind===el('kind').value&&r.round===+el('round').value&&r.team===team)
+ frames[side].srcdoc=data.sites[item.id]
+ el(a+'Score').textContent=num(item.total)+' / 100'
+ const notes=item.ballots.map((v,k)=>'<blockquote>'+esc(v[4])+'<br><small>Κριτής '+(k+1)+' · '+v.slice(0,4).join(' / ')+'</small></blockquote>').join('')
+ el(a+'Info').innerHTML=detail('Βαθμολογία και κρίσεις',para('Ποιότητα '+num(item.q)+' / 76 · Καινοτομία '+num(item.i)+' / 24 · Αυτόματοι έλεγχοι '+num(item.mechanical)+' / 48.')+para('Κάθε σειρά δείχνει σαφήνεια, οπτική ποιότητα, πρωτοτυπία και πρακτική αξία σε κλίμακα 0–4.')+notes)+detail('Εντολή και επανεξέταση',para(data.packets[item.id].brief)+para('Παρέμβαση συνεργάτη')+para(data.advice[item.id]))+detail('Κόστος εκτέλεσης',para('Κωδικός '+item.mask+' · '+item.resources.chars+' χαρακτήρες TSX. Build '+num(item.resources.build.elapsedSec)+' s, browser '+num(item.resources.browser.elapsedSec)+' s.'))
+}
+function loadApps(){showApp(0);showApp(1)}
+el('kind').onchange=el('round').onchange=loadApps
+el('left').onchange=()=>showApp(0);el('right').onchange=()=>showApp(1)
+el('mode').onchange=()=>{el('stage').className='duo '+el('mode').value}
+function finding(i){
+ const rec=data.reports[i]
+ document.querySelectorAll('[data-id]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.id===i)))
+ el('findings').innerHTML='<h2>'+esc(rec.title)+'</h2><p>'+esc(rec.text)+'</p><div class="scroll" tabindex="0">'+table(rec.header,rec.rows)+'</div><p class="note">'+esc(rec.limit)+'</p>'
+}
+el('rounds').innerHTML=data.reports.map((r,i)=>'<button data-id="'+i+'">R'+(i+21)+'</button>').join('')
+document.querySelectorAll('[data-id]').forEach(btn=>btn.onclick=()=>finding(+btn.dataset.id))
+finding(0)
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.go
+ document.querySelectorAll('main>section').forEach(section=>section.hidden=section.id!==id)
+ document.querySelectorAll('nav button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.go===id)))
+ if(id==='apps'&&!frames[0].srcdoc)loadApps()
+ window.scrollTo(0,0)
+})
+</script>
+</body></html>
