@@ -12,8 +12,15 @@
     "Ανεξάρτητη πιστοποίηση και αναίρεση",
     "Dashboard και επαλήθευση εγκατάστασης στην HQ"
   ],
-  "completed": [],
-  "active": "R38.1",
-  "startedAt": "2026-12-21T15:41:28+02:00",
-  "trigger": "Codex heartbeat, scheduler last_run_at 2026-12-21T13:41:28.300Z"
+  "completed": [
+    {
+      "step": "R38.1",
+      "verified": true,
+      "commit": "64a65d66511ce607fe8d9f75c0a265da18e61c75",
+      "evidence": "experiments/r38/inventory.md",
+      "startedAt": "2026-12-21T15:41:28+02:00",
+      "trigger": "Codex heartbeat, scheduler last_run_at 2026-12-21T13:41:28.300Z"
+    }
+  ],
+  "active": null
 }
