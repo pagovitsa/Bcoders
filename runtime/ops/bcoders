@@ -8,7 +8,9 @@ core(){ sudo -n -u bc-core /usr/bin/env -i PATH=/opt/bcoders/node/bin:/usr/bin:/
 units=(bc-db.service bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-owner.socket bc-pro.socket bc-core.service bc-web.service bc-watch.timer bc-backup.timer)
 case "$*" in
  'setup --profile local-test') bash ops/lab.sh;;
- install-service) sudo -n /bin/bash "$root/ops/sockets.sh"; sudo -n systemctl enable --now bc-db; sudo -n /bin/bash "$root/ops/activate.sh";;
+ install-service) sudo -n /bin/bash "$root/ops/sockets.sh"; sudo -n install -m0644 "$root/ops/bc-db.service" /etc/systemd/system/
+  sudo -n systemctl daemon-reload
+  sudo -n systemctl enable --now bc-db; sudo -n /bin/bash "$root/ops/activate.sh";;
  up) sudo -n systemctl start "${units[@]}";;
  down|uninstall-service)
   if systemctl is-active --quiet bc-core;then core pause --all;fi
