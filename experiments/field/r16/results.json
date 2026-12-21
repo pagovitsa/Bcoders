@@ -1,0 +1,149 @@
+{
+  "per_case": 20,
+  "cases": {
+    "same": {
+      "baseline": {
+        "statuses": [
+          "written",
+          "written"
+        ],
+        "rows": 2,
+        "passed": 0
+      },
+      "guarded": {
+        "statuses": [
+          "duplicate",
+          "written"
+        ],
+        "rows": 1,
+        "passed": 20
+      }
+    },
+    "conflict": {
+      "baseline": {
+        "statuses": [
+          "written",
+          "written"
+        ],
+        "rows": 2,
+        "passed": 0
+      },
+      "guarded": {
+        "statuses": [
+          "conflict",
+          "written"
+        ],
+        "rows": 1,
+        "passed": 20
+      }
+    },
+    "stale": {
+      "baseline": {
+        "statuses": [
+          "rejected",
+          "written"
+        ],
+        "rows": 1,
+        "passed": 20
+      },
+      "guarded": {
+        "statuses": [
+          "rejected",
+          "written"
+        ],
+        "rows": 1,
+        "passed": 20
+      }
+    },
+    "foreign": {
+      "baseline": {
+        "statuses": [
+          "rejected",
+          "written"
+        ],
+        "rows": 1,
+        "passed": 20
+      },
+      "guarded": {
+        "statuses": [
+          "rejected",
+          "written"
+        ],
+        "rows": 1,
+        "passed": 20
+      }
+    },
+    "expiry": {
+      "baseline": {
+        "statuses": [
+          "rejected",
+          "written"
+        ],
+        "rows": 1,
+        "passed": 20
+      },
+      "guarded": {
+        "statuses": [
+          "rejected",
+          "written"
+        ],
+        "rows": 1,
+        "passed": 20
+      }
+    },
+    "both_expired": {
+      "baseline": {
+        "statuses": [
+          "rejected",
+          "rejected"
+        ],
+        "rows": 0,
+        "passed": 20
+      },
+      "guarded": {
+        "statuses": [
+          "rejected",
+          "rejected"
+        ],
+        "rows": 0,
+        "passed": 20
+      }
+    },
+    "before": {
+      "baseline": {
+        "statuses": [
+          "absent+written",
+          "killed"
+        ],
+        "rows": 1,
+        "passed": 20
+      },
+      "guarded": {
+        "statuses": [
+          "absent+written",
+          "killed"
+        ],
+        "rows": 1,
+        "passed": 20
+      }
+    },
+    "after": {
+      "baseline": {
+        "statuses": [
+          "confirmed",
+          "killed"
+        ],
+        "rows": 1,
+        "passed": 20
+      },
+      "guarded": {
+        "statuses": [
+          "confirmed",
+          "killed"
+        ],
+        "rows": 1,
+        "passed": 20
+      }
+    }
+  }
+}

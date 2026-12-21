@@ -1,0 +1,335 @@
+{
+  "cases": {
+    "arrival": {
+      "base": {
+        "trace": [
+          "R1.1",
+          "R1.2",
+          "R1.3",
+          "R1.4",
+          "P.1",
+          "P.2",
+          "R2.1"
+        ],
+        "delay": 3,
+        "spent": 5,
+        "preempted": false,
+        "first4": 1,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 1,
+          "after": 2
+        }
+      },
+      "gm": {
+        "trace": [
+          "R1.1",
+          "P.1",
+          "P.2",
+          "R1.2",
+          "R1.3",
+          "R1.4",
+          "R2.1"
+        ],
+        "delay": 0,
+        "spent": 5,
+        "preempted": true,
+        "first4": 0,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 1,
+          "after": 2
+        }
+      }
+    },
+    "first": {
+      "base": {
+        "trace": [
+          "R1.1",
+          "R1.2",
+          "R2.1",
+          "R2.2",
+          "R2.3",
+          "R2.4",
+          "R2.5",
+          "P.1",
+          "R3.1"
+        ],
+        "delay": 4,
+        "spent": 8,
+        "preempted": false,
+        "first4": 1,
+        "completed": 3,
+        "persisted_at_kill": {
+          "before": 0,
+          "after": 1
+        }
+      },
+      "gm": {
+        "trace": [
+          "R1.1",
+          "R1.2",
+          "R2.1",
+          "P.1",
+          "R2.2",
+          "R2.3",
+          "R2.4",
+          "R2.5",
+          "R3.1"
+        ],
+        "delay": 0,
+        "spent": 8,
+        "preempted": true,
+        "first4": 1,
+        "completed": 3,
+        "persisted_at_kill": {
+          "before": 0,
+          "after": 1
+        }
+      }
+    },
+    "resume": {
+      "base": {
+        "trace": [
+          "R1.1",
+          "R1.2",
+          "R1.3",
+          "R1.4",
+          "R1.5",
+          "P.1",
+          "P.2",
+          "P.3",
+          "R2.1",
+          "R2.2"
+        ],
+        "delay": 3,
+        "spent": 7,
+        "preempted": false,
+        "first4": 0,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 5,
+          "after": 6
+        }
+      },
+      "gm": {
+        "trace": [
+          "R1.1",
+          "R1.2",
+          "P.1",
+          "P.2",
+          "P.3",
+          "R1.3",
+          "R1.4",
+          "R1.5",
+          "R2.1",
+          "R2.2"
+        ],
+        "delay": 0,
+        "spent": 7,
+        "preempted": true,
+        "first4": 0,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 5,
+          "after": 6
+        }
+      }
+    },
+    "limit": {
+      "base": {
+        "trace": [
+          "R1.1",
+          "R1.2",
+          "R1.3",
+          "P.1",
+          "R2.1"
+        ],
+        "delay": 1,
+        "spent": 4,
+        "preempted": false,
+        "first4": 1,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 4,
+          "after": 5
+        }
+      },
+      "gm": {
+        "trace": [
+          "R1.1",
+          "R1.2",
+          "P.1",
+          "R1.3",
+          "R2.1"
+        ],
+        "delay": 0,
+        "spent": 4,
+        "preempted": true,
+        "first4": 1,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 4,
+          "after": 5
+        }
+      }
+    },
+    "skip": {
+      "base": {
+        "trace": [
+          "P.1",
+          "P.2",
+          "P.3",
+          "R2.1",
+          "R2.2",
+          "R3.1"
+        ],
+        "delay": 0,
+        "spent": 3,
+        "preempted": false,
+        "first4": 0,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 2,
+          "after": 3
+        }
+      },
+      "gm": {
+        "trace": [
+          "P.1",
+          "P.2",
+          "P.3",
+          "R2.1",
+          "R2.2",
+          "R3.1"
+        ],
+        "delay": 0,
+        "spent": 3,
+        "preempted": false,
+        "first4": 0,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 2,
+          "after": 3
+        }
+      }
+    },
+    "between": {
+      "base": {
+        "trace": [
+          "R1.1",
+          "R1.2",
+          "P.1",
+          "P.2",
+          "R2.1",
+          "R2.2",
+          "R2.3",
+          "R2.4"
+        ],
+        "delay": 0,
+        "spent": 6,
+        "preempted": false,
+        "first4": 1,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 3,
+          "after": 4
+        }
+      },
+      "gm": {
+        "trace": [
+          "R1.1",
+          "R1.2",
+          "P.1",
+          "P.2",
+          "R2.1",
+          "R2.2",
+          "R2.3",
+          "R2.4"
+        ],
+        "delay": 0,
+        "spent": 6,
+        "preempted": false,
+        "first4": 1,
+        "completed": 2,
+        "persisted_at_kill": {
+          "before": 3,
+          "after": 4
+        }
+      }
+    },
+    "zero": {
+      "base": {
+        "trace": [
+          "I.0",
+          "I.1",
+          "P.1"
+        ],
+        "delay": 0,
+        "spent": 0,
+        "preempted": false,
+        "first4": 0,
+        "completed": 0,
+        "persisted_at_kill": {
+          "before": 2,
+          "after": 3
+        }
+      },
+      "gm": {
+        "trace": [
+          "I.0",
+          "I.1",
+          "P.1"
+        ],
+        "delay": 0,
+        "spent": 0,
+        "preempted": false,
+        "first4": 0,
+        "completed": 0,
+        "persisted_at_kill": {
+          "before": 2,
+          "after": 3
+        }
+      }
+    },
+    "empty": {
+      "base": {
+        "trace": [
+          "I.0",
+          "P.1",
+          "P.2"
+        ],
+        "delay": 0,
+        "spent": 0,
+        "preempted": false,
+        "first4": 0,
+        "completed": 0,
+        "persisted_at_kill": {
+          "before": 1,
+          "after": 2
+        }
+      },
+      "gm": {
+        "trace": [
+          "I.0",
+          "P.1",
+          "P.2"
+        ],
+        "delay": 0,
+        "spent": 0,
+        "preempted": false,
+        "first4": 0,
+        "completed": 0,
+        "persisted_at_kill": {
+          "before": 1,
+          "after": 2
+        }
+      }
+    }
+  },
+  "rejected": [
+    "duplicate step",
+    "budget exceeded",
+    "wrong project priority"
+  ]
+}

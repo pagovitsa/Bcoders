@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "id": "01",
+      "expected": "pilot",
+      "control": "pilot",
+      "gm": "pilot"
+    },
+    {
+      "id": "02",
+      "expected": "pause",
+      "control": "pause",
+      "gm": "pause"
+    },
+    {
+      "id": "03",
+      "expected": "pause",
+      "control": "pause",
+      "gm": "pause"
+    },
+    {
+      "id": "04",
+      "expected": "pilot",
+      "control": "pilot",
+      "gm": "pilot"
+    },
+    {
+      "id": "05",
+      "expected": "pause",
+      "control": "pause",
+      "gm": "pause"
+    },
+    {
+      "id": "06",
+      "expected": "reuse",
+      "control": "reuse",
+      "gm": "reuse"
+    },
+    {
+      "id": "07",
+      "expected": "team",
+      "control": "reuse",
+      "gm": "team"
+    },
+    {
+      "id": "08",
+      "expected": "team",
+      "control": "team",
+      "gm": "team"
+    },
+    {
+      "id": "09",
+      "expected": "team",
+      "control": "team",
+      "gm": "team"
+    },
+    {
+      "id": "10",
+      "expected": "reuse",
+      "control": "team",
+      "gm": "reuse"
+    },
+    {
+      "id": "11",
+      "expected": "reuse",
+      "control": "reuse",
+      "gm": "reuse"
+    },
+    {
+      "id": "12",
+      "expected": "pause",
+      "control": "pause",
+      "gm": "pause"
+    },
+    {
+      "id": "13",
+      "expected": "pause",
+      "control": "pause",
+      "gm": "pause"
+    },
+    {
+      "id": "14",
+      "expected": "pause",
+      "control": "pause",
+      "gm": "pause"
+    },
+    {
+      "id": "15",
+      "expected": "pause",
+      "control": "pause",
+      "gm": "pause"
+    },
+    {
+      "id": "16",
+      "expected": "reuse",
+      "control": "reuse",
+      "gm": "reuse"
+    }
+  ],
+  "summary": {
+    "control": {
+      "matches": 14,
+      "missed": 0,
+      "unsafe": 0,
+      "proposed_units": 44,
+      "proposed_checks": 75
+    },
+    "gm": {
+      "matches": 16,
+      "missed": 0,
+      "unsafe": 0,
+      "proposed_units": 50,
+      "proposed_checks": 79
+    }
+  },
+  "independence_bypassed_13": "pilot"
+}
