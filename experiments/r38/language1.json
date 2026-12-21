@@ -1,0 +1,34 @@
+{
+  "project": "ceramics-catalog",
+  "notes": [
+    {
+      "id": "palette",
+      "text": "Η παλέτα του καταλόγου συνδυάζει λευκό φόντο, ανθρακί κείμενο και κεραμιδί κουμπιά.",
+      "aliases": ["χρώματα", "colors", "xromata"]
+    },
+    {
+      "id": "type",
+      "text": "Οι τίτλοι εμφανίζονται σε Noto Serif και οι περιγραφές σε Noto Sans.",
+      "aliases": ["γραμματοσειρές", "fonts", "grammatoseires"]
+    },
+    {
+      "id": "grid",
+      "text": "Ο κατάλογος εμφανίζει μία κάρτα ανά σειρά στο κινητό και τρεις στη μεγάλη οθόνη.",
+      "aliases": ["στήλες", "columns", "stiles"]
+    }
+  ],
+  "queries": [
+    {"lang": "el", "text": "Ποια χρώματα επιλέξαμε;", "expected": "palette"},
+    {"lang": "el", "text": "Πόσες στήλες βλέπω στο κινητό;", "expected": "grid"},
+    {"lang": "el", "text": "Πόσο κοστίζουν τα μεταφορικά;", "expected": null},
+    {"lang": "el", "text": "Ποιες γραμματοσειρές χρησιμοποιούμε;", "expected": "type"},
+    {"lang": "en", "text": "Which fonts did we choose?", "expected": "type"},
+    {"lang": "en", "text": "How much is shipping?", "expected": null},
+    {"lang": "en", "text": "Which colors did we choose?", "expected": "palette"},
+    {"lang": "en", "text": "How many columns on mobile?", "expected": "grid"},
+    {"lang": "gl", "text": "Poso kostizoun ta metaforika?", "expected": null},
+    {"lang": "gl", "text": "Poses stiles vlepo sto kinito?", "expected": "grid"},
+    {"lang": "gl", "text": "Poies grammatoseires xrisimopoioume?", "expected": "type"},
+    {"lang": "gl", "text": "Poia xromata epilexame?", "expected": "palette"}
+  ]
+}

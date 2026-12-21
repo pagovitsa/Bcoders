@@ -1,0 +1,34 @@
+{
+  "project": "deployment",
+  "notes": [
+    {
+      "id": "D1",
+      "text": "Η δοκιμαστική διάθεση της νέας έκδοσης ξεκινά στο 5% της κίνησης.",
+      "aliases": ["διάθεση", "rollout", "diathesi"]
+    },
+    {
+      "id": "D2",
+      "text": "Η παρακολούθηση του ποσοστού σφαλμάτων διαρκεί δεκαπέντε λεπτά μετά την πρώτη ενεργοποίηση.",
+      "aliases": ["παρακολούθηση", "monitoring", "parakolouthisi"]
+    },
+    {
+      "id": "D3",
+      "text": "Η επαναφορά στην προηγούμενη έκδοση γίνεται όταν το ποσοστό σφαλμάτων ξεπεράσει το 2%.",
+      "aliases": ["επαναφορά", "rollback", "epanafora"]
+    }
+  ],
+  "queries": [
+    {"lang": "el", "text": "Με τι ποσοστό κίνησης ξεκινά η διάθεση;", "expected": "D1"},
+    {"lang": "en", "text": "What share of traffic gets the initial rollout?", "expected": "D1"},
+    {"lang": "gl", "text": "Me ti pososto kinisis xekina i diathesi?", "expected": "D1"},
+    {"lang": "el", "text": "Πόσο διαρκεί η παρακολούθηση;", "expected": "D2"},
+    {"lang": "en", "text": "How long does monitoring last?", "expected": "D2"},
+    {"lang": "gl", "text": "Poso diarkei i parakolouthisi?", "expected": "D2"},
+    {"lang": "el", "text": "Πότε γίνεται επαναφορά στην προηγούμενη έκδοση;", "expected": "D3"},
+    {"lang": "en", "text": "When is a rollback to the previous version triggered?", "expected": "D3"},
+    {"lang": "gl", "text": "Pote ginetai epanafora stin proigoumeni ekdosi?", "expected": "D3"},
+    {"lang": "el", "text": "Πότε λήγει το πιστοποιητικό;", "expected": null},
+    {"lang": "en", "text": "When does the certificate expire?", "expected": null},
+    {"lang": "gl", "text": "Pote ligei to pistopoiitiko?", "expected": null}
+  ]
+}
