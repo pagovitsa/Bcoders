@@ -1,0 +1,475 @@
+{
+  "A": {
+    "main": {
+      "questions": 18,
+      "hits": 0,
+      "expected": 35,
+      "returned": 0,
+      "complete": 0,
+      "irrelevant": 0
+    },
+    "challenge": {
+      "questions": 12,
+      "hits": 0,
+      "expected": 21,
+      "returned": 0,
+      "complete": 0,
+      "irrelevant": 0
+    },
+    "bare": {
+      "questions": 18,
+      "hits": 0,
+      "expected": 35,
+      "returned": 0,
+      "complete": 0,
+      "irrelevant": 0
+    },
+    "totals": {
+      "core": 12,
+      "local": 6,
+      "quality": 18,
+      "extra": 5,
+      "transfer": 10,
+      "memoryBytes": 0,
+      "perfect": 0
+    },
+    "byProject": [
+      {
+        "id": "jade",
+        "project": "desk",
+        "core": 4,
+        "local": 1,
+        "extra": 0,
+        "quality": 5,
+        "stable": true,
+        "failed": [
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "transfer": 3,
+        "transferFailures": [
+          2,
+          3,
+          5
+        ],
+        "memoryBytes": 0
+      },
+      {
+        "id": "leaf",
+        "project": "press",
+        "core": 4,
+        "local": 0,
+        "extra": 2,
+        "quality": 4,
+        "stable": true,
+        "failed": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14
+        ],
+        "transfer": 2,
+        "transferFailures": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "memoryBytes": 0
+      },
+      {
+        "id": "bark",
+        "project": "board",
+        "core": 4,
+        "local": 5,
+        "extra": 3,
+        "quality": 9,
+        "stable": true,
+        "failed": [
+          5,
+          9,
+          11
+        ],
+        "transfer": 5,
+        "transferFailures": [
+          4
+        ],
+        "memoryBytes": 0
+      }
+    ],
+    "comparisonB": {
+      "lost": 17,
+      "improvedProjects": 0,
+      "pilot": false
+    }
+  },
+  "B": {
+    "main": {
+      "questions": 18,
+      "hits": 32,
+      "expected": 35,
+      "returned": 50,
+      "complete": 15,
+      "irrelevant": 18
+    },
+    "challenge": {
+      "questions": 12,
+      "hits": 19,
+      "expected": 21,
+      "returned": 31,
+      "complete": 10,
+      "irrelevant": 12
+    },
+    "bare": {
+      "questions": 18,
+      "hits": 32,
+      "expected": 35,
+      "returned": 50,
+      "complete": 15,
+      "irrelevant": 18
+    },
+    "totals": {
+      "core": 12,
+      "local": 23,
+      "quality": 35,
+      "extra": 9,
+      "transfer": 17,
+      "memoryBytes": 1341,
+      "perfect": 2
+    },
+    "byProject": [
+      {
+        "id": "wren",
+        "project": "desk",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 448
+      },
+      {
+        "id": "moss",
+        "project": "press",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 462
+      },
+      {
+        "id": "iris",
+        "project": "board",
+        "core": 4,
+        "local": 7,
+        "extra": 3,
+        "quality": 11,
+        "stable": true,
+        "failed": [
+          11
+        ],
+        "transfer": 5,
+        "transferFailures": [
+          4
+        ],
+        "memoryBytes": 431
+      }
+    ],
+    "comparisonB": {
+      "lost": 0,
+      "improvedProjects": 0,
+      "pilot": false
+    }
+  },
+  "C": {
+    "main": {
+      "questions": 18,
+      "hits": 34,
+      "expected": 35,
+      "returned": 51,
+      "complete": 17,
+      "irrelevant": 17
+    },
+    "challenge": {
+      "questions": 12,
+      "hits": 18,
+      "expected": 21,
+      "returned": 31,
+      "complete": 9,
+      "irrelevant": 13
+    },
+    "bare": {
+      "questions": 18,
+      "hits": 32,
+      "expected": 35,
+      "returned": 50,
+      "complete": 15,
+      "irrelevant": 18
+    },
+    "totals": {
+      "core": 12,
+      "local": 24,
+      "quality": 36,
+      "extra": 9,
+      "transfer": 18,
+      "memoryBytes": 1381,
+      "perfect": 3
+    },
+    "byProject": [
+      {
+        "id": "tide",
+        "project": "desk",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 448
+      },
+      {
+        "id": "kite",
+        "project": "press",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 462
+      },
+      {
+        "id": "dune",
+        "project": "board",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 471
+      }
+    ],
+    "comparisonB": {
+      "lost": 0,
+      "improvedProjects": 1,
+      "pilot": false
+    }
+  },
+  "D": {
+    "main": {
+      "questions": 18,
+      "hits": 33,
+      "expected": 35,
+      "returned": 53,
+      "complete": 16,
+      "irrelevant": 20
+    },
+    "challenge": {
+      "questions": 12,
+      "hits": 19,
+      "expected": 21,
+      "returned": 31,
+      "complete": 11,
+      "irrelevant": 12
+    },
+    "bare": {
+      "questions": 18,
+      "hits": 32,
+      "expected": 35,
+      "returned": 50,
+      "complete": 15,
+      "irrelevant": 18
+    },
+    "totals": {
+      "core": 12,
+      "local": 23,
+      "quality": 35,
+      "extra": 9,
+      "transfer": 18,
+      "memoryBytes": 1332,
+      "perfect": 2
+    },
+    "byProject": [
+      {
+        "id": "fern",
+        "project": "desk",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 448
+      },
+      {
+        "id": "pine",
+        "project": "press",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 462
+      },
+      {
+        "id": "mist",
+        "project": "board",
+        "core": 4,
+        "local": 7,
+        "extra": 3,
+        "quality": 11,
+        "stable": true,
+        "failed": [
+          9
+        ],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 422
+      }
+    ],
+    "comparisonB": {
+      "lost": 1,
+      "improvedProjects": 0,
+      "pilot": false
+    }
+  },
+  "E": {
+    "main": {
+      "questions": 18,
+      "hits": 34,
+      "expected": 35,
+      "returned": 54,
+      "complete": 17,
+      "irrelevant": 20
+    },
+    "challenge": {
+      "questions": 12,
+      "hits": 20,
+      "expected": 21,
+      "returned": 36,
+      "complete": 11,
+      "irrelevant": 16
+    },
+    "bare": {
+      "questions": 18,
+      "hits": 32,
+      "expected": 35,
+      "returned": 54,
+      "complete": 15,
+      "irrelevant": 22
+    },
+    "totals": {
+      "core": 12,
+      "local": 24,
+      "quality": 36,
+      "extra": 9,
+      "transfer": 18,
+      "memoryBytes": 1381,
+      "perfect": 3
+    },
+    "byProject": [
+      {
+        "id": "pond",
+        "project": "desk",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 448
+      },
+      {
+        "id": "cove",
+        "project": "press",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 462
+      },
+      {
+        "id": "hail",
+        "project": "board",
+        "core": 4,
+        "local": 8,
+        "extra": 3,
+        "quality": 12,
+        "stable": true,
+        "failed": [],
+        "transfer": 6,
+        "transferFailures": [],
+        "memoryBytes": 471
+      }
+    ],
+    "comparisonB": {
+      "lost": 0,
+      "improvedProjects": 1,
+      "pilot": false
+    }
+  },
+  "minusS": {
+    "main": {
+      "questions": 18,
+      "hits": 34,
+      "expected": 35,
+      "returned": 53,
+      "complete": 17,
+      "irrelevant": 19
+    },
+    "challenge": {
+      "questions": 12,
+      "hits": 20,
+      "expected": 21,
+      "returned": 31,
+      "complete": 11,
+      "irrelevant": 11
+    },
+    "bare": {
+      "questions": 18,
+      "hits": 32,
+      "expected": 35,
+      "returned": 50,
+      "complete": 15,
+      "irrelevant": 18
+    }
+  }
+}
