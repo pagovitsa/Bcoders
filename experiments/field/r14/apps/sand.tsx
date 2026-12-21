@@ -15,6 +15,7 @@ export default function PrintRun() {
   const badCopies = !Number.isInteger(y) || y < 1 || y > 40
   const capacity = large ? 8 : 4
   const perCopy = Math.ceil(x / capacity)
+  const total = perCopy * y
   const space = perCopy * capacity
   const blank = space - x
   const shorter = space - capacity
@@ -82,9 +83,11 @@ export default function PrintRun() {
           content:""; border-top:4px solid var(--rust); height:16px;
           background:repeating-linear-gradient(transparent 0 4px,var(--ink) 4px 5px);
         }
-        .press .folios i {border:1px dashed var(--paper); display:grid; place-items:center}
+        .press .folios i {border:1px dashed var(--paper); display:grid; place-items:center; aspect-ratio:3/4}
         .press .tip {padding:20px 0; border-bottom:3px double var(--ink)}
-        .press .tip p {margin:8px 0 0}
+        .press .tip h3 {margin:16px 0 4px; font-size:17px}
+        .press .tip h3:not(:first-child) {border-top:1px solid #aeb8a9; padding-top:12px}
+        .press .tip p {margin:0}
         .press .error {color:var(--rust); border-block:2px solid; padding:20px 0; margin:0}
         @media(max-width:1000px) {.press .desk {gap:4%}}
         @media(max-width:760px) {
@@ -139,7 +142,7 @@ export default function PrintRun() {
           ) : <>
             <div className="proof">
               <div className="numbers">
-                <div><b data-testid="main">{perCopy*y}</b>{sheets(perCopy*y)} συνολικά</div>
+                <div><b data-testid="main">{total}</b>{sheets(total)} συνολικά</div>
                 <div><b data-testid="secondary">{blank*y}</b>{blank*y === 1 ? 'λευκή σελίδα' : 'λευκές σελίδες'} συνολικά</div>
               </div>
               <div className="spread">
@@ -149,16 +152,24 @@ export default function PrintRun() {
               <div className="folios">
                 {Array.from({ length: capacity }, (_, i) => shorter+i+1 <= x
                   ? <span aria-hidden="true" key={i}>{shorter+i+1}</span> : <i aria-hidden="true" key={i}>–</i>)}
-                <small><strong>Τελευταίο φύλλο</strong>{large ? ' · ' : <br/>}{cut} {pages(cut)} με περιεχόμενο, {blank} {blank === 1 ? 'λευκή' : 'λευκές'}</small>
+                <small><strong>Τελευταίο φύλλο ανά αντίτυπο</strong><br/>{cut} {pages(cut)} με περιεχόμενο, {blank} {blank === 1 ? 'λευκή σελίδα' : 'λευκές σελίδες'}</small>
               </div>
             </div>
             <div className="tip">
               <h2>Πριν την εκτύπωση</h2>
               <div data-testid="extra">
-                <p>{x === 64 ? 'Έφτασες το όριο των 64 σελίδων ανά αντίτυπο.' :
-                  blank ? <>Πρόσθεσε <strong>{blank} {pages(blank)}</strong> ανά αντίτυπο για να γεμίσεις τις {space} χωρίς επιπλέον χαρτί.</> :
-                  <>Οι {x} σελίδες γεμίζουν ακριβώς το χαρτί. Η {x+1}η σελίδα θα χρειαστεί <strong>{y} επιπλέον {sheets(y)}</strong> συνολικά.</>}</p>
-                {perCopy > 1 && <p>Αν αφαιρέσεις {cut} {pages(cut)} ανά αντίτυπο και μείνουν {shorter}, γλιτώνεις <strong>{y} {sheets(y)}</strong> συνολικά.</p>}
+                {x === 64 ? <h3>Έφτασες το όριο των 64 σελίδων ανά αντίτυπο.</h3> :
+                  blank ? <>
+                    <h3>{space} σελίδες ανά αντίτυπο · {total} {sheets(total)} συνολικά</h3>
+                    <p>Πρόσθεσε <strong>{blank} {pages(blank)}</strong> ανά αντίτυπο χωρίς επιπλέον χαρτί.</p>
+                  </> : <>
+                    <h3>{x+1} σελίδες ανά αντίτυπο · {total+y} φύλλα συνολικά</h3>
+                    <p>Το τελευταίο φύλλο είναι γεμάτο. Η {x+1}η σελίδα θα χρειαστεί <strong>{y} επιπλέον {sheets(y)}</strong> συνολικά.</p>
+                  </>}
+                {perCopy > 1 && <>
+                  <h3>{shorter} σελίδες ανά αντίτυπο · {total-y} {sheets(total-y)} αντί για {total}</h3>
+                  <p>Αν αφαιρέσεις {cut} {pages(cut)} ανά αντίτυπο, γλιτώνεις <strong>{y} {sheets(y)}</strong> συνολικά.</p>
+                </>}
               </div>
             </div>
           </>}

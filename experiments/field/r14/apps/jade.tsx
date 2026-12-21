@@ -41,33 +41,40 @@ export default function Crossing() {
         }
         .crossing article {max-width:976px;margin:auto}
         .crossing header,.crossing .line {display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .crossing .line {flex-wrap:wrap;row-gap:4px}
+        .crossing .line small,.crossing .deck span {white-space:nowrap}
         .crossing header {padding-bottom:24px}
         .crossing h1,.crossing h2,.crossing p {margin:0}
+        .crossing h1,.crossing h2 {text-wrap:balance}
         .crossing h1 {font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.045em}
         .crossing .kicker {letter-spacing:.14em;font-size:12px;font-weight:800;color:var(--sea);margin-bottom:8px}
         .crossing header svg {width:27%;max-width:248px;flex-shrink:0}
         .crossing .board {display:grid;grid-template-columns:40% 60%;background:white;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
         .crossing .options,.crossing .results,.crossing footer {padding:clamp(20px,3.5vw,40px);min-width:0}
         .crossing h2 {font-size:21px;line-height:1.2;letter-spacing:-.025em}
-        .crossing button {font:inherit;font-weight:600;font-size:14px;color:var(--sea);background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:8px 0;cursor:pointer}
+        .crossing button {min-height:44px;font:inherit;font-weight:600;font-size:14px;color:var(--sea);background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:8px 0;cursor:pointer}
+        .crossing button:hover {text-decoration-thickness:2px}
         .crossing label {display:block;font-weight:600;margin-top:20px}
         .crossing small {font-size:14px;color:#516479;font-weight:400}
-        .crossing input[type=number] {display:block;margin-top:8px;width:100%;border:1px solid #8799ac;border-radius:4px;padding:8px 12px;font:inherit;font-size:22px;font-weight:700;color:inherit;background:#fafbfc}
+        .crossing input[type=number] {display:block;margin-top:8px;width:100%;border:1px solid #657a91;border-radius:4px;padding:8px 12px;font:inherit;font-size:22px;font-weight:700;color:inherit;background:#fafbfc}
         .crossing input[aria-invalid=true] {border:2px solid #ba2424}
         .crossing label.boat {display:flex;gap:12px;align-items:center;cursor:pointer}
         .crossing .boat input {margin:0;accent-color:var(--sea);width:24px;height:24px;flex:none}
         .crossing :focus-visible {outline:3px solid var(--sea);outline-offset:3px}
         .crossing .results {background:var(--sea);color:white;display:flex;flex-direction:column;justify-content:center;gap:24px}
+        .crossing .results>p {border-left:4px solid var(--sun);padding-left:16px;line-height:1.6}
         .crossing .metrics {display:grid;grid-template-columns:1fr 1fr;gap:16px;font-weight:600}
         .crossing .metrics b {display:block;font:700 clamp(56px,8vw,96px)/1 Arial,sans-serif;letter-spacing:-.06em;margin-bottom:8px}
         .crossing .metrics div:first-child b {color:var(--sun)}
+        .crossing .metrics div+div b {font-size:clamp(42px,6vw,72px);padding-top:clamp(14px,2vw,24px)}
         .crossing .deck {padding-top:20px;border-top:1px solid #ffffff63;font-size:15px}
+        .crossing .deck span {font-weight:700;color:var(--sun)}
         .crossing .seats {display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
         .crossing .seats i {width:20px;height:24px;border:2px solid var(--sky);border-radius:7px 7px 3px 3px}
         .crossing .seats .taken {background:var(--sun);border-color:var(--sun)}
         .crossing footer {grid-column:1/-1;background:#fff2bf;border-top:2px dashed #c9b876;display:flex;gap:20px}
-        .crossing footer svg {flex:none}
-        .crossing footer p {margin-top:8px;font-size:clamp(16px,2vw,20px);line-height:1.55}
+        .crossing footer svg {flex:none;color:var(--sea)}
+        .crossing footer p {margin-top:8px;font-size:clamp(16px,2vw,20px);line-height:1.55;max-width:68ch;text-wrap:pretty}
         @media(max-width:760px){
           .crossing .board {grid-template-columns:100%}
           .crossing header svg {width:24%}
@@ -75,9 +82,12 @@ export default function Crossing() {
           .crossing footer {gap:12px}
         }
         @media(max-width:480px){
+          .crossing header {padding-bottom:16px}
           .crossing header svg,.crossing footer svg {display:none}
-          .crossing .metrics {font-size:15px}
-          .crossing .options .line {flex-wrap:wrap;gap:4px}
+          .crossing .results {gap:16px}
+          .crossing .metrics {font-size:15px;gap:12px}
+          .crossing .deck {padding-top:16px}
+          .crossing .seats i {width:18px;height:22px}
         }
       `}</style>
       <article>

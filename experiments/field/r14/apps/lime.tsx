@@ -40,24 +40,31 @@ export default function PrintRun() {
         .press h2 {font:bold 21px/1.3 Georgia,serif}
         .press .field {display:block;margin:20px 0 0;font-weight:bold}
         .press small {font-size:14px;font-weight:400}
+        .press .line small,.press figcaption span {white-space:nowrap}
         .press input[type=number] {display:block;width:100%;margin-top:8px;
           border:1px solid #737d78;background:white;padding:8px 12px;color:inherit;
           font:24px Arial,sans-serif;border-radius:2px}
         .press input[aria-invalid=true] {border:2px solid var(--accent)}
         .press .size {display:flex;align-items:center;gap:12px;cursor:pointer;margin:20px 0}
         .press .size small {display:block}
-        .press input[type=checkbox] {width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}
-        .press button {border:1px solid var(--rule);background:transparent;color:inherit;
+        .press input[type=checkbox] {flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}
+        .press .size:has(:checked) b {color:var(--accent)}
+        .press button {border:1px solid #737d78;background:transparent;color:inherit;
           font: bold 15px Arial,sans-serif;cursor:pointer;width:100%;min-height:44px}
         .press button:hover {background:#e8e6db}
         .press :focus-visible {outline:3px solid #006cb1;outline-offset:3px}
         .press .plate {background:var(--ink);color:var(--paper);padding:clamp(16px,3vw,32px)}
         .press .numbers {display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:baseline;margin:12px 0 20px}
         .press .numbers b {display:block;font-size:clamp(48px,8vw,88px);line-height:1.04;letter-spacing:-.05em;color:#ffad84}
+        .press .numbers div+div {border-left:1px solid #647470;padding-left:12px}
         .press .numbers div+div b {color:inherit;font-size:clamp(34px,5vw,52px)}
-        .press figure {border-top:1px solid #647470;padding-top:16px}
+        .press figure {border-top:1px solid #647470;padding-top:16px;container-type:inline-size}
         .press figcaption {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+        .press figcaption span {color:#ffad84;font-weight:bold}
         .press .strip {display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:2px}
+        @container (min-width:460px) {
+          .press .strip:has(.leaf:nth-child(8)) {grid-template-columns:repeat(8,1fr)}
+        }
         .press .leaf {display:flex;align-items:end;justify-content:space-between;color:var(--ink);
           background:var(--paper);padding:8px;font:bold 20px Georgia,serif;height:64px}
         .press .leaf:after {content:"";align-self:start;width:40%;height:18px;
@@ -65,7 +72,8 @@ export default function PrintRun() {
         .press .empty {background:repeating-linear-gradient(135deg,#ffbf9e 0 7px,#f49d72 7px 9px)}
         .press .empty:after {display:none}
         .press .advice {padding:20px 0 0}
-        .press .advice p {margin-top:12px;max-width:62ch}
+        .press .advice p {margin-top:12px;max-width:62ch;line-height:1.55;text-wrap:pretty}
+        .press .advice p+p {border-top:1px solid var(--rule);padding-top:12px}
         .press .advice b,.press .error {color:var(--accent)}
         .press .error {padding:24px;background:#ffe4d7;border-top:3px solid;font-weight:bold}
         @media(max-width:740px) {
@@ -74,6 +82,11 @@ export default function PrintRun() {
           .press .field {margin-top:12px}
           .press h1 {margin:16px 0 20px}
           .press .size {margin:16px 0}
+        }
+        @media(max-width:420px) {
+          .press .numbers {font-size:14px}
+          .press .leaf {height:52px;padding:6px}
+          .press .advice {padding-top:16px}
         }
       `}</style>
       <article>
@@ -127,7 +140,7 @@ export default function PrintRun() {
                 <figure>
                   <figcaption>
                     <strong>Τελευταίο φύλλο ανά αντίτυπο</strong>
-                    <span>{count} από {count}</span>
+                    <span>Με ύλη · {capacity-blank} από {capacity}</span>
                   </figcaption>
                   <div className="strip" aria-hidden="true">
                     {Array.from({length:capacity}, (_,i) => (

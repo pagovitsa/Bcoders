@@ -95,7 +95,7 @@ export default function Schedule() {
               <div className="track">
                 <div>{time(x)} – {time(x + y)} · {double ? "Πρώτη λήψη" : "Λήψη"}</div>
                 {double && <>
-                  <div>{time(x + y)} – {time(x + y + gap)} · Αλλαγή</div>
+                  <div className="change">{time(x + y)} – {time(x + y + gap)} · Αλλαγή</div>
                   <div>{time(x + y + gap)} – {time(end)} · Δεύτερη λήψη</div>
                 </>}
               </div>
@@ -123,6 +123,7 @@ export default function Schedule() {
         .lab input[type=number]{display:block;width:100%;margin:8px 0 20px;font:normal 26px Arial;padding:10px 12px;background:white;color:var(--ink);border:1px solid #83857d;border-radius:4px}
         .lab input[aria-invalid=true]{border:2px solid #ae3325}
         .lab .toggle{display:flex;align-items:center;gap:12px;min-height:36px;cursor:pointer}
+        .lab .toggle:has(:checked){color:#854904}
         .lab input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--ink)}
         .lab small{display:block;margin-left:34px;color:#565853;font-size:14px}
         .lab button{border:0;background:var(--gold);color:var(--ink);font:600 15px Arial;padding:12px 16px;cursor:pointer;min-height:44px;border-radius:4px}
@@ -131,13 +132,22 @@ export default function Schedule() {
         .lab :focus-visible{outline:3px solid #007abb;outline-offset:3px}
         .lab .monitor{background:var(--ink);color:#fffdf7}
         .lab .monitor :focus-visible{outline-color:white}
-        .lab .readout{display:flex;align-items:center;justify-content:space-between;font-size:14px}
-        .lab strong{display:block;font-size:clamp(46px,8vw,82px);line-height:1.15;letter-spacing:-.045em;color:var(--gold)}
+        .lab .readout{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:8px;flex-wrap:wrap}
+        .lab strong{display:block;white-space:nowrap;margin-block:4px;font-size:clamp(46px,8vw,82px);line-height:1.15;letter-spacing:-.045em;color:var(--gold)}
         .lab .readout svg{width:37%;max-width:150px;color:var(--gold)}
-        .lab .track{border-left:3px solid var(--gold);padding-left:12px;margin:24px 0;font-size:15px;line-height:1.75}
+        .lab .track{display:grid;gap:4px;margin:24px 0;font-size:15px;line-height:1.75}
+        .lab .track div{border-left:3px solid var(--gold);padding:4px 12px;background:#303431}
+        .lab .track .change{border-left:3px dotted #b7bbb4;background:none;color:#dddcd5}
         .lab aside{border-top:1px solid #646661;padding-top:20px}
         .lab h2{color:var(--gold);margin:0;font-size:20px}
-        .lab p{margin:8px 0 16px}
+        .lab aside p{margin:8px 0 16px;line-height:1.55;text-wrap:pretty}
+        .lab .monitor>p{margin:0;border-left:3px solid var(--gold);padding-left:16px}
+        @media(max-width:480px){
+          .lab h1{margin:12px 0 16px}
+          .lab input[type=number]{margin:4px 0 12px;padding:8px 12px}
+          .lab .track{margin:16px 0}
+          .lab aside button{width:100%}
+        }
         @media(min-width:740px){.lab .desk{grid-template-columns:40% 60%}}
       `}</style>
     </main>

@@ -41,17 +41,20 @@ export default function Ferry() {
           box-shadow:0 12px 30px #1236400d;--pad:clamp(16px,4vw,40px)}
         .port header,.port label,.port .row,.port footer{display:flex;align-items:center;gap:12px}
         .port header,.port .row{justify-content:space-between}
+        .port .row{flex-wrap:wrap;row-gap:4px}
         .port header{padding:20px var(--pad);border-bottom:1px solid var(--rule)}
         .port h1,.port h2,.port p{margin:0}
-        .port h1{font-size:clamp(1.65rem,4.4vw,2.9rem);line-height:1.12;letter-spacing:-.045em}
+        .port h1{font-size:clamp(1.65rem,4.4vw,2.9rem);line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
         .port h2,.port header p{font-size:.77rem;letter-spacing:.13em;color:var(--sea);font-weight:780}
         .port header p{margin-bottom:8px}
         .port header svg{width:24%;max-width:168px;flex-shrink:0}
         .port .board{display:grid;grid-template-columns:42% 58%}
         .port section,.port footer{padding:var(--pad);min-width:0}
-        .port label{font-weight:620;min-height:68px;border-bottom:1px solid var(--rule);justify-content:space-between}
+        .port label{font-weight:620;min-height:68px;padding-block:8px;border-bottom:1px solid var(--rule);justify-content:space-between}
+        .port label:focus-within{border-color:var(--sea)}
         .port small{display:block;color:#46616d;font-size:.84rem;font-weight:450}
-        .port input[type=number]{font:700 1.4rem system-ui;color:inherit;background:white;
+        .port input{flex:none}
+        .port input[type=number]{font:700 1.4rem system-ui;font-variant-numeric:tabular-nums;color:inherit;background:white;
           padding:6px 8px;width:86px;height:46px;border:1px solid #6c8892;border-radius:4px}
         .port input[aria-invalid=true]{border:2px solid #ad3518}
         .port input[type=checkbox]{width:24px;height:24px;accent-color:var(--sea);cursor:pointer;margin:0}
@@ -60,19 +63,20 @@ export default function Ferry() {
           border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
         .port button:hover{color:var(--ink)}
         .port .result{background:var(--ink);color:white;display:flex;flex-direction:column;justify-content:center;gap:20px}
-        .port .result h2{color:var(--foam)}
-        .port .numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.98rem}
+        .port .error{padding-left:16px;border-left:3px solid #ff834b}
+        .port .result h2,.port .numbers div:first-child strong{color:var(--foam)}
+        .port .numbers{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;gap:16px;font-size:.98rem;text-wrap:balance}
         .port .numbers strong{display:block;line-height:1;margin-bottom:8px;font-size:clamp(3.75rem,8vw,5.75rem);letter-spacing:-.06em}
-        .port .numbers div+div{align-self:end;color:#ddedee}
+        .port .numbers div+div{color:#ddedee}
         .port .numbers div+div strong{font-size:2.75rem}
         .port .deck{border-top:1px solid #618093;padding-top:16px;font-size:.9rem}
-        .port .deck b{color:var(--foam);white-space:nowrap}
+        .port .deck b{color:var(--foam);white-space:nowrap;font-size:1.05rem}
         .port .places{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-        .port .places i{width:17px;height:17px;border-radius:4px 4px 8px 8px;border:1px solid #9db8c6}
+        .port .places i{width:17px;height:17px;border-radius:4px 4px 8px 8px;border:1px solid #c3d6df}
         .port .places .full{background:var(--foam);border-color:var(--foam)}
         .port footer{background:#d6f1e9;border-top:2px dashed #88bab2;align-items:start;gap:20px}
         .port footer svg{flex:none}
-        .port footer p{margin-top:8px;font:1.18rem/1.5 Georgia,serif}
+        .port footer p{margin-top:8px;font:1.18rem/1.5 Georgia,serif;max-width:72ch;text-wrap:pretty}
         @media(max-width:720px){
           .port .board{grid-template-columns:100%}
           .port section{padding-block:16px}
@@ -80,6 +84,12 @@ export default function Ferry() {
           .port .result{gap:12px}
           .port footer svg{display:none}
           .port .numbers{font-size:.9rem}
+        }
+        @media(max-width:400px){
+          .port header{padding-block:16px}
+          .port h2,.port header p{letter-spacing:.08em}
+          .port .numbers{gap:12px;overflow-wrap:anywhere}
+          .port footer p{font-size:1.06rem}
         }
       `}</style>
       <article>
@@ -120,7 +130,7 @@ export default function Ferry() {
           <section className="result" aria-live="polite" aria-atomic="true">
             <h2>ΒΑΣΙΚΟ ΣΚΑΦΟΣ</h2>
             {badPeople || badSeats ? (
-              <p data-testid="error">
+              <p className="error" data-testid="error">
                 {badPeople && 'Δώσε ακέραιο από 0 έως 90 για τους ταξιδιώτες. '}
                 {badSeats && 'Δώσε ακέραιο από 1 έως 30 για τις θέσεις.'}
               </p>

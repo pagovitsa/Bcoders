@@ -104,7 +104,7 @@ export default function Studio() {
           </button>
         </section>
         <div className="meter" aria-live="polite">
-          {badStart || badLength ? <div data-testid="error" className="limit">
+          {badStart || badLength ? <div data-testid="error" className="limit error">
             <h2>Έλεγξε τις τιμές</h2>
             {badStart && <p>Για την έναρξη γράψε ακέραιο από 0 έως 1439.</p>}
             {badLength && <p>Για τη διάρκεια γράψε ακέραιο από 1 έως 180.</p>}
@@ -121,13 +121,14 @@ const styles = `
 .studio header,.studio button,.studio .twice,.studio .exposure,.studio .shots div{display:flex;align-items:center;gap:12px}
 .studio header{font-weight:bold;letter-spacing:-.02em;border-bottom:1px solid var(--ink);padding-bottom:16px}
 .studio .layout{display:grid;grid-template-columns:4fr 6fr;gap:clamp(24px,6vw,80px);margin-top:clamp(20px,4vw,56px);align-items:start}
-.studio h1{font-size:clamp(30px,3.8vw,48px);line-height:1.04;letter-spacing:-.045em;margin:0 0 32px}
+.studio h1{font-size:clamp(30px,3.8vw,48px);line-height:1.04;letter-spacing:-.045em;margin:0 0 32px;text-wrap:balance}
 .studio h2{margin:0;font-size:18px;line-height:1.3}
 .studio label{display:block;font-weight:600;margin-bottom:20px;cursor:pointer}
 .studio .entry{display:flex;align-items:center;position:relative;margin-top:8px}
-.studio input[type=number]{background:#fffefa;width:100%;padding:12px 104px 12px 16px;font:bold 22px Arial;color:inherit;border:1px solid #878980;border-radius:6px}
+.studio input[type=number]{background:#fffefa;width:100%;min-width:0;padding:12px 104px 12px 16px;font:bold 22px Arial;font-variant-numeric:tabular-nums;color:inherit;border:1px solid #71766e;border-radius:6px}
 .studio input[aria-invalid=true]{border:2px solid #a13217}
-.studio .entry b{position:absolute;right:16px;color:#565c54;font-weight:500;pointer-events:none}
+.studio .entry b{position:absolute;right:16px;font-weight:600;pointer-events:none}
+.studio input[aria-invalid=true]+b{color:#963015}
 .studio .twice{align-items:flex-start;padding:20px 0;border-block:1px solid var(--line);margin-bottom:12px}
 .studio small{display:block;font-size:14px;color:#50564e;font-weight:400;margin-top:4px}
 .studio input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);cursor:pointer;flex:none;margin:0}
@@ -137,13 +138,16 @@ const styles = `
 .studio .meter{--pad:clamp(16px,3vw,40px);background:var(--ink);color:#fffefa;border-radius:12px;overflow:hidden}
 .studio .exposure,.studio .shots div{justify-content:space-between}
 .studio .exposure{padding:var(--pad);gap:4px}
-.studio .exposure svg{width:42%;max-width:210px}
-.studio .exposure strong{color:var(--sun);display:block;font-size:clamp(56px,6vw,84px);line-height:1.2;letter-spacing:-.05em}
+.studio .exposure svg{width:42%;max-width:210px;min-width:0}
+.studio .exposure h2{color:#d8dbd5;font-size:16px}
+.studio .exposure strong{color:var(--sun);display:block;font-size:clamp(56px,6vw,84px);line-height:1.1;margin-block:4px;letter-spacing:-.05em}
 .studio .shots{padding:0 var(--pad) var(--pad)}
-.studio .shots div{padding:10px 0;border-top:1px solid #50564f;flex-wrap:wrap}
+.studio .shots div{padding:10px 0;border-top:1px solid #50564f;flex-wrap:wrap;gap:4px 12px}
+.studio .shots div:last-child{padding-bottom:0;border-color:#92998f;color:var(--sun)}
 .studio .shots span{color:#d8dbd5}
 .studio .limit{background:var(--sun);color:var(--ink);padding:24px var(--pad)}
-.studio .limit p{margin:8px 0 0;line-height:1.5}
+.studio .limit p{margin:8px 0 0;line-height:1.5;text-wrap:pretty}
+.studio .error{background:#ffe5d4;color:#752911}
 @media(max-width:820px){
   .studio .layout{grid-template-columns:100%;gap:16px}
   .studio .desk{max-width:560px}
@@ -152,5 +156,12 @@ const styles = `
   .studio .twice{padding:12px 0;margin:0}
   .studio .exposure strong{font-size:clamp(44px,14vw,76px)}
   .studio .shots,.studio .exposure{font-size:14px}
+}
+@media(max-width:400px){
+  .studio header{padding-bottom:12px}
+  .studio .exposure{flex-wrap:wrap}
+  .studio .exposure svg{width:40%}
+  .studio .limit{padding-block:16px}
+  .studio .shots div{padding-block:8px}
 }
 `
