@@ -1,0 +1,16 @@
+.mast { flex-wrap: wrap; }
+.mast button, .track button { touch-action: manipulation; }
+.track button:disabled, .mast button:disabled { color: #565b55; }
+.track .mute:focus-visible { outline-offset: 1px; }
+.track:has(.mute[aria-pressed=true]) .display strong { color: var(--paper); }
+.readout > div + div strong[data-value="0"] { color: #7fe1d1; }
+.display { box-shadow: inset 0 2px 4px #10191a; }
+@media (prefers-reduced-motion: no-preference) {
+  .dial > path[transform] { transition: transform .18s ease-out; }
+  .leds i { transition: background-color .12s; }
+}
+@media (max-width: 30rem) {
+  .track .mute { white-space: nowrap; }
+  .leds { gap: 3px; padding-bottom: .5rem; }
+  .idea > section { padding: .75rem; }
+}

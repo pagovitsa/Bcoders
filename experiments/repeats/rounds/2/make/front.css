@@ -1,0 +1,17 @@
+.bar, .byline { flex-wrap: wrap; }
+.bar button { margin-left: auto; }
+.bar button, .byline button { min-height: 44px; }
+.space, .desk h2 small { font-variant-numeric: tabular-nums; }
+.pick[aria-pressed=true] strong { color: var(--accent); }
+.pick:disabled strong { color: #536061; }
+.pick em { display: inline-block; }
+.pick:focus-visible { position: relative; z-index: 1; background: var(--paper); }
+.paper h3 { text-wrap: balance; overflow-wrap: anywhere; }
+.paper > p { border-top: 1px solid var(--line); padding-top: 16px; text-align: center; }
+.paper article:not(:first-of-type) { grid-template-columns: 28% minmax(0, 1fr); }
+@media (max-width: 480px) {
+  .bar button { padding-inline: 8px; }
+  .byline button { padding-inline: 8px; }
+  .paper article:not(:first-of-type) .print { height: 60px; }
+  .idea > section { padding: 12px; }
+}

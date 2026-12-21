@@ -1,0 +1,19 @@
+.lunar > [role=status] { border-left: 3px solid var(--gold); padding: .75rem 1rem; background: #142e39; }
+.meters:has([data-testid=energy]:is([data-value="0"], [data-value="1"], [data-value="2"])) {
+  --accent: var(--gold);
+}
+.terrain button { touch-action: manipulation; }
+.terrain button:enabled::after {
+  content: ""; position: absolute; right: .5rem; top: .5rem;
+  width: .5rem; height: .5rem; border-radius: 50%; background: currentColor;
+}
+.terrain button:enabled:active { background: var(--paper); color: var(--ink); }
+.terrain button:active:enabled .sample { color: var(--ink); }
+.terrain .here { box-shadow: inset 0 0 0 3px var(--ink); }
+.route { line-height: 1.65; }
+.commands > p { text-wrap: pretty; }
+@media (max-width: 26rem) {
+  .console { gap: .75rem; margin-top: .75rem; }
+  .terrain button:enabled::after { right: .25rem; top: .375rem; width: .375rem; height: .375rem; }
+  .idea > section { padding: .75rem; }
+}

@@ -1,0 +1,14 @@
+{
+  "make": {
+    "confirmed": [
+      "corrupt",
+      "ack"
+    ]
+  },
+  "check": {
+    "confirmed": [
+      "corrupt",
+      "ack"
+    ]
+  }
+}
