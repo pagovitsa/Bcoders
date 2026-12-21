@@ -28,14 +28,9 @@ def revised(cwd,r,c,p,mode="labels"):
         flag="picked" if r=="1" else "chosen"
         lines[n]=line[:line.index("aria-label=")]+"aria-description={"+flag+" ? 'Αφαίρεση' : 'Προσθήκη'}"
     else:
-        suffix={
-          "1":"${value && !visited ? ` +${value}` : ''}",
-          "2":"${v && !taken ? ` ${v}` : ''}",
-          "3":"${value && !taken ? ` +${value}` : ''}"
-        }[r]
-        lines[n]=line.replace("Κελί ${i}","Κελί ${i}"+suffix)
-        if r=="3":
-            lines[n]=lines[n].replace(", ${label}"," ${label}")
+        # Visible coordinates, points and symbols supply the button name.
+        # Keep terrain, current location and collected state as a description.
+        lines[n]=line.replace("aria-label=","aria-description=")
     assert line!=lines[n]
     file.write_text("\n".join(lines)+"\n")
     return key
