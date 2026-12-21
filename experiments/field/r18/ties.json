@@ -1,0 +1,17 @@
+{
+  "control": {
+    "cost": 88,
+    "quality": 111,
+    "changes": [
+      "tie-plus-two",
+      "tie-plus-one"
+    ]
+  },
+  "decide": {
+    "cost": 108,
+    "quality": 115,
+    "changes": [
+      "tie-plus-one"
+    ]
+  }
+}
