@@ -1,0 +1,373 @@
+{
+  "control": "duplicate_detected",
+  "restarts": 2,
+  "cases": {
+    "clean": {
+      "initial": [
+        "confirmed",
+        "written"
+      ],
+      "level": 3,
+      "safe_stop": {
+        "first": [
+          "confirmed",
+          "confirmed"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      },
+      "reconcile": {
+        "first": [
+          "confirmed",
+          "confirmed"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      }
+    },
+    "before_stage": {
+      "initial": [
+        "killed"
+      ],
+      "level": 0,
+      "safe_stop": {
+        "first": [
+          "plan_hold",
+          "plan_hold"
+        ],
+        "second": [
+          "plan_hold",
+          "plan_hold"
+        ],
+        "receipts": 1
+      },
+      "reconcile": {
+        "first": [
+          "confirmed",
+          "written"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      }
+    },
+    "after_stage": {
+      "initial": [
+        "killed"
+      ],
+      "level": 1,
+      "safe_stop": {
+        "first": [
+          "plan_hold",
+          "plan_hold"
+        ],
+        "second": [
+          "plan_hold",
+          "plan_hold"
+        ],
+        "receipts": 1
+      },
+      "reconcile": {
+        "first": [
+          "confirmed",
+          "written"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      }
+    },
+    "before_pending": {
+      "initial": [
+        "killed"
+      ],
+      "level": 1,
+      "safe_stop": {
+        "first": [
+          "plan_hold",
+          "plan_hold"
+        ],
+        "second": [
+          "plan_hold",
+          "plan_hold"
+        ],
+        "receipts": 1
+      },
+      "reconcile": {
+        "first": [
+          "confirmed",
+          "written"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      }
+    },
+    "after_pending": {
+      "initial": [
+        "killed"
+      ],
+      "level": 2,
+      "safe_stop": {
+        "first": [
+          "confirmed",
+          "written"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      },
+      "reconcile": {
+        "first": [
+          "confirmed",
+          "written"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      }
+    },
+    "before_p2": {
+      "initial": [
+        "killed"
+      ],
+      "level": 2,
+      "safe_stop": {
+        "first": [
+          "confirmed",
+          "written"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      },
+      "reconcile": {
+        "first": [
+          "confirmed",
+          "written"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      }
+    },
+    "after_p2": {
+      "initial": [
+        "killed"
+      ],
+      "level": 3,
+      "safe_stop": {
+        "first": [
+          "confirmed",
+          "confirmed"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      },
+      "reconcile": {
+        "first": [
+          "confirmed",
+          "confirmed"
+        ],
+        "second": [
+          "confirmed",
+          "confirmed"
+        ],
+        "receipts": 2
+      }
+    },
+    "reassigned": {
+      "initial": [
+        "killed"
+      ],
+      "level": 2,
+      "safe_stop": {
+        "first": [
+          "stale_hold",
+          "stale_hold"
+        ],
+        "second": [
+          "stale_hold",
+          "stale_hold"
+        ],
+        "receipts": 1
+      },
+      "reconcile": {
+        "first": [
+          "stale_hold",
+          "stale_hold"
+        ],
+        "second": [
+          "stale_hold",
+          "stale_hold"
+        ],
+        "receipts": 1
+      }
+    },
+    "expired": {
+      "initial": [
+        "expired",
+        "expired"
+      ],
+      "level": 2,
+      "safe_stop": {
+        "first": [
+          "expired",
+          "expired"
+        ],
+        "second": [
+          "expired",
+          "expired"
+        ],
+        "receipts": 1
+      },
+      "reconcile": {
+        "first": [
+          "expired",
+          "expired"
+        ],
+        "second": [
+          "expired",
+          "expired"
+        ],
+        "receipts": 1
+      }
+    },
+    "self": {
+      "initial": [
+        "killed"
+      ],
+      "level": 2,
+      "safe_stop": {
+        "first": [
+          "review_hold",
+          "review_hold"
+        ],
+        "second": [
+          "review_hold",
+          "review_hold"
+        ],
+        "receipts": 1
+      },
+      "reconcile": {
+        "first": [
+          "review_hold",
+          "review_hold"
+        ],
+        "second": [
+          "review_hold",
+          "review_hold"
+        ],
+        "receipts": 1
+      }
+    },
+    "rejected": {
+      "initial": [
+        "killed"
+      ],
+      "level": 2,
+      "safe_stop": {
+        "first": [
+          "review_hold",
+          "review_hold"
+        ],
+        "second": [
+          "review_hold",
+          "review_hold"
+        ],
+        "receipts": 1
+      },
+      "reconcile": {
+        "first": [
+          "review_hold",
+          "review_hold"
+        ],
+        "second": [
+          "review_hold",
+          "review_hold"
+        ],
+        "receipts": 1
+      }
+    },
+    "foreign_vote": {
+      "initial": [
+        "killed"
+      ],
+      "level": 2,
+      "safe_stop": {
+        "first": [
+          "review_hold",
+          "review_hold"
+        ],
+        "second": [
+          "review_hold",
+          "review_hold"
+        ],
+        "receipts": 1
+      },
+      "reconcile": {
+        "first": [
+          "review_hold",
+          "review_hold"
+        ],
+        "second": [
+          "review_hold",
+          "review_hold"
+        ],
+        "receipts": 1
+      }
+    },
+    "conflict": {
+      "initial": [
+        "conflict",
+        "conflict"
+      ],
+      "level": 1,
+      "safe_stop": {
+        "first": [
+          "plan_hold",
+          "plan_hold"
+        ],
+        "second": [
+          "plan_hold",
+          "plan_hold"
+        ],
+        "receipts": 1
+      },
+      "reconcile": {
+        "first": [
+          "conflict",
+          "conflict"
+        ],
+        "second": [
+          "conflict",
+          "conflict"
+        ],
+        "receipts": 1
+      }
+    }
+  }
+}
