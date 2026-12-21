@@ -1,0 +1,242 @@
+{
+  "lima": {
+    "rep": 1,
+    "added": false,
+    "positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sequence": [
+      1,
+      2,
+      0
+    ]
+  },
+  "riva": {
+    "rep": 1,
+    "added": true,
+    "positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sequence": [
+      1,
+      2,
+      0
+    ]
+  },
+  "alba": {
+    "rep": 1,
+    "added": true,
+    "positions": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "sequence": [
+      1,
+      2,
+      0
+    ]
+  },
+  "gala": {
+    "rep": 1,
+    "added": false,
+    "positions": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "sequence": [
+      1,
+      2,
+      0
+    ]
+  },
+  "uva": {
+    "rep": 1,
+    "added": true,
+    "positions": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "sequence": [
+      1,
+      2,
+      0
+    ]
+  },
+  "pera": {
+    "rep": 1,
+    "added": false,
+    "positions": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "sequence": [
+      1,
+      2,
+      0
+    ]
+  },
+  "iris": {
+    "rep": 1,
+    "added": false,
+    "positions": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "sequence": [
+      1,
+      2,
+      0
+    ]
+  },
+  "nova": {
+    "rep": 1,
+    "added": true,
+    "positions": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "sequence": [
+      1,
+      2,
+      0
+    ]
+  },
+  "casa": {
+    "rep": 2,
+    "added": true,
+    "positions": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "sequence": [
+      2,
+      0,
+      1
+    ]
+  },
+  "rosa": {
+    "rep": 2,
+    "added": false,
+    "positions": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "sequence": [
+      2,
+      0,
+      1
+    ]
+  },
+  "luna": {
+    "rep": 2,
+    "added": false,
+    "positions": [
+      7,
+      6,
+      5,
+      4
+    ],
+    "sequence": [
+      2,
+      0,
+      1
+    ]
+  },
+  "seta": {
+    "rep": 2,
+    "added": true,
+    "positions": [
+      7,
+      6,
+      5,
+      4
+    ],
+    "sequence": [
+      2,
+      0,
+      1
+    ]
+  },
+  "timo": {
+    "rep": 2,
+    "added": false,
+    "positions": [
+      11,
+      10,
+      9,
+      8
+    ],
+    "sequence": [
+      2,
+      0,
+      1
+    ]
+  },
+  "faro": {
+    "rep": 2,
+    "added": true,
+    "positions": [
+      11,
+      10,
+      9,
+      8
+    ],
+    "sequence": [
+      2,
+      0,
+      1
+    ]
+  },
+  "mare": {
+    "rep": 2,
+    "added": true,
+    "positions": [
+      15,
+      14,
+      13,
+      12
+    ],
+    "sequence": [
+      2,
+      0,
+      1
+    ]
+  },
+  "nido": {
+    "rep": 2,
+    "added": false,
+    "positions": [
+      15,
+      14,
+      13,
+      12
+    ],
+    "sequence": [
+      2,
+      0,
+      1
+    ]
+  }
+}
