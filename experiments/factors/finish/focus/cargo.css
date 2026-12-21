@@ -1,0 +1,34 @@
+.hold { --boxes: #ff9959; --mass: #67d4dd; }
+.slots .filled { background: var(--boxes); }
+.gauges progress::-webkit-progress-value { background: var(--mass); }
+.gauges progress::-moz-progress-bar { background: var(--mass); }
+.reading [data-testid=count] { color: var(--boxes); }
+.reading [data-testid=weight] { color: var(--mass); }
+.reading span { white-space: nowrap; }
+.step { flex: none; }
+.step b[data-value="0"] { color: var(--muted); font-weight: 500; }
+.item small { line-height: 1.35; }
+.good { min-height: clamp(5.75rem, 7.5vw, 6rem); }
+.good:focus-within .item strong { color: var(--accent); }
+.good:focus-within { border-color: var(--accent); }
+.insight > button[aria-expanded=true] { border-radius: .75rem .75rem 0 0; }
+.insight [data-testid=answer] {
+  margin: 0; padding: 1rem; border: 1px solid var(--rule);
+  border-top: 0; border-radius: 0 0 .75rem .75rem;
+}
+.insight [data-testid=answer] > :first-child { margin-top: 0; }
+.insight [data-testid=answer] > :last-child { margin-bottom: 0; }
+.insight svg { max-width: 100%; }
+@media (max-width: 23rem) {
+  .gauges { gap: 1rem; padding: 1rem; }
+  .good > svg { width: 2rem; }
+  .item { font-size: .75rem; }
+  .heading h2 { font-size: 1.125rem; }
+}
+@media (min-width: 24rem) and (max-width: 61.99rem) {
+  .step button { width: 2.75rem; }
+  .heading span { width: 7.5rem; }
+}
+@media (min-width: 62rem) and (max-width: 66rem) {
+  .unit { display: none; }
+}
