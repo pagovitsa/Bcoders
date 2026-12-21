@@ -22,6 +22,10 @@ with sync_playwright() as pw:
             vals=[float(s.replace(',','.')) for s in page.locator('.bar strong').all_text_contents()]
             assert len(vals)==5 and all(abs(v-r['total'])<=.005001 for v,r in zip(vals,rows))
         verify(study['ranking'])
+        def pairs():
+            return [list(map(int,tr.locator("td").all_text_contents()[1:]))
+                    for tr in page.locator('#pairs tbody tr').all()]
+        assert pairs()[0] == [0,11,7] and pairs()[2:] == [[8,7,3],[0,14,4]]
         if width==1440:
             page.screenshot(path='Bcoders-R20-R26.png',full_page=True)
         for option,rows in study['alternative'].items():
@@ -34,7 +38,13 @@ with sync_playwright() as pw:
             for value,rows in zip(values,study[items],strict=True):
                 page.select_option('#'+field,value)
                 verify(rows)
+                assert all(sum(counts)==(9 if field=='repeat' else 12) for counts in pairs())
             page.click('#reset')
+        page.locator('#weight').fill('46')
+        assert page.locator('.bar b').first.inner_text().startswith('Ζ')
+        page.locator('#weight').fill('47')
+        assert page.locator('.bar b').first.inner_text().startswith('Α')
+        page.click('#reset')
         page.click("nav [data-go=apps]")
         def inspect(index,row):
             frame=page.frame_locator('iframe').nth(index)

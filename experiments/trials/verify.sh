@@ -43,11 +43,12 @@ python3 -ISB "$here/inputs.py"
 "$browser" "$here/r20/beech.py" "$apps"
 corrected=$(realpath "${3:-$apps/../corrected/coral}")
 "$browser" "$here/coral/check.py" "$apps/coral" "$corrected" | cmp - "$here/coral/results.json"
-for name in audit20 audit21 audit22 audit23 recheck24 recheck3 audit26; do
+for name in audit20 audit21 audit22 audit23 recheck24 recheck3 confirm4 audit26; do
     replay "$name/check" "$name/results"
 done
 replay r24fix/check3 r24fix/v3
 replay r24fix/check4 r24fix/v4
+replay r24fix/check5 r24fix/v5
 "$browser" "$here/conform21/check.py"
 if [[ "${FULL:-0}" == 1 ]]; then
     "$browser" "$here/r20/retest.py" "$apps"

@@ -1,0 +1,21 @@
+{
+  "generation_denials": 4,
+  "changed_job": "stale_hold",
+  "conflicting_receipt": "conflict",
+  "v2_matrix": "identical",
+  "writer_checks": "identical",
+  "races": [
+    {
+      "processes": 8,
+      "waves": 2,
+      "receipts": 2,
+      "unauthorized_confirmations": 0
+    },
+    {
+      "processes": 8,
+      "waves": 2,
+      "receipts": 2,
+      "unauthorized_confirmations": 0
+    }
+  ]
+}

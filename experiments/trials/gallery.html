@@ -93,6 +93,10 @@ footer{padding-block:24px 36px;margin-top:25px;border-top:1px solid var(--rule)}
 <label>Κριτές<select id="judge"><option value="0">Όλοι</option><option value="1">Χωρίς 1ο</option><option value="2">Χωρίς 2ο</option><option value="3">Χωρίς 3ο</option></select></label>
 <button id="reset">Αρχικά</button></div><div id="bars" aria-live="polite"></div><div class="legend small"><i></i> Ποιότητα &nbsp; <i></i> Καινοτομία · κλίμακα 0–100</div>
 </article></div>
+<div class="section"><h2>Πού ξεχωρίζει η Ζ απέναντι στην Α;</h2>
+<p>Κάθε σύγκριση αφορά τον ίδιο κριτή, έργο και παραγωγή. Ο πίνακας ακολουθεί τα φίλτρα. Η στάθμιση δεν αλλάζει τις αρχικές κρίσεις.</p>
+<div id="pairs" class="scroll" tabindex="0"></div>
+<p class="small">Στο πλήρες δείγμα η Α πήρε τη μέγιστη βαθμολογία στη σαφήνεια και την πρακτική αξία και στις 18 κρίσεις. Η Ζ κέρδισε κυρίως στην πρωτοτυπία. Οι ίδιες εφαρμογές βαθμολογήθηκαν επανειλημμένα.</p></div>
 <div class="section"><h2>Η αρχική κατάταξη</h2><p>Κάθε αποτέλεσμα έργου είναι ο μέσος όρος των δύο παραγωγών. Η πράσινη γραμμή δείχνει την υπό εξέταση δομή.</p><div id="scores" class="scroll" tabindex="0"></div>
 <div class="note" id="criteria"></div>
 <details><summary>Πώς έγινε η σύγκριση</summary>
@@ -142,6 +146,13 @@ function update(){
  const w=+el('weight').value,j=+el('judge').value
  el('pct').value=w+'% / '+(100-w)+'%'
  const rows=study.rows.filter(r=>r.kind!==el('omit').value&&(!el('repeat').value||r.round===+el('repeat').value))
+ const pairs=[]
+ for(const z of rows.filter(r=>r.team==='Z')){
+  const a=rows.find(r=>r.team==='A'&&r.kind===z.kind&&r.round===z.round)
+  z.ballots.forEach((v,i)=>{if(i+1!==j)pairs.push(v.slice(0,4).map((value,k)=>Math.sign(value-a.ballots[i][k])))})
+ }
+ el('pairs').innerHTML=table(['Κριτήριο','Προηγείται η Ζ','Ισοπαλία','Προηγείται η Α'],
+  ['Σαφήνεια','Οπτική ποιότητα','Πρωτοτυπία','Πρακτική αξία'].map((name,k)=>[name,...[1,0,-1].map(s=>pairs.filter(d=>d[k]===s).length)]))
  const bars=names.map(team=>{
   const scores=rows.filter(r=>r.team===team).map(r=>{
    const votes=r.ballots.filter((v,i)=>i+1!==j)
