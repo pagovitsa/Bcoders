@@ -62,8 +62,14 @@
       "commit": "cb4acb28527ad2feb87af995ae0cc89bfe4e987b",
       "evidence": "experiments/r38/language.md",
       "startedAt": "2026-12-21T14:43:59Z"
+    },
+    {
+      "step": "R38.8",
+      "verified": true,
+      "commit": "125257ac062e610fe8e98f6d7ae83999779de4fb",
+      "evidence": "experiments/r38/cert.md",
+      "startedAt": "2026-12-21T14:45:19Z"
     }
   ],
-  "active": "R38.8",
-  "startedAt": "2026-12-21T14:45:19Z"
+  "active": null
 }
