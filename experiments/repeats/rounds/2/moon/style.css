@@ -1,0 +1,65 @@
+body { margin: 0; background: #0a1c24 }
+.lunar {
+  --accent: #96f2cd; --ink: #0a1c24; --paper: #f9f4df; --muted: #b7cfcd; --edge: #38535a; --gold: #ffba79;
+  width: min(65rem, 92%); margin: clamp(.75rem,4vw,3rem) auto; color: var(--paper);
+  font: 1rem/1.45 system-ui, sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.sky { position: relative; overflow: hidden; background: #142e39; border-radius: 1rem 1rem 0 0; border-bottom: 2px solid #729d96 }
+.horizon { display: block; width: min(100%,35rem); margin-left: auto }
+.sky div { position: absolute; top: 50%; left: 4%; transform: translateY(-50%) }
+.sky strong { color: var(--accent); font-size: clamp(.625rem,1.4vw,.8125rem); letter-spacing: .12em }
+.sky h1 { margin: .25rem 0 0; font-size: clamp(2rem,6.6vw,4rem); line-height: 1.1; letter-spacing: -.05em }
+.console { display: grid; grid-template-areas: "meters" "map" "commands"; gap: 1rem; margin-top: 1rem }
+.meters { grid-area: meters; display: grid; grid-template-columns: repeat(3,1fr); gap: .75rem; text-align: center; color: var(--muted); font-size: .875rem }
+.meters b { display: block; color: var(--paper); font-size: 2rem; line-height: 1.2 }
+.meters div:first-child b { color: var(--accent) }
+.meters div:nth-child(2) b { color: var(--gold) }
+.charge { grid-column: 1/-1; display: flex; gap: .25rem }
+.charge i { flex: 1; background: var(--edge); height: .5rem; border-radius: 2px }
+.charge .lit { background: var(--accent) }
+.map { grid-area: map; min-width: 0 }
+.terrain { position: relative; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(3,1fr); height: clamp(15rem,62vw,26rem) }
+.terrain button {
+  position: relative; display: grid; place-items: center; margin: .125rem; padding: 0; border: 2px solid transparent;
+  background: #203b45; color: var(--muted); border-radius: .625rem; font: inherit; opacity: 1;
+}
+.terrain button:enabled { background: #254c50; border-color: var(--accent); color: var(--accent); cursor: pointer }
+.terrain button:enabled:hover { background: #34665f }
+.terrain .here { background: var(--accent); color: var(--ink) }
+.terrain .pit { background: #112833 }
+.trail { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); z-index: 1; pointer-events: none }
+.index { position: absolute; top: .25rem; left: .375rem; font: 600 clamp(.6875rem,1.6vw,.875rem) system-ui }
+.rover { display: block; width: 56%; max-width: 6rem; margin-top: .75rem; z-index: 2; background: var(--accent) }
+.rover svg { display: block; width: 100% }
+.crater { width: 52%; aspect-ratio: 1.7; background: var(--ink); transform: rotate(-22deg); border-radius: 50%; box-shadow: inset 0 4px #07141b, 0 4px #39606a, 0 8px #1c3942 }
+.sample { display: flex; align-items: center; gap: .25rem; padding-top: .625rem; font-size: clamp(1.25rem,3vw,2rem); font-weight: 750; color: var(--gold) }
+.sample i { width: .8em; height: 1.15em; clip-path: polygon(55% 0,100% 30%,86% 77%,37% 100%,0 60%,9% 29%); background: conic-gradient(from 25deg,#fff1ad 25%,#ed7849 25% 51%,#ffb566 51% 76%,#ffe08c 76%) }
+.taken, .waypoint { z-index: 2; background: var(--accent); border-radius: 50%; color: var(--ink); width: .75rem; height: .75rem }
+.taken { width: 1.625rem; height: 1.625rem; font-weight: 800 }
+.route { font-size: .875rem; margin: .625rem .25rem 0; color: var(--muted) }
+.route b { margin-left: .5rem; color: var(--accent) }
+.commands { grid-area: commands; min-width: 0 }
+.commands > p { margin: 0 0 1rem; font-size: .9375rem }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem }
+.actions button, .idea > button { border: 1px solid #729d96; background: transparent; color: var(--paper); border-radius: .5rem; min-height: 3rem; font: 650 .9375rem/1.4 system-ui; cursor: pointer }
+.actions button:disabled { border-color: var(--edge); color: #97aeae; cursor: default }
+.actions button:enabled:hover { background: #254c50 }
+.idea { margin-top: .75rem; --accent: #96f2cd }
+.idea > button { background: var(--accent); color: var(--ink); width: 100%; padding: .75rem }
+.idea > button:hover { background: var(--paper) }
+.idea > section { margin-top: .75rem; background: #142e39; padding: 1rem; border-radius: .5rem }
+.terrain button:focus-visible, .actions button:focus-visible, .idea > button:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; z-index: 3 }
+@media (max-width: 46rem) {
+  .sky { min-height: clamp(7rem,32vw,12rem) }
+  .sky div { top: 12%; transform: none }
+  .horizon { position: absolute; bottom: 0; right: -5%; width: 92% }
+}
+@media (max-width: 26rem) {
+  .horizon { right: -14%; width: 88% }
+}
+@media (min-width: 50rem) {
+  .console { grid-template-areas: "map meters" "map commands"; grid-template-columns: minmax(0,1.65fr) minmax(17rem,1fr); grid-template-rows: auto 1fr; gap: 1.75rem; margin-top: 1.75rem }
+  .meters { padding-top: .5rem; gap: 1rem }
+  .meters b { font-size: 2.5rem }
+  .commands > p { font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem }
+}
