@@ -32,7 +32,7 @@ import sys,json
 from pathlib import Path
 src,tmp=map(Path,sys.argv[1:])
 report=json.loads((tmp/'report.json').read_text())
-for name in ['pilot','repeat']:
+for name in ['pilot','repeat','results']:
     saved=json.loads((src/'r25'/f'{name}.json').read_text())
     for item in ['arrivals','wait_slots','rejected_controls','runner_sha256','protocol_sha256']:
         assert saved[item]==report[item],(name,item)

@@ -1,0 +1,60 @@
+{
+  "mode": "live",
+  "elapsed_s": 7200.00006,
+  "wall_s": 7666.143584,
+  "cpu_s": 6.359603,
+  "arrivals": 6480,
+  "start_utc": "2026-12-21T02:52:27.792218+00:00",
+  "stop_utc": "2026-12-21T05:00:13.935803+00:00",
+  "runner_sha256": "78d7e5448dbbfe0f3dff34dbb47719af483f63a66a2d6e0823e850dcdb7acc4c",
+  "protocol_sha256": "4521858a6fdd4573118ebecc417c22d998e37d0b81f64906fc48bf88ff2efd3f",
+  "wait_slots": {
+    "fifo": {
+      "projects": {
+        "count": 1680,
+        "total": 18680,
+        "mean": 11.119,
+        "p95": 18,
+        "maximum": 19
+      },
+      "research": {
+        "count": 4800,
+        "total": 33080,
+        "mean": 6.8917,
+        "p95": 16,
+        "maximum": 18
+      }
+    },
+    "gm": {
+      "projects": {
+        "count": 1680,
+        "total": 0,
+        "mean": 0.0,
+        "p95": 0,
+        "maximum": 0
+      },
+      "research": {
+        "count": 4800,
+        "total": 51760,
+        "mean": 10.7833,
+        "p95": 22,
+        "maximum": 23
+      }
+    }
+  },
+  "max_lag_s": 0.004392,
+  "max_wall_drift_s": 466.143527,
+  "max_wall_gap_s": 3.426773,
+  "wall_gaps_ge_2s": 223,
+  "monotonic_schedule_ok": true,
+  "clocks_agree": false,
+  "continuous": false,
+  "rejected_controls": [
+    "incomplete run",
+    "arrival mismatch",
+    "incomplete trace",
+    "wrong dispatch",
+    "wrong result"
+  ],
+  "trace_sha256": "ae5f412716701047bb04de3cdda1ad31fed5db9cc6b54dd261d6484ef59c71e1"
+}
