@@ -1,0 +1,22 @@
+{
+  "dune": [
+    "plum",
+    "reed",
+    "moss"
+  ],
+  "leaf": [
+    "salt",
+    "pine",
+    "jade"
+  ],
+  "north": [
+    "sand",
+    "iris",
+    "rose"
+  ],
+  "river": [
+    "lime",
+    "wave",
+    "teal"
+  ]
+}
