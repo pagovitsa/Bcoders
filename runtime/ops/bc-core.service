@@ -1,0 +1,28 @@
+[Unit]
+Description=Bcoders coordinator
+After=bc-db.service bc-build.socket bc-qa.socket bc-review.socket bc-author.socket
+Wants=bc-db.service bc-build.socket bc-qa.socket bc-review.socket bc-author.socket
+StartLimitIntervalSec=120
+StartLimitBurst=8
+[Service]
+User=bc-core
+Group=bc-core
+ExecStart=/opt/bcoders/node/bin/node service.mjs
+WorkingDirectory=/opt/bcoders/current/runtime
+Restart=on-failure
+RestartPreventExitStatus=73
+RestartSec=8
+TimeoutStopSec=30
+KillMode=control-group
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectProc=invisible
+ReadWritePaths=/var/lib/bc-core
+MemoryMax=500M
+CPUQuota=70%
+UMask=0077
+[Install]
+WantedBy=multi-user.target
