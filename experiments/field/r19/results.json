@@ -1,0 +1,68 @@
+{
+  "apps": {
+    "plum": "team",
+    "reed": "team",
+    "moss": "team",
+    "salt": "team",
+    "pine": "team",
+    "jade": "team",
+    "sand": "team",
+    "iris": "team",
+    "rose": "team",
+    "lime": "team",
+    "wave": "team",
+    "teal": "team"
+  },
+  "selected": "plum",
+  "scenarios": {
+    "same": {
+      "team": 20
+    },
+    "after": {
+      "team": 20
+    },
+    "before": {
+      "team": 20
+    },
+    "conflict": {
+      "quarantine": 20
+    },
+    "both_expired": {
+      "expired": 20
+    },
+    "no": {
+      "review_hold": 1
+    },
+    "self": {
+      "review_hold": 1
+    },
+    "changed": {
+      "review_hold": 1
+    },
+    "different": {
+      "review_hold": 1
+    },
+    "unknown": {
+      "review_hold": 1
+    },
+    "evidence": {
+      "staff_pause": 1
+    },
+    "pilot": {
+      "staff_pilot": 1
+    },
+    "reuse": {
+      "reuse": 1
+    },
+    "external": {
+      "stopped": 1
+    },
+    "stop": {
+      "stopped": 1
+    },
+    "replan": {
+      "plan_hold": 1
+    }
+  },
+  "control": "duplicate_hold"
+}

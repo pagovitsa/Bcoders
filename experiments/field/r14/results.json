@@ -1,0 +1,318 @@
+{
+  "board": {
+    "dune": {
+      "machine": 48.0,
+      "quality": 76.0,
+      "innovation": 19,
+      "total": 95.0,
+      "accepted": 3,
+      "characters": 27883,
+      "build": 17.68,
+      "browser": 5.7,
+      "without": {
+        "print": 94.0,
+        "light": 95.5,
+        "ferry": 95.5
+      }
+    },
+    "leaf": {
+      "machine": 48.0,
+      "quality": 72.3333,
+      "innovation": 22,
+      "total": 94.3333,
+      "accepted": 3,
+      "characters": 28466,
+      "build": 15.89,
+      "browser": 5.86,
+      "without": {
+        "print": 95.0,
+        "light": 93.0,
+        "ferry": 95.0
+      }
+    },
+    "north": {
+      "machine": 48.0,
+      "quality": 72.6667,
+      "innovation": 22,
+      "total": 94.6667,
+      "accepted": 3,
+      "characters": 25767,
+      "build": 17.72,
+      "browser": 6.15,
+      "without": {
+        "print": 95.0,
+        "light": 95.5,
+        "ferry": 93.5
+      }
+    },
+    "river": {
+      "machine": 48.0,
+      "quality": 72.0,
+      "innovation": 22,
+      "total": 94.0,
+      "accepted": 3,
+      "characters": 26406,
+      "build": 17.64,
+      "browser": 5.74,
+      "without": {
+        "print": 94.5,
+        "light": 93.0,
+        "ferry": 94.5
+      }
+    }
+  },
+  "apps": [
+    {
+      "id": "plum",
+      "blind": "H2",
+      "team": "dune",
+      "kind": "print",
+      "sha256": "16b668eb60d9476f5a5ab2f2c0d20b623b03c5623205ae3fb5b5dd236124d05c",
+      "machine": 48.0,
+      "median": [
+        4,
+        4,
+        3,
+        4
+      ],
+      "quality": 76.0,
+      "innovation": 21,
+      "total": 97.0,
+      "accepted": true,
+      "characters": 9512,
+      "build": 5.11,
+      "browser": 1.92
+    },
+    {
+      "id": "reed",
+      "blind": "M6",
+      "team": "dune",
+      "kind": "light",
+      "sha256": "47d4123e117c42dd94d9298002df3ceae456034d7b788ebc6e6ddabb0e7bec3c",
+      "machine": 48.0,
+      "median": [
+        4,
+        4,
+        3,
+        3
+      ],
+      "quality": 76.0,
+      "innovation": 18,
+      "total": 94.0,
+      "accepted": true,
+      "characters": 9158,
+      "build": 5.17,
+      "browser": 1.84
+    },
+    {
+      "id": "moss",
+      "blind": "F7",
+      "team": "dune",
+      "kind": "ferry",
+      "sha256": "69a3c73a06a5622091d48fe29f260810643b71b66aee76380a2779bd19811362",
+      "machine": 48.0,
+      "median": [
+        4,
+        4,
+        3,
+        3
+      ],
+      "quality": 76.0,
+      "innovation": 18,
+      "total": 94.0,
+      "accepted": true,
+      "characters": 9213,
+      "build": 7.4,
+      "browser": 1.94
+    },
+    {
+      "id": "salt",
+      "blind": "K3",
+      "team": "leaf",
+      "kind": "print",
+      "sha256": "aac6c3cb22ec4629fe657c0a188f375b93991876edc07740080059f248cdfb7e",
+      "machine": 48.0,
+      "median": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "quality": 72.0,
+      "innovation": 21,
+      "total": 93.0,
+      "accepted": true,
+      "characters": 9341,
+      "build": 5.15,
+      "browser": 1.99
+    },
+    {
+      "id": "pine",
+      "blind": "D7",
+      "team": "leaf",
+      "kind": "light",
+      "sha256": "00d7e8ea8c6bed25ea51c610d2ab9418d526428ca38ef3d09876ebd14d6bb2a0",
+      "machine": 48.0,
+      "median": [
+        4,
+        3,
+        4,
+        4
+      ],
+      "quality": 73.0,
+      "innovation": 24,
+      "total": 97.0,
+      "accepted": true,
+      "characters": 9805,
+      "build": 5.47,
+      "browser": 1.91
+    },
+    {
+      "id": "jade",
+      "blind": "T5",
+      "team": "leaf",
+      "kind": "ferry",
+      "sha256": "129b3a847556e28c21e23bf2cb6156134c7a42d643ff64cc9cc63cd6f2502a10",
+      "machine": 48.0,
+      "median": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "quality": 72.0,
+      "innovation": 21,
+      "total": 93.0,
+      "accepted": true,
+      "characters": 9320,
+      "build": 5.27,
+      "browser": 1.96
+    },
+    {
+      "id": "sand",
+      "blind": "J4",
+      "team": "north",
+      "kind": "print",
+      "sha256": "64e1d7e4b3301ea1bcda51fafc8112ad66c4ae20104ad1d61d11519bf5477429",
+      "machine": 48.0,
+      "median": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "quality": 73.0,
+      "innovation": 21,
+      "total": 94.0,
+      "accepted": true,
+      "characters": 9116,
+      "build": 5.07,
+      "browser": 2.08
+    },
+    {
+      "id": "iris",
+      "blind": "A8",
+      "team": "north",
+      "kind": "light",
+      "sha256": "495832a07f176e72de395d8ac9a7af206d8c7480112b8f22eba2c7be47208ef0",
+      "machine": 48.0,
+      "median": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "quality": 69.0,
+      "innovation": 24,
+      "total": 93.0,
+      "accepted": true,
+      "characters": 9289,
+      "build": 5.42,
+      "browser": 2.09
+    },
+    {
+      "id": "rose",
+      "blind": "S8",
+      "team": "north",
+      "kind": "ferry",
+      "sha256": "b9055e56b661b0e424767a7b257a7a8808c62344d77d7abec3e57b0e10fb3d19",
+      "machine": 48.0,
+      "median": [
+        4,
+        4,
+        3,
+        4
+      ],
+      "quality": 76.0,
+      "innovation": 21,
+      "total": 97.0,
+      "accepted": true,
+      "characters": 7362,
+      "build": 7.23,
+      "browser": 1.98
+    },
+    {
+      "id": "lime",
+      "blind": "R9",
+      "team": "river",
+      "kind": "print",
+      "sha256": "eb83a1c7ac64b8a1d1755c5be0607da8a4510bcca6cb50a0fb0facf061a1bace",
+      "machine": 48.0,
+      "median": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "quality": 72.0,
+      "innovation": 21,
+      "total": 93.0,
+      "accepted": true,
+      "characters": 9369,
+      "build": 6.99,
+      "browser": 1.91
+    },
+    {
+      "id": "wave",
+      "blind": "P5",
+      "team": "river",
+      "kind": "light",
+      "sha256": "e6babc83e4af50c0a6dceca5248ad689279cb579bd4a172a4751b59aa92e6bc0",
+      "machine": 48.0,
+      "median": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "quality": 72.0,
+      "innovation": 24,
+      "total": 96.0,
+      "accepted": true,
+      "characters": 8526,
+      "build": 5.17,
+      "browser": 1.92
+    },
+    {
+      "id": "teal",
+      "blind": "U4",
+      "team": "river",
+      "kind": "ferry",
+      "sha256": "56d1a61d0067a5b3cd9774c861ad78de9fc49707a57bcb70bca5158da9626284",
+      "machine": 48.0,
+      "median": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "quality": 72.0,
+      "innovation": 21,
+      "total": 93.0,
+      "accepted": true,
+      "characters": 8511,
+      "build": 5.48,
+      "browser": 1.91
+    }
+  ]
+}
