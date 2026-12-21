@@ -1,0 +1,25 @@
+{
+  "cases": 13,
+  "before_pending": {
+    "empty": "roster_hold",
+    "space": "roster_hold",
+    "alias": "roster_hold",
+    "self alias": "roster_hold",
+    "writer": "roster_hold",
+    "unknown": "roster_hold",
+    "case": "roster_hold",
+    "author alias": "roster_hold",
+    "self": "review_hold"
+  },
+  "after_pending": {
+    "empty": "roster_hold",
+    "space": "roster_hold",
+    "alias": "roster_hold",
+    "self alias": "roster_hold",
+    "writer": "roster_hold",
+    "unknown": "roster_hold",
+    "case": "roster_hold",
+    "author alias": "roster_hold",
+    "self": "review_hold"
+  }
+}

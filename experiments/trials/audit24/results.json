@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "interrupted_at_level": {
+      "before_stage": 0,
+      "after_stage": 1,
+      "before_pending": 1,
+      "after_pending": 2,
+      "before_p2": 2,
+      "after_p2": 3
+    },
+    "generation": {
+      "old": "pending",
+      "new_one_vote": "review_hold",
+      "receipts": [
+        [
+          "east",
+          "publish",
+          8,
+          "identical"
+        ],
+        [
+          "west",
+          "publish",
+          7,
+          "identical"
+        ]
+      ]
+    },
+    "staged_conflict": "conflict",
+    "final_deadline": "expired",
+    "mutation": "late_receipt_detected",
+    "one_positive": "review_hold",
+    "self": "review_hold",
+    "one_rejection": "review_hold"
+  },
+  "observations": {
+    "empty_reviewer": "written",
+    "space_reviewer": "written",
+    "padded_author_as_reviewer": "written",
+    "padded_duplicate": "written",
+    "empty_author": "written",
+    "two_positive_one_negative": "written"
+  }
+}
