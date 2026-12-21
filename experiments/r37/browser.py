@@ -1,5 +1,6 @@
 """R37: compare hydrated UI with Node output and the alternative with the oracle."""
 import json
+from contextlib import ExitStack
 import mimetypes
 import re
 import sys
@@ -177,11 +178,20 @@ def main(project):
         outcomes = read("oracle.json")[project]["outcomes"]
         Path("shots").mkdir(exist_ok=True)
         expect.set_options(timeout=1200)
-        with zipfile.ZipFile(f"builds/{project}.zip") as site, sync_playwright() as pw:
+        with ExitStack() as stack, sync_playwright() as pw:
+            bundle = f"builds/{project}.zip"
+            shared = stack.enter_context(zipfile.ZipFile(bundle)) if zipfile.is_zipfile(bundle) else None
             browser = pw.chromium.launch(channel="chromium", chromium_sandbox=True)
             for row, report in zip(rows, reports):
                 ident = row["id"]
-                if not re.fullmatch("[a-z]{5}", ident) or not row["compiled"] or f"{ident}/index.html" not in site.NameToInfo:
+                if not re.fullmatch("[a-z]{5}", ident) or not row["compiled"]:
+                    report["errors"].append("invalid ID or compilation failed")
+                    continue
+                site = shared
+                individual = f"builds/{ident}.zip"
+                if site is None and zipfile.is_zipfile(individual):
+                    site = stack.enter_context(zipfile.ZipFile(individual))
+                if site is None or f"{ident}/index.html" not in site.NameToInfo:
                     report["errors"].append("invalid ID, compilation failed or missing static export")
                     continue
                 for width in (320, 1280):

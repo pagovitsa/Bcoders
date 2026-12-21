@@ -1,0 +1,505 @@
+[
+ {
+  "id": "ckiva",
+  "project": "01",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "fnzac",
+  "project": "01",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "aqfyo",
+  "project": "01",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "yusbp",
+  "project": "01",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "angkq",
+  "project": "01",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "bhxnn",
+  "project": "02",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΘΕΑΤΡΟ / ΠΡΟΒΕΣ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - text: Σκηνικά - combobox ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΘΕΑΤΡΟ / ΠΡΟΒΕΣ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - text: Σκηνικά - combobox ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΘΕΑΤΡΟ / ΠΡΟΒΕΣ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - text: Σκηνικά - combobox ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΘΕΑΤΡΟ / ΠΡΟΒΕΣ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - text: Σκηνικά - combobox "
+  ]
+ },
+ {
+  "id": "kuhag",
+  "project": "02",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - text: Σκηνικά - combobox",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - text: Σκηνικά - combobox",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - text: Σκηνικά - combobox",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - text: Σκηνικά - combobox"
+  ]
+ },
+ {
+  "id": "yqqpv",
+  "project": "02",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ✦ ΒΙΒΛΙΟ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - text: Σκηνικά - combobox ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ✦ ΒΙΒΛΙΟ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - text: Σκηνικά - combobox ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ✦ ΒΙΒΛΙΟ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - text: Σκηνικά - combobox ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ✦ ΒΙΒΛΙΟ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - text: Σκηνικά - combobox "
+  ]
+ },
+ {
+  "id": "rnqyu",
+  "project": "02",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - text: Σκηνικά - combobox",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - text: Σκηνικά - combobox",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - text: Σκηνικά - combobox",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ - heading \"Πού κάνουμε πρόβα;\" [level=1] - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - text: Σκηνικά - combobox"
+  ]
+ },
+ {
+  "id": "dounp",
+  "project": "02",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ✦ ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ ✦ - heading \"Πού κάνουμε πρόβα;\" [level=1] - region \"Επιλογές πρόβας\": - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - tex",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ✦ ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ ✦ - heading \"Πού κάνουμε πρόβα;\" [level=1] - region \"Επιλογές πρόβας\": - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - tex",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ✦ ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ ✦ - heading \"Πού κάνουμε πρόβα;\" [level=1] - region \"Επιλογές πρόβας\": - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" [selected] - option \"Κίνηση\" - option \"Τραγούδι\" - tex",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ✦ ΠΡΟΓΡΑΜΜΑ ΘΙΑΣΟΥ ✦ - heading \"Πού κάνουμε πρόβα;\" [level=1] - region \"Επιλογές πρόβας\": - text: Είδος πρόβας - combobox \"Είδος πρόβας\": - option \"Ανάγνωση\" - option \"Κίνηση\" - option \"Τραγούδι\" [selected] - tex"
+  ]
+ },
+ {
+  "id": "ndcvj",
+  "project": "03",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Άνθη' Actual value: Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"try\" type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\" Aria snapshot: - button \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\"",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Άνθη' Actual value: Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"try\" type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\" Aria snapshot: - button \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\""
+  ]
+ },
+ {
+  "id": "msmoy",
+  "project": "03",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Άνθη' Actual value: Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\" Aria snapshot: - button \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\": - text: Δοκίμασε «Σκίτ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Άνθη' Actual value: Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\" Aria snapshot: - button \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\": - text: Δοκίμασε «Σκίτ"
+  ]
+ },
+ {
+  "id": "fpida",
+  "project": "03",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Άνθη' Actual value: Δοκιμάστε «Σκίτσο» ↗Ατελιέ βοτανικής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Δοκιμάστε «Σκίτσο» ↗Ατελιέ βοτανικής\" Aria snapshot: - button \"Δοκιμάστε «Σκίτσο» Ατελιέ βοτανικής\": - text: Δοκιμάστε «Σκίτσο» - strong: ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Άνθη' Actual value: Δοκιμάστε «Σκίτσο» ↗Ατελιέ βοτανικής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Δοκιμάστε «Σκίτσο» ↗Ατελιέ βοτανικής\" Aria snapshot: - button \"Δοκιμάστε «Σκίτσο» Ατελιέ βοτανικής\": - text: Δοκιμάστε «Σκίτσο» - strong: "
+  ]
+ },
+ {
+  "id": "wywss",
+  "project": "03",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Άνθη' Actual value: Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\" Aria snapshot: - button \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\"",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Άνθη' Actual value: Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\" Aria snapshot: - button \"Δοκίμασε «Σκίτσο» → Ατελιέ βοτανικής\""
+  ]
+ },
+ {
+  "id": "qkxne",
+  "project": "03",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: Βοτανικός κήπος - button \"↺ Επαναφορά\" - heading \"Η τάξη ανθίζει\" [level=1] - text: Σχεδίασε την ξενάγηση της τάξης σου. Θέμα μαθήματος - combobox \"Θέμα μαθήματος\": - option \"Σπόροι\" [selected] - optio",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: Βοτανικός κήπος - button \"↺ Επαναφορά\" - heading \"Η τάξη ανθίζει\" [level=1] - text: Σχεδίασε την ξενάγηση της τάξης σου. Θέμα μαθήματος - combobox \"Θέμα μαθήματος\": - option \"Σπόροι\" - option \"Άνθη\" - ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: Βοτανικός κήπος - button \"↺ Επαναφορά\" - heading \"Η τάξη ανθίζει\" [level=1] - text: Σχεδίασε την ξενάγηση της τάξης σου. Θέμα μαθήματος - combobox \"Θέμα μαθήματος\": - option \"Σπόροι\" [selected] - optio",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: Βοτανικός κήπος - button \"↺ Επαναφορά\" - heading \"Η τάξη ανθίζει\" [level=1] - text: Σχεδίασε την ξενάγηση της τάξης σου. Θέμα μαθήματος - combobox \"Θέμα μαθήματος\": - option \"Σπόροι\" - option \"Άνθη\" - "
+  ]
+ },
+ {
+  "id": "yuwyx",
+  "project": "04",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - region \"Ταξινόμηση βιβλίων\": - text: Βιβλιοθήκη / Ταξινόμηση - heading \"Το επόμενο ράφι\" [level=1] - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" [selected] - option \"Κόμικς\" - option \"Πεζογραφία\" - text: Κοινό - combobox",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - region \"Ταξινόμηση βιβλίων\": - text: Βιβλιοθήκη / Ταξινόμηση - heading \"Το επόμενο ράφι\" [level=1] - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" - option \"Κόμικς\" - option \"Πεζογραφία\" [selected] - text: Κοινό - combobox",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - region \"Ταξινόμηση βιβλίων\": - text: Βιβλιοθήκη / Ταξινόμηση - heading \"Το επόμενο ράφι\" [level=1] - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" [selected] - option \"Κόμικς\" - option \"Πεζογραφία\" - text: Κοινό - combobox",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - region \"Ταξινόμηση βιβλίων\": - text: Βιβλιοθήκη / Ταξινόμηση - heading \"Το επόμενο ράφι\" [level=1] - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" - option \"Κόμικς\" - option \"Πεζογραφία\" [selected] - text: Κοινό - combobox"
+  ]
+ },
+ {
+  "id": "dqupo",
+  "project": "04",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ · ΤΑΞΙΝΟΜΗΣΗ - heading \"Το επόμενο ράφι\" [level=1] - paragraph: Διάλεξε τα στοιχεία του βιβλίου για να δεις πού θα το τοποθετήσεις. - region \"Στοιχεία βιβλίου\": - text: Είδος - combobox \"Είδ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ · ΤΑΞΙΝΟΜΗΣΗ - heading \"Το επόμενο ράφι\" [level=1] - paragraph: Διάλεξε τα στοιχεία του βιβλίου για να δεις πού θα το τοποθετήσεις. - region \"Στοιχεία βιβλίου\": - text: Είδος - combobox \"Είδ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ · ΤΑΞΙΝΟΜΗΣΗ - heading \"Το επόμενο ράφι\" [level=1] - paragraph: Διάλεξε τα στοιχεία του βιβλίου για να δεις πού θα το τοποθετήσεις. - region \"Στοιχεία βιβλίου\": - text: Είδος - combobox \"Είδ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ · ΤΑΞΙΝΟΜΗΣΗ - heading \"Το επόμενο ράφι\" [level=1] - paragraph: Διάλεξε τα στοιχεία του βιβλίου για να δεις πού θα το τοποθετήσεις. - region \"Στοιχεία βιβλίου\": - text: Είδος - combobox \"Είδ"
+  ]
+ },
+ {
+  "id": "nahbt",
+  "project": "04",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ - button \"Επαναφορά επιλογών\" - heading \"Το επόμενο ράφι\" [level=1] - paragraph: Διάλεξε τα στοιχεία του βιβλίου για να δεις πού θα το τοποθετήσεις. - form \"Στοιχεία βιβλίου\": - text: Είδος ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ - button \"Επαναφορά επιλογών\" - heading \"Το επόμενο ράφι\" [level=1] - paragraph: Διάλεξε τα στοιχεία του βιβλίου για να δεις πού θα το τοποθετήσεις. - form \"Στοιχεία βιβλίου\": - text: Είδος ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ - button \"Επαναφορά επιλογών\" - heading \"Το επόμενο ράφι\" [level=1] - paragraph: Διάλεξε τα στοιχεία του βιβλίου για να δεις πού θα το τοποθετήσεις. - form \"Στοιχεία βιβλίου\": - text: Είδος ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ - button \"Επαναφορά επιλογών\" - heading \"Το επόμενο ράφι\" [level=1] - paragraph: Διάλεξε τα στοιχεία του βιβλίου για να δεις πού θα το τοποθετήσεις. - form \"Στοιχεία βιβλίου\": - text: Είδος "
+  ]
+ },
+ {
+  "id": "xafuj",
+  "project": "04",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΒΙΒΛΙΟΘΗΚΗ Ταξινόμηση - heading \"Το επόμενο ράφι\" [level=1] - button \"Επαναφορά επιλογών\" - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" [selected] - option \"Κόμικς\" - option \"Πεζογραφία\" - text: Κοινό - com",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΒΙΒΛΙΟΘΗΚΗ Ταξινόμηση - heading \"Το επόμενο ράφι\" [level=1] - button \"Επαναφορά επιλογών\" - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" - option \"Κόμικς\" - option \"Πεζογραφία\" [selected] - text: Κοινό - com",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΒΙΒΛΙΟΘΗΚΗ Ταξινόμηση - heading \"Το επόμενο ράφι\" [level=1] - button \"Επαναφορά επιλογών\" - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" [selected] - option \"Κόμικς\" - option \"Πεζογραφία\" - text: Κοινό - com",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΒΙΒΛΙΟΘΗΚΗ Ταξινόμηση - heading \"Το επόμενο ράφι\" [level=1] - button \"Επαναφορά επιλογών\" - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" - option \"Κόμικς\" - option \"Πεζογραφία\" [selected] - text: Κοινό - com"
+  ]
+ },
+ {
+  "id": "mvhlw",
+  "project": "04",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ Ταξινόμηση βιβλίων - heading \"Το επόμενο ράφι\" [level=1] - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" [selected] - option \"Κόμικς\" - option \"Πεζογραφία\" - text: Κοινό - combobox \"Κοιν",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ Ταξινόμηση βιβλίων - heading \"Το επόμενο ράφι\" [level=1] - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" - option \"Κόμικς\" - option \"Πεζογραφία\" [selected] - text: Κοινό - combobox \"Κοιν",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ Ταξινόμηση βιβλίων - heading \"Το επόμενο ράφι\" [level=1] - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" [selected] - option \"Κόμικς\" - option \"Πεζογραφία\" - text: Κοινό - combobox \"Κοιν",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ΒΙΒΛΙΟΘΗΚΗ Ταξινόμηση βιβλίων - heading \"Το επόμενο ράφι\" [level=1] - text: Είδος - combobox \"Είδος\": - option \"Ποίηση\" - option \"Κόμικς\" - option \"Πεζογραφία\" [selected] - text: Κοινό - combobox \"Κοιν"
+  ]
+ },
+ {
+  "id": "njfoe",
+  "project": "05",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Κοπή' Actual value: Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" class=\"switch\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή\" Aria snapshot: - button \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Α",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Κοπή' Actual value: Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" class=\"switch\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή\" Aria snapshot: - button \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Α"
+  ]
+ },
+ {
+  "id": "fxukg",
+  "project": "05",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Κοπή' Actual value: Δοκιμή αλλαγής · ΤιράζΜεσαίο → Αυτόματη γραμμή Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκιμή αλλαγής · ΤιράζΜεσαίο → Αυτόματη γραμμή\" Aria snapshot: - button \"Δοκιμή αλλαγής · Τιράζ Μεσαίο → Αυτόματη ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Κοπή' Actual value: Δοκιμή αλλαγής · ΤιράζΜεσαίο → Αυτόματη γραμμή Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκιμή αλλαγής · ΤιράζΜεσαίο → Αυτόματη γραμμή\" Aria snapshot: - button \"Δοκιμή αλλαγής · Τιράζ Μεσαίο → Αυτόματη "
+  ]
+ },
+ {
+  "id": "vwyps",
+  "project": "05",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΤΥΠΟΓΡΑΦΕΙΟ / ΦΙΝΙΡΙΣΜΑ - heading \"Μετά το πιεστήριο\" [level=1] - paragraph: Διάλεξε τα στοιχεία της εκτύπωσης για να δεις τον επόμενο σταθμό. - text: Τιράζ - combobox \"Τιράζ\": - option \"Μικρό\" [selected] - optio",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΤΥΠΟΓΡΑΦΕΙΟ / ΦΙΝΙΡΙΣΜΑ - heading \"Μετά το πιεστήριο\" [level=1] - paragraph: Διάλεξε τα στοιχεία της εκτύπωσης για να δεις τον επόμενο σταθμό. - text: Τιράζ - combobox \"Τιράζ\": - option \"Μικρό\" - option \"Μεσαίο\" ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΤΥΠΟΓΡΑΦΕΙΟ / ΦΙΝΙΡΙΣΜΑ - heading \"Μετά το πιεστήριο\" [level=1] - paragraph: Διάλεξε τα στοιχεία της εκτύπωσης για να δεις τον επόμενο σταθμό. - text: Τιράζ - combobox \"Τιράζ\": - option \"Μικρό\" [selected] - optio",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΤΥΠΟΓΡΑΦΕΙΟ / ΦΙΝΙΡΙΣΜΑ - heading \"Μετά το πιεστήριο\" [level=1] - paragraph: Διάλεξε τα στοιχεία της εκτύπωσης για να δεις τον επόμενο σταθμό. - text: Τιράζ - combobox \"Τιράζ\": - option \"Μικρό\" - option \"Μεσαίο\" "
+  ]
+ },
+ {
+  "id": "afquk",
+  "project": "05",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Κοπή' Actual value: Αλλαγή σε «Μεσαίο» (Τιράζ)→ Αυτόματη γραμμή Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή σε «Μεσαίο» (Τιράζ)→ Αυτόματη γραμμή\" Aria snapshot: - button \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή\"",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Κοπή' Actual value: Αλλαγή σε «Μεσαίο» (Τιράζ)→ Αυτόματη γραμμή Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή σε «Μεσαίο» (Τιράζ)→ Αυτόματη γραμμή\" Aria snapshot: - button \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή\""
+  ]
+ },
+ {
+  "id": "gelol",
+  "project": "05",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Κοπή' Actual value: Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"try\" type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή\" Aria snapshot: - button \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτό",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Κοπή' Actual value: Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"try\" type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτόματη γραμμή\" Aria snapshot: - button \"Αλλαγή σε «Μεσαίο» (Τιράζ) → Αυτό"
+  ]
+ },
+ {
+  "id": "nglpa",
+  "project": "06",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (2, 1, 2) AssertionError Locator expected to contain text 'Μονόλογος' Actual value: Άλλαξε το πεδίο «Απομαγνητοφώνηση»Απούσα → Απομαγνητοφώνηση Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" class=\"option\" data-testid=\"alternative\">…</button> - unexpected value \"Άλλαξε το πεδίο «Απομαγνητοφώνηση»Απούσα → Απομαγνητοφώνηση\" Aria snapshot: - but",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to contain text 'Μονόλογος' Actual value: Άλλαξε το πεδίο «Απομαγνητοφώνηση»Απούσα → Απομαγνητοφώνηση Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" class=\"option\" data-testid=\"alternative\">…</button> - unexpected value \"Άλλαξε το πεδίο «Απομαγνητοφώνηση»Απούσα → Απομαγνητοφώνηση\" Aria snapshot: - but"
+  ]
+ },
+ {
+  "id": "yiobs",
+  "project": "06",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "nwrjh",
+  "project": "06",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Απούσα' Actual value: Δοκίμασε «Άλλη γλώσσα»→ Γλωσσική επιμέλεια Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Άλλη γλώσσα»→ Γλωσσική επιμέλεια\" Aria snapshot: - button \"Δοκίμασε «Άλλη γλώσσα» → Γλωσσική επιμέλεια\": -",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Απούσα' Actual value: Δοκίμασε «Άλλη γλώσσα»→ Γλωσσική επιμέλεια Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Άλλη γλώσσα»→ Γλωσσική επιμέλεια\" Aria snapshot: - button \"Δοκίμασε «Άλλη γλώσσα» → Γλωσσική επιμέλεια\": -"
+  ]
+ },
+ {
+  "id": "bqiyr",
+  "project": "06",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "faafx",
+  "project": "06",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (2, 1, 2) AssertionError Locator expected to contain text 'Μονόλογος' Actual value: Δοκίμασε «Απούσα»→ Απομαγνητοφώνηση Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Απούσα»→ Απομαγνητοφώνηση\" Aria snapshot: - button \"Δοκίμασε «Απούσα» → Απομαγνητοφώνηση\": - text: Δοκίμασε «Απούσα» - stron",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to contain text 'Μονόλογος' Actual value: Δοκίμασε «Απούσα»→ Απομαγνητοφώνηση Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Απούσα»→ Απομαγνητοφώνηση\" Aria snapshot: - button \"Δοκίμασε «Απούσα» → Απομαγνητοφώνηση\": - text: Δοκίμασε «Απούσα» - stron"
+  ]
+ },
+ {
+  "id": "jlief",
+  "project": "07",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "ftsxv",
+  "project": "07",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "hywbm",
+  "project": "07",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "smwwn",
+  "project": "07",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "fdecq",
+  "project": "07",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (2, 1, 2) AssertionError Locator expected to contain text 'Μονή λήψη' Actual value: Δοκιμή με «Έτοιμη» → Αρχείο έκθεσης Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"try\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκιμή με «Έτοιμη» → Αρχείο έκθεσης\" Aria snapshot: - button \"Δοκιμή με «Έτοιμη» → Αρχείο έκθεσης\"",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to contain text 'Μονή λήψη' Actual value: Δοκιμή με «Έτοιμη» → Αρχείο έκθεσης Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"try\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκιμή με «Έτοιμη» → Αρχείο έκθεσης\" Aria snapshot: - button \"Δοκιμή με «Έτοιμη» → Αρχείο έκθεσης\""
+  ]
+ },
+ {
+  "id": "bznqi",
+  "project": "08",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Μεγάλο' Actual value: Δοκίμασε υλικό «Μαλλί» → Ελεύθερη χρήση Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"swap\" type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε υλικό «Μαλλί» → Ελεύθερη χρήση\" Aria snapshot: - button \"Δοκίμασε υλικό «Μαλλί» → Ελεύθερη χρήση\"",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Μεγάλο' Actual value: Δοκίμασε υλικό «Μαλλί» → Ελεύθερη χρήση Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"swap\" type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε υλικό «Μαλλί» → Ελεύθερη χρήση\" Aria snapshot: - button \"Δοκίμασε υλικό «Μαλλί» → Ελεύθερη χρήση\""
+  ]
+ },
+ {
+  "id": "jhwaz",
+  "project": "08",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Μεγάλο' Actual value: Υλικό · Μαλλί → Ελεύθερη χρήση Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Υλικό · Μαλλί → Ελεύθερη χρήση\" Aria snapshot: - button \"Υλικό · Μαλλί → Ελεύθερη χρήση\"",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Μεγάλο' Actual value: Υλικό · Μαλλί → Ελεύθερη χρήση Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Υλικό · Μαλλί → Ελεύθερη χρήση\" Aria snapshot: - button \"Υλικό · Μαλλί → Ελεύθερη χρήση\""
+  ]
+ },
+ {
+  "id": "odiqo",
+  "project": "08",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΕΡΓΑΣΤΗΡΙ ΡΑΠΤΙΚΗΣ - heading \"Δεύτερη βελονιά\" [level=1] - text: Υλικό - combobox \"Υλικό\": - option \"Βαμβάκι\" [selected] - option \"Μαλλί\" - option \"Λινό\" - text: Μέγεθος - combobox \"Μέγεθος\": - option \"Μικρό\" [se",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: ΕΡΓΑΣΤΗΡΙ ΡΑΠΤΙΚΗΣ - heading \"Δεύτερη βελονιά\" [level=1] - text: Υλικό - combobox \"Υλικό\": - option \"Βαμβάκι\" [selected] - option \"Μαλλί\" - option \"Λινό\" - text: Μέγεθος - combobox \"Μέγεθος\": - option \"Μικρό\" [se"
+  ]
+ },
+ {
+  "id": "agqzl",
+  "project": "08",
+  "ui": 2,
+  "extra": 2,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: Εργαστήριο ραπτικής - heading \"Δεύτερη βελονιά\" [level=1] - text: Διάλεξε τα χαρακτηριστικά του υφάσματος που πήρες ως δωρεά. Υλικό - combobox \"Υλικό\": - option \"Βαμβάκι\" [selected] - option \"Μαλλί\" - ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: Εργαστήριο ραπτικής - heading \"Δεύτερη βελονιά\" [level=1] - text: Διάλεξε τα χαρακτηριστικά του υφάσματος που πήρες ως δωρεά. Υλικό - combobox \"Υλικό\": - option \"Βαμβάκι\" [selected] - option \"Μαλλί\" - "
+  ]
+ },
+ {
+  "id": "nbpqx",
+  "project": "08",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Εργαστήρι ραπτικής - button \"Επαναφορά\" - heading \"Δεύτερη βελονιά\" [level=1] - paragraph: Διάλεξε τα χαρακτηριστικά του υφάσματος που δωρίστηκε. - region \"Χαρακτηριστικά και δείγμα\": - text: Υλικό - combobox \"Υλ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Εργαστήρι ραπτικής - button \"Επαναφορά\" - heading \"Δεύτερη βελονιά\" [level=1] - paragraph: Διάλεξε τα χαρακτηριστικά του υφάσματος που δωρίστηκε. - region \"Χαρακτηριστικά και δείγμα\": - text: Υλικό - combobox \"Υλ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Εργαστήρι ραπτικής - button \"Επαναφορά\" - heading \"Δεύτερη βελονιά\" [level=1] - paragraph: Διάλεξε τα χαρακτηριστικά του υφάσματος που δωρίστηκε. - region \"Χαρακτηριστικά και δείγμα\": - text: Υλικό - combobox \"Υλ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Εργαστήρι ραπτικής - button \"Επαναφορά\" - heading \"Δεύτερη βελονιά\" [level=1] - paragraph: Διάλεξε τα χαρακτηριστικά του υφάσματος που δωρίστηκε. - region \"Χαρακτηριστικά και δείγμα\": - text: Υλικό - combobox \"Υλ"
+  ]
+ },
+ {
+  "id": "mmnbb",
+  "project": "09",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ⚄ ΚΑΦΕ ΕΠΙΤΡΑΠΕΖΙΩΝ - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - text: Υλικά - combobox \"Υλ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ⚄ ΚΑΦΕ ΕΠΙΤΡΑΠΕΖΙΩΝ - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" - option \"Τριάδα\" - option \"Τετράδα\" [selected] - text: Υλικά - combobox \"Υλ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ⚄ ΚΑΦΕ ΕΠΙΤΡΑΠΕΖΙΩΝ - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - text: Υλικά - combobox \"Υλ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - text: ⚄ ΚΑΦΕ ΕΠΙΤΡΑΠΕΖΙΩΝ - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" - option \"Τριάδα\" - option \"Τετράδα\" [selected] - text: Υλικά - combobox \"Υλ"
+  ]
+ },
+ {
+  "id": "sjarl",
+  "project": "09",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Καφέ επιτραπέζιων - button \"↺ Από την αρχή\" - article: - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - te",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Καφέ επιτραπέζιων - button \"↺ Από την αρχή\" - article: - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" - option \"Τριάδα\" - option \"Τετράδα\" [selected] - te",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Καφέ επιτραπέζιων - button \"↺ Από την αρχή\" - article: - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - te",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Καφέ επιτραπέζιων - button \"↺ Από την αρχή\" - article: - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" - option \"Τριάδα\" - option \"Τετράδα\" [selected] - te"
+  ]
+ },
+ {
+  "id": "hauvi",
+  "project": "09",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - strong: Καφέ επιτραπέζιων - button \"Νέα παρέα\" - heading \"Πού παίζουμε;\" [level=1] - article: - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - text:",
+   "320 extra (2, 1, 2) AssertionError Locator expected to contain text 'Ήσυχο' Actual value: Αλλαγή στο πεδίο «Μέγεθος παρέας»Δυάδα → Κεντρικό τραπέζι Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"swap\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή στο πεδίο «Μέγεθος παρέας»Δυάδα → Κεντρικό τραπέζι\" Aria snapshot: - button \"Αλλαγή στο πεδίο «Μ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - strong: Καφέ επιτραπέζιων - button \"Νέα παρέα\" - heading \"Πού παίζουμε;\" [level=1] - article: - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - text:",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to contain text 'Ήσυχο' Actual value: Αλλαγή στο πεδίο «Μέγεθος παρέας»Δυάδα → Κεντρικό τραπέζι Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button class=\"swap\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή στο πεδίο «Μέγεθος παρέας»Δυάδα → Κεντρικό τραπέζι\" Aria snapshot: - button \"Αλλαγή στο πεδίο «Μ"
+  ]
+ },
+ {
+  "id": "exkhf",
+  "project": "09",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - strong: Καφέ επιτραπέζιων - button \"Επαναφορά\" - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - text:",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - strong: Καφέ επιτραπέζιων - button \"Επαναφορά\" - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" - option \"Τριάδα\" - option \"Τετράδα\" [selected] - text:",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - strong: Καφέ επιτραπέζιων - button \"Επαναφορά\" - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - text:",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - article: - strong: Καφέ επιτραπέζιων - button \"Επαναφορά\" - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" - option \"Τριάδα\" - option \"Τετράδα\" [selected] - text:"
+  ]
+ },
+ {
+  "id": "jazhv",
+  "project": "09",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Καφέ επιτραπέζιων παιχνιδιών - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - text: Υλικά - combobox \"Υλικ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Καφέ επιτραπέζιων παιχνιδιών - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" - option \"Τριάδα\" - option \"Τετράδα\" [selected] - text: Υλικά - combobox \"Υλικ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Καφέ επιτραπέζιων παιχνιδιών - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" [selected] - option \"Τριάδα\" - option \"Τετράδα\" - text: Υλικά - combobox \"Υλικ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to be visible Actual value: None Error: element(s) not found Call log: - Expect \"to_be_visible\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") Aria snapshot: - main: - text: Καφέ επιτραπέζιων παιχνιδιών - heading \"Πού παίζουμε;\" [level=1] - text: Μέγεθος παρέας - combobox \"Μέγεθος παρέας\": - option \"Δυάδα\" - option \"Τριάδα\" - option \"Τετράδα\" [selected] - text: Υλικά - combobox \"Υλικ"
+  ]
+ },
+ {
+  "id": "xwqsp",
+  "project": "10",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Αλλαγή πεδίου «Θέμα»Καθημερινή ζωή → Πανόραμα συλλογής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή πεδίου «Θέμα»Καθημερινή ζωή → Πανόραμα συλλογής\" Aria snapshot: - button \"Αλλαγή πεδίου «Θέμα» Καθημερινή ζ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Αλλαγή πεδίου «Θέμα»Μυθολογία → Στα ίχνη των θεών Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή πεδίου «Θέμα»Μυθολογία → Στα ίχνη των θεών\" Aria snapshot: - button \"Αλλαγή πεδίου «Θέμα» Μυθολογία → Στα ίχνη τ",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Αλλαγή πεδίου «Θέμα»Καθημερινή ζωή → Πανόραμα συλλογής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή πεδίου «Θέμα»Καθημερινή ζωή → Πανόραμα συλλογής\" Aria snapshot: - button \"Αλλαγή πεδίου «Θέμα» Καθημερινή ζ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Αλλαγή πεδίου «Θέμα»Μυθολογία → Στα ίχνη των θεών Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή πεδίου «Θέμα»Μυθολογία → Στα ίχνη των θεών\" Aria snapshot: - button \"Αλλαγή πεδίου «Θέμα» Μυθολογία → Στα ίχνη τ"
+  ]
+ },
+ {
+  "id": "itxhj",
+  "project": "10",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Δοκίμασε «Καθημερινή ζωή»→ Πανόραμα συλλογής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Καθημερινή ζωή»→ Πανόραμα συλλογής\" Aria snapshot: - button \"Δοκίμασε «Καθημερινή ζωή» → Πανόραμα συ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Δοκίμασε «Μυθολογία»→ Στα ίχνη των θεών Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Μυθολογία»→ Στα ίχνη των θεών\" Aria snapshot: - button \"Δοκίμασε «Μυθολογία» → Στα ίχνη των θεών\": - text",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Δοκίμασε «Καθημερινή ζωή»→ Πανόραμα συλλογής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Καθημερινή ζωή»→ Πανόραμα συλλογής\" Aria snapshot: - button \"Δοκίμασε «Καθημερινή ζωή» → Πανόραμα συ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Δοκίμασε «Μυθολογία»→ Στα ίχνη των θεών Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Δοκίμασε «Μυθολογία»→ Στα ίχνη των θεών\" Aria snapshot: - button \"Δοκίμασε «Μυθολογία» → Στα ίχνη των θεών\": - text"
+  ]
+ },
+ {
+  "id": "ndlra",
+  "project": "10",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "fmvis",
+  "project": "10",
+  "ui": 2,
+  "extra": 4,
+  "errors": []
+ },
+ {
+  "id": "mozyl",
+  "project": "10",
+  "ui": 2,
+  "extra": 0,
+  "errors": [
+   "320 extra (0, 0, 0) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Αλλαγή στο πεδίο «Θέμα» σε «Καθημερινή ζωή»→ Πανόραμα συλλογής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή στο πεδίο «Θέμα» σε «Καθημερινή ζωή»→ Πανόραμα συλλογής\" Aria snapshot: - button \"Αλλ",
+   "320 extra (2, 1, 2) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Αλλαγή στο πεδίο «Θέμα» σε «Μυθολογία»→ Στα ίχνη των θεών Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή στο πεδίο «Θέμα» σε «Μυθολογία»→ Στα ίχνη των θεών\" Aria snapshot: - button \"Αλλαγή στο πε",
+   "1280 extra (0, 0, 0) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Αλλαγή στο πεδίο «Θέμα» σε «Καθημερινή ζωή»→ Πανόραμα συλλογής Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή στο πεδίο «Θέμα» σε «Καθημερινή ζωή»→ Πανόραμα συλλογής\" Aria snapshot: - button \"Αλλ",
+   "1280 extra (2, 1, 2) AssertionError Locator expected to contain text 'Δέκα λεπτά' Actual value: Αλλαγή στο πεδίο «Θέμα» σε «Μυθολογία»→ Στα ίχνη των θεών Call log: - Expect \"to_contain_text\" get_by_test_id(\"alternative\") with timeout 1200ms - waiting for get_by_test_id(\"alternative\") 14 × locator resolved to <button type=\"button\" data-testid=\"alternative\">…</button> - unexpected value \"Αλλαγή στο πεδίο «Θέμα» σε «Μυθολογία»→ Στα ίχνη των θεών\" Aria snapshot: - button \"Αλλαγή στο πε"
+  ]
+ }
+]

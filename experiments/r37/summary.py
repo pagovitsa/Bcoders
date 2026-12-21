@@ -59,10 +59,10 @@ for a in arms:
     summary[a]=dict(retrieval=stats,routes=routes,perfect=sum(t['score']==27 for t in rows),
         total=sum(t['score'] for t in rows),ui=sum(t['ui'] for t in rows),extra=sum(t['extra'] for t in rows),
         gains=gained,losses=lost,gainN=sum(map(len,gained.values())),lossN=sum(map(len,lost.values())),
-        pilot=len(gained)>=2 and not lost and all(t['ui']==2 for t in rows))
+        candidateByScores=len(gained)>=2 and not lost and all(t['ui']==2 for t in rows))
 order=sorted(arms,key=lambda a:(-summary[a]['total'],-summary[a]['perfect'],-summary[a]['extra'],
              summary[a]['retrieval']['total']['unrelated'],summary[a]['retrieval']['total']['size']))
 save('results',dict(order=order,summary=summary,matrix=matrix))
 for a in order:
     r=summary[a]
-    print(a,[r[k] for k in ('total','perfect','ui','extra','gainN','lossN','pilot')],r['retrieval']['total'])
+    print(a,[r[k] for k in ('total','perfect','ui','extra','gainN','lossN','candidateByScores')],r['retrieval']['total'])

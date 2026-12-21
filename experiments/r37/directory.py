@@ -7,7 +7,7 @@ with open('Bcoders-Roles.csv',encoding='utf-8-sig') as file:
     keys,*rows=csv.reader(file,delimiter=';')
 assert len(rows)==51
 content=['''<div id="people"><div class="between"><h2>Οι ειδικότητες της Bcoders</h2><a href="#map">Πίσω στο διάγραμμα ↑</a></div>
-<p>16 ρόλοι πυρήνα, 22 συμβουλευτικοί και 13 μόνο στον κατάλογο. Οι ονομασίες που έχουν καταγραφεί στο Codex χρειάζονται ξεχωριστή επαλήθευση στη VM.</p>
+<p>16 ρόλοι πυρήνα, 22 αποκλειστικά συμβουλευτικοί και 13 μόνο στον κατάλογο. Οι ονομασίες που έχουν καταγραφεί στο Codex χρειάζονται ξεχωριστή επαλήθευση στη VM.</p>
 <div class="filters"><label>Αναζήτηση<input id="search" type="search" placeholder="Ρόλος ή skill"></label>''']
 for idx in (1,3):
     content.append(f'<label>{keys[idx]}<select id="filter{idx}"><option value="">Όλα</option>')

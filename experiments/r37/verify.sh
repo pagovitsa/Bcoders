@@ -56,7 +56,13 @@ cmp scores.json ../scores.json
 if [[ "${1:-}" = --full ]];then
 mkdir builds
 for n in 10 09 08 07 06 05 04 03 02 01;do
-sudo systemd-run --pipe --collect --wait --quiet -p DynamicUser=yes -p PrivateNetwork=true -p PrivateTmp=true -p ProtectHome=true -p NoNewPrivileges=true -p ProtectSystem=strict -p MemoryMax=3G -p TasksMax=180 -p CPUQuota=100% -p AllowedCPUs=1 -p RuntimeMaxSec=200 -p BindReadOnlyPaths="$PWD:/study" -p WorkingDirectory=/study -E PATH=/opt/bcoders/node/bin:/usr/bin:/bin -E LANG=C.UTF-8 -E HOME=/tmp -E NEXT_TELEMETRY_DISABLED=1 /usr/bin/python3 -IB integration.py "$n" > builds/"$n".zip 2>builds/"$n".log || { tail -30 builds/"$n".log;exit 1; }
+build(){ sudo systemd-run --pipe --collect --wait --quiet -p DynamicUser=yes -p PrivateNetwork=true -p PrivateTmp=true -p ProtectHome=true -p NoNewPrivileges=true -p ProtectSystem=strict -p MemoryMax=3G -p TasksMax=180 -p CPUQuota=100% -p AllowedCPUs=1 -p RuntimeMaxSec=200 -p BindReadOnlyPaths="$PWD:/study" -p WorkingDirectory=/study -E PATH=/opt/bcoders/node/bin:/usr/bin:/bin -E LANG=C.UTF-8 -E HOME=/tmp -E NEXT_TELEMETRY_DISABLED=1 /usr/bin/python3 -IB integration.py "$@"; }
+if ! build "$n" > builds/"$n".zip 2>builds/"$n".log; then
+    mv "builds/$n.zip" "builds/$n.failed"
+    for id in $(python3 -c 'import json,sys; print(*(r["id"] for r in json.load(open("roster.json")) if r["project"]==sys.argv[1]))' "$n"); do
+        build "$n" "$id" >"builds/$id.zip" 2>"builds/$id.log" || mv "builds/$id.zip" "builds/$id.failed"
+    done
+fi
 env PYTHONPATH=/opt/bcoders/python PLAYWRIGHT_BROWSERS_PATH=/opt/bcoders/browsers python3 -B browser.py "$n" > browser-"$n".json
 python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));assert len(r)==5;print(sys.argv[1],sum(row["ui"] for row in r),sum(row["extra"] for row in r),[s[:80] for row in r for s in row["errors"] if "infrastructure" in s])' "browser-$n.json"
 done
