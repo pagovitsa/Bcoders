@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><title>Bcoders · Ποια μνήμη βοηθά το γραφείο;</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 4vw 32px;max-width:1280px;background:#f5f5ee;color:#192f32;font:16px/1.53 system-ui,sans-serif}
+header,.pair,.heading,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid #c8d3cd;color:#3b6259}
+header b{font-size:21px;color:#0c5042}
+header span,small{font-size:14px}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(31px,4.2vw,55px)/1.07 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:21px;letter-spacing:-.025em}
+h3{font-size:16px}
+.intro{padding:34px 0 25px;display:grid;grid-template-columns:1fr .86fr;gap:6%;align-items:center}
+.intro p{color:#334947}
+main{display:grid;gap:14px}
+section{padding:24px 26px;background:#fff;border:1px solid #d5dad3;border-radius:16px}
+h2+small,footer,small{color:#536766}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid #e3e7e4;padding:12px 9px}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:500;color:#536766;font-size:14px;padding-top:20px}
+td:first-child{width:30%;font-weight:600}
+tr.winner{color:#075440;background:#e8f6ec}
+tr.winner td:nth-child(2){font-weight:700}
+td i{font-style:normal;display:inline-block;width:25px;margin-right:5px;text-align:center;background:#f0f3ef;border-radius:5px;font-weight:700}
+tr.winner i{background:#11634e;color:white}
+.note{font-size:14px;color:#516562;margin-top:12px}
+.scroll{overflow:auto}
+.heading{margin-bottom:16px}
+select,button{font:inherit;background:#f8faf8;color:#19463c;border:1px solid #bdcbc6;padding:10px 12px;border-radius:9px;min-height:44px;max-width:100%;font-size:15px}
+button{cursor:pointer;min-width:45px}
+button:hover{border-color:#0f6549}
+button[aria-pressed=true]{background:#104f41;color:white}
+:focus-visible{outline:3px solid #b45309;outline-offset:3px}
+nav{justify-content:flex-start;gap:6px}
+.bar{display:grid;align-items:center;grid-template-columns:210px minmax(0,1fr) 85px;gap:12px;padding:8px 0;font-size:15px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:15px;border-radius:4px;background:#edf0ec;overflow:hidden}
+.track i{display:block;height:100%;background:#16725b;border-radius:4px}
+.bar:last-child i{background:repeating-linear-gradient(45deg,#527287,#527287 5px,#3e6076 5px,#3e6076 9px)}
+#legend{color:#42645d;font-size:14px;margin-bottom:8px}
+#caption{margin-top:12px;padding:13px 15px;border-left:3px solid #b37229;background:#fdf7ee;font-size:15px;color:#634220}
+#detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start;margin-top:20px}
+#detail p,#detail li{font-size:15px;margin-top:8px;overflow-wrap:anywhere}
+#detail ul{padding-left:18px;margin:6px 0 0}
+#detail li::marker{color:#27775d}
+#detail .miss{color:#913c15}
+#detail .good{color:#13644e;font-weight:600}
+code{font:14px ui-monospace,monospace}
+summary{cursor:pointer;margin-top:13px;font-size:14px;color:#224e46}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#f2f6f3;padding:10px;border-radius:6px}
+footer{padding:17px 0;font-size:14px}
+@media(max-width:850px){.intro,#detail{grid-template-columns:1fr;gap:12px}.intro{padding-top:22px}section{padding:17px}table{min-width:760px}.bar{grid-template-columns:1fr 75px;gap:5px}.track{grid-row:2;grid-column:span 2}.bar b{grid-column:2;grid-row:1}nav{gap:4px}button{min-width:39px;padding:8px 9px}.heading{gap:10px}main,section,#detail>div{min-width:0}}
+@media print{body{padding:0;background:white}section{break-inside:avoid}.scroll{overflow:visible}table{min-width:0;font-size:12px}}
+</style>
+<header><b>Bcoders / R36</b><span>Εργαστήριο μνήμης · Ubuntu HQ · 21.12.2026</span></header>
+<div class="intro"><h1>Ποια μνήμη βοηθά<br>το γραφείο;</h1>
+<p><strong>Γ και Ε ολοκλήρωσαν σωστά και τα τρία έργα.</strong> Κέρδισαν τη Β μόνο στην ψηφοφορία. Το πρωτόκολλο απαιτούσε βελτίωση σε δύο έργα, γι’ αυτό δεν αλλάζει η εγκατεστημένη έκδοση.</p></div>
+<main>
+<section>
+<h2>Λειτουργικά αποτελέσματα</h2>
+<small>15 μονάδες TypeScript · ίδιο ανώτατο όριο ανά συντάκτη · ανεξάρτητος κριτής</small>
+<div class="scroll" tabindex="0" aria-label="Αποτελέσματα"><table><thead><tr><th>Μέθοδος</th><th>Υποχρεωτικά</th><th>Πρόσθετα</th><th>Νέες περιπτώσεις</th><th>Πλήρη έργα</th><th>Μνήμη σε bytes</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Η τελευταία στήλη μετρά το συνολικό κείμενο που δόθηκε στους τρεις συντάκτες. Δεν μετρά tokens της Pro. Οι νέες περιπτώσεις χρησιμοποιούν τις ίδιες υλοποιήσεις με διαφορετικά δεδομένα.</p>
+</section>
+<section>
+<div class="heading"><h2>Τι βρίσκει κάθε μέθοδος</h2>
+<select id="test" aria-label="Συνθήκη ανάκτησης">
+<option value="main">18 αρχικές ερωτήσεις</option>
+<option value="challenge">12 νέες ερωτήσεις</option>
+<option value="bare">Χωρίς θέμα και σύμβολο</option>
+<option value="topic">Λάθος θέμα</option>
+<option value="symbol">Αντικατάσταση συμβόλου</option>
+<option value="both">Αντικατάσταση και των δύο</option>
+</select></div>
+<p id="legend">Χρήσιμες αναφορές που βρέθηκαν / αναμενόμενες</p>
+<div id="bars"></div><p id="caption" aria-live="polite"></p>
+<p class="note">Η Ε χωρίς LSA είναι διαγνωστική μέτρηση ανάκτησης. Δεν δόθηκε σε έκτο συντάκτη. Στις τρεις τελευταίες επιλογές μετακινούμε τις ετικέτες των έξι ερωτήσεων κάθε έργου και στις πέντε δυνατές κυκλικές μετατοπίσεις.</p>
+</section>
+<section>
+<div class="heading"><h2>Έλεγχος ανά υποβολή</h2><select id="task" aria-label="Έργο"><option value="board">Ψηφοφορία επιτροπής</option><option value="desk">Παράδοση στον έλεγχο</option><option value="press">Επιλογή προεπισκόπησης</option></select></div>
+<nav aria-label="Μέθοδος"></nav>
+<div id="detail" aria-live="polite"><div id="work"></div><div id="evidence"></div></div>
+</section>
+</main>
+<footer>Τα δεδομένα και οι τοπικοί κανόνες είναι συνθετικά. Ο γράφος κλήσεων προέρχεται από την R35.9. Οι συνδέσεις με τα τεκμήρια ορίστηκαν για το πείραμα. Οι μετρήσεις αφορούν τρία μικρά προβλήματα και μία υποβολή ανά συνδυασμό. Η πλήρης μεθοδολογία περιλαμβάνεται στο αρχείο αποδείξεων.</footer>
+<script>
+'use strict'
+const data=/*DATA*/
+const names={A:'Χωρίς ανάκτηση',B:'Αναζήτηση κειμένου',C:'Γράφος θέματος',D:'Graphify',E:'Συνδυασμός με LSA',minusS:'Ε χωρίς LSA'}
+const labels={A:'Α',B:'Β',C:'Γ',D:'Δ',E:'Ε',minusS:''}
+const $=s=>document.querySelector(s)
+function el(host,tag,text='',css=''){const node=document.createElement(tag);node.textContent=text;node.className=css;host.append(node);return node}
+let active='B'
+for(const a of 'ABCDE'){
+ const x=data.results[a].totals, tr=el($('tbody'),'tr','',x.perfect===3?'winner':'')
+ const name=el(tr,'td');el(name,'i',labels[a]);name.append(names[a])
+ for(const v of [x.quality+'/36',x.extra+'/9',x.transfer+'/18',x.perfect+'/3',x.memoryBytes])el(tr,'td',v)
+ const b=el($('nav'),'button',labels[a]);b.dataset.arm=a;b.setAttribute('aria-label',labels[a]+' · '+names[a]);b.onclick=()=>{active=a;detail()}
+}
+function bars(){
+ const t=$('#test').value
+ const captions={main:'Γ και Ε βρήκαν 34 από τις 35 χρήσιμες αναφορές. Η Γ επέστρεψε και 17 άσχετες, η Ε 20.',
+ challenge:'Η Ε πήρε 20/21 και χωρίς LSA. Με LSA κέρδισε μία χρήσιμη αναφορά και έχασε μία άλλη. Επέστρεψε 16 άσχετες αντί για 11.',
+ bare:'Όταν λείπουν και οι δύο ετικέτες, οι Β, Γ, Δ και Ε βρίσκουν συνολικά 32/35. Δεν επιστρέφουν πάντα τις ίδιες αναφορές.',
+ topic:'Η Γ επηρεάζεται άμεσα από την επιλογή θέματος. Η Δ παραμένει σταθερή επειδή χρησιμοποιεί μόνο τον κώδικα και το κείμενο.',
+ symbol:'Η κάλυψη της Δ πέφτει από 165 σε 114. Στη Γ το σύμβολο κώδικα δεν επηρεάζει την επιλογή.',
+ both:'Η Β διατηρεί 160/175. Ο συνδυασμός των δύο λανθασμένων ενδείξεων ρίχνει την Ε σε 89/175. Πρόκειται για δοκιμή ευαισθησίας μετά τη βαθμολόγηση.'}
+ $('#bars').replaceChildren()
+ for(const a in names){
+  const r=data.stress[t]?.[a]??data.results[a][t], total=r.expected??r.wanted
+  const row=el($('#bars'),'div','','bar')
+  el(row,'span',(labels[a]?labels[a]+' · ':'')+names[a])
+  const track=el(row,'div','','track');el(track,'i').style.width=r.hits/total*100+'%'
+  el(row,'b',r.hits+' / '+total)
+ }
+ $('#caption').textContent=captions[t]
+}
+function detail(){
+ const k=$('#task').value,a=active,x=data.results[a].byProject.find(r=>r.project===k),record=data[k]
+ const w=$('#work'),e=$('#evidence');w.replaceChildren();e.replaceChildren()
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arm===a)))
+ el(w,'h3',labels[a]+' · '+names[a]+' · '+x.id)
+ el(w,'p',x.quality+'/12 υποχρεωτικά · '+x.extra+'/3 πρόσθετα · '+x.transfer+'/6 νέα')
+ if(!x.failed.length&&!x.transferFailures.length)el(w,'p','Όλες οι απαντήσεις σωστές.','good')
+ for(const [which,indices,items,answers] of [['Αρχική',x.failed,record.tests,data.responses],['Νέα',x.transferFailures,data.extra[k],data.transfer]]){
+  for(const n of indices){
+   const test=items[n-1], got=answers.find(r=>r.id===x.id).output[n-1]
+   const d=el(w,'details')
+   const summary=el(d,'summary',which+' '+n+' · '+got+' αντί για '+test.want,'miss')
+   el(d,'pre',JSON.stringify(test.x,null,2))
+  }
+ }
+ const ids=data['ranking-seed'][k+'0-full'][a],gold=record.queries[0].gold
+ el(e,'h3','Τεκμήρια συντάκτη · '+x.memoryBytes+' bytes')
+ el(e,'p',ids.length?ids.join(' · '):'Κενό πακέτο')
+ const missing=gold.filter(id=>!ids.includes(id))
+ el(e,'p',missing.length?'Έλειπαν '+missing.join(', '):'Βρέθηκαν και οι τρεις τοπικοί κανόνες.',missing.length?'miss':'good')
+ const d=el(e,'details');el(d,'summary','Αρχικά κείμενα και κανόνες που έλειπαν')
+ const list=el(d,'ul')
+ for(const id of [...ids,...missing])el(list,'li',id+' · '+record.cards.find(c=>c.id===id).text,missing.includes(id)?'miss':'')
+}
+$('#task').onchange=detail;$('#test').onchange=bars;bars();detail()
+</script></html>

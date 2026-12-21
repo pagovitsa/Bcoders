@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1280,
+    "client": false,
+    "moduleCount": 15,
+    "identical": 315
+  },
+  {
+    "width": 320,
+    "client": true,
+    "moduleCount": 15,
+    "identical": 315
+  },
+  {
+    "width": 768,
+    "client": true,
+    "moduleCount": 15,
+    "identical": 315
+  },
+  {
+    "width": 1280,
+    "client": true,
+    "moduleCount": 15,
+    "identical": 315
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "topic": {
+    "A": {
+      "wanted": 175,
+      "hits": 0,
+      "questions": 90,
+      "complete": 0,
+      "changed": 0
+    },
+    "B": {
+      "wanted": 175,
+      "hits": 160,
+      "questions": 90,
+      "complete": 75,
+      "changed": 0
+    },
+    "C": {
+      "wanted": 175,
+      "hits": 97,
+      "questions": 90,
+      "complete": 30,
+      "changed": 86
+    },
+    "D": {
+      "wanted": 175,
+      "hits": 165,
+      "questions": 90,
+      "complete": 80,
+      "changed": 0
+    },
+    "E": {
+      "wanted": 175,
+      "hits": 155,
+      "questions": 90,
+      "complete": 73,
+      "changed": 59
+    },
+    "minusS": {
+      "wanted": 175,
+      "hits": 151,
+      "questions": 90,
+      "complete": 70,
+      "changed": 68
+    }
+  },
+  "symbol": {
+    "A": {
+      "wanted": 175,
+      "hits": 0,
+      "questions": 90,
+      "complete": 0,
+      "changed": 0
+    },
+    "B": {
+      "wanted": 175,
+      "hits": 160,
+      "questions": 90,
+      "complete": 75,
+      "changed": 0
+    },
+    "C": {
+      "wanted": 175,
+      "hits": 170,
+      "questions": 90,
+      "complete": 85,
+      "changed": 0
+    },
+    "D": {
+      "wanted": 175,
+      "hits": 114,
+      "questions": 90,
+      "complete": 39,
+      "changed": 78
+    },
+    "E": {
+      "wanted": 175,
+      "hits": 167,
+      "questions": 90,
+      "complete": 82,
+      "changed": 53
+    },
+    "minusS": {
+      "wanted": 175,
+      "hits": 169,
+      "questions": 90,
+      "complete": 84,
+      "changed": 56
+    }
+  },
+  "both": {
+    "A": {
+      "wanted": 175,
+      "hits": 0,
+      "questions": 90,
+      "complete": 0,
+      "changed": 0
+    },
+    "B": {
+      "wanted": 175,
+      "hits": 160,
+      "questions": 90,
+      "complete": 75,
+      "changed": 0
+    },
+    "C": {
+      "wanted": 175,
+      "hits": 97,
+      "questions": 90,
+      "complete": 30,
+      "changed": 86
+    },
+    "D": {
+      "wanted": 175,
+      "hits": 114,
+      "questions": 90,
+      "complete": 39,
+      "changed": 78
+    },
+    "E": {
+      "wanted": 175,
+      "hits": 89,
+      "questions": 90,
+      "complete": 25,
+      "changed": 85
+    },
+    "minusS": {
+      "wanted": 175,
+      "hits": 84,
+      "questions": 90,
+      "complete": 24,
+      "changed": 87
+    }
+  }
+}
