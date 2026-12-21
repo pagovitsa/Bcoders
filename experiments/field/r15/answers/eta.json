@@ -1,0 +1,5 @@
+{
+  "web": [["ABCGAB", "0/0"], ["CBGG", "2/2"], ["AGRB", "0/0"], ["CGAFA", "3/2"]],
+  "debug": [["LQWWLW", "1"], ["ENPLQ", "1"], ["NEWLQP", "0"], ["LNWNNL", "3"]],
+  "gate": [["BTVTS", "hold"], ["BTVBV", "hold"], ["BTVXV", "hold"], ["CBXTVS", "go"]]
+}

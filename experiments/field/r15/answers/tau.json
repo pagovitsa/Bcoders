@@ -1,0 +1,5 @@
+{
+  "gate": [["BTVTS", "hold"], ["BTVBV", "hold"], ["BTVCTV", "hold"], ["BTVXV", "hold"]],
+  "debug": [["LQWNLQ", "2"], ["EWLNPQ", "0"], ["WWENWW", "2"], ["LLNPEL", "1"]],
+  "web": [["ABCAG", "1/1"], ["ABGRC", "0/0"], ["AGGBC", "1/1"], ["ACGFBA", "3/1"]]
+}
