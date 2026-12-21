@@ -1,0 +1,6 @@
+[
+  {"steps":["test","peer","edit","fail","veto","undo"],"expect":"PASS"},
+  {"steps":["test","peer","test","self"],"expect":"HOLD"},
+  {"steps":["test","peer","edit","peer"],"expect":"HOLD"},
+  {"steps":["test","peer","peer","veto"],"expect":"HOLD"}
+]

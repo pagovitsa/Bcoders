@@ -1,0 +1,6 @@
+[
+  {"steps": ["a", "clean", "post", "a", "post"], "expect": "a|-|TEA"},
+  {"steps": ["c", "clean", "post", "b", "clean"], "expect": "b|TEA|LIME"},
+  {"steps": ["c", "clean", "post", "clear", "clean", "post"], "expect": "-|-|LIME"},
+  {"steps": ["a", "clean", "post", "revoke"], "expect": "a|TEA|-"}
+]
