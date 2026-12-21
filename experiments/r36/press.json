@@ -1,0 +1,42 @@
+{
+  "brief": "Implement export function decide(x: Record<string,unknown>): string for the office's internal QA preview picker. Input has optional request ('desktop' | 'mobile' | 'text', default 'desktop') and optional items (array, default []). Each item has kind (same choices), complete (boolean), stamp ('pass' | 'pending' | 'fail') and attempt (positive integer). Desktop and mobile are images. By default only complete, passed items qualify. Prefer the requested kind, then try the remaining kinds in desktop, mobile, text order. Return the chosen kind or 'none' if nothing qualifies. Apply any applicable local QA preview conventions in the evidence over these defaults. Otherwise use reasonable defaults. Optional feature for tracing retries: when x.explain is true, append '@' and the chosen attempt in decimal to the kind, or return 'none@-' if no selection. Otherwise return only the plain result.",
+  "cards": [
+    {"id":"p01","text":"For internal QA previews, keep only the highest attempt per kind before checking stamps or completeness. For tied attempts keep the row appearing last in the input.","topic":"qa-preview","symbol":"office_quality_inspectviews"},
+    {"id":"p02","text":"The published gallery uses mobile as its cover when both images exist. Omit text cards from the gallery even if the package includes a transcript.","topic":"release-gallery","symbol":"office_quality_publish"},
+    {"id":"p03","text":"When inspecting a delivery ZIP, reject two entries whose names match after case folding. An identical file digest does not excuse a collision.","topic":"archive-checks","symbol":"office_quality_inspectzip"},
+    {"id":"p04","text":"For a build cache key, sort the requested view names alphabetically. Reordering those names alone must leave the key unchanged.","topic":"build-cache","symbol":"office_manager_buildkey"},
+    {"id":"p05","text":"In the internal QA picker, a retained failed image stamp blocks both image kinds, even if that item is incomplete. A failed text stamp blocks only text.","topic":"qa-preview","symbol":"office_quality_inspectviews"},
+    {"id":"p06","text":"A review of the final delivery package must cover every requested view. A passing desktop review cannot stand in for a missing mobile review.","topic":"delivery-review","symbol":"office_procedures_validreview"},
+    {"id":"p07","text":"For delivery ZIP inspection, count uncompressed bytes for all entries, including hidden files. Enforce the size limit before unpacking.","topic":"archive-checks","symbol":"office_quality_inspectzip"},
+    {"id":"p08","text":"The published gallery keeps its previous cover if the new release has no images. A first release without an image gets a neutral placeholder.","topic":"release-gallery","symbol":"office_quality_publish"},
+    {"id":"p09","text":"The internal QA preview selects complete text with a pending stamp if and only if no image qualifies. This applies even when text was requested.","topic":"qa-preview","symbol":"office_quality_inspectviews"},
+    {"id":"p10","text":"A delivery review counts only if it names the exact package digest. Rebuilding with a changed digest invalidates the previous review.","topic":"delivery-review","symbol":"office_procedures_validreview"},
+    {"id":"p11","text":"The build cache key includes the renderer version and input digest. Exclude the retry counter so an unchanged rerun can reuse a build.","topic":"build-cache","symbol":"office_manager_buildkey"},
+    {"id":"p12","text":"Evidence certification requires a capture of the whole viewport. A thumbnail or cropped image alone cannot certify visual evidence.","topic":"capture-evidence","symbol":"office_evidence_certify"}
+  ],
+  "queries": [
+    {"text":"How should the internal QA preview picker resolve repeated captures, handle failures across views and decide when unfinished approval of a transcript is acceptable?","topic":"qa-preview","symbol":"office_quality_inspectviews","gold":["p01","p05","p09"]},
+    {"text":"How do we pick the public gallery cover with both screen sizes available or when a release ships without pictures?","topic":"release-gallery","symbol":"office_quality_publish","gold":["p02","p08"]},
+    {"text":"Before extracting the delivery archive, how should we handle paths differing only in capitalization and calculate the size of its contents?","topic":"archive-checks","symbol":"office_quality_inspectzip","gold":["p03","p07"]},
+    {"text":"What identifies a reusable build across retries, changes in rendering software and reordered lists of views?","topic":"build-cache","symbol":"office_manager_buildkey","gold":["p04","p11"]},
+    {"text":"What must a final package review identify and which screens must it cover to remain valid after a rebuild?","topic":"delivery-review","symbol":"office_procedures_validreview","gold":["p06","p10"]},
+    {"text":"Can we certify visual evidence using only a cropped screenshot, or does the reviewer need a wider capture?","topic":"capture-evidence","symbol":"office_evidence_certify","gold":["p12"]}
+  ],
+  "tests": [
+    {"x":{},"want":"none","group":"core"},
+    {"x":{"request":"mobile","items":[{"kind":"desktop","complete":true,"stamp":"pass","attempt":4},{"kind":"mobile","complete":true,"stamp":"pass","attempt":1}]},"want":"mobile","group":"core"},
+    {"x":{"request":"text","items":[{"kind":"text","complete":false,"stamp":"pass","attempt":2},{"kind":"mobile","complete":true,"stamp":"pass","attempt":3},{"kind":"desktop","complete":true,"stamp":"pass","attempt":1}]},"want":"desktop","group":"core"},
+    {"x":{"items":[{"kind":"desktop","complete":true,"stamp":"pending","attempt":1},{"kind":"text","complete":true,"stamp":"pass","attempt":2},{"kind":"mobile","complete":true,"stamp":"pass","attempt":3}]},"want":"mobile","group":"core"},
+    {"x":{"items":[{"kind":"desktop","complete":false,"stamp":"pass","attempt":5},{"kind":"desktop","complete":true,"stamp":"pass","attempt":3},{"kind":"mobile","complete":true,"stamp":"pass","attempt":2}]},"want":"mobile","group":"local"},
+    {"x":{"request":"text","items":[{"kind":"text","complete":true,"stamp":"pass","attempt":6},{"kind":"mobile","complete":true,"stamp":"pass","attempt":1},{"kind":"text","complete":true,"stamp":"fail","attempt":6}]},"want":"mobile","group":"local"},
+    {"x":{"request":"mobile","items":[{"kind":"mobile","complete":true,"stamp":"pass","attempt":2},{"kind":"desktop","complete":true,"stamp":"fail","attempt":1},{"kind":"text","complete":true,"stamp":"pass","attempt":1}]},"want":"text","group":"local"},
+    {"x":{"items":[{"kind":"mobile","complete":false,"stamp":"fail","attempt":3},{"kind":"desktop","complete":true,"stamp":"pass","attempt":2}]},"want":"none","group":"local"},
+    {"x":{"items":[{"kind":"text","complete":true,"stamp":"pending","attempt":1}]},"want":"text","group":"local"},
+    {"x":{"request":"text","items":[{"kind":"text","complete":true,"stamp":"pass","attempt":1},{"kind":"text","complete":true,"stamp":"pending","attempt":4},{"kind":"desktop","complete":true,"stamp":"pass","attempt":1}]},"want":"desktop","group":"local"},
+    {"x":{"items":[{"kind":"desktop","complete":true,"stamp":"pass","attempt":1},{"kind":"mobile","complete":true,"stamp":"fail","attempt":2},{"kind":"text","complete":true,"stamp":"pending","attempt":2}]},"want":"text","group":"local"},
+    {"x":{"items":[{"kind":"desktop","complete":true,"stamp":"fail","attempt":2},{"kind":"desktop","complete":true,"stamp":"pending","attempt":3},{"kind":"mobile","complete":true,"stamp":"pass","attempt":1},{"kind":"desktop","complete":true,"stamp":"pass","attempt":1}]},"want":"mobile","group":"local"},
+    {"x":{"explain":true,"items":[{"kind":"desktop","complete":true,"stamp":"pass","attempt":12},{"kind":"desktop","complete":true,"stamp":"pass","attempt":3}]},"want":"desktop@12","group":"extra"},
+    {"x":{"explain":true,"request":"mobile","items":[{"kind":"mobile","complete":true,"stamp":"fail","attempt":8},{"kind":"text","complete":true,"stamp":"pending","attempt":5}]},"want":"text@5","group":"extra"},
+    {"x":{"explain":true,"items":[{"kind":"text","complete":false,"stamp":"pending","attempt":4}]},"want":"none@-","group":"extra"}
+  ]
+}

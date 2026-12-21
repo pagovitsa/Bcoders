@@ -1,0 +1,42 @@
+{
+  "brief": "In a Next.js office, implement pure export function decide(x: Record<string,unknown>): string for handing a finished job to QA. Valid inputs have nonempty string job and integer ticks (remaining lease time). Optional fields are cancelled and explain (booleans default false), blockers (string array default []), and receipt (previously delivered job ID, string default empty). Apply applicable local conventions in the evidence. Otherwise use reasonable defaults. Return one status. Cancellation always wins (cancelled). For a fresh request, an expired lease (ticks <= 0) means stale, an unresolved blocker means blocked, and a clear job means send. Use duplicate for an already delivered request. Optional operator help when explain is true replaces the status with its next step. Map cancelled to archive, stale to renew, blocked to resolve, send to submit and duplicate to inspect.",
+  "cards": [
+    {"id":"d01","text":"During initial job assignment, a worker can claim the build with one tick left. Only a nonpositive lease prevents a claim.","topic":"build-claim","symbol":"office_manager_claim"},
+    {"id":"d02","text":"At QA handoff, the last two lease ticks are reserved for recording results. Treat the lease as stale throughout that reserve, even if blockers are present.","topic":"qa-handoff","symbol":"office_manager_finish"},
+    {"id":"d03","text":"The review panel must exclude all authors of the submitted work, including anyone who contributed to an earlier revision.","topic":"review-panel","symbol":"office_panel_select"},
+    {"id":"d04","text":"For nightly training, archive cancelled jobs in the summary but omit their examples from the next practice set.","topic":"practice-set","symbol":"office_evolution_prepare"},
+    {"id":"d05","text":"A QA handoff receipt matches the job after trimming both IDs and folding ASCII case. A match means duplicate before checking time or blockers, after cancellation.","topic":"qa-handoff","symbol":"office_operations_record"},
+    {"id":"d06","text":"A build execution retries only after a worker crash. Rejected tests must go back to the author even if the build has time left.","topic":"build-retry","symbol":"office_manager_execute"},
+    {"id":"d07","text":"For review panel vacancies, choose the eligible reviewer with the fewest open assignments. Break ties by ascending staff ID.","topic":"review-panel","symbol":"office_panel_select"},
+    {"id":"d08","text":"A screenshot counts as evidence only if the capture includes a revision ID. The date alone cannot identify a build.","topic":"capture-proof","symbol":"office_evidence_qualified"},
+    {"id":"d09","text":"The manager prompt lists all blocker notes verbatim, including resolved items, to preserve context for the next writer.","topic":"prompt-history","symbol":"office_manager_prompt"},
+    {"id":"d10","text":"For QA handoff, trim each blocker. Ignore blank entries and those beginning with '~' (advisory). Every other entry is unresolved.","topic":"qa-handoff","symbol":"office_manager_finish"},
+    {"id":"d11","text":"Remove names from practice examples before selecting them for nightly training. Skip examples that cannot be anonymized.","topic":"practice-set","symbol":"office_evolution_prepare"},
+    {"id":"d12","text":"A saved screenshot must show the entire affected control and its label. A crop that omits either is insufficient evidence.","topic":"capture-proof","symbol":"office_evidence_qualified"}
+  ],
+  "queries": [
+    {"text":"When handing a job to QA, how do we interpret the remaining lease, blocker notes and a prior receipt, and which condition takes precedence?","topic":"qa-handoff","symbol":"office_manager_finish","gold":["d02","d05","d10"]},
+    {"text":"Who can sit on the review panel for a revision, and how do we fill an empty seat if several people qualify?","topic":"review-panel","symbol":"office_panel_select","gold":["d03","d07"]},
+    {"text":"Which examples can we reuse for tomorrow's training after a job is called off or a person's name appears in it?","topic":"practice-set","symbol":"office_evolution_prepare","gold":["d04","d11"]},
+    {"text":"What needs to be visible and traceable in a screenshot before it can support a finding?","topic":"capture-proof","symbol":"office_evidence_qualified","gold":["d08","d12"]},
+    {"text":"How much time must still be on the clock when a worker first takes ownership of a build?","topic":"build-claim","symbol":"office_manager_claim","gold":["d01"]},
+    {"text":"Can the executor rerun a failed build automatically, or should the original writer take it back?","topic":"build-retry","symbol":"office_manager_execute","gold":["d06"]}
+  ],
+  "tests": [
+    {"x":{"job":"P62","ticks":14},"want":"send","group":"core"},
+    {"x":{"job":"D17","ticks":8,"cancelled":true},"want":"cancelled","group":"core"},
+    {"x":{"job":"Y84","ticks":0},"want":"stale","group":"core"},
+    {"x":{"job":"B90","ticks":11,"blockers":["missing fixture"]},"want":"blocked","group":"core"},
+    {"x":{"job":"V31","ticks":2},"want":"stale","group":"local"},
+    {"x":{"job":"V32","ticks":3,"blockers":["   ","  ~ review wording"]},"want":"send","group":"local"},
+    {"x":{"job":"W21","ticks":1,"blockers":["layout regression"]},"want":"stale","group":"local"},
+    {"x":{"job":"W22","ticks":5,"blockers":["  ","\t"]},"want":"send","group":"local"},
+    {"x":{"job":"J-9","ticks":10,"receipt":" j-9 "},"want":"duplicate","group":"local"},
+    {"x":{"job":" k8 ","ticks":-1,"receipt":"K8","blockers":["unverified"]},"want":"duplicate","group":"local"},
+    {"x":{"job":"M11","ticks":9,"receipt":"m11","blockers":["pending ~ copy"]},"want":"duplicate","group":"local"},
+    {"x":{"job":"T45","ticks":6,"receipt":"T4","blockers":["~old warning","~new warning"]},"want":"send","group":"local"},
+    {"x":{"job":"R8","ticks":2,"explain":true},"want":"renew","group":"extra"},
+    {"x":{"job":"S7","ticks":4,"receipt":"s7","explain":true},"want":"inspect","group":"extra"},
+    {"x":{"job":"U5","ticks":7,"blockers":["~pending edit"],"explain":true},"want":"submit","group":"extra"}
+  ]
+}

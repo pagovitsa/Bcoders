@@ -1,0 +1,42 @@
+{
+  "brief": "Implement export function decide(x: Record<string,unknown>): string for a Next.js office design panel choosing A or B. Valid JSON input has votes (unordered array, possibly empty, of {seat: 'ux'|'qa'|'art'|'ops', rev: positive integer, pick: 'A'|'B'}), optional baseline ('A'|'B', absent means none) and optional explain (boolean, default false). Give each seat one vote. Return 'WAIT' without quorum, 'CONFLICT' for unresolved ballot disputes, otherwise the majority 'A' or 'B', or 'TIE' for an unresolved draw. Follow applicable local conventions in the evidence for retries, precedence, quorum and draws. In their absence use reasonable defaults. An empty panel waits and a full undisputed majority wins. Optional feature: for explain=true append |a,b to the result, substituting the decimal counts of seats voting A and B after resolving revisions, excluding disputed seats.",
+  "cards": [
+    {"id":"b01","text":"The shortlist comparison uses the lower maintenance estimate to separate equally rated sketches before a panel is convened.","topic":"shortlist","symbol":"office_selection_compare"},
+    {"id":"b02","text":"For design panel ballots keep only each seat's highest rev. Identical retries count once. Opposing picks at that rev disqualify that seat and force CONFLICT before quorum.","topic":"panel-voting","symbol":"office_panel_ballot"},
+    {"id":"b03","text":"A design panel is mandatory when two shortlisted variants use different navigation models, even with a clear score leader.","topic":"panel-setup","symbol":"office_panel_needspanel"},
+    {"id":"b04","text":"Review fingerprints include the artifact version and rubric version. Changing either breaks identity even if the reviewer stays the same.","topic":"review-validity","symbol":"office_procedures_fingerprint"},
+    {"id":"b05","text":"For a tied design panel vote retain the baseline only if the qa seat backed it. Otherwise leave the draw unresolved. A majority always prevails over the baseline.","topic":"panel-voting","symbol":"office_panel_select"},
+    {"id":"b06","text":"The manager's invitation lists the two anonymous previews and the deadline. It omits creator names and previous rankings.","topic":"panel-setup","symbol":"office_manager_prompt"},
+    {"id":"b07","text":"A retrospective keeps both the failed hypothesis and its correction. Link them by experiment ID so a later team can find the pair.","topic":"decision-record","symbol":"office_evolution_remember"},
+    {"id":"b08","text":"A submitted review is usable only if the reviewer is independent of the author and its fingerprint matches the current review target.","topic":"review-validity","symbol":"office_procedures_validreview"},
+    {"id":"b09","text":"Register the panel roster before issuing invitations. A substitute must occupy the original role and receive a fresh invitation.","topic":"panel-setup","symbol":"office_company_addpanel"},
+    {"id":"b10","text":"Design panel selection requires at least three distinct voting seats including qa. Without this quorum even unanimous support must wait.","topic":"panel-voting","symbol":"office_panel_select"},
+    {"id":"b11","text":"For a sealed ballot, hide all individual picks from peers until voting closes. A receipt shows the seat and revision alone.","topic":"ballot-privacy","symbol":"office_panel_sealvote"},
+    {"id":"b12","text":"When closing an internal project, the manager records the chosen variant and links the independent review before archiving the work order.","topic":"decision-record","symbol":"office_manager_finish"}
+  ],
+  "queries": [
+    {"text":"How should the design panel decide between two variants with missing ballots, revised or contradictory votes, or a dead heat?","topic":"panel-voting","symbol":"office_panel_select","gold":["b02","b05","b10"]},
+    {"text":"When does a difference between the finalists force a panel, and how should we replace an invited member?","topic":"panel-setup","symbol":"office_panel_needspanel","gold":["b03","b09"]},
+    {"text":"How do we know whether an earlier assessment still applies after a rubric edit, and who is eligible to have written it?","topic":"review-validity","symbol":"office_procedures_validreview","gold":["b04","b08"]},
+    {"text":"What can panelists see in their initial briefing and on the confirmation they get while others are still voting?","topic":"ballot-privacy","symbol":"office_panel_sealvote","gold":["b06","b11"]},
+    {"text":"Two sketches scored equally at shortlisting, before any ballots exist. What breaks that tie?","topic":"shortlist","symbol":"office_selection_compare","gold":["b01"]},
+    {"text":"What should the manager save at project closure and how can we trace a corrected experiment back to an unsuccessful idea later?","topic":"decision-record","symbol":"office_manager_finish","gold":["b07","b12"]}
+  ],
+  "tests": [
+    {"x":{"votes":[]},"want":"WAIT","group":"core"},
+    {"x":{"votes":[{"seat":"qa","rev":1,"pick":"A"},{"seat":"ux","rev":1,"pick":"A"},{"seat":"art","rev":1,"pick":"A"},{"seat":"ops","rev":1,"pick":"A"}]},"want":"A","group":"core"},
+    {"x":{"votes":[{"seat":"ops","rev":1,"pick":"B"},{"seat":"ux","rev":1,"pick":"B"},{"seat":"art","rev":1,"pick":"B"},{"seat":"qa","rev":1,"pick":"A"}],"baseline":"A"},"want":"B","group":"core"},
+    {"x":{"votes":[{"seat":"art","rev":2,"pick":"B"},{"seat":"qa","rev":3,"pick":"A"},{"seat":"ops","rev":1,"pick":"A"},{"seat":"ux","rev":4,"pick":"A"}]},"want":"A","group":"core"},
+    {"x":{"votes":[{"seat":"art","rev":1,"pick":"B"},{"seat":"ux","rev":1,"pick":"B"},{"seat":"ops","rev":1,"pick":"B"}]},"want":"WAIT","group":"local"},
+    {"x":{"votes":[{"seat":"qa","rev":1,"pick":"A"},{"seat":"ops","rev":1,"pick":"B"},{"seat":"ux","rev":1,"pick":"B"}]},"want":"B","group":"local"},
+    {"x":{"votes":[{"seat":"art","rev":2,"pick":"A"},{"seat":"qa","rev":1,"pick":"A"},{"seat":"art","rev":2,"pick":"A"}]},"want":"WAIT","group":"local"},
+    {"x":{"votes":[{"seat":"ux","rev":4,"pick":"B"},{"seat":"qa","rev":1,"pick":"A"},{"seat":"art","rev":2,"pick":"B"},{"seat":"ux","rev":3,"pick":"A"}]},"want":"B","group":"local"},
+    {"x":{"votes":[{"seat":"qa","rev":2,"pick":"A"},{"seat":"ops","rev":1,"pick":"A"},{"seat":"qa","rev":2,"pick":"B"}]},"want":"CONFLICT","group":"local"},
+    {"x":{"votes":[{"seat":"ops","rev":1,"pick":"B"},{"seat":"qa","rev":1,"pick":"A"},{"seat":"ops","rev":1,"pick":"A"},{"seat":"ops","rev":2,"pick":"A"},{"seat":"art","rev":1,"pick":"B"}]},"want":"A","group":"local"},
+    {"x":{"votes":[{"seat":"ux","rev":1,"pick":"A"},{"seat":"ops","rev":1,"pick":"B"},{"seat":"qa","rev":1,"pick":"B"},{"seat":"art","rev":1,"pick":"A"}],"baseline":"A"},"want":"TIE","group":"local"},
+    {"x":{"votes":[{"seat":"ux","rev":1,"pick":"A"},{"seat":"ops","rev":1,"pick":"B"},{"seat":"qa","rev":1,"pick":"B"},{"seat":"art","rev":1,"pick":"A"}],"baseline":"B"},"want":"B","group":"local"},
+    {"x":{"votes":[{"seat":"qa","rev":1,"pick":"A"},{"seat":"ux","rev":1,"pick":"B"},{"seat":"qa","rev":1,"pick":"A"}],"explain":true},"want":"WAIT|1,1","group":"extra"},
+    {"x":{"votes":[{"seat":"art","rev":2,"pick":"B"},{"seat":"ops","rev":1,"pick":"A"},{"seat":"art","rev":2,"pick":"A"},{"seat":"qa","rev":3,"pick":"A"}],"explain":true},"want":"CONFLICT|2,0","group":"extra"},
+    {"x":{"votes":[{"seat":"qa","rev":2,"pick":"A"},{"seat":"ops","rev":1,"pick":"B"},{"seat":"qa","rev":1,"pick":"B"},{"seat":"ux","rev":1,"pick":"A"},{"seat":"art","rev":1,"pick":"B"}],"baseline":"A","explain":true},"want":"A|2,2","group":"extra"}
+  ]
+}
