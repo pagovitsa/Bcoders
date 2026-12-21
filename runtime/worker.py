@@ -114,7 +114,7 @@ def inspect(data, qa):
 def dispatch(role, data):
     if data.get('probe') is True:
         return dict(role=role, uid=os.geteuid(), interfaces=[name for _, name in socket.if_nameindex()],
-                    home=Path('/home/ubuntu').exists(), control=Path('/run/bc-db').exists(),
+                    home=os.access('/home/ubuntu',os.R_OK), control=Path('/run/bc-db').exists(),
                     privileged=any(k.endswith(('_KEY','TOKEN')) for k in os.environ))
     with tempfile.TemporaryDirectory() as work:
         os.chdir(work)

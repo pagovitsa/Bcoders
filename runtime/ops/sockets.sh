@@ -15,8 +15,15 @@ RemoveOnStop=yes
 [Install]
 WantedBy=sockets.target
 EOF
- extra="InaccessiblePaths=-/opt/bcoders/current/runtime/qa"
- if [ "$role" = qa ]; then extra="InaccessiblePaths=-/opt/bcoders/current/runtime/hotel";fi
+ repo=/opt/bcoders/current/runtime
+ extra=""
+ case "$role" in
+  author) extra="BindReadOnlyPaths=$repo/hotel:/opt/task/hotel -$repo/booking:/opt/task/booking";;
+  build) extra="BindReadOnlyPaths=$repo/template:/opt/task/template $repo/portable.mjs:/opt/task/portable.mjs -$repo/booking/server.mjs:/opt/task/booking/server.mjs";;
+  review) extra="BindReadOnlyPaths=$repo/template:/opt/task/template";;
+  qa) extra="BindReadOnlyPaths=$repo/qa:/opt/task/qa -$repo/booking/server.mjs:/opt/task/booking/server.mjs";;
+ esac
+
  cat > "bc-$role@.service" <<EOF
 [Unit]
 Description=Bcoders $role isolated executor
@@ -33,7 +40,9 @@ ProtectControlGroups=true
 ProtectKernelTunables=true
 NoNewPrivileges=yes
 RestrictSUIDSGID=yes
-InaccessiblePaths=/var/lib /run /var/log /etc/bcoders
+InaccessiblePaths=/var/lib /var/log /etc/bcoders
+TemporaryFileSystem=/run:ro /opt:ro
+BindReadOnlyPaths=$repo/worker.py:/opt/task/worker.py /opt/bcoders/node /opt/bcoders/python /opt/bcoders/base /opt/bcoders/tools /opt/bcoders/browsers /opt/codex-chromium
 $extra
 TemporaryFileSystem=/tmp:rw,size=700M,mode=1777
 UMask=0077
@@ -52,7 +61,7 @@ Environment=PYTHONPATH=/opt/bcoders/python
 Environment=TOOL_NODE_MODULES=/opt/bcoders/tools/node_modules
 Environment=NEXT_TELEMETRY_DISABLED=1
 WorkingDirectory=/tmp
-ExecStart=/usr/bin/python3 -B /opt/bcoders/current/runtime/worker.py $role
+ExecStart=/usr/bin/python3 -B /opt/task/worker.py $role
 EOF
 done
 systemctl daemon-reload
