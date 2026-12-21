@@ -1,0 +1,74 @@
+{
+  "wren": {
+    "kind": "ui",
+    "role": 38,
+    "round": 1,
+    "condition": "base"
+  },
+  "owl": {
+    "kind": "ui",
+    "role": 38,
+    "round": 1,
+    "condition": "skill"
+  },
+  "dove": {
+    "kind": "debug",
+    "role": 45,
+    "round": 1,
+    "condition": "base"
+  },
+  "swift": {
+    "kind": "debug",
+    "role": 45,
+    "round": 1,
+    "condition": "skill"
+  },
+  "kite": {
+    "kind": "gate",
+    "role": 48,
+    "round": 1,
+    "condition": "base"
+  },
+  "hawk": {
+    "kind": "gate",
+    "role": 48,
+    "round": 1,
+    "condition": "skill"
+  },
+  "duck": {
+    "kind": "ui",
+    "role": 38,
+    "round": 2,
+    "condition": "skill"
+  },
+  "ibis": {
+    "kind": "ui",
+    "role": 38,
+    "round": 2,
+    "condition": "base"
+  },
+  "gull": {
+    "kind": "debug",
+    "role": 45,
+    "round": 2,
+    "condition": "skill"
+  },
+  "lark": {
+    "kind": "debug",
+    "role": 45,
+    "round": 2,
+    "condition": "base"
+  },
+  "crane": {
+    "kind": "gate",
+    "role": 48,
+    "round": 2,
+    "condition": "skill"
+  },
+  "tern": {
+    "kind": "gate",
+    "role": 48,
+    "round": 2,
+    "condition": "base"
+  }
+}
