@@ -91,13 +91,31 @@
   },
   "second_writer": {
     "before_check": {
-      "status": "review_hold",
-      "archived": 0
+      "status": "pending mismatch",
+      "archived": 0,
+      "valid_after_resume": 1
     },
     "after_check": {
-      "status": "wrong final receipt",
-      "archived": 1,
-      "changed_payload": true
+      "status": "pending mismatch",
+      "archived": 0,
+      "valid_after_resume": 1
     }
-  }
+  },
+  "pending_controls": [
+    [
+      "same",
+      "DELETE",
+      "blocked"
+    ],
+    [
+      "same",
+      "INSERT",
+      "blocked"
+    ],
+    [
+      "conflict",
+      "INSERT",
+      "blocked"
+    ]
+  ]
 }

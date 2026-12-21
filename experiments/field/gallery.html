@@ -11,6 +11,7 @@ label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:650}in
 .legend{font-size:14px;margin:12px 0}.legend span:before,.legend i:before{content:'';display:inline-block;height:10px;width:10px;background:#1d6b66;border-radius:2px;margin-right:5px}.legend i{font-style:normal}.legend i:before{background:#f69661;margin-left:12px}
 .scroll{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #d6dfdc;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:#415c53}.more{margin-top:24px}summary{cursor:pointer;font-weight:680}details{margin-top:12px;padding:17px 20px}blockquote{margin:16px 0 0;border-left:3px solid #f69661;padding:0 15px}
 iframe{width:100%;height:clamp(660px,80vh,980px);display:block;background:white;border:1px solid #b1c8c0;border-radius:10px;margin:6px auto 0}iframe.mobile{width:min(390px,100%);height:800px}.note{background:#e2ecdf;padding:14px 18px;border-radius:9px;max-width:none;margin:17px 0}.wrap{overflow-wrap:anywhere}#demoTitle{margin:16px 0}.hint{line-height:1.4;margin:12px 0 20px}footer{margin:34px 0;padding-top:17px;border-top:1px solid #b7c9c4}a{color:#145e58}
+@media(min-width:851px){.title{display:grid;grid-template-columns:1.75fr 1fr;gap:32px}.title p{justify-self:end}}
 @media(max-width:850px){.split,.duo{grid-template-columns:minmax(0,1fr)}.title{margin:17px 0 12px}.title p{max-width:62ch}.box{padding:16px}nav{gap:5px}button,select{font-size:14px;padding:9px 10px}.hero{gap:15px}.line{gap:8px}.group{gap:6px}header{padding:13px 0}.bar strong{font-size:15px}.hero b{font-size:40px}}
 </style>
 <main>
@@ -25,8 +26,8 @@ iframe{width:100%;height:clamp(660px,80vh,980px);display:block;background:white;
 <div><b>1,00</b><p>μονάδα από την πρώτη μέχρι την τελευταία θέση. Το όριο ουσιαστικής διαφοράς είχε οριστεί στις 2 μονάδες.</p></div>
 <button class="go" id="open">Δοκίμασε τις εφαρμογές ↗</button></div>
 <div class="box">
-<div class="line"><label for="weight">Βάρος ποιότητας</label><output id="pct" for="weight"></output></div><input id="weight" type="range" min="0" max="100" step="1" value="76">
-<div class="line"><label>Δείγμα <select id="omit"><option value="">Όλα τα έργα</option><option value="print">Χωρίς έντυπο</option><option value="light">Χωρίς λήψεις</option><option value="ferry">Χωρίς σκάφη</option></select></label><button id="reset">Αρχικά βάρη</button></div>
+<div class="line"><label for="weight">Ποιότητα / Καινοτομία</label><output id="pct" for="weight"></output></div><input id="weight" type="range" min="0" max="100" step="1" value="76">
+<div class="line"><label>Δείγμα <select id="omit"><option value="">Όλα τα έργα</option><option value="print">Χωρίς έντυπο</option><option value="light">Χωρίς λήψεις</option><option value="ferry">Χωρίς σκάφη</option></select></label><button id="reset">Επαναφορά</button></div>
 <div id="bars" aria-live="polite"></div><div class="legend"><span>Ποιότητα</span><i>Καινοτομία</i></div>
 <small>Οι αλλαγές εδώ είναι διερευνητικές. Το αρχικό αποτέλεσμα παραμένει στον πίνακα.</small>
 </div></div>
@@ -42,6 +43,7 @@ iframe{width:100%;height:clamp(660px,80vh,980px);display:block;background:white;
 <button id="mobile" aria-pressed="false">Πλάτος κινητού</button></div>
 <div class="line" id="demoTitle"><h3 id="active"></h3><span id="marks"></span></div>
 <small>Δοκίμασε τις τιμές μέσα στην εφαρμογή. Η αλλαγή ομάδας ή έργου επαναφέρει τις αρχικές τιμές.</small>
+<p class="note" id="caution" hidden>Η ομάδα Α αναφέρει τον χρόνο που απομένει στο ημερήσιο πρόγραμμα. Η κάθε λήψη περιορίζεται στα 180 λεπτά. Στην αρχική τιμή η εφικτή αύξηση της λήψης είναι 105 λεπτά.</p>
 <iframe id="preview" title="Ζωντανή εφαρμογή R14" sandbox="allow-scripts"></iframe>
 <details id="reason"><summary>Ποια πρόταση υλοποιήθηκε και γιατί</summary><p id="idea"></p><p id="advice"></p></details>
 <details><summary>Οι τρεις ανεξάρτητες κρίσεις</summary><div id="judges"></div></details>
@@ -61,7 +63,7 @@ iframe{width:100%;height:clamp(660px,80vh,980px);display:block;background:white;
 <div class="box more"><h2>R19 / Εσωτερική παράδοση</h2>
 <p>Η πρώτη πιλοτική ροή ελέγχει τεκμήρια, δίνει προτεραιότητα στο έργο και καταγράφει το αποδεκτό αποτέλεσμα σε τοπική SQLite. Καμία πραγματική αποστολή. Η επιλογή παρακάτω εμφανίζει μετρημένο αποτέλεσμα.</p>
 <label>Συνθήκη <select id="scene"></select></label>
-<p id="observed" class="note" aria-live="polite"></p><p>Ο ανεξάρτητος έλεγχος βρήκε κενά στην ταυτότητα του έργου και στη σειρά αρχειοθέτησης. Τα αρχικά αποτελέσματα διατηρούνται χωριστά από τη διορθωμένη δοκιμή.</p></div>
+<p id="observed" class="note" aria-live="polite"></p><p>Ο ανεξάρτητος έλεγχος βρήκε κενά στην ταυτότητα του έργου και στη σειρά αρχειοθέτησης. Τα αρχικά αποτελέσματα εμφανίζονται εδώ χωριστά από τη διορθωμένη δοκιμή.</p><p><strong>Μετά τις διορθώσεις</strong> επαληθεύτηκαν 12 διαφορετικά κλειδιά, 13 αποκλεισμοί και 8 ανακτήσεις. Η αλλαγή εκκρεμούς εγγραφής απορρίφθηκε πριν και μετά τον έλεγχο. Σε διακοπή ανάμεσα στις δύο βάσεις η διαδικασία σταματά για συμφωνία.</p></div>
 </section>
 <footer>Συνθετικά έργα · Ubuntu VM · Οι οθόνες λειτουργούν εκτός σύνδεσης. Οι δοκιμές δεν πιστοποιούν εμπειρία πραγματικών χρηστών ή λειτουργία παραγωγής.</footer>
 </main><script>
@@ -101,12 +103,14 @@ table('grid',ranks);
 let team='dune',kind='print';
 function demo(){
  const app=apps.find(x=>x.team===team&&x.kind===kind);
+ $('caution').hidden=app.id!=='reed';
  for(const b of document.querySelectorAll('[data-team]'))b.setAttribute('aria-pressed',String(b.dataset.team===team));
  for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
  $('preview').srcdoc=data.sites[app.id];
  $('active').textContent=teams[team]+' · '+desc[team];
  $('marks').textContent='Ποιότητα '+fmt(app.quality)+' · Καινοτομία '+fmt(app.innovation)+' · Σύνολο '+fmt(app.total);
  $('idea').textContent=data.packets[app.id].idea;$('advice').textContent=data.packets[app.id].advice;
+ $('preview').title=kinds[kind]+' · '+desc[team];
  $('judges').replaceChildren();
  data.panels.forEach((p,i)=>{const v=p[app.blind];node($('judges'),'blockquote','Κριτής '+(i+1)+' · '+v.scores.join(' / ')+' — '+v.why)});
 }

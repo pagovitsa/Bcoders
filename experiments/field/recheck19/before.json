@@ -1,0 +1,103 @@
+{
+  "distinct_keys": 12,
+  "blocked": {
+    "kind": "review_hold",
+    "blind": "review_hold",
+    "id": "review_hold",
+    "sha256": "review_hold",
+    "accepted": "review_hold",
+    "extern": "stopped",
+    "external": "stopped",
+    "stop": "stopped",
+    "self": "review_hold",
+    "different": "review_hold",
+    "unknown": "review_hold",
+    "no": "review_hold",
+    "changed": "review_hold"
+  },
+  "recovery": {
+    "same": {
+      "before": {
+        "steps": 2,
+        "pending": 1,
+        "archived": 0,
+        "final_steps": 7,
+        "final_archived": 1,
+        "replay_unchanged": true
+      },
+      "after": {
+        "steps": 3,
+        "pending": 1,
+        "archived": 1,
+        "final_steps": 7,
+        "final_archived": 1,
+        "replay_unchanged": true
+      }
+    },
+    "before": {
+      "before": {
+        "steps": 2,
+        "pending": 1,
+        "archived": 0,
+        "final_steps": 7,
+        "final_archived": 1,
+        "replay_unchanged": true
+      },
+      "after": {
+        "steps": 3,
+        "pending": 1,
+        "archived": 1,
+        "final_steps": 7,
+        "final_archived": 1,
+        "replay_unchanged": true
+      }
+    },
+    "after": {
+      "before": {
+        "steps": 2,
+        "pending": 1,
+        "archived": 0,
+        "final_steps": 7,
+        "final_archived": 1,
+        "replay_unchanged": true
+      },
+      "after": {
+        "steps": 3,
+        "pending": 1,
+        "archived": 1,
+        "final_steps": 7,
+        "final_archived": 1,
+        "replay_unchanged": true
+      }
+    },
+    "reuse": {
+      "before": {
+        "steps": 2,
+        "pending": 1,
+        "archived": 0,
+        "final_steps": 7,
+        "final_archived": 1,
+        "replay_unchanged": true
+      },
+      "after": {
+        "steps": 3,
+        "pending": 1,
+        "archived": 1,
+        "final_steps": 7,
+        "final_archived": 1,
+        "replay_unchanged": true
+      }
+    }
+  },
+  "second_writer": {
+    "before_check": {
+      "status": "review_hold",
+      "archived": 0
+    },
+    "after_check": {
+      "status": "wrong final receipt",
+      "archived": 1,
+      "changed_payload": true
+    }
+  }
+}

@@ -74,6 +74,15 @@ def flow(entry, event, *, folder=None, guarded=True, interrupt=None):
         db.executescript("""
             CREATE TABLE frozen(plan, app, disposition);
             CREATE TABLE pending(project, task, generation, payload);
+            -- One verified receipt per disposable pilot. Protect it until P.2.
+            CREATE TRIGGER immutable_update BEFORE UPDATE ON pending
+            BEGIN SELECT RAISE(ABORT,'pending mismatch'); END;
+            CREATE TRIGGER immutable_delete BEFORE DELETE ON pending
+            BEGIN SELECT RAISE(ABORT,'pending mismatch'); END;
+            CREATE TRIGGER single_receipt BEFORE INSERT ON pending
+            WHEN EXISTS(SELECT 1 FROM pending)
+                 OR NOT EXISTS(SELECT 1 FROM frozen WHERE disposition IN ('team','reuse'))
+            BEGIN SELECT RAISE(ABORT,'pending mismatch'); END;
             CREATE TABLE archive(project, task, generation, payload,
                                  PRIMARY KEY(project, task, generation));
             CREATE TRIGGER finish AFTER INSERT ON log WHEN NEW.token='P.2'

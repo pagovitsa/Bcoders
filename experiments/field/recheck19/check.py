@@ -106,6 +106,26 @@ def second_writer(entry, late):
         return dict(status=status, archived=len(archive), changed_payload=True)
 
 
+def pending_controls(entry):
+    results = []
+    for event, operation in [('same','DELETE FROM pending'), ('same','INSERT INTO pending VALUES(?,?,?,?)'),
+                             ('conflict','INSERT INTO pending VALUES(?,?,?,?)')]:
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            assert flow(entry, event, folder=folder, interrupt='before') == 'interrupted'
+            before = stored(folder)
+            try:
+                with closing(sqlite3.connect(folder / 'schedule.db')) as db, db:
+                    db.execute(operation, expected(entry) if '?' in operation else ())
+            except sqlite3.IntegrityError as exc:
+                assert str(exc) == 'pending mismatch'
+            else:
+                raise AssertionError('unapproved change succeeded')
+            assert stored(folder) == before
+            results.append([event,operation.split()[0],'blocked'])
+    return results
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Assertions required')
@@ -138,8 +158,9 @@ def main():
     recovery_cases = {event: {phase: recovery(app, event, phase) for phase in ('before', 'after')}
                       for event in ('same', 'before', 'after', 'reuse')}
     limits = dict(before_check=second_writer(app, False), after_check=second_writer(app, True))
+    assert all(v.get('valid_after_resume') == 1 and v['archived'] == 0 for v in limits.values())
     print(json.dumps(dict(distinct_keys=len(keys), blocked=blocked, recovery=recovery_cases,
-                          second_writer=limits), indent=2))
+                          second_writer=limits, pending_controls=pending_controls(app)), indent=2))
 
 
 if __name__ == '__main__':
