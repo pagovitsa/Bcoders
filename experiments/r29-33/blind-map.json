@@ -1,0 +1,50 @@
+{
+  "north": {
+    "A": "last/lake-harbor",
+    "B": "first/lake-harbor",
+    "C": "last/east-harbor",
+    "D": "first/reed-mint",
+    "E": "first/lake-mint",
+    "F": "last/east-mint",
+    "G": "last/lake-mint",
+    "H": "first/reed-harbor",
+    "I": "first/east-mint",
+    "J": "control",
+    "K": "last/lake-harbor",
+    "L": "last/reed-harbor",
+    "M": "last/reed-mint",
+    "N": "first/east-harbor"
+  },
+  "south": {
+    "A": "first/east-harbor",
+    "B": "last/reed-mint",
+    "C": "last/reed-harbor",
+    "D": "last/lake-harbor",
+    "E": "control",
+    "F": "first/east-mint",
+    "G": "first/reed-harbor",
+    "H": "last/lake-mint",
+    "I": "last/east-mint",
+    "J": "first/lake-mint",
+    "K": "first/reed-mint",
+    "L": "last/east-harbor",
+    "M": "first/lake-harbor",
+    "N": "last/lake-harbor"
+  },
+  "west": {
+    "A": "first/lake-harbor",
+    "B": "control",
+    "C": "first/lake-mint",
+    "D": "last/reed-mint",
+    "E": "last/lake-mint",
+    "F": "first/east-harbor",
+    "G": "last/east-mint",
+    "H": "last/lake-harbor",
+    "I": "last/lake-harbor",
+    "J": "first/reed-harbor",
+    "K": "last/reed-harbor",
+    "L": "first/east-mint",
+    "M": "first/reed-mint",
+    "N": "last/east-harbor"
+  }
+}

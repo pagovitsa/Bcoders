@@ -1,0 +1,179 @@
+{
+  "key": "28ac0351941f28a7018b017be1e2d291607a173329440f8d9e1231063d2979e6",
+  "panels": {
+    "north": {
+      "scan": {
+        "scanned": 1,
+        "binary": 14,
+        "unscanned": [],
+        "hits": []
+      },
+      "hashes": {
+        "A": "c0b048b2e1ea50072ecc7c8c8a71d27a6062151eeca9595a17d6edc1c49eb715",
+        "B": "ef7c88f2aa1e971625c6a399c72778fca7da5b0de4143d0993c46242ccd0a36f",
+        "C": "9f79e82c1d9e290d9cfa39d775f182d91af17955ecf3ae9c66d4aab478551482",
+        "D": "4c69353985d753ec3d72563be0de955b9436e38c36cf2bed3fe4a336fc746668",
+        "E": "6920b0e11a925bea91a3c92be8213efec9b79496065e5859fc49fa06e3c8a34a",
+        "F": "2024bcf314722127fb3f4f943dab364ed369f41d9c8bfd1ed5b710c2c3c5eeee",
+        "G": "b44e4dcabe352901c813daa38bc2fe9c0e98b1ea65f0640936e5c5ad73a8a995",
+        "H": "f6af4bcfc023d9052139ebb5d131a002ab9d44dbcd8e7696352cd7487351010d",
+        "I": "bf31225ee22b53f43378cac8ebf32e7e5a11a42c5dc3096717934f716a61265b",
+        "J": "077f604bfbc28b0783b33513ffc2e66249b493bfae42bd58c94394786f99b422",
+        "K": "c0b048b2e1ea50072ecc7c8c8a71d27a6062151eeca9595a17d6edc1c49eb715",
+        "L": "f6af4bcfc023d9052139ebb5d131a002ab9d44dbcd8e7696352cd7487351010d",
+        "M": "0ff50456133131d9774ef30b1e678d5e2c602016702f8ef0eee687bef8c0d8d1",
+        "N": "fba86ae07b77b1db80cfb6bc6a1c18e2103d2fdcbcf48acff820071dd10adf43"
+      },
+      "pairs": [
+        [
+          "A",
+          "K"
+        ],
+        [
+          "C",
+          "K"
+        ],
+        [
+          "L",
+          "C"
+        ],
+        [
+          "F",
+          "G"
+        ],
+        [
+          "G",
+          "M"
+        ],
+        [
+          "N",
+          "J"
+        ],
+        [
+          "K",
+          "L"
+        ],
+        [
+          "M",
+          "F"
+        ]
+      ]
+    },
+    "south": {
+      "scan": {
+        "scanned": 1,
+        "binary": 14,
+        "unscanned": [],
+        "hits": []
+      },
+      "hashes": {
+        "A": "fba86ae07b77b1db80cfb6bc6a1c18e2103d2fdcbcf48acff820071dd10adf43",
+        "B": "0ff50456133131d9774ef30b1e678d5e2c602016702f8ef0eee687bef8c0d8d1",
+        "C": "f6af4bcfc023d9052139ebb5d131a002ab9d44dbcd8e7696352cd7487351010d",
+        "D": "c0b048b2e1ea50072ecc7c8c8a71d27a6062151eeca9595a17d6edc1c49eb715",
+        "E": "077f604bfbc28b0783b33513ffc2e66249b493bfae42bd58c94394786f99b422",
+        "F": "bf31225ee22b53f43378cac8ebf32e7e5a11a42c5dc3096717934f716a61265b",
+        "G": "f6af4bcfc023d9052139ebb5d131a002ab9d44dbcd8e7696352cd7487351010d",
+        "H": "b44e4dcabe352901c813daa38bc2fe9c0e98b1ea65f0640936e5c5ad73a8a995",
+        "I": "2024bcf314722127fb3f4f943dab364ed369f41d9c8bfd1ed5b710c2c3c5eeee",
+        "J": "6920b0e11a925bea91a3c92be8213efec9b79496065e5859fc49fa06e3c8a34a",
+        "K": "4c69353985d753ec3d72563be0de955b9436e38c36cf2bed3fe4a336fc746668",
+        "L": "9f79e82c1d9e290d9cfa39d775f182d91af17955ecf3ae9c66d4aab478551482",
+        "M": "ef7c88f2aa1e971625c6a399c72778fca7da5b0de4143d0993c46242ccd0a36f",
+        "N": "c0b048b2e1ea50072ecc7c8c8a71d27a6062151eeca9595a17d6edc1c49eb715"
+      },
+      "pairs": [
+        [
+          "N",
+          "D"
+        ],
+        [
+          "I",
+          "B"
+        ],
+        [
+          "C",
+          "N"
+        ],
+        [
+          "E",
+          "A"
+        ],
+        [
+          "B",
+          "H"
+        ],
+        [
+          "H",
+          "I"
+        ],
+        [
+          "L",
+          "C"
+        ],
+        [
+          "N",
+          "L"
+        ]
+      ]
+    },
+    "west": {
+      "scan": {
+        "scanned": 1,
+        "binary": 14,
+        "unscanned": [],
+        "hits": []
+      },
+      "hashes": {
+        "A": "ef7c88f2aa1e971625c6a399c72778fca7da5b0de4143d0993c46242ccd0a36f",
+        "B": "077f604bfbc28b0783b33513ffc2e66249b493bfae42bd58c94394786f99b422",
+        "C": "6920b0e11a925bea91a3c92be8213efec9b79496065e5859fc49fa06e3c8a34a",
+        "D": "0ff50456133131d9774ef30b1e678d5e2c602016702f8ef0eee687bef8c0d8d1",
+        "E": "b44e4dcabe352901c813daa38bc2fe9c0e98b1ea65f0640936e5c5ad73a8a995",
+        "F": "fba86ae07b77b1db80cfb6bc6a1c18e2103d2fdcbcf48acff820071dd10adf43",
+        "G": "2024bcf314722127fb3f4f943dab364ed369f41d9c8bfd1ed5b710c2c3c5eeee",
+        "H": "c0b048b2e1ea50072ecc7c8c8a71d27a6062151eeca9595a17d6edc1c49eb715",
+        "I": "c0b048b2e1ea50072ecc7c8c8a71d27a6062151eeca9595a17d6edc1c49eb715",
+        "J": "f6af4bcfc023d9052139ebb5d131a002ab9d44dbcd8e7696352cd7487351010d",
+        "K": "f6af4bcfc023d9052139ebb5d131a002ab9d44dbcd8e7696352cd7487351010d",
+        "L": "bf31225ee22b53f43378cac8ebf32e7e5a11a42c5dc3096717934f716a61265b",
+        "M": "4c69353985d753ec3d72563be0de955b9436e38c36cf2bed3fe4a336fc746668",
+        "N": "9f79e82c1d9e290d9cfa39d775f182d91af17955ecf3ae9c66d4aab478551482"
+      },
+      "pairs": [
+        [
+          "B",
+          "F"
+        ],
+        [
+          "K",
+          "I"
+        ],
+        [
+          "G",
+          "D"
+        ],
+        [
+          "N",
+          "I"
+        ],
+        [
+          "E",
+          "G"
+        ],
+        [
+          "K",
+          "N"
+        ],
+        [
+          "H",
+          "I"
+        ],
+        [
+          "E",
+          "D"
+        ]
+      ]
+    }
+  }
+}

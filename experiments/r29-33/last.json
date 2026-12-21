@@ -1,0 +1,164 @@
+{
+  "east-harbor": {
+    "sha256": "90e95d0d332a6cfa9264a7b5ad924af388ec82eede005d712ff1abbc832906bb",
+    "size": 10900,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "east-mint": {
+    "sha256": "e3e7e5896917172542fd80e1c60cfc0a249a9defd49ea2175dba7834d1f24e1e",
+    "size": 10676,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "lake-harbor": {
+    "sha256": "80950f88d56199411edd271f69b3012ffddc0f8af519fe2292cffc01f4dc10de",
+    "size": 11238,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "lake-mint": {
+    "sha256": "625c134c6a3b2dce3174f0b314962686edcc44a152c17dff6de2b2f9559fa214",
+    "size": 11038,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "reed-harbor": {
+    "sha256": "93a625a30bdc12ef306005a5b96bff2d9436b5095507cbff2d5ad62f4a59a496",
+    "size": 11185,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "reed-mint": {
+    "sha256": "051d258e594a4107bde34937071ef11203502d30480d3b7987eb43c2eb1f1c50",
+    "size": 10836,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  }
+}
