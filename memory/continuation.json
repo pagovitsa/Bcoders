@@ -27,8 +27,14 @@
       "commit": "9b305bf6f2761c19461a0874198adc5685783d18",
       "evidence": "experiments/r38/mapping.md",
       "startedAt": "2026-12-21T15:56:29+02:00"
+    },
+    {
+      "step": "R38.3",
+      "verified": true,
+      "commit": "277cea9005deb1176bd7f27e8a271db03249c7ec",
+      "evidence": "experiments/r38/screen.md",
+      "startedAt": "2026-12-21T16:11:29+02:00"
     }
   ],
-  "active": "R38.3",
-  "startedAt": "2026-12-21T16:11:29+02:00"
+  "active": null
 }
