@@ -73,11 +73,13 @@ def draw():
         "Σε παύση" if s["paused"] else "Συντονιστής ενεργός" if s["healthy"] else "Χρειάζεται έλεγχο")
     text(1236, 377, status, 16, green if s.get("healthy") and not s["paused"] else amber, anchor="e")
     box(44, 410, 1192, 241)
+    hours, minutes = divmod(s.get("minutes", 0), 60)
+    duration = f"{hours}ω {minutes:02}λ / 72ω" if s.get("measuring") else "Ανενεργή"
     for n, (name, value) in enumerate([
         ("Ενεργοί workers", s.get("workers", "—")),
         ("Παραδόσεις σήμερα · όλες", s.get("delivered", "—")),
         ("Τελευταίο διαθέσιμο Pro", str(s["remaining"])+"%" if s.get("remaining") is not None else "—"),
-        ("Μέτρηση 72 ωρών", "—" if not fresh else "Σε εξέλιξη" if s["measuring"] else "Ανενεργή"),
+        ("Χρόνος παρατήρησης", duration if fresh else "—"),
     ]):
         x = 70 + n*294
         text(x, 445, name, 16, muted)
@@ -86,10 +88,12 @@ def draw():
     job = {"held":"Αναμονή", "running":"Εκτελείται", "done":"Παραδόθηκε",
            "queued":"Στην ουρά", "failed":"Αποτυχία"}.get(s.get("job"), "—")
     gen = f"   ·   Έκδοση {s['generation']}" if s.get("generation") else ""
-    text(70, 561, f"Δοκιμή Pro   /   {job}{gen}", 18, blue, True)
+    title = "Κράτηση και ακύρωση" if s.get("measuring") else "Δοκιμή Pro"
+    text(70, 561, f"{title}   /   {job}{gen}", 18, blue, True)
     note = "Αναμονή ενημέρωσης από την υπηρεσία."
     if fresh:
         note = ("Άγνωστη έκβαση της κλήσης. Η αυτόματη επανάληψη έχει αποκλειστεί." if s["reconcile"] else
+                "Η θέση του εκτελεστή Pro είναι δεσμευμένη." if s.get("busy") else
                 "Η εκτέλεση Pro επιτρέπεται από τον τελευταίο έλεγχο." if s["allowed"] and s["pro"] else
                 "Η εκτέλεση Pro είναι σε αναμονή.")
     text(70, 605, note, 18, amber if s.get("reconcile") or not fresh else white)

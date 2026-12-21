@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda e: print("script error", e.name, e.message[:100]))
     page.on("response", lambda r: print("HTTP", r.status, r.url.split("/")[-1]) if r.status >= 400 else None)
     page.on("console", lambda m: print("browser", m.text[:110]) if m.type == "error" else None)
-    assert page.goto("https://" + host + ":8443/").status == 200
+    assert page.goto("https://" + host + ":8443/#system").status == 200
     button = page.get_by_role("button", name="Προβολή οθόνης")
     field = page.get_by_label("Κωδικός noVNC")
     expect(button).to_be_enabled()
@@ -36,9 +36,30 @@ with sync_playwright() as pw:
     deadline = time.monotonic() + 8
     while frame() == first:
         assert time.monotonic() < deadline, "frozen"
-    canvas.screenshot(path="Bcoders-Ubuntu.png")
+    page.screenshot(path="Bcoders-Ubuntu.png")
     print("authenticated, live desktop 1280x760")
+    page.get_by_role("button", name="Υπολογιστής").click()
+    expect(canvas).to_have_attribute("width", "1670")
+    expect(canvas).to_have_attribute("height", "884")
+    # An actual change in application pixels, not just the demonstration label.
+    def app():
+        return hashlib.sha256(page.screenshot(clip={"x":150,"y":110,"width":940,"height":620})).digest()
+    first = app()
+    deadline = time.monotonic() + 16
+    while app() == first:
+        assert time.monotonic() < deadline, "application did not change"
+        time.sleep(.4)
+    page.screenshot(path="Bcoders-Desktop.png")
+    page.get_by_role("button", name="Κινητό").click()
     page.set_viewport_size({"width":390, "height":844})
+    expect(page.get_by_role("button", name="Κινητό")).to_have_attribute("aria-pressed","true")
+    page.screenshot(path="Bcoders-Mobile.png")
+    page.get_by_role("button", name="Σύστημα").click()
+    expect(canvas).to_have_attribute("width", "1280")
     expect(canvas).to_be_in_viewport(ratio=.99)
-    print("mobile view fits")
+    page.get_by_role("button", name="Έξοδος").click()
+    expect(field).to_be_visible()
+    expect(field).to_have_value("")
+    expect(canvas).to_have_count(0)
+    print("application, phone, return and exit")
     browser.close()

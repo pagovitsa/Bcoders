@@ -22,7 +22,7 @@ async function provision() {
   need([process.stdin, process.stdout, process.stderr].every(s => s.isTTY))
   need(userInfo().username === 'bc-pro' && Object.keys(networkInterfaces()).join() === 'lo')
   need(existsSync(marker) && !existsSync(env.HOME + '/active-group'))
-  need(readFileSync(root + '/revision','utf8').trim() === '8a506f39da38520cf8d318db97e16a084995d09c')
+  need(readFileSync(root + '/revision','utf8').trim() === '394e6595ba19d3377d36365f5fba7480d71d5765')
   const fd = lockDescriptor(env.HOME + '/cli.lock')
   for (const dir of [env.HOME, env.CODEX_HOME]) {
     const s = lstatSync(dir)

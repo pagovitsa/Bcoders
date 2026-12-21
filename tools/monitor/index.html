@@ -5,13 +5,24 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080e18;color:#edf4ff;font:16px/1.5 system-ui}
 main{width:100%;height:100vh;height:100dvh;display:grid;place-items:center}
-#screen{position:fixed;inset:0}form{position:relative;background:#121e2d;padding:32px;width:min(92vw,410px);border:1px solid #2c4056;border-radius:16px}
+#stage{position:fixed;inset:53px 0 0;overflow:hidden}#screen{position:absolute;transform-origin:top left}
+form{position:relative;background:#121e2d;padding:32px;width:min(92vw,410px);border:1px solid #2c4056;border-radius:16px}
 h1{font-size:26px;margin:6px 0 15px}p{color:#b6cadd;margin:0 0 22px}small{color:#53e2bb;font-weight:650}
 input,button{width:100%;padding:12px;border-radius:8px;font:inherit;border:1px solid #4d6985}
 input{background:#0b111c;color:white;margin:6px 0 18px}button{background:#53e2bb;color:#102031;font-weight:700;cursor:pointer}
 :focus-visible{outline:3px solid #8fbaff;outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;height:53px;display:flex;align-items:center;justify-content:center;gap:4px;background:#111b2b;border-bottom:1px solid #2c4056}
+[hidden]{display:none!important}
+nav button{width:auto;padding:7px clamp(6px,1.3vw,20px);font-size:clamp(12px,3vw,15px);border:0;background:transparent;color:#c1d1e4}
+nav button[aria-pressed=true]{background:#214342;color:#7bf0d1}
+nav button:hover{background:#283c50}
+nav button:last-child{font-weight:400;color:#aec4db}
+@media(max-height:500px){nav{height:38px}#stage{top:38px}form{padding:14px}form p{margin-bottom:5px}}
 </style>
-<main><div id="screen"></div>
+<main><nav hidden aria-label="Προβολές Ubuntu">
+<button data-mode="desktop">Υπολογιστής</button><button data-mode="mobile">Κινητό</button>
+<button data-mode="system">Σύστημα</button><button id="leave">Έξοδος</button></nav>
+<div id="stage"><div id="screen"></div></div>
 <form><small>BCODERS &nbsp; / &nbsp; ΜΟΝΟ ΠΡΟΒΟΛΗ</small>
 <h1>Ubuntu VM</h1><p role="status">Ιδιωτική σύνδεση μέσω Tailscale</p>
 <label>Κωδικός noVNC<input type="password" inputmode="numeric" autocomplete="off" maxlength="8" required></label>

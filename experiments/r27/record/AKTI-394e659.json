@@ -1,0 +1,258 @@
+{
+  "revision": "394e6595ba19d3377d36365f5fba7480d71d5765",
+  "createdUTC": "2026-12-21T06:43:24.713448+00:00",
+  "origin": "CODEX_PRO",
+  "sha256": "9aa946aee49f3e3cbaddf472903ce37aa398e1b5d9ff8f448d0cea5aa2b739d1",
+  "verified": true,
+  "generation": 2,
+  "attempts": [
+    {
+      "step": "produce",
+      "generation": 1,
+      "outcome": "accepted",
+      "seconds": 0.117,
+      "passed": null,
+      "checks": null
+    },
+    {
+      "step": "build",
+      "generation": 1,
+      "outcome": "accepted",
+      "seconds": 7.282,
+      "passed": null,
+      "checks": null
+    },
+    {
+      "step": "quality",
+      "generation": 1,
+      "outcome": "failed",
+      "seconds": 0.776,
+      "passed": false,
+      "checks": 0
+    },
+    {
+      "step": "produce",
+      "generation": 2,
+      "outcome": "accepted",
+      "seconds": 177.473,
+      "passed": null,
+      "checks": null
+    },
+    {
+      "step": "build",
+      "generation": 2,
+      "outcome": "accepted",
+      "seconds": 9.727,
+      "passed": null,
+      "checks": null
+    },
+    {
+      "step": "quality",
+      "generation": 2,
+      "outcome": "accepted",
+      "seconds": 2.763,
+      "passed": true,
+      "checks": 42
+    },
+    {
+      "step": "verify",
+      "generation": 2,
+      "outcome": "accepted",
+      "seconds": 0.064,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "step": "release",
+      "generation": 2,
+      "outcome": "accepted",
+      "seconds": 0.003,
+      "passed": null,
+      "checks": null
+    }
+  ],
+  "qa": {
+    "next": {
+      "axe": {
+        "320": {
+          "serious": [],
+          "contrast": true,
+          "incomplete": 1
+        },
+        "1280": {
+          "serious": [],
+          "contrast": true,
+          "incomplete": 1
+        }
+      },
+      "live": true,
+      "passed": [
+        "default-el",
+        "desktop-access",
+        "keyboard-filter",
+        "english",
+        "mobile-access",
+        "empty",
+        "greek",
+        "capacity-1",
+        "capacity-4",
+        "capacity-5",
+        "sea",
+        "guests-blank",
+        "guests-0",
+        "guests-7",
+        "guests-2.5",
+        "nights-blank",
+        "nights-0",
+        "nights-15",
+        "nights-2.5",
+        "reset-invalid",
+        "reset-valid"
+      ]
+    },
+    "portable": {
+      "axe": {
+        "320": {
+          "serious": [],
+          "contrast": true,
+          "incomplete": 1
+        },
+        "1280": {
+          "serious": [],
+          "contrast": true,
+          "incomplete": 1
+        }
+      },
+      "live": true,
+      "passed": [
+        "default-el",
+        "desktop-access",
+        "keyboard-filter",
+        "english",
+        "mobile-access",
+        "empty",
+        "greek",
+        "capacity-1",
+        "capacity-4",
+        "capacity-5",
+        "sea",
+        "guests-blank",
+        "guests-0",
+        "guests-7",
+        "guests-2.5",
+        "nights-blank",
+        "nights-0",
+        "nights-15",
+        "nights-2.5",
+        "reset-invalid",
+        "reset-valid"
+      ]
+    }
+  },
+  "deliveryCount": 1,
+  "local": {
+    "T01": "PASS",
+    "T02": "PASS",
+    "T03": "PASS",
+    "T04": "PASS",
+    "T05": "PASS",
+    "T06": "PASS",
+    "T07": "PASS",
+    "T08": "PASS",
+    "T09": "PASS",
+    "T10": "PASS",
+    "T11": "PASS",
+    "T12": "BLOCKED",
+    "T13": "PASS",
+    "T14": "PASS",
+    "T15": "PASS",
+    "T16": "PASS",
+    "T17": "PASS",
+    "T18": "PASS",
+    "T19": "PASS",
+    "T20": "PASS",
+    "T21": "PASS",
+    "T22": "PASS",
+    "T23": "PASS",
+    "T24": "PASS"
+  },
+  "guardTestsPassed": 28,
+  "twoConcurrentAccountChecksThenOneDeferred": [
+    {
+      "n": 0,
+      "result": "ok",
+      "seconds": 1.832,
+      "remaining": 42
+    },
+    {
+      "n": 1,
+      "result": "SLOT_BUSY",
+      "seconds": 0.09
+    },
+    {
+      "n": 2,
+      "result": "ok",
+      "seconds": 1.661,
+      "remaining": 42
+    }
+  ],
+  "reboot": {
+    "differentBoot": true,
+    "unknownIntervalMs": 297932,
+    "studioServiceStartedUTC": "2026-12-21T06:48:42Z",
+    "manualWindowsTunnelReconnect": true,
+    "proLoginReadAfterBoot": true
+  },
+  "observedAt": "2026-12-21T06:57:13.378855+00:00",
+  "originalWindowClosure": "NOT_VERIFIED",
+  "pilot": {
+    "started": "2026-12-21T06:54:59.799Z",
+    "deadline": "2026-12-24T06:54:59.791Z",
+    "closed": null,
+    "attempts": {
+      "attempts": 1,
+      "ai_seconds": null,
+      "failures": 0
+    },
+    "firstWindow": {
+      "hours": 72,
+      "elapsed": 133573,
+      "expected": 0,
+      "ok": 1,
+      "gross": null,
+      "confirmed": 0,
+      "unknown": 133580,
+      "longest": 133026,
+      "ai": 0,
+      "complete": false
+    },
+    "purpose": "Concurrent observation during work. No closed-window claim."
+  },
+  "offlineViewports": [
+    [
+      1440,
+      1000
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "noVNC": {
+    "beforeAndAfterReboot": [
+      "wrong_password_rejected",
+      "live_screen",
+      "desktop",
+      "mobile_viewport",
+      "logout"
+    ],
+    "externalDevice": "NOT_TESTED",
+    "Android": "NOT_TESTED"
+  },
+  "portableHtmlSha256": "6ce11679fdd723dc7cae1bf9d1c447d52802f578373186a07b743a28e12dbf51",
+  "guardTrials": {
+    "preflightPaused": "HOLD",
+    "differentProject": "HOLD",
+    "approvedPreflight": "MEASURING"
+  }
+}

@@ -1,5 +1,7 @@
 # Bcoders
 
+**21/12/2026** · [Προβολή εφαρμογής και VM](tools/monitor/README.md) · [Πρώτη ελεγμένη παράδοση Pro και εκκρεμή τεστ](memory/IMPLEMENTATION.md)
+
 Ιδιωτική βάση γνώσης και οδηγιών για ένα εσωτερικό studio Web Design και ανάπτυξης με Next.js και TypeScript. Ο ιδιοκτήτης έχει δικαίωμα παρέμβασης. Ο AI General Manager συντονίζει τα έργα, ζητά ανταγωνιστικές προτάσεις και αποφασίζει με επαληθεύσιμα στοιχεία. Το studio **δεν επικοινωνεί ποτέ με πελάτες**.
 
 **[R27 · Λειτουργική τοπική έκδοση στην Ubuntu VM](experiments/r27/README.md)**. Η έκδοση a5e06fe καλύπτει L1 με προσομοίωση AI. Ενεργές υπηρεσίες systemd για εσωτερικές δοκιμές. Η προσωπική Pro και η μέτρηση 72 ωρών δεν έχουν ενεργοποιηθεί. Δες [χειρισμό](docs/R27-OWNER.md), [πρόοδο](memory/IMPLEMENTATION.md), [εφαρμογή](runtime/booking/README.md), [πίνακα](runtime/dashboard/README.md) και [τεκμήρια](experiments/r27/record/T01-T24.json).

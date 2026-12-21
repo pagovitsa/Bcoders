@@ -12,9 +12,12 @@ from pathlib import Path
 from aiohttp import web, WSMsgType
 
 ROOT = Path(__file__).parent
-RFB = Path("/run/bc-screen/rfb.sock")
+PREVIEW = len(sys.argv) == 2 and sys.argv[1] == "--preview"
+SOCKETS = {"system": Path("/run/bc-screen/rfb.sock"), "app": Path("/run/bc-preview/rfb.sock")}
+RFB = SOCKETS["app" if PREVIEW else "system"]
 CONFIG = Path("/etc/bcoders/monitor")
-HOST, LOGIN_HASH = (CONFIG / "viewer").read_text().split()
+if not PREVIEW:
+    HOST, LOGIN_HASH = (CONFIG / "viewer").read_text().split()
 ASSETS = {"/" + str(p.relative_to(ROOT)): p for folder in ("core", "vendor")
           for p in (ROOT / folder).rglob("*.js")}
 ASSETS.update({"/": ROOT / "index.html", "/view.js": ROOT / "view.js"})
@@ -27,7 +30,10 @@ async def bridge(req):
                                heartbeat=30)
     if not ws.can_prepare(req).ok:
         raise web.HTTPBadRequest()
-    reader, writer = await asyncio.wait_for(asyncio.open_unix_connection(RFB), 4)
+    target = SOCKETS.get(req.query.get("display", "system"))
+    if not target:
+        raise web.HTTPNotFound()
+    reader, writer = await asyncio.wait_for(asyncio.open_unix_connection(target), 4)
 
     async def from_desktop():
         while data := await reader.read(65536):
@@ -74,18 +80,21 @@ async def serve(req):
 
 
 async def main():
-    listener = socket.socket(fileno=3)
-    assert listener.family == socket.AF_UNIX
+    if not PREVIEW:
+        listener = socket.socket(fileno=3)
+        assert listener.family == socket.AF_UNIX
     auth = os.environ["XAUTHORITY"]
+    display = os.environ["DISPLAY"]
+    password = Path(os.environ["CREDENTIALS_DIRECTORY"]) / "vnc" if PREVIEW else CONFIG / "passwd"
     Path(auth).touch(mode=0o600)
     subprocess.run(["xauth", "-f", auth], check=True, text=True,
-                   input="add :27 . " + secrets.token_hex(16) + "\n")
+                   input="add " + display + " . " + secrets.token_hex(16) + "\n")
     RFB.unlink(missing_ok=True)
     xvnc = await asyncio.create_subprocess_exec(
-        "/usr/bin/Xtigervnc", ":27", "-auth", auth, "-nolisten", "tcp", "-localhost",
-        "-rfbport", "-1", "-rfbunixpath", str(RFB), "-rfbunixmode", "0600",
-        "-geometry", "1280x760", "-depth", "24", "-desktop", "Bcoders Ubuntu",
-        "-SecurityTypes", "VncAuth", "-PasswordFile", str(CONFIG / "passwd"),
+        "/usr/bin/Xtigervnc", display, "-auth", auth, "-nolisten", "tcp", "-localhost",
+        "-rfbport", "-1", "-rfbunixpath", str(RFB), "-rfbunixmode", "0660" if PREVIEW else "0600",
+        "-geometry", "1670x884" if PREVIEW else "1280x760", "-depth", "24", "-desktop", "Bcoders Ubuntu",
+        "-SecurityTypes", "VncAuth", "-PasswordFile", str(password),
         "-AlwaysShared", "-noclipboard", "-AcceptKeyEvents=0", "-AcceptPointerEvents=0",
         "-AcceptCutText=0", "-SendCutText=0", "-SetPrimary=0", "-SendPrimary=0",
         "-AcceptSetDesktopSize=0", "-BlacklistThreshold=4", "-BlacklistTimeout=45",
@@ -94,12 +103,13 @@ async def main():
         if RFB.is_socket():
             break
         await asyncio.sleep(.05)
-    screen = await asyncio.create_subprocess_exec(sys.executable, "-IB", "desktop.py")
-    app = web.Application()
-    app.router.add_get("/{path:.*}", serve)
-    runner = web.AppRunner(app, access_log=None)
-    await runner.setup()
-    await web.SockSite(runner, listener).start()
+    screen = await asyncio.create_subprocess_exec(sys.executable, "-IB", "preview.py" if PREVIEW else "desktop.py")
+    if not PREVIEW:
+        app = web.Application()
+        app.router.add_get("/{path:.*}", serve)
+        runner = web.AppRunner(app, access_log=None)
+        await runner.setup()
+        await web.SockSite(runner, listener).start()
     await asyncio.wait([asyncio.create_task(proc.wait()) for proc in (xvnc, screen)],
                        return_when=asyncio.FIRST_COMPLETED)
     raise RuntimeError("Display stopped")

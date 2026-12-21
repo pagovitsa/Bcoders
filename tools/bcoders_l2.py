@@ -10,7 +10,7 @@ import time
 from urllib.parse import urlsplit, parse_qs
 
 
-REVISION = "8a506f39da38520cf8d318db97e16a084995d09c"
+REVISION = "394e6595ba19d3377d36365f5fba7480d71d5765"
 HANDOFF = "handoff --installer-closed"
 CONTINUE = "continue --installer-closed --no-auto-reload --no-credits"
 
