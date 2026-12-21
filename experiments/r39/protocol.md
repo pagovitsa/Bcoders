@@ -1,4 +1,4 @@
-# R39.1 – R39.3
+# R39.1 · R39.2 · R39.3
 
 Two compact synthetic project artifacts per role. Three independent authors supply 102 briefs and 306 withheld binary checks. No external actions. Six pilot assignments use the R38 loader and its three hash-pinned drafts. Remaining 45 experimental skill cards derive from the frozen registry, with an explicit counterexample instruction. No production installation.
 
