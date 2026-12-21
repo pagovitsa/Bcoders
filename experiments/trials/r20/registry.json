@@ -1,0 +1,242 @@
+[
+  {
+    "id": "bay",
+    "mask": "Q41",
+    "kind": "kiln",
+    "team": "A",
+    "round": 1,
+    "wave": 1
+  },
+  {
+    "id": "thyme",
+    "mask": "Q46",
+    "kind": "choir",
+    "team": "E",
+    "round": 1,
+    "wave": 1
+  },
+  {
+    "id": "beech",
+    "mask": "Q57",
+    "kind": "shelf",
+    "team": "Z",
+    "round": 1,
+    "wave": 1
+  },
+  {
+    "id": "orchid",
+    "mask": "Q40",
+    "kind": "kiln",
+    "team": "G",
+    "round": 1,
+    "wave": 2
+  },
+  {
+    "id": "lotus",
+    "mask": "Q52",
+    "kind": "choir",
+    "team": "ST",
+    "round": 1,
+    "wave": 2
+  },
+  {
+    "id": "pear",
+    "mask": "Q44",
+    "kind": "shelf",
+    "team": "A",
+    "round": 1,
+    "wave": 2
+  },
+  {
+    "id": "peach",
+    "mask": "Q53",
+    "kind": "kiln",
+    "team": "E",
+    "round": 1,
+    "wave": 3
+  },
+  {
+    "id": "elm",
+    "mask": "Q32",
+    "kind": "choir",
+    "team": "Z",
+    "round": 1,
+    "wave": 3
+  },
+  {
+    "id": "clove",
+    "mask": "Q48",
+    "kind": "shelf",
+    "team": "G",
+    "round": 1,
+    "wave": 3
+  },
+  {
+    "id": "cedar",
+    "mask": "Q59",
+    "kind": "kiln",
+    "team": "ST",
+    "round": 1,
+    "wave": 4
+  },
+  {
+    "id": "pine",
+    "mask": "Q55",
+    "kind": "choir",
+    "team": "A",
+    "round": 1,
+    "wave": 4
+  },
+  {
+    "id": "basil",
+    "mask": "Q42",
+    "kind": "shelf",
+    "team": "E",
+    "round": 1,
+    "wave": 4
+  },
+  {
+    "id": "cherry",
+    "mask": "Q50",
+    "kind": "kiln",
+    "team": "Z",
+    "round": 1,
+    "wave": 5
+  },
+  {
+    "id": "honey",
+    "mask": "Q39",
+    "kind": "choir",
+    "team": "G",
+    "round": 1,
+    "wave": 5
+  },
+  {
+    "id": "hazel",
+    "mask": "Q35",
+    "kind": "shelf",
+    "team": "ST",
+    "round": 1,
+    "wave": 5
+  },
+  {
+    "id": "birch",
+    "mask": "Q36",
+    "kind": "choir",
+    "team": "ST",
+    "round": 2,
+    "wave": 6
+  },
+  {
+    "id": "lemon",
+    "mask": "Q33",
+    "kind": "shelf",
+    "team": "A",
+    "round": 2,
+    "wave": 6
+  },
+  {
+    "id": "fern",
+    "mask": "Q38",
+    "kind": "kiln",
+    "team": "E",
+    "round": 2,
+    "wave": 6
+  },
+  {
+    "id": "fig",
+    "mask": "Q34",
+    "kind": "choir",
+    "team": "Z",
+    "round": 2,
+    "wave": 7
+  },
+  {
+    "id": "citrus",
+    "mask": "Q43",
+    "kind": "shelf",
+    "team": "G",
+    "round": 2,
+    "wave": 7
+  },
+  {
+    "id": "mint",
+    "mask": "Q51",
+    "kind": "kiln",
+    "team": "ST",
+    "round": 2,
+    "wave": 7
+  },
+  {
+    "id": "juniper",
+    "mask": "Q31",
+    "kind": "choir",
+    "team": "A",
+    "round": 2,
+    "wave": 8
+  },
+  {
+    "id": "apple",
+    "mask": "Q60",
+    "kind": "shelf",
+    "team": "E",
+    "round": 2,
+    "wave": 8
+  },
+  {
+    "id": "sage",
+    "mask": "Q45",
+    "kind": "kiln",
+    "team": "Z",
+    "round": 2,
+    "wave": 8
+  },
+  {
+    "id": "coral",
+    "mask": "Q49",
+    "kind": "choir",
+    "team": "G",
+    "round": 2,
+    "wave": 9
+  },
+  {
+    "id": "olive",
+    "mask": "Q56",
+    "kind": "shelf",
+    "team": "ST",
+    "round": 2,
+    "wave": 9
+  },
+  {
+    "id": "maple",
+    "mask": "Q37",
+    "kind": "kiln",
+    "team": "A",
+    "round": 2,
+    "wave": 9
+  },
+  {
+    "id": "spruce",
+    "mask": "Q58",
+    "kind": "choir",
+    "team": "E",
+    "round": 2,
+    "wave": 10
+  },
+  {
+    "id": "ash",
+    "mask": "Q47",
+    "kind": "shelf",
+    "team": "Z",
+    "round": 2,
+    "wave": 10
+  },
+  {
+    "id": "acorn",
+    "mask": "Q54",
+    "kind": "kiln",
+    "team": "G",
+    "round": 2,
+    "wave": 10
+  }
+]
