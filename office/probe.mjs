@@ -61,7 +61,7 @@ export function quotaStops(ai,now=Date.now()){
 const officePending=`SELECT 1 FROM office_jobs WHERE state='running' OR
   (state IN ('queued','held') AND NOT cancelled AND NOT context ? 'withdrawn') LIMIT 1`
 const runPending="SELECT 1 FROM runs WHERE status IN ('queued','running','held') LIMIT 1"
-async function guard(c,lease=null,beforeExec=true){
+async function guard(c,lease=null,beforeExec=true,replaceLost=false){
  policy()
  const s=await one(c,'SELECT * FROM control FOR UPDATE')
  const locks=await one(c,'SELECT pg_try_advisory_xact_lock(27003) AS slot, pg_try_advisory_xact_lock(27005) AS intake')
@@ -80,14 +80,31 @@ async function guard(c,lease=null,beforeExec=true){
  if(lease){
   if(!await one(c,`SELECT 1 FROM office_probe WHERE lease=$1 AND revision=$2 AND state='running'
    AND deadline>clock_timestamp()+interval '3 seconds' FOR UPDATE`,[lease,revision]))reasons.push('STALE')
+ }else if(replaceLost){
+  if(!await one(c,`SELECT 1 FROM office_probe WHERE state='failed' AND ended IS NOT NULL AND candidate IS NULL
+   AND archive IS NULL AND evidence->>'failure'='LOCAL_CHECK' AND evidence->>'origin'='CODEX_PRO'
+   AND NOT EXISTS(SELECT 1 FROM office_probe_incident)`))reasons.push('NO_LOST_BUILD')
  }else if(await one(c,'SELECT 1 FROM office_probe'))reasons.push('ALREADY_CLAIMED')
  return {reasons,remaining:percent(s.ai?.remaining)?s.ai.remaining:null}
 }
 
-async function start(req,execute){
+async function archiveIncident(c){
+ // Move the entire terminal v1 row to a write-once history slot in this transaction.
+ const moved=await c.query(`WITH prior AS (DELETE FROM office_probe WHERE state='failed' AND ended IS NOT NULL
+  AND candidate IS NULL AND archive IS NULL AND evidence->>'failure'='LOCAL_CHECK'
+  AND evidence->>'origin'='CODEX_PRO' RETURNING *)
+  INSERT INTO office_probe_incident(receipt) SELECT to_jsonb(prior) FROM prior`)
+ if(moved.rowCount!==1)throw Error('incident')
+}
+export async function rehearseIncident(){
+ if(!lab)throw Error('lab-only')
+ return tx(archiveIncident)
+}
+async function start(req,execute,replaceLost=false){
  return tx(async c=>{
-  const report=await guard(c)
+  const report=await guard(c,null,true,replaceLost)
   if(!execute||report.reasons.length)return report
+  if(replaceLost)await archiveIncident(c)
   await c.query(`INSERT INTO office_probe(lease,revision,state,deadline,evidence)
    VALUES($1,$2,'running',clock_timestamp()+interval '10 minutes',$3)`,
    [req.attempt,revision,{...report,goal:hash(goal),checks:hash(JSON.stringify(checks)),kind:req.kind,expected:req.expected}])
@@ -147,10 +164,10 @@ async function settle(lease,row){
    evidence.usage=Object.fromEntries(['input_tokens','cached_input_tokens','output_tokens','reasoning_output_tokens']
     .map(k=>[k,row.usage?.[k]]).filter(([,n])=>Number.isSafeInteger(n)&&n>=0))
   }
-  const saved=await c.query(`UPDATE office_probe SET state=$2,evidence=evidence||$3::jsonb,
+  const saved=await c.query(`UPDATE office_probe SET state=$2,evidence=evidence||$3::jsonb,candidate=$4,
    deadline=CASE WHEN $2='checking' THEN clock_timestamp()+interval '10 minutes' ELSE deadline END,
    ended=CASE WHEN $2='checking' THEN NULL ELSE clock_timestamp() END
-   WHERE lease=$1 AND state='running' AND (deadline>clock_timestamp() OR $2='held')`,[lease,state,evidence])
+   WHERE lease=$1 AND state='running' AND (deadline>clock_timestamp() OR $2='held')`,[lease,state,evidence,state==='checking'?row.source:null])
   if(saved.rowCount!==1)throw Error('expired')
   const updated=await c.query(`UPDATE control SET active_ai=$1,ai=$2,measured_at=now(),
    next_check=CASE WHEN $3 THEN NULL ELSE now()+interval '5 minutes' END WHERE active_ai=$4`,
@@ -185,7 +202,7 @@ async function quality(lease,source){
  let artifact
  const capture=async input=>(artifact=await build(input))
  const result=await verify(source,permit,capture,inspectZip).catch(()=>({state:'failed',failure:'LOCAL_CHECK'}))
- const files=result.state==='passed'?[artifact.archive,...artifact.images]:[null,null,null]
+ const files=artifact?.archive&&hash(artifact.archive)===artifact.digest?[artifact.archive,...artifact.images]:[null,null,null]
  const saved=await pool.query(`UPDATE office_probe SET state=$3,evidence=evidence||$4::jsonb,ended=clock_timestamp(),
   archive=$6,desktop=$7,mobile=$8
   WHERE lease=$1 AND revision=$2 AND state='checking' AND evidence->>'source'=$5 AND deadline>clock_timestamp()`,
@@ -209,14 +226,14 @@ export async function rehearse(req,row){
 }
 export function execution(args){
  if(!args.length||args.length===1&&args[0]==='--preflight')return false
- if(args.length===1&&args[0]==='--execute')return true
+ if(args.length===1&&['--execute','--replace-lost-build'].includes(args[0]))return true
  throw Error('arguments')
 }
 async function main(){
  const execute=execution(process.argv.slice(2))
  if(lab||hostname()!=='bcoders-hq'||userInfo().username!=='bc-core'||process.execArgv.length)throw Error('operator')
  const req=request()
- const report=await start(req,execute)
+ const report=await start(req,execute,process.argv[2]==='--replace-lost-build')
  if(!execute||report.reasons.length)return {...report,state:report.reasons.length?'blocked':'ready'}
  const row=await invoke(req).catch(()=>null)
  const evidence=await settle(req.attempt,row)

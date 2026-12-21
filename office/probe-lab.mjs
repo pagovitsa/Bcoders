@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {randomUUID} from 'node:crypto'
 import {pool,one,lab,file} from '../current/runtime/db.mjs'
 import {initialize} from './manager.mjs'
-import {rehearse,request} from './probe.mjs'
+import {rehearse,request,rehearseIncident} from './probe.mjs'
 
 assert.match(lab||'',/^lab_[a-z0-9]{6,20}$/)
 assert.equal((await one(pool,"SELECT to_regclass('public.control') missing")).missing,null)
@@ -28,4 +28,17 @@ const row=await one(pool,`SELECT evidence->>'origin' AS origin,active_ai,encode(
 assert.deepEqual(row,{origin:'SIMULATED_AI',active_ai:null,digest:result.digest,jobs:0,releases:0})
 await assert.rejects(rehearse(request(),null),{code:'23505'})
 console.log('PASS isolated probe, singleton, no jobs/releases, source and artifact bound',result.qa,result.review,result.negativeDetected)
+assert((await one(pool,'SELECT candidate FROM office_probe')).candidate===source)
+await assert.rejects(rehearseIncident(),/incident/)
+await pool.query(`UPDATE office_probe SET state='failed',candidate=null,archive=null,desktop=null,mobile=null,
+ evidence='{"origin":"CODEX_PRO","failure":"LOCAL_CHECK","test":true}'`)
+await rehearseIncident()
+assert.equal((await one(pool,"SELECT receipt->>'lease' AS lease FROM office_probe_incident")).lease,req.attempt)
+assert.equal(await one(pool,'SELECT 1 FROM office_probe'),undefined)
+await assert.rejects(rehearseIncident(),/incident/)
+const next=request()
+assert.equal((await rehearse(next,null)).state,'held')
+assert.equal((await one(pool,'SELECT active_ai FROM control')).active_ai,next.attempt)
+await assert.rejects(rehearseIncident(),/incident/)
+console.log('PASS known lost build archived once, ambiguous outcome retained')
 await pool.end()

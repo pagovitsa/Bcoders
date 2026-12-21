@@ -93,3 +93,10 @@ CREATE TABLE IF NOT EXISTS office_probe(
  archive bytea, desktop bytea, mobile bytea,
  evidence jsonb NOT NULL DEFAULT '{}', ended timestamptz
 );
+
+-- Persist the model answer before a disposable QA process starts. Preserve previous terminal evidence.
+ALTER TABLE office_probe ADD COLUMN IF NOT EXISTS candidate text;
+CREATE TABLE IF NOT EXISTS office_probe_incident(
+ singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), receipt jsonb NOT NULL,
+ recorded timestamptz NOT NULL DEFAULT clock_timestamp()
+);

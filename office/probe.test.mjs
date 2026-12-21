@@ -78,3 +78,22 @@ test('negative control must fail on exactly the changed expectation in all three
  await assert.rejects(verify(source,permit,async input=>({...await compile(input),sourceHash:digest}),negative),/binding/)
  await assert.rejects(verify(source,async()=>{throw Error('expired')},compile,negative),/expired/)
 })
+
+test('unanswered QA socket retries identical bytes, never retries a failing verdict',async()=>{
+ const {inspectViews}=await import('./quality.mjs')
+ const input={artifact:'same'}
+ const delays=[]
+ const send=async value=>{
+  assert.equal(value,input)
+  if(!delays.length)throw Object.assign(Error('reset'),{code:'ECONNRESET'})
+  if(delays.length===1)throw Error('qa-incomplete')
+  return {passed:false}
+ }
+ assert.deepEqual(await inspectViews(input,send,async n=>delays.push(n)),{passed:false})
+ assert.deepEqual(delays,[500,1500])
+ await assert.rejects(inspectViews(input,async()=>{throw Error('qa-timeout')},assert.fail),/qa-timeout/)
+ let attempts=0
+ await assert.rejects(inspectViews(input,async()=>{attempts++;throw Error('qa-incomplete')},async()=>{}),/qa-incomplete/)
+ assert.equal(attempts,5)
+ assert.equal(execution(['--replace-lost-build']),true)
+})

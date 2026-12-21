@@ -1,4 +1,5 @@
 import {createConnection} from 'node:net'
+import {setTimeout as delay} from 'node:timers/promises'
 import {once} from 'node:events'
 import {call, hash} from '../current/runtime/rpc.mjs'
 import {one} from '../current/runtime/db.mjs'
@@ -20,10 +21,22 @@ async function testViews(input) {
  } finally {socket.destroy()}
 }
 
+// systemd can close an accepted socket before dispatch when both QA workers are busy.
+// Only repeat an unanswered, read-only inspection. Never retry a verdict or a model call.
+export async function inspectViews(input,send=testViews,wait=delay){
+ const waits=[500,1500,3500,6500]
+ for(let i=0;;i++){
+  try{return await send(input)}
+  catch(e){
+   if(i>=waits.length||(!['ECONNRESET','EPIPE'].includes(e.code)&&e.message!=='qa-incomplete'))throw e
+   await wait(waits[i])
+  }
+ }
+}
 export async function inspectZip(archive, digest, sourceHash, checks) {
  if(hash(archive)!==digest)throw Error('zip-integrity')
  const request={artifact:archive.toString('base64'),hash:digest,sourceHash}
- const [qa,review]=await Promise.all([testViews({...request,checks}),call('review',{fixture:'office',...request})])
+ const [qa,review]=await Promise.all([inspectViews({...request,checks}),call('review',{fixture:'office',...request})])
  if(review.ok!==true||review.passed!==true||review.hash!==digest||review.checks!==4)throw Error('review')
  if(qa.ok!==true||qa.hash!==digest)throw Error('qa')
  if(qa.passed===false)return {failure:qa.reason||'Αποτυχία λειτουργικού ελέγχου'}
