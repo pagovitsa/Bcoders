@@ -1,5 +1,9 @@
 # Bcoders · Πρόοδος υλοποίησης
 
+## R39.9
+
+[Εγκατάσταση των αποτελεσμάτων στην HQ](../experiments/r39/README.md).
+
 ## R38.9
 
 [Εγκατάσταση Dashboard και δοκιμές HQ](../experiments/r38/README.md).
