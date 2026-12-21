@@ -1,0 +1,185 @@
+{
+  "unit": "EUR/month excluding VAT, model, local and ancillary costs",
+  "hetzner_base": "79.96",
+  "scaleway_base": "140.18",
+  "rows": [
+    {
+      "concurrent_tasks": 5,
+      "worker_vcpu": 20,
+      "worker_ram_gb": 40,
+      "remote_disk_gb": 1200,
+      "hetzner": {
+        "remote_active": "118.44",
+        "remote_month": "229.91",
+        "remote_active_plus_one_warm": "148.43",
+        "hybrid_one_local_active_cloud_only": "110.74",
+        "two_light_tasks_per_vm_active": "103.05"
+      },
+      "hetzner_over_one_network_limit": false,
+      "scaleway": {
+        "remote_active": "191.10",
+        "remote_month": "369.29",
+        "remote_active_plus_one_warm": "236.92",
+        "hybrid_one_local_active_cloud_only": "180.91",
+        "two_light_tasks_per_vm_active": "170.73"
+      },
+      "scaleway_above_default": {
+        "payment": [
+          "block_gb"
+        ],
+        "payment_identity": []
+      }
+    },
+    {
+      "concurrent_tasks": 10,
+      "worker_vcpu": 40,
+      "worker_ram_gb": 80,
+      "remote_disk_gb": 2000,
+      "hetzner": {
+        "remote_active": "156.92",
+        "remote_month": "379.86",
+        "remote_active_plus_one_warm": "186.91",
+        "hybrid_one_local_active_cloud_only": "149.22",
+        "two_light_tasks_per_vm_active": "118.44"
+      },
+      "hetzner_over_one_network_limit": false,
+      "scaleway": {
+        "remote_active": "242.01",
+        "remote_month": "598.39",
+        "remote_active_plus_one_warm": "287.83",
+        "hybrid_one_local_active_cloud_only": "231.83",
+        "two_light_tasks_per_vm_active": "191.10"
+      },
+      "scaleway_above_default": {
+        "payment": [
+          "workers",
+          "block_gb"
+        ],
+        "payment_identity": []
+      }
+    },
+    {
+      "concurrent_tasks": 20,
+      "worker_vcpu": 80,
+      "worker_ram_gb": 160,
+      "remote_disk_gb": 3600,
+      "hetzner": {
+        "remote_active": "233.88",
+        "remote_month": "679.76",
+        "remote_active_plus_one_warm": "263.87",
+        "hybrid_one_local_active_cloud_only": "226.18",
+        "two_light_tasks_per_vm_active": "156.92"
+      },
+      "hetzner_over_one_network_limit": false,
+      "scaleway": {
+        "remote_active": "343.83",
+        "remote_month": "1056.60",
+        "remote_active_plus_one_warm": "389.65",
+        "hybrid_one_local_active_cloud_only": "333.65",
+        "two_light_tasks_per_vm_active": "242.01"
+      },
+      "scaleway_above_default": {
+        "payment": [
+          "workers",
+          "block_gb"
+        ],
+        "payment_identity": [
+          "workers"
+        ]
+      }
+    },
+    {
+      "concurrent_tasks": 30,
+      "worker_vcpu": 120,
+      "worker_ram_gb": 240,
+      "remote_disk_gb": 5200,
+      "hetzner": {
+        "remote_active": "310.84",
+        "remote_month": "979.66",
+        "remote_active_plus_one_warm": "340.83",
+        "hybrid_one_local_active_cloud_only": "303.14",
+        "two_light_tasks_per_vm_active": "195.40"
+      },
+      "hetzner_over_one_network_limit": false,
+      "scaleway": {
+        "remote_active": "445.66",
+        "remote_month": "1514.81",
+        "remote_active_plus_one_warm": "491.48",
+        "hybrid_one_local_active_cloud_only": "435.47",
+        "two_light_tasks_per_vm_active": "292.92"
+      },
+      "scaleway_above_default": {
+        "payment": [
+          "workers",
+          "block_gb"
+        ],
+        "payment_identity": [
+          "workers",
+          "block_gb"
+        ]
+      }
+    },
+    {
+      "concurrent_tasks": 50,
+      "worker_vcpu": 200,
+      "worker_ram_gb": 400,
+      "remote_disk_gb": 8400,
+      "hetzner": {
+        "remote_active": "464.76",
+        "remote_month": "1579.46",
+        "remote_active_plus_one_warm": "494.75",
+        "hybrid_one_local_active_cloud_only": "457.06",
+        "two_light_tasks_per_vm_active": "272.36"
+      },
+      "hetzner_over_one_network_limit": false,
+      "scaleway": {
+        "remote_active": "649.30",
+        "remote_month": "2431.22",
+        "remote_active_plus_one_warm": "695.12",
+        "hybrid_one_local_active_cloud_only": "639.12",
+        "two_light_tasks_per_vm_active": "394.74"
+      },
+      "scaleway_above_default": {
+        "payment": [
+          "workers",
+          "block_gb"
+        ],
+        "payment_identity": [
+          "workers",
+          "block_gb"
+        ]
+      }
+    },
+    {
+      "concurrent_tasks": 100,
+      "worker_vcpu": 400,
+      "worker_ram_gb": 800,
+      "remote_disk_gb": 16400,
+      "hetzner": {
+        "remote_active": "849.56",
+        "remote_month": "3078.96",
+        "remote_active_plus_one_warm": "879.55",
+        "hybrid_one_local_active_cloud_only": "841.86",
+        "two_light_tasks_per_vm_active": "464.76"
+      },
+      "hetzner_over_one_network_limit": true,
+      "scaleway": {
+        "remote_active": "1158.42",
+        "remote_month": "4722.26",
+        "remote_active_plus_one_warm": "1204.24",
+        "hybrid_one_local_active_cloud_only": "1148.24",
+        "two_light_tasks_per_vm_active": "649.30"
+      },
+      "scaleway_above_default": {
+        "payment": [
+          "workers",
+          "block_gb"
+        ],
+        "payment_identity": [
+          "workers",
+          "block_gb"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#202730;font:17px/1.5 system-ui,sans-serif}
+main{width:min(94%,990px);margin:24px auto}header,nav,.stats,.choice,label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid;padding:16px 0;font-size:15px}header b{font-size:21px;letter-spacing:-1px}
+nav{margin:30px 0;justify-content:flex-start}button{background:transparent;font:inherit;color:inherit;padding:9px 16px;cursor:pointer;border:1px solid #93978e;border-radius:28px;font-size:15px;font-weight:650}
+button:hover{border-color:currentColor}button:focus-visible,input:focus-visible{outline:3px solid #c86a27;outline-offset:3px}
+button[aria-pressed=true]{background:#222d39;color:white;border-color:#222d39}
+h1{font-size:clamp(34px,6.6vw,76px);line-height:1.04;font-family:Georgia,serif;letter-spacing:-.04em;margin:28px 0 36px}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:34px}section,aside{min-width:0}aside{background:#102f36;color:#fff;padding:26px;border-radius:20px}
+label strong{font-size:24px}input{width:100%;margin:12px 0;accent-color:#196453}
+.row{display:grid;grid-template-columns:1fr 72px 56px;padding:12px 16px;border-bottom:1px solid #d5d4cb;font-variant-numeric:tabular-nums;align-items:center}
+.row>:not(:first-child){text-align:right}.head,small,footer{font-size:14px;color:#42505b}.row[data-active=true]{background:#dcecd6;font-weight:650}small{font-weight:500}
+.stats{border-bottom:1px solid #628186;padding-bottom:14px}.stats strong{display:block;color:#cefa8d;font-size:clamp(34px,4vw,48px)}
+.choice{margin:24px 0 15px;justify-content:flex-start}.choice button[aria-pressed=true]{background:#cefa8d;color:#102f36}
+aside p{font-size:18px;line-height:1.65;margin-bottom:0}footer{margin-top:24px;max-width:76ch}
+@media(max-width:720px){.split{grid-template-columns:1fr;gap:20px}main{width:92%;margin-top:0}button{font-size:14px;padding:9px 12px}aside{padding:18px}.row{font-size:15px;padding:10px 6px;grid-template-columns:1fr 62px 44px}nav{margin:20px 0}h1{margin:18px 0}.head{font-size:13px}}

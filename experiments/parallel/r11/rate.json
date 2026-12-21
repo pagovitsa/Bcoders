@@ -1,0 +1,43 @@
+{
+  "retrieved_utc": "2026-12-21",
+  "currency": "EUR",
+  "vat_included": false,
+  "slots": [5, 10, 20, 30, 50, 100],
+  "month_hours": 720,
+  "active_hours": 160,
+  "small_disk_gb": 80,
+  "large_disk_gb": 160,
+  "hetzner": {
+    "location": "HEL1",
+    "small": {"plan": "CPX22", "hour_with_ip": "0.0272", "cap_with_ip": "16.99"},
+    "large": {"plan": "CPX32", "hour_with_ip": "0.0489", "cap_with_ip": "30.49"},
+    "ipv4_hour": "0.0008",
+    "ipv4_cap": "0.50",
+    "resources_per_network": 100,
+    "sources": [
+      "https://www.hetzner.com/cloud/regular-performance/",
+      "https://docs.hetzner.com/cloud/servers/primary-ips/overview/",
+      "https://docs.hetzner.com/cloud/billing/faq/",
+      "https://docs.hetzner.com/networking/networks/overview/"
+    ]
+  },
+  "scaleway": {
+    "location": "FR-PAR-1",
+    "small": {"plan": "PLAY2-NANO", "hour": "0.02754"},
+    "large": {"plan": "PLAY2-MICRO", "hour": "0.05508"},
+    "worker": {"plan": "DEV1-L", "hour": "0.04284"},
+    "block_5k_gb_hour": "0.000130",
+    "ipv4_hour": "0.005",
+    "default_quotas": {
+      "payment": {"workers": 5, "block_gb": 500},
+      "payment_identity": {"workers": 10, "block_gb": 5000}
+    },
+    "sources": [
+      "https://www.scaleway.com/en/pricing/virtual-instances/",
+      "https://www.scaleway.com/en/pricing/storage/",
+      "https://www.scaleway.com/en/pricing/network/",
+      "https://www.scaleway.com/en/docs/instances/faq/",
+      "https://www.scaleway.com/en/docs/organizations-and-projects/organization/organization-quotas/"
+    ]
+  }
+}
