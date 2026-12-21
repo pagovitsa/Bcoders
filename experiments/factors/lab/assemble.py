@@ -1,6 +1,7 @@
 """Build the six portfolios from their shared and treatment-specific sources."""
 from pathlib import Path
 import shutil
+import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 SEED=ROOT.parent/"offices"/"base"
@@ -24,7 +25,13 @@ def assemble(code,product,dest):
     (app/"useSaved.ts").write_text((ROOT/"common/useSaved.ts").read_text().replace("ENTRY_KEY",key))
     shutil.copy(ROOT/"common"/(product+".ts"),app/"model.ts")
     shutil.copy(ROOT/"insights"/feature(code,product)/product/"Insight.tsx",app)
-    if code!="yew":
+    if code=="yew":
+        diff=ROOT/"finish/adjusts"/(product+".diff")
+        for file in app.iterdir():
+            file.write_text(file.read_text())
+        subprocess.run(["git","apply","--no-index","--unidiff-zero","-"],
+                       input=diff.read_text(),text=True,cwd=app,check=True)
+    else:
         polish=ROOT/"finish"/scope/(product+".css")
         with (app/"style.css").open("a") as out:
             out.write("\n"+polish.read_text()+"\n")

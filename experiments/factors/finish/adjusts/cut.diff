@@ -1,0 +1,11 @@
+--- a/style.css
++++ b/style.css
+@@ -66 +66,2 @@
+-.goal::before { top: 1.625rem; height: 2.875rem; width: 2px; background: var(--ink); box-shadow: 0 0 0 1px #0008 }
++.goal::before { top: 1.625rem; height: 2.875rem; width: 2px; background: linear-gradient(var(--ink) 24%, transparent 24% 76%, var(--ink) 76%) }
++@media (max-width: 22rem) { .track b { font-size: .65rem } }
+--- a/Insight.tsx
++++ b/Insight.tsx
+@@ -60 +60 @@
+-        {best.peak === second?.peak && ' Σε ισοπαλία προηγείται η πρώτη σκηνή στη σειρά.'}
++        {best.peak === second?.peak && ' Σε ισοπαλία προηγείται η πρώτη σκηνή στη σειρά. Το άθροισμα των διαφορών μπορεί να αυξηθεί.'}

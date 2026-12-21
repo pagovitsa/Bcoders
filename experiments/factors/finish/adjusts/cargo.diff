@@ -1,0 +1,16 @@
+--- a/Insight.tsx
++++ b/Insight.tsx
+@@ -28,0 +29,6 @@
++  const recover = !plans.length && count(state)<10 ? names.flatMap((name,i) => {
++    if (!state.qty[i]) return []
++    const qty = state.qty.map((q,id) => id===i ? q-1 : q)
++    const result = finish({qty})
++    return result.boxes>count(state) ? [{name,...result}] : []
++  }).sort(compare)[0] : undefined
+@@ -62,0 +69,2 @@
++        {!boxes && <small>Ισοπαλία. Παράδειγμα για 10 θέσεις και 120 kg με όλα τα είδη μαζί
++          {' '}· 1 φρούτα, 1 βιβλία, 5 υφάσματα, 3 κεραμικά.</small>}
+@@ -66 +74,2 @@
+-        {' '}Αφαίρεσε ένα κιβώτιο για νέα σύγκριση.
++        {' '}{recover ? <>Αφαίρεσε ένα από τα «{recover.name}» για να φτάσεις έως {recover.boxes} κιβώτια στα {recover.kilos} kg.</>
++          : 'Αφαίρεσε ένα κιβώτιο για νέα σύγκριση.'}

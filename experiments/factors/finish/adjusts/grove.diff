@@ -1,0 +1,22 @@
+--- a/Studio.tsx
++++ b/Studio.tsx
+@@ -38,0 +39,8 @@
++  function remove(id: number) {
++    const index = picks.indexOf(id)
++    const next = picks[index + 1] ?? picks[index - 1]
++    const target = next === undefined ? 'light-' + state.light : 'remove-' + next
++    document.querySelector<HTMLButtonElement>('[data-testid="' + target + '"]')?.focus()
++    toggle(id)
++  }
++
+@@ -75 +83 @@
+-            <button data-testid={`remove-${i}`} aria-label={`Αφαίρεση · ${names[i]}`} onClick={() => toggle(i)}>×</button>
++            <button data-testid={`remove-${i}`} aria-label={`Αφαίρεση · ${names[i]}`} onClick={() => remove(i)}>×</button>
+--- a/Insight.tsx
++++ b/Insight.tsx
+@@ -15,0 +16 @@
++  const together = schedule.filter(({due}) => due.length===picks.length).map(({day})=>day)
+@@ -42,0 +44,3 @@
++      {picks.length>1 && <small>{together.length
++        ? <>Ποτίζεις και τα {picks.length} μαζί τις εξής ημέρες · {together.join(', ')}</>
++        : 'Καμία κοινή ημέρα για όλα τα αγαπημένα στις επόμενες 42 ημέρες.'}</small>}
