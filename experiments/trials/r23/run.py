@@ -25,10 +25,11 @@ def batch(family, seed):
     return jobs
 
 
-def simulate(jobs,policy):
+def simulate(jobs,policy,*,reserve=True):
     """Trace entries are (start,end,worker). All events at a shared tick finish before dispatch."""
     penalty=(POLICIES | FOLLOWUP)[policy]
     overhead=0
+    held=set()
     work=[[] for _ in jobs]
     free=[0]*3
     tick=0
@@ -51,12 +52,20 @@ def simulate(jobs,policy):
                 chosen=primary
             elif penalty is not None and available:
                 if policy in ('capped','capped3'):
-                    if step<2 or w[1][2]!=primary:
+                    mandatory=step>=2 and w[1][2]==primary
+                    if not mandatory:
                         if free[primary]-tick<=penalty:
                             continue
                     revealed=sum(sum(j['times']) for j in jobs if j['arrival']<=tick)
-                    if 10*(overhead+penalty)>revealed:
+                    # The substitute builder will be ineligible for one later step.
+                    future=reserve and step==1
+                    claims=len(held)+int(future)-int(mandatory and i in held)
+                    if 10*(overhead+(1+claims)*penalty)>revealed:
                         continue
+                    if future:
+                        held.add(i)
+                    elif mandatory:
+                        held.discard(i)
                 overhead+=penalty
                 chosen=min(available)
             else:
@@ -67,6 +76,7 @@ def simulate(jobs,policy):
             idle.remove(chosen)
         tick+=1
         assert tick<500
+    assert not held
     return work
 
 
@@ -80,13 +90,13 @@ def summary(jobs,work):
                 duration=max(w[-1][1] for w in work),work=actual,overhead=actual-base)
 
 
-def report(followup=False):
+def report(followup=False,offset=0):
     evidence={}
     all_rows=[]
     policies=FOLLOWUP if followup else POLICIES
     for family in FAMILIES:
         groups=[]
-        for seed in (range(40,80) if followup else range(40)):
+        for seed in range(offset,offset+40):
             jobs=batch(family,seed)
             groups.append({p:summary(jobs,simulate(jobs,p)) for p in policies})
         all_rows+=groups
@@ -111,4 +121,5 @@ def aggregate(rows):
 
 if __name__=='__main__':
     import sys
-    print(json.dumps(report('--followup' in sys.argv),indent=2))
+    start=80 if '--new' in sys.argv else 40 if '--followup' in sys.argv else 0
+    print(json.dumps(report(start>0,start),indent=2))
