@@ -1,0 +1,74 @@
+body:has(.moon) {margin:0; background:#0b1525}
+.moon {
+  --accent:#7ff2d1; --dim:#becce0; --slate:#22344e; --gold:#ffd578;
+  width:min(940px,100% - 32px); margin:auto; padding:24px 0 40px;
+  font:16px/1.45 system-ui,sans-serif; color:#f3f8ff; font-variant-numeric:tabular-nums;
+}
+.moon header {position:relative; isolation:isolate; padding:16px 0 24px}
+.moon .horizon {position:absolute; z-index:-1; bottom:0; right:0; width:min(50%,450px)}
+.moon header strong {font-size:12px; letter-spacing:.18em; color:var(--accent)}
+.moon h1 {font-size:clamp(2rem,5vw,3.5rem); line-height:1.15; letter-spacing:-.045em; margin:4px 0 8px}
+.moon header p {margin:0; color:var(--dim)}
+.moon [data-testid="notice"] {padding:12px; border-left:3px solid var(--gold); background:var(--slate)}
+.moon .panel {display:grid; grid-template-columns:1.55fr minmax(320px,1fr); gap:20px 28px; align-items:start}
+.moon .terrain {grid-area:1/1/3/2}
+.moon .map {display:grid; grid-template-columns:repeat(4,1fr); gap:8px; position:relative; aspect-ratio:4/3}
+.moon .map>svg {position:absolute; z-index:1; pointer-events:none; inset:0; width:100%; height:100%; color:var(--accent)}
+.moon .map button {
+  position:relative; padding:0; border:2px solid transparent; border-radius:12px; color:var(--dim);
+  display:grid; place-items:center; background:#1b2b42; font:bold 14px system-ui;
+}
+.moon .map button:nth-of-type(3n+1) {background:#203149}
+.moon .map button.visited {background:#173942}
+.moon .map button:enabled {border-color:#5e9f9e; cursor:pointer; color:white}
+.moon .map button:enabled:hover {background:#285260; border-color:var(--accent)}
+.moon .map button[aria-current] {border-color:var(--accent); background:#215658}
+.moon .map button span,.moon .map em {position:absolute; top:6px; left:8px}
+.moon .map em {left:auto; right:8px; font-style:normal; color:var(--gold)}
+.moon .map .mark {position:absolute; width:64%; z-index:2; margin-top:8%}
+.moon .map i {width:8px; height:8px; border-radius:50%; background:#677892; box-shadow:12px 22px 0 -2px #40516a,-16px -6px 0 -3px #76859b}
+.moon .map :is(:enabled,.visited) i {background:var(--accent); z-index:2}
+.moon .legend,.moon .legend div,.moon .actions {display:flex; align-items:center; gap:8px}
+.moon .legend {justify-content:space-evenly; margin-top:12px; color:var(--dim); font-size:14px}
+.moon .legend .mark {width:32px}
+.moon .instruments {display:grid; grid-template-columns:1.5fr 1fr 1fr; background:#142339; padding:20px 0; border-radius:12px}
+.moon .instruments>div {padding:0 16px; font-size:14px; color:var(--dim); line-height:1.2}
+.moon .instruments>div+div {border-left:1px solid #354760}
+.moon .instruments b {display:block; font-size:32px; color:white; margin-top:4px}
+.moon .instruments [data-testid="energy"] {color:var(--accent)}
+.moon .instruments [data-testid="sum"] {color:var(--gold)}
+.moon .battery {display:flex; width:100%; gap:2px; margin-top:4px}
+.moon .battery i {height:6px; flex:1; background:#435370}
+.moon .battery .lit {background:var(--accent)}
+.moon h2 {margin:0; font-size:18px}
+.moon .commands>p {font-size:14px; color:var(--dim); margin:12px 0 20px}
+.moon .commands>h2+p {font-size:16px; color:var(--accent); margin:4px 0 16px}
+.moon .actions button,.moon .idea>button {font:bold 15px system-ui; min-height:46px; border:none; border-radius:8px; cursor:pointer; padding:8px; flex:1; color:white; background:var(--slate)}
+.moon .actions button:disabled {color:#b4c3d6; background:#16263b; cursor:default}
+.moon .idea {border-top:1px solid #354760; padding-top:20px; overflow-wrap:anywhere}
+.moon .idea>button {background:var(--accent); color:#092735; width:100%}
+.moon .idea>section {margin-top:12px; background:#142339; padding:16px; border-radius:12px}
+.moon :is(.actions,.idea)>button:enabled:hover {filter:brightness(1.2)}
+.moon :is(.actions,.idea,.map)>button:focus-visible {outline:3px solid var(--gold); outline-offset:2px}
+@media(max-width:780px) {
+  .moon {max-width:530px; padding-top:8px}
+  .moon header {padding:8px 0 12px}
+  .moon .horizon {width:43%}
+  .moon header p {max-width:60%; font-size:14px}
+  .moon .panel {grid-template-columns:100%; gap:12px}
+  .moon .terrain {grid-area:auto}
+  .moon .instruments {padding:12px 0}
+  .moon .instruments b {font-size:24px}
+  .moon .commands>h2,.moon .commands>h2+p {display:inline; margin-right:12px}
+  .moon .actions {margin-top:12px}
+}
+@media(max-width:480px) {
+  .moon .map {gap:5px; aspect-ratio:1.2}
+  .moon .map button {border-radius:8px; font-size:12px}
+  .moon .map button span,.moon .map em {top:2px; left:4px}
+  .moon .map em {left:auto; right:4px}
+  .moon .map .mark {margin-top:16%}
+  .moon .legend,.moon .legend div {gap:4px; font-size:12px}
+  .moon .legend .mark {width:24px}
+  .moon .instruments>div {padding:0 10px}
+}

@@ -1,0 +1,56 @@
+:root { --ink:#172e28; --paper:#f7f4e9; --line:#d2cebf; --signal:#d94712; --accent:#91401a }
+body { margin:0; color:var(--ink); background:#e7e5dc; font:16px/1.45 Arial,sans-serif }
+main { max-width:860px; margin:auto; padding:clamp(12px,3vw,40px) clamp(8px,2.4vw,24px) }
+.brand { display:flex; align-items:center; justify-content:space-between; margin:0 6px 16px }
+.brand h1 { margin:0; font-size:clamp(24px,4vw,34px); line-height:1.15; letter-spacing:-.05em }
+.brand h1::after { content:''; display:inline-block; width:.28em; height:.28em; background:var(--signal); border-radius:50%; margin-left:.1em }
+.brand p { margin:4px 0 0; font-size:clamp(12px,2vw,14px); color:#485f55 }
+.brand button, .strip button, .idea > button {
+  color:var(--ink); border:1px solid #b0aea0; background:#fffef8; border-radius:8px;
+  font:700 clamp(13px,1.8vw,15px) Arial,sans-serif; cursor:pointer; min-height:44px; box-shadow:0 2px #c5c1af
+}
+.brand button { padding:0 12px; background:var(--paper) }
+:is(.brand,.strip,.idea) > button:hover, .steps button:hover { filter:brightness(.93) }
+:is(.brand,.strip,.idea) > button:focus-visible, .steps button:focus-visible { outline:3px solid #0052a0; outline-offset:2px }
+.strip button:disabled, .brand button:disabled { opacity:.48; cursor:default; box-shadow:none }
+[data-testid=notice] { background:#fff0c8; padding:12px; border-left:4px solid var(--signal) }
+.console { padding:clamp(6px,1.3vw,12px); border:1px solid #b7b2a1; border-radius:20px; background:var(--paper); box-shadow:0 4px #bcb8a9,0 12px 24px #352d1010 }
+.deck { display:grid; grid-template-columns:4fr 6fr; align-items:center; gap:4%; padding:2% 5% 2% 2%; background:var(--ink); border-radius:13px }
+.tape { width:100%; display:block }
+.readout { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 4px; text-align:center; font-size:clamp(12px,1.8vw,16px); color:#d5e0d6 }
+.readout strong { display:block; font-size:clamp(24px,5vw,46px); line-height:1.2; color:#fff9e6; font-variant-numeric:tabular-nums }
+.readout div:first-child strong { color:#b9ee96 }
+.scale { grid-column:1/-1; display:flex; gap:clamp(1px,.3vw,3px); height:16px; position:relative }
+.scale i { flex:1; background:#455f54; border-radius:1px }
+.scale .lit { background:#b9ee96 }
+.scale .lit:nth-child(n+21) { background:#ff8c56 }
+.scale::after { content:''; position:absolute; inset:-4px 50%; border-left:2px solid white; transform:translateX(-1px) }
+.channels { display:grid; grid-template-columns:repeat(4,1fr); margin:clamp(12px,2vw,24px) 0 8px }
+.strip { text-align:center; padding:0 clamp(8px,2vw,24px); border-left:1px solid var(--line) }
+.strip:first-child { border:0 }
+.strip h2 { font-size:clamp(15px,2.2vw,20px); margin:0 }
+.level { position:relative; margin:10px auto 16px; max-width:144px }
+.level b { position:absolute; inset:58% auto auto 50%; transform:translate(-50%,-50%); font-size:clamp(24px,4vw,36px); letter-spacing:-.05em }
+.dial { color:var(--signal) }
+.dial svg { display:block; width:100% }
+.dial span { position:absolute; bottom:0; left:8%; font-size:12px; color:#53594e }
+.dial span:last-child { left:auto; right:6% }
+.steps { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.steps button { font-size:24px; padding:0 }
+.strip .mute { margin-top:12px; width:100%; background:#ebe9de }
+.mute::before { content:''; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%; background:#818476 }
+[data-muted=true] .dial { color:#656e67 }
+.strip .mute[aria-pressed=true] { background:#753118; color:white; border-color:#753118; box-shadow:none }
+.mute[aria-pressed=true]::before { background:#ffba81 }
+.idea { margin:20px 0; color:var(--ink) }
+.idea > button { width:100%; padding:12px; color:white; background:var(--ink); border-color:var(--ink); box-shadow:none }
+.idea > section { margin-top:8px; background:var(--paper); padding:clamp(12px,3vw,24px); border-radius:12px; overflow-wrap:anywhere }
+@media(max-width:519px) {
+  .deck { grid-template-columns:1fr 1.65fr; gap:2%; padding:12px 10px 12px 4px }
+  .scale { height:10px }
+  .channels { grid-template-columns:repeat(2,1fr); row-gap:20px }
+  .strip { padding:0 12px }
+  .strip:nth-child(odd) { border:0 }
+  .level { max-width:92px; margin:4px auto 8px }
+  .strip .mute { margin-top:8px }
+}
