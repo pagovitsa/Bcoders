@@ -47,13 +47,16 @@ with sync_playwright() as pw:
         page.click('#reset')
         page.click("nav [data-go=apps]")
         def inspect(index,row):
-            frame=page.frame_locator('iframe').nth(index)
+            assert page.locator('iframe').nth(index).get_attribute('data-mask')==row['mask']
+            frame=page.locator('iframe').nth(index).content_frame
             default={'shelf':'237','kiln':'73','choir':'37'}[row['kind']]
             expect(frame.get_by_test_id('x')).to_have_value(default)
             expect(frame.get_by_test_id('main')).to_be_visible()
             frame.get_by_test_id('x').fill('')
             expect(frame.get_by_test_id('error')).to_be_visible()
-            frame.get_by_test_id('reset').click()
+            reset=frame.get_by_test_id('reset')
+            reset.scroll_into_view_if_needed()
+            reset.click()
             expect(frame.get_by_test_id('x')).to_have_value(default)
             assert row['mask'] in page.locator('#stage article').nth(index).text_content()
             assert page.locator('#stage article').nth(index).locator('blockquote').count()==3

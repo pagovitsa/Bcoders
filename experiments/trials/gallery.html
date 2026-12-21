@@ -166,7 +166,7 @@ function update(){
 for(let id of ['weight','omit','judge','repeat'])el(id).oninput=update
 el('reset').onclick=()=>{el('weight').value=76;for(const k of ['omit','judge','repeat'])el(k).selectedIndex=0;update()}
 update()
-const frames=document.querySelectorAll('iframe')
+const frames=[...document.querySelectorAll('iframe')]
 for(const id of ['left','right']){
  el(id).innerHTML=names.map(t=>'<option value="'+t+'">'+labels[t]+'</option>').join('')
 }
@@ -174,7 +174,11 @@ el('left').value='Z';el('right').value=study.ranking.find(r=>r.team!=='Z').team
 function showApp(side){
  const a=side===0?'a':'b',team=el(side===0?'left':'right').value
  const item=study.rows.find(r=>r.kind===el('kind').value&&r.round===+el('round').value&&r.team===team)
- frames[side].srcdoc=data.sites[item.id]
+ const next=frames[side].cloneNode(false)
+ next.srcdoc=data.sites[item.id]
+ next.dataset.mask=item.mask
+ frames[side].replaceWith(next)
+ frames[side]=next
  el(a+'Score').textContent=num(item.total)+' / 100'
  const notes=item.ballots.map((v,k)=>'<blockquote>'+esc(v[4])+'<br><small>Κριτής '+(k+1)+' · '+v.slice(0,4).join(' / ')+'</small></blockquote>').join('')
  el(a+'Info').innerHTML=detail('Βαθμολογία και κρίσεις',para('Ποιότητα '+num(item.q)+' / 76 · Καινοτομία '+num(item.i)+' / 24 · Αυτόματοι έλεγχοι '+num(item.mechanical)+' / 48.')+para('Κάθε σειρά δείχνει σαφήνεια, οπτική ποιότητα, πρωτοτυπία και πρακτική αξία σε κλίμακα 0–4.')+notes)+detail('Εντολή και επανεξέταση',para(data.packets[item.id].brief)+para('Παρέμβαση συνεργάτη')+para(data.advice[item.id]))+detail('Κόστος εκτέλεσης',para('Κωδικός '+item.mask+' · '+item.resources.chars+' χαρακτήρες TSX. Build '+num(item.resources.build.elapsedSec)+' s, browser '+num(item.resources.browser.elapsedSec)+' s.'))
