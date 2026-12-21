@@ -1,0 +1,212 @@
+{
+  "basil": {
+    "originalChars": 7746,
+    "finalChars": 8075,
+    "removed": 3,
+    "added": 14,
+    "originalSha256": "19fec3cdf3a4bff0d6c9e61315a8fc9a8fbb3d0060526cd15c129f3ef523790d"
+  },
+  "bay": {
+    "originalChars": 7761,
+    "finalChars": 7943,
+    "removed": 5,
+    "added": 7,
+    "originalSha256": "ab005ffaf467cc18b7ff8a804e6e99c3282377e9a62ffbef60be76d0d4f9ec5a"
+  },
+  "beech": {
+    "originalChars": 7604,
+    "finalChars": 7892,
+    "removed": 0,
+    "added": 4,
+    "originalSha256": "9329d83f71b37b5de656eae4fa246db35a5b2c2b870b53bf2b68ffb0bdb1d4bb"
+  },
+  "cedar": {
+    "originalChars": 7355,
+    "finalChars": 7769,
+    "removed": 6,
+    "added": 13,
+    "originalSha256": "c08292e63cdbc11f1abe6ff673b0853c5eb921c04272e9c362b4ddd0edb3e9e8"
+  },
+  "cherry": {
+    "originalChars": 7691,
+    "finalChars": 7732,
+    "removed": 2,
+    "added": 3,
+    "originalSha256": "46e2e5d369a82f95e5f5035c3494af8aad265a45c8a34a8bae1ece31cf46e10c"
+  },
+  "clove": {
+    "originalChars": 7394,
+    "finalChars": 7667,
+    "removed": 4,
+    "added": 9,
+    "originalSha256": "035c663dae3d8ce5c296a0104bd258c92e78d90d53d3cd2f97034a6ea8d503bd"
+  },
+  "elm": {
+    "originalChars": 8275,
+    "finalChars": 8369,
+    "removed": 7,
+    "added": 9,
+    "originalSha256": "f815599d7ad60d323971afda0f5e126384e7d6413095fd759a4500b6e95b0105"
+  },
+  "hazel": {
+    "originalChars": 8013,
+    "finalChars": 8377,
+    "removed": 7,
+    "added": 16,
+    "originalSha256": "0438a74d87f20ddc609f3997151fa65a550c3b13f1377eafa78997aceac4231c"
+  },
+  "honey": {
+    "originalChars": 7230,
+    "finalChars": 7406,
+    "removed": 12,
+    "added": 19,
+    "originalSha256": "c1dfc5a99a10043bfb145af6a5c60955658aeaef2e8bc9e3763c8beab5bd2867"
+  },
+  "lotus": {
+    "originalChars": 8173,
+    "finalChars": 8051,
+    "removed": 16,
+    "added": 16,
+    "originalSha256": "c9e60e5e7e0f131e39a4f686970827f7df3a6702a000d4699c7b1f6b3fdf4535"
+  },
+  "orchid": {
+    "originalChars": 7136,
+    "finalChars": 7419,
+    "removed": 9,
+    "added": 13,
+    "originalSha256": "0cf722d2638a87ba93c7e189cb859db0ee3dea440864640b1b1aa926efef38c1"
+  },
+  "peach": {
+    "originalChars": 7314,
+    "finalChars": 7723,
+    "removed": 3,
+    "added": 11,
+    "originalSha256": "8227ea8edd17af72c27db606db4b33d86427338af730ad05c2b374368ba0e2ca"
+  },
+  "pear": {
+    "originalChars": 7628,
+    "finalChars": 7820,
+    "removed": 8,
+    "added": 14,
+    "originalSha256": "73f786a070506a4ce58def20d69ed4e662dbb854d4c3518c66ec2af10f7432d5"
+  },
+  "pine": {
+    "originalChars": 7881,
+    "finalChars": 8220,
+    "removed": 7,
+    "added": 12,
+    "originalSha256": "d5a584c208cb84da88faa95106251636f0e57afdf2d6a89efc453654bdac0cf1"
+  },
+  "thyme": {
+    "originalChars": 6918,
+    "finalChars": 7589,
+    "removed": 0,
+    "added": 12,
+    "originalSha256": "840b1a5aa02c006f8cc995bfa0e66a942527dae541c58614605d34bd73ccd3cc"
+  },
+  "acorn": {
+    "originalChars": 7486,
+    "finalChars": 7788,
+    "removed": 4,
+    "added": 12,
+    "originalSha256": "568a4c4305fdb35e0f7ee40e3192545522fb77e0ef34a1b18e5e1a37127fbca6"
+  },
+  "apple": {
+    "originalChars": 7560,
+    "finalChars": 7851,
+    "removed": 5,
+    "added": 13,
+    "originalSha256": "a4677f53f6056464728f4c5079b784ffae80dfd1a2b354fc600447947c3dbcb9"
+  },
+  "ash": {
+    "originalChars": 7915,
+    "finalChars": 7927,
+    "removed": 2,
+    "added": 2,
+    "originalSha256": "49aaef0b1abd9b2d2dcab541a84974ec0bce031ef243802604cc892cd52d8bc5"
+  },
+  "birch": {
+    "originalChars": 7837,
+    "finalChars": 8015,
+    "removed": 6,
+    "added": 6,
+    "originalSha256": "c625ff984c45c349fc81844d9c89346bfafe5d6c4ab96bae59a7f64ad8a3f817"
+  },
+  "citrus": {
+    "originalChars": 7867,
+    "finalChars": 8044,
+    "removed": 4,
+    "added": 7,
+    "originalSha256": "636a4d3fa8f5aa4286ed9f69e8377c3d440f784be5421780c74cdd5353319b3f"
+  },
+  "coral": {
+    "originalChars": 7607,
+    "finalChars": 7671,
+    "removed": 9,
+    "added": 9,
+    "originalSha256": "41532432248d04bfdb5142b4aaa1c8d6fda3245796cc630cb913e140a1b91b76"
+  },
+  "fern": {
+    "originalChars": 7062,
+    "finalChars": 7393,
+    "removed": 2,
+    "added": 5,
+    "originalSha256": "4446849be90fc6b9df92f5a0a4621f2e84c91ac01294eb0504e88e49e2458261"
+  },
+  "fig": {
+    "originalChars": 8179,
+    "finalChars": 7941,
+    "removed": 17,
+    "added": 16,
+    "originalSha256": "6fb421d6ffc12af650701f4643b259894c9a20e5e67b8165917cc6e7e8a99f5c"
+  },
+  "juniper": {
+    "originalChars": 7425,
+    "finalChars": 7485,
+    "removed": 8,
+    "added": 10,
+    "originalSha256": "7beed20f2fcdd083819ca3ca70a6691b63a30f5534659948b806d641680cc91c"
+  },
+  "lemon": {
+    "originalChars": 7748,
+    "finalChars": 7953,
+    "removed": 3,
+    "added": 6,
+    "originalSha256": "07979c18510d87dfd038bd3eab9c2665cf4b2a7b7f151e782a4a2e0b1b1f4d3d"
+  },
+  "maple": {
+    "originalChars": 7513,
+    "finalChars": 7694,
+    "removed": 4,
+    "added": 6,
+    "originalSha256": "58b19c03030dfdc0d4eff59f459f5a4131e9cd08d37ac3e4df3e35d02f1fe975"
+  },
+  "mint": {
+    "originalChars": 7098,
+    "finalChars": 7285,
+    "removed": 2,
+    "added": 6,
+    "originalSha256": "6ec509b00df2fd600216f153d569bcf78627b242fb694162c283511adf0398e7"
+  },
+  "olive": {
+    "originalChars": 7960,
+    "finalChars": 8490,
+    "removed": 5,
+    "added": 13,
+    "originalSha256": "6621f78a713bf71fd9b5a47a6402d7be8059a547744856e657ed6ed621ead73b"
+  },
+  "sage": {
+    "originalChars": 7286,
+    "finalChars": 7476,
+    "removed": 5,
+    "added": 5,
+    "originalSha256": "99b94991be8e834ec627bd4da251731e0ee3c93305c715aefce07d028e069f35"
+  },
+  "spruce": {
+    "originalChars": 7257,
+    "finalChars": 7463,
+    "removed": 4,
+    "added": 7,
+    "originalSha256": "684d1521ca0e1349c4919a476a6b2635e33058e5d29cafb7c0c638caed57c46a"
+  }
+}
