@@ -1,0 +1,11 @@
+[Unit]
+Description=Bcoders restricted Pro CONNECT socket
+[Socket]
+ListenStream=/run/bc-egress.sock
+SocketUser=bc-pro
+SocketMode=0600
+Accept=yes
+MaxConnections=12
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

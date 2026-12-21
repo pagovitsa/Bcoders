@@ -12,6 +12,7 @@ StandardError=null
 UMask=0077
 ProtectProc=invisible
 PrivateTmp=yes
+PrivateNetwork=yes
 PrivateDevices=yes
 ProtectHome=yes
 ProtectSystem=strict

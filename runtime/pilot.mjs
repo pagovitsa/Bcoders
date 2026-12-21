@@ -1,17 +1,9 @@
 import {randomUUID} from 'node:crypto'
-import {readFileSync} from 'node:fs'
+import {level} from './level.mjs'
+export {level}
 import {one,pool,tx,event,revision,lab} from './db.mjs'
 import {submit,freshAI} from './queue.mjs'
 import {stamp,interval} from './watch.mjs'
-export function level(){
- try{
-  const result=JSON.parse(readFileSync('/etc/bcoders/verified.json','utf8'))
-  if(result.revision===revision&&result.tests?.length===24&&result.tests[0].status==='PASS'){
-    return result.tests.every((row,i)=>row.id==='T'+String(i+1).padStart(2,'0')&&(i===11||row.status==='PASS'))?'L1':'L0'
-  }
- }catch{}
- return 'Μη επαληθευμένη εγκατάσταση'
-}
 const active=ctrl=>!ctrl.paused&&!ctrl.ai_paused&&!ctrl.active_ai&&ctrl.profile==='local-pro'&&freshAI(ctrl)&&
   ctrl.heartbeat&&Date.now()-ctrl.heartbeat<30000&&ctrl.backup&&Date.now()-ctrl.backup<900000
 export async function plan(){
@@ -31,7 +23,7 @@ export async function arm(){
   if(!active(ctrl))throw Error('PILOT_BLOCKED')
   const old=await one(c,"SELECT * FROM cycles WHERE kind='smoke' AND slot=$1",[revision])
   if(old)return old.info
-  const project=await submit(c,ctrl,{fixture:'hotel',requestId:randomUUID()})
+  const project=await submit(c,ctrl,{fixture:'hotel',requestId:randomUUID(),smoke:true})
   await c.query("INSERT INTO cycles(kind,slot,info) VALUES ('smoke',$1,$2)",[revision,{project,plan:p}])
   await c.query('UPDATE control SET version=version+1')
   return {project,plan:p}
@@ -61,7 +53,8 @@ export async function advance(){
   if(smoke.completed||!active(ctrl))return
   const row=await one(c,`SELECT d.manifest FROM deliveries d JOIN briefs b USING(project,version)
     WHERE d.project=$1 AND b.profile='local-pro' AND d.manifest->>'revision'=$2`,[smoke.info.project,revision])
-  if(!row||row.manifest.origin!=='CODEX_PRO')return
+  if(!row||row.manifest.origin!=='CODEX_PRO'||row.manifest.generation<2)return
+  if(!await one(c,"SELECT 1 FROM tasks t JOIN reviews r ON r.task=t.id WHERE t.project=$1 AND t.generation=1 AND t.step='quality' AND NOT r.passed",[smoke.info.project]))return
   const id=randomUUID()
   const plan={...smoke.info.plan,clock:stamp(),remaining:ctrl.ai.remaining,smoke:row.manifest.receipt}
   plan.primary=await submit(c,ctrl,{fixture:'hotel-full',requestId:randomUUID()})

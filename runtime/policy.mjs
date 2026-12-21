@@ -38,7 +38,7 @@ export function policy(){
 }
 export function allowed(control,job){
  policy()
- if(control.paused||job.paused||['done','cancelled','failed'].includes(job.status))return false
+ if(job.criteria?.revision!==revision||control.paused||job.paused||['done','cancelled','failed'].includes(job.status))return false
  if(job.step==='produce'&&job.profile==='local-pro'&&(control.ai_paused||control.profile!=='local-pro'))return false
  return true
 }

@@ -1,3 +1,6 @@
+import { bridge } from './egress.mjs'
+import { networkInterfaces } from 'node:os'
+import { createInterface } from 'node:readline'
 import { userInfo } from 'node:os'
 import { existsSync, lstatSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
@@ -13,6 +16,8 @@ let started = false
 
 export function deployment() {
   verifyEnvironment(process.env)
+  requireSafe(!existsSync('/etc/bcoders/installer'), 'SLOT_BUSY')
+  requireSafe(Object.keys(networkInterfaces()).join() === 'lo', 'ENV_HOLD')
   requireSafe(userInfo().username === 'bc-pro' && !process.execArgv.length, 'ENV_HOLD')
   for (const dir of [home, env.CODEX_HOME]) {
     const stat = lstatSync(dir)
@@ -53,10 +58,23 @@ function invalidate(reasons) {
   }
 }
 
-async function invoke(request, cwd, fd) {
+async function invoke(request, cwd, fd, lines, url) {
   const { CODEX_BIN: bin, ...childEnv } = env
-  const run = (args, timeout, fallback, handler) =>
-    runChild({ bin, args, env: childEnv, cwd, fd, timeout, fallback, marker }, handler)
+  childEnv.HTTPS_PROXY=childEnv.HTTP_PROXY=url
+  const run = async (args, timeout, fallback, handler) => {
+    process.stdout.write(JSON.stringify({requestStart:args[0]})+'\n')
+    requireSafe((await lines.next()).value === 'go', 'SLOT_BUSY')
+    requireSafe(!existsSync('/etc/bcoders/installer'), 'SLOT_BUSY')
+    if(args[0]==='exec'){
+      const now=Date.now()
+      requireSafe(now>=Date.parse(before.checkedAt)&&now-Date.parse(before.checkedAt)<=60000&&
+        Date.parse(before.expiresAt)>now&&before.windows.every(w=>w.resetsAt==null||w.resetsAt*1000>now),'QUOTA_UNKNOWN')
+      started=true
+    }
+    const pending = runChild({ bin, args, env: childEnv, cwd, fd, timeout, fallback, marker }, handler)
+    process.stdout.write('{"spawned":true}\n')
+    return pending
+  }
   const check = async input => {
     try {
       requireSafe(await run(['--version'], 3500, 'CONFIG_HOLD') === 'codex-cli ' + cliVersion, 'CONFIG_HOLD')
@@ -88,7 +106,7 @@ async function invoke(request, cwd, fd) {
   }
 
   const before = await check(request)
-  if (request.action !== 'exec' || !before.allowed) return before
+  if (request.action !== 'exec' || !before.allowed) return { ...before, started:false } // explicit no-start evidence
   const schemaFile = join(cwd, 'schema.json'), resultFile = join(cwd, 'result.json')
   writeFileSync(schemaFile, JSON.stringify(schema), { flag: 'wx' })
   requireSafe(deployment() === fd, 'SLOT_BUSY')
@@ -96,8 +114,7 @@ async function invoke(request, cwd, fd) {
   const age = start - Date.parse(before.checkedAt)
   requireSafe(age >= 0 && age <= 60_000 && Date.parse(before.expiresAt) > start
     && before.windows.every(w => w.resetsAt == null || w.resetsAt * 1000 > start), 'QUOTA_UNKNOWN')
-  started = true
-  const record = { started, thread: null, usage: null }
+  const record = { started:true, thread: null, usage: null }
   let source, error
   const t0 = performance.now()
   try {
@@ -125,21 +142,22 @@ async function invoke(request, cwd, fd) {
 
 async function main() {
   process.umask(0o077)
-  let input = ''
-  process.stdin.setEncoding('utf8')
-  for await (const part of process.stdin) {
-    input += part
-    requireSafe(input.length <= 32768, 'INVALID_REQUEST')
-  }
-  requireSafe(!/[\r\n]/.test(input.trim()), 'INVALID_REQUEST')
+  const inputStream = createInterface({input:process.stdin,crlfDelay:Infinity})
+  const lines=inputStream[Symbol.asyncIterator]()
+  const input=(await lines.next()).value
+  requireSafe(input && input.length <= 32768, 'INVALID_REQUEST')
   let request
   try { request = JSON.parse(input) } catch { throw new Error('INVALID_REQUEST') }
   validateRequest(request)
   const fd = deployment()
   const cwd = mkdtempSync(join(home, 'work-'))
+  let proxy
   try {
-    return await invoke(request, cwd, fd)
+    proxy=await bridge()
+    return await invoke(request, cwd, fd, lines, proxy.url)
   } finally {
+    await proxy?.close()
+    inputStream.close()
     rmSync(cwd, { force: true, recursive: true })
   }
 }

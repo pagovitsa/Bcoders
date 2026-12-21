@@ -1,4 +1,6 @@
-import { spawnSync } from 'node:child_process'
+import { bridge } from './egress.mjs'
+import { once } from 'node:events'
+import { spawn, spawnSync } from 'node:child_process'
 import { join } from 'node:path'
 import { deployment } from './gate.mjs'
 import { clearInactiveGroup } from './runner.mjs'
@@ -15,8 +17,13 @@ try {
   const options = { cwd: env.HOME, env: childEnv }
   const version = spawnSync(bin, ['--version'], { ...options, timeout: 3500, encoding: 'utf8' })
   requireSafe(version.status === 0 && version.stdout.trim() === 'codex-cli ' + cliVersion, 'CONFIG_HOLD')
-  const result = spawnSync(bin, ['login', '--device-auth'], { ...options, stdio: [0, 1, 2, fd] })
-  process.exitCode = result.status ?? 1
+  const proxy=await bridge()
+  try {
+    childEnv.HTTPS_PROXY=childEnv.HTTP_PROXY=proxy.url
+    const child=spawn(bin, ['login','--device-auth'], {...options,stdio:[0,1,2,fd]})
+    const [code]=await once(child,'close')
+    process.exitCode=code??1
+  }finally{await proxy.close()}
 } catch {
   console.error('Απαιτείται τοπικό τερματικό, αποκλειστική θέση και ελεγμένη εγκατάσταση του Bcoders.')
   process.exitCode = 1

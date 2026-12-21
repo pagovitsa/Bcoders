@@ -5,7 +5,7 @@ root=/opt/bcoders/current/runtime
 node=/opt/bcoders/node/bin/node
 cd "$root"
 core(){ sudo -n -u bc-core /usr/bin/env -i PATH=/opt/bcoders/node/bin:/usr/bin:/bin "$node" cli.mjs "$@"; }
-units=(bc-db.service bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-owner.socket bc-pro.socket bc-core.service bc-web.service bc-watch.timer bc-backup.timer)
+units=(bc-db.service bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-owner.socket bc-egress.socket bc-pro.socket bc-core.service bc-web.service bc-watch.timer bc-backup.timer)
 case "$*" in
  'setup --profile local-test') bash ops/lab.sh;;
  install-service) sudo -n /bin/bash "$root/ops/sockets.sh"; sudo -n install -m0644 "$root/ops/bc-db.service" /etc/systemd/system/
@@ -15,10 +15,10 @@ case "$*" in
  down|uninstall-service)
   if systemctl is-active --quiet bc-core;then core pause --all;fi
   sudo -n systemctl stop bc-backup.timer bc-watch.timer bc-watch.service bc-backup.service bc-web.service bc-owner.socket bc-owner.service bc-core.service
-  sudo -n systemctl stop bc-pro.socket bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-db.service
+  sudo -n systemctl stop bc-egress.socket bc-pro.socket bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-db.service
   if [[ $1 == uninstall-service ]];then
     sudo -n systemctl disable "${units[@]}"
-    for u in "${units[@]}" bc-watch.service bc-backup.service bc-owner.service bc-{pro,author,build,qa,review}@.service;do
+    for u in "${units[@]}" bc-watch.service bc-backup.service bc-owner.service bc-{pro,egress,author,build,qa,review}@.service;do
        sudo -n /usr/bin/unlink "/etc/systemd/system/$u"
     done
     sudo -n systemctl daemon-reload
@@ -28,15 +28,16 @@ case "$*" in
   echo 'http://127.0.0.1:39270/'
   sudo -n -u bc-web cat /var/lib/bc-web/key;;
  'pro login')
+  test -t 0 && test -t 1 && test -t 2 || exit 1
   [[ ! -e /etc/bcoders/installer ]] || { echo INSTALLER_ACTIVE; exit 1; }
-  sudo -u bc-pro /usr/bin/env -i HOME=/var/lib/bc-pro CODEX_HOME=/var/lib/bc-pro/codex CODEX_BIN="$root/node_modules/.bin/codex" PATH=/opt/bcoders/node/bin:/usr/bin:/bin /usr/bin/flock -n /var/lib/bc-pro/cli.lock "$node" "$root/pro/login.mjs";;
+  sudo -n systemd-run --quiet --pty --wait --collect --uid=bc-pro --working-directory=/var/lib/bc-pro -p PrivateNetwork=yes -p PrivateTmp=yes -p ProtectHome=yes -p NoNewPrivileges=yes -p ProtectSystem=strict -p ReadWritePaths=/var/lib/bc-pro /usr/bin/env -i HOME=/var/lib/bc-pro CODEX_HOME=/var/lib/bc-pro/codex CODEX_BIN="$root/node_modules/.bin/codex" PATH=/opt/bcoders/node/bin:/usr/bin:/bin /usr/bin/flock -n /var/lib/bc-pro/cli.lock "$node" "$root/pro/login.mjs";;
  'handoff --installer-closed')
   test -t 0 && test -t 1 || exit 1
-  if [[ -f /etc/bcoders/installer ]];then sudo -n unlink /etc/bcoders/installer;fi
+  if [[ -f /etc/bcoders/installer ]];then sudo -n /usr/bin/flock -n /etc/bcoders/setup.lock /usr/bin/unlink /etc/bcoders/installer;fi
   core pro check;;
  'continue --installer-closed --no-auto-reload --no-credits')
   test -t 0 && test -t 1 || exit 1
-  if [[ -f /etc/bcoders/installer ]];then sudo -n unlink /etc/bcoders/installer;fi
+  if [[ -f /etc/bcoders/installer ]];then sudo -n /usr/bin/flock -n /etc/bcoders/setup.lock /usr/bin/unlink /etc/bcoders/installer;fi
   core pro confirm --no-auto-reload --no-credits
   core pro enable
   core pilot start;;

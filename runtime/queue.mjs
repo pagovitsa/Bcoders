@@ -5,6 +5,8 @@ const availableMiB=()=>Number(readFileSync('/proc/meminfo','utf8').match(/MemAva
 import {pool,boss,tx,db,one,event,revision,lab,file} from './db.mjs'
 import {hash,call} from './rpc.mjs'
 import {manager,allowed,steps,reviewValid,policy} from './policy.mjs'
+import {sendPro} from './permit.mjs'
+import {level} from './level.mjs'
 import {integrate} from './proposal.mjs'
 
 const lock=c=>one(c,'SELECT * FROM control FOR UPDATE')
@@ -34,7 +36,7 @@ export async function submit(c,control,req){
  if(typeof goal!=='string'||!Number.isInteger(priority)||priority<0||priority>9)throw Error('brief')
  const plan=manager(goal,fixture,control.profile)
  const project='p-'+req.requestId
- const criteria={revision,tests:fixture==='hotel'?'hotel-v1':fixture==='hotel-full'?'booking-v1':'custom',approvals:plan.approval,limits:plan.limits}
+ const criteria={revision,smoke:req.smoke===true,tests:fixture==='hotel'?'hotel-v1':fixture==='hotel-full'?'booking-v1':'custom',approvals:plan.approval,limits:plan.limits}
  await c.query('INSERT INTO briefs(project,version,goal,fixture,profile,criteria) VALUES($1,1,$2,$3,$4,$5)',[project,goal,fixture,control.profile,criteria])
  const j=await one(c,"INSERT INTO runs(project,version,status,priority,plan,step) VALUES ($1,1,'queued',$2,$3,'produce') RETURNING *",[project,priority,plan])
  await event(c,project,'GM',plan.rationale,{limits:plan.limits,structure:plan.structure})
@@ -89,7 +91,8 @@ async function revoke(c,scope,aiOnly){
  const jobs=(await c.query("SELECT t.*,b.profile FROM tasks t JOIN briefs b USING(project,version) WHERE ($1::text IS NULL OR project=$1) AND state IN ('running','ready') AND (NOT $2 OR (step='produce' AND profile='local-pro'))",[scope,aiOnly])).rows
  for(const t of jobs){
    await boss.cancel(t.step,t.message,{db:db(c)})
-   const lost=t.profile==='local-pro'&&t.step==='produce'&&t.state==='running'
+   const lost=t.profile==='local-pro'&&t.step==='produce'&&t.state==='running'&&
+     (await one(c,'SELECT active_ai FROM control')).active_ai===t.lease
    await hold(c,t,lost?'Άγνωστη έκβαση Codex':'Παύση ιδιοκτήτη',lost)
  }
 }
@@ -116,7 +119,12 @@ export async function claim(step){
     await boss.complete(step,msg.id,null,{db:db(c)});return
   }
   const j=await job(c,t.project)
-  const real=step==='produce'&&j.profile==='local-pro'
+  if(j.criteria.revision!==revision){
+    await boss.cancel(step,msg.id,{db:db(c)})
+    await hold(c,t,'Η έκδοση της υπηρεσίας άλλαξε. Απαιτείται επανέλεγχος.')
+    return
+  }
+  const real=step==='produce'&&j.profile==='local-pro'&&!(j.criteria.smoke&&j.generation===1)
   if(!allowed(ctrl,j)||!await one(c,'SELECT 1 FROM roles WHERE id=$1 AND version=$2 AND enabled',[t.role_id,t.role_version])||
      j.version!==t.version||t.generation!==j.generation||t.actor!==steps[step].actor||
      (real&&(ctrl.active_ai||!freshAI(ctrl)||ctrl.next_check>new Date()))){
@@ -151,8 +159,10 @@ async function execute(t){
    const ctrl=await one(pool,'SELECT * FROM control')
    if(lab||!freshAI(ctrl)||ctrl.active_ai!==t.lease||!allowed(ctrl,t.j)||
      !(await renew(t)).rowCount)return {started:false,allowed:false,reasons:['RECHECK'],reason:'Επανέλεγχος'}
-   const spec=fixture==='hotel-full'?file('booking-contract.txt'):file('contract.txt')
-   return call('pro',{action:'exec',attempt:t.lease,project:t.project,goal:goal+'\n'+spec+'\nRevision '+t.generation,expected:8,kind:'project'},245000)
+   const previous=await one(pool,`SELECT t.step FROM tasks t WHERE project=$1 AND generation=$2 AND state='failed' LIMIT 1`,[t.project,t.generation-1])
+   const feedback=previous?.step==='quality'?'Previous build did not meet the external quality contract. Check test ids, default state, dynamic totals and keyboard.':previous?'Previous proposal or compilation failed. Use strict TypeScript with no unchecked array indexes.':''
+   const spec=(fixture==='hotel-full'?file('booking-contract.txt'):file('contract.txt'))+'\n'+feedback
+   return sendPro({action:'exec',attempt:t.lease,project:t.project,goal:goal+'\n'+spec+'\nRevision '+t.generation,expected:8,kind:'project'})
   }
   return call('author',{fixture,defect:t.generation===1&&fixture==='hotel'})
  }
@@ -173,27 +183,37 @@ export async function finish(t,result){
      cur.generation!==t.generation||cur.input_hash!==t.input_hash||t.actor!==steps[cur.step].actor)throw Error('stale')
   const j=await job(c,t.project)
   if(!allowed(ctrl,j)||j.generation!==t.generation||j.version!==t.version||j.step!==cur.step||j.status!=='running')throw Error('stale')
-  const real=cur.step==='produce'&&j.profile==='local-pro'
+  const real=cur.step==='produce'&&j.profile==='local-pro'&&!(j.criteria.smoke&&j.generation===1)
   if(real && ctrl.active_ai!==cur.lease)throw Error('slot')
   const settle=await boss.complete(t.step,t.message,null,{db:db(c)})
   if(settle.affected!==1)throw Error('queue acknowledgement')
   await bump(c)
-  let data=null,info={revision,origin:j.profile==='local-test'?'SIMULATED_AI':'CODEX_PRO'}
+  let data=null,info={revision,origin:j.profile==='local-test'||(j.criteria.smoke&&j.generation===1)?'SIMULATED_AI':'CODEX_PRO'}
   let ok=result?.ok===true
   if(real){
    const {source,after,usage,thread,...probe}=result||{}
-   ok=!!(result?.allowed&&result.started&&typeof source==='string')
-   const unconfirmed=!ok&&(result?.started!==false&&!Array.isArray(result?.reasons)||result?.started===true)
-   const status=ok?(after||probe):probe
+   ok=result?.allowed===true&&result.started===true&&typeof source==='string'&&
+     typeof thread==='string'&&after&&typeof after.allowed==='boolean'&&Array.isArray(after.reasons)
+   const unconfirmed=!ok&&!(result?.started===false&&result.allowed===false&&Array.isArray(result.reasons)&&result.reasons.length>0)
+   const status=ok?after:probe
+   if(unconfirmed)Object.assign(status,{allowed:false,reason:'Άγνωστη έκβαση. Απαιτείται συμφωνία.',reasons:['RECONCILE']})
    await c.query("UPDATE control SET active_ai=$1,ai=$2,measured_at=now(),next_check=CASE WHEN $3 THEN NULL ELSE now()+interval '5 minutes' END",
       [unconfirmed?t.lease:null,status,ok])
-   if(!ok){await hold(c,t,status.reason||'Αβέβαιη έκβαση Codex',unconfirmed);return}
+   if(!ok){
+     await c.query("UPDATE attempts SET usage=$2,seconds=extract(epoch from clock_timestamp()-started) WHERE lease=$1",
+       [t.lease,{thread:thread||null,usage:usage||null,reasons:status.reasons||['UNCERTAIN']}])
+     await hold(c,t,status.reason||'Αβέβαιη έκβαση Codex',unconfirmed)
+     return
+   }
    info={...info,usage:usage||null,thread:thread||null}
   }
   if(ok&&t.step==='produce'){
     ok=typeof result.source==='string'&&Buffer.byteLength(result.source)<=131072&&result.source.includes('Studio')
     if(ok){
-      try{data=Buffer.from(real?integrate(j.fixture,result.source):result.source)}
+      try{
+        const code=real?integrate(j.fixture,result.source):result.source
+        data=Buffer.from(code)
+      }
       catch{ok=false}
     }
   }else if(ok&&t.step==='build'){
@@ -229,6 +249,8 @@ export async function finish(t,result){
   if(t.step!=='release')return next(c,j,steps[t.step].next,digest,t.id)
   const build=await artifact(c,t,'build'), source=await artifact(c,t,'produce')
   const votes=(await c.query("SELECT r.*,t.actor,t.project,t.version,t.generation FROM reviews r JOIN tasks t ON r.task=t.id WHERE r.artifact=$1 AND t.state='accepted'",[build.task])).rows
+  if(j.criteria.revision!==revision||source.info.revision!==revision||build.info.revision!==revision||
+    votes.some(v=>v.evidence.revision!==revision))throw Error('release changed')
   if(!reviewValid(j,build,votes)||hash(build.data)!==build.digest||hash(source.data)!==source.digest)throw Error('approval')
   const receipt=randomUUID()
   const seconds=await one(c,'SELECT sum(seconds) AS total FROM attempts a JOIN tasks t ON a.task=t.id WHERE t.project=$1',[j.project])
@@ -249,7 +271,7 @@ export async function recover(){
   for(const t of list){
     const j=await job(c,t.project)
     if(!allowed(ctrl,j)||j.generation!==t.generation||j.step!==t.step)continue
-    const ai=t.step==='produce'&&j.profile==='local-pro'
+    const ai=t.step==='produce'&&j.profile==='local-pro'&&!(j.criteria.smoke&&j.generation===1)
     if(t.state==='running'){
      await boss.cancel(t.step,t.message,{db:db(c)})
      await hold(c,t,ai?'Συμφωνία εκκρεμούς κλήσης':'Ληγμένη ανάθεση',ai)
@@ -281,6 +303,6 @@ export async function delivery(id){
 
 export function freshAI(ctrl){
  const age=Date.now()-new Date(ctrl.measured_at).getTime()
- return (lab||!existsSync('/etc/bcoders/installer'))&&ctrl.ai.allowed===true&&
+ return (lab||(!existsSync('/etc/bcoders/installer')&&ctrl.enabled_revision===revision&&level()==='L1'))&&ctrl.ai.allowed===true&&
   age>=0&&age<60000&&Date.parse(ctrl.ai.expiresAt)>Date.now()
 }

@@ -53,7 +53,7 @@ def batch(ids, cmd, kind='json'):
         if kind=='json':
             parsed = json.loads(p.stdout)
         elif kind=='tap':
-            assert not code and 'not ok' not in p.stdout
+            assert not code and 'not ok' not in p.stdout and re.search(r'^# tests (?:19|[2-9][0-9])
             for case in ids:
                 n=len(re.findall(r'^ok \d+ - '+case+r' ',p.stdout,re.M))
                 assert n>0
@@ -83,7 +83,7 @@ def batch(ids, cmd, kind='json'):
 
 print(report,flush=True)
 if suite!='recovery':
-    batch('T17 T18 T19 T20 T21 T22'.split(),node+['--test','--test-reporter=tap','pro/policy.test.mjs','pro/protocol.test.mjs'],'tap')
+    batch('T17 T18 T19 T20 T21 T22'.split(),node+['--test','--test-reporter=tap','pro/policy.test.mjs','pro/protocol.test.mjs','pro/egress.test.mjs','pro/permit.test.mjs'],'tap')
     if len([line for line in data.get('guardChecks',[]) if ' T06 ' in line])<2:
         for i in ['T17','T22']:checks[i]['status']='FAIL'
 if suite!='pro-guards':
@@ -97,7 +97,59 @@ if suite!='pro-guards':
         batch(['T08','T15'],node+['tests/isolation.mjs'])
         batch(['T11','T14'],['bash','ops/test-db.sh','learn'])
 assert root==Path('/opt/bcoders/current/runtime').resolve(strict=True)
-ok=all(c['status']=='PASS' for key,c in checks.items() if key!='T12' and (suite=='local' or c['status']!='NOT_RUN'))
+ok=all(c['status']=='PASS' for key,c in checks.items() if (key!='T12' or c['status']!='BLOCKED') and (suite=='local' or c['status']!='NOT_RUN'))
+data['level']='L1' if ok and suite=='local' else 'L0' if checks['T01']['status']=='PASS' else None
+save()
+if suite=='local':
+    subprocess.run(['sudo','-n','install','-m0644',str(report),'/etc/bcoders/verify-new'],check=True)
+    subprocess.run(['sudo','-n','mv','-T','/etc/bcoders/verify-new','/etc/bcoders/verified.json'],check=True)
+print('Local evidence',data['level'],flush=True)
+sys.exit(0 if ok and suite!='recovery' else 1),p.stdout,re.M)
+            assert 'reject before DNS and TCP' in p.stdout and 'permit each CLI operation' in p.stdout
+            for case in ids:
+                n=len(re.findall(r'^ok \d+ - '+case+r' ',p.stdout,re.M))
+                assert n>0
+                parsed[case]={'pass':True,'observed':f'{n} successful Node tests with synthetic account, isolated CLI fixtures and no external action.'}
+            data['guardChecks']=[line for line in p.stdout.splitlines() if line.startswith('ok ')]
+        elif kind=='backup':
+            assert not code and p.stdout.strip().endswith('T13 · OK')
+            s=next(json.loads(line) for line in p.stdout.splitlines() if 'events_lost' in line)
+            assert s['events_lost']==1 and s['within_target'] and s['deliveries'] and s['rollback'] and s['incompatible_rejected']
+            parsed['T13']={'pass':True,'observed':'Isolated restored snapshot, simulated one-event loss, rollback, invalid backup and QA rejected.', 'metrics':s}
+        assert set(parsed)==set(ids)
+    except Exception as e:
+        if not isinstance(parsed,dict): parsed={}
+        print('Incomplete evidence',type(e).__name__,code,flush=True)
+        if code is not None and p.stderr: print(p.stderr[-400:],file=sys.stderr)
+        code=-1
+    for case in ids:
+        item=parsed.get(case,{})
+        ok=item.get('pass') is True and bool(item.get('observed')) and code==0
+        # A partial recovery drill cannot certify a guest boot.
+        partial=case=='T12' and code==0 and item.get('pass') is False and 'guest' in item.get('observed','')
+        checks[case].update(status='BLOCKED' if partial else 'PASS' if ok else 'FAIL',
+            observed=item.get('observed','Missing evidence'),exit=code,ended=now(),seconds=round(time.monotonic()-start,3),
+            extra={k:v for k,v in item.items() if k not in ('pass','observed')})
+    save()
+    print(' '.join(i+':'+checks[i]['status'] for i in ids),flush=True)
+
+print(report,flush=True)
+if suite!='recovery':
+    batch('T17 T18 T19 T20 T21 T22'.split(),node+['--test','--test-reporter=tap','pro/policy.test.mjs','pro/protocol.test.mjs','pro/egress.test.mjs','pro/permit.test.mjs'],'tap')
+    if len([line for line in data.get('guardChecks',[]) if ' T06 ' in line])<2:
+        for i in ['T17','T22']:checks[i]['status']='FAIL'
+if suite!='pro-guards':
+    batch(['T24'],node+['tests/time.mjs'])
+    batch(['T01','T02','T12','T16'],['bash','ops/lab.sh'])
+    batch('T03 T04 T05 T07 T09 T10 T23'.split(),['bash','ops/test-db.sh','queue'])
+    batch(['T13'],['bash','ops/test-backup.sh'],'backup')
+    if suite=='local':
+        batch(['T06'],['bash','ops/test-db.sh','outage'])
+        if len([line for line in data.get('guardChecks',[]) if ' T06 ' in line])<2: checks['T06']['status']='FAIL'
+        batch(['T08','T15'],node+['tests/isolation.mjs'])
+        batch(['T11','T14'],['bash','ops/test-db.sh','learn'])
+assert root==Path('/opt/bcoders/current/runtime').resolve(strict=True)
+ok=all(c['status']=='PASS' for key,c in checks.items() if (key!='T12' or c['status']!='BLOCKED') and (suite=='local' or c['status']!='NOT_RUN'))
 data['level']='L1' if ok and suite=='local' else 'L0' if checks['T01']['status']=='PASS' else None
 save()
 if suite=='local':

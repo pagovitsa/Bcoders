@@ -1,0 +1,25 @@
+[Unit]
+Description=Bcoders single restricted CONNECT tunnel
+[Service]
+DynamicUser=yes
+ExecStart=/opt/bcoders/node/bin/node /opt/bcoders/current/runtime/pro/egress.mjs
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+TasksMax=24
+MemoryMax=96M
+RuntimeMaxSec=240
+TimeoutStopSec=3
+KillMode=control-group

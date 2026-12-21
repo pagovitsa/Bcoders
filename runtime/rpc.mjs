@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 export const hash = data => createHash('sha256').update(data).digest('hex')
 
 export function call(role, input, timeout=165_000) {
-  if (!['author','build','qa','review','pro'].includes(role)) throw Error('role')
+  if (!['author','build','qa','review'].includes(role)) throw Error('role')
   return new Promise((resolve,reject) => {
     const socket = createConnection('/run/bc-'+role+'.sock')
     let buffer=''
@@ -12,8 +12,7 @@ export function call(role, input, timeout=165_000) {
     socket.on('error',reject)
     socket.on('connect',()=>{
       const msg=JSON.stringify(input)+'\n'
-      if(role==='pro')socket.end(msg)
-      else socket.write(msg)
+      socket.write(msg)
     })
     socket.on('data',data=>{
       buffer+=data
