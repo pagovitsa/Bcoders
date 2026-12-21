@@ -1,0 +1,122 @@
+{
+  "r07": {
+    "A_minus_B": [
+      0,
+      4,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    "C_minus_D": [
+      0,
+      4,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    "F_minus_E_for_any_picks": 1.1111,
+    "demo_vs_text": {
+      "better": 2,
+      "worse": 2,
+      "same": 5
+    },
+    "mean_loss_without_pair": {
+      "1": {
+        "text": 1.75,
+        "demo": 1.375
+      },
+      "2": {
+        "text": 1.375,
+        "demo": 1
+      },
+      "3": {
+        "text": 1.75,
+        "demo": 1.375
+      },
+      "4": {
+        "text": 1.375,
+        "demo": 1
+      },
+      "5": {
+        "text": 1.125,
+        "demo": 1.375
+      },
+      "6": {
+        "text": 1.75,
+        "demo": 1
+      },
+      "7": {
+        "text": 1.75,
+        "demo": 1.375
+      },
+      "8": {
+        "text": 1.75,
+        "demo": 1.125
+      },
+      "9": {
+        "text": 1.375,
+        "demo": 1.375
+      }
+    }
+  },
+  "r08_extra": {
+    "runs": 24,
+    "unique_sequences": 21,
+    "false_alarms": 0,
+    "base": {
+      "authors": 3,
+      "detections": 22,
+      "authors_per_fault": {
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 1
+      }
+    },
+    "added": {
+      "authors": 3,
+      "detections": 23,
+      "authors_per_fault": {
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 2
+      }
+    }
+  },
+  "r09": {
+    "gm": {
+      "assignments": 36,
+      "misses_by_case": {
+        "9": 3,
+        "12": 3
+      },
+      "complete": 30,
+      "alternate_complete": 36
+    },
+    "guarded": {
+      "assignments": 36,
+      "misses_by_case": {
+        "12": 3
+      },
+      "complete": 33,
+      "alternate_complete": 36
+    }
+  }
+}

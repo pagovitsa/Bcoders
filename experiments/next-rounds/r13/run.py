@@ -15,10 +15,18 @@ CASES = {
     "empty": dict(topics=()),
     "zero": dict(topics=("search",), arrival=1, budget=0),
     "short": dict(topics=("type",), arrival=1, budget=1),
+    "skip": dict(topics=("type", "cache"), budget=1),
+    "last": dict(topics=(), arrival=HORIZON - 2),
 }
 
 
+def check_arrival(arrival):
+    if arrival is not None and (type(arrival) is not int or not 0 <= arrival <= HORIZON - 2):
+        raise ValueError("arrival outside project window")
+
+
 def simulate(gm, topics, arrival=None, failures=0, budget=6, preempt=True):
+    check_arrival(arrival)
     queue = [name for name in topics if name in DURATION]
     if gm:
         queue = list(dict.fromkeys(queue))
@@ -66,12 +74,27 @@ def simulate(gm, topics, arrival=None, failures=0, budget=6, preempt=True):
 
 
 def measure(trace, arrival=None, budget=6, **_):
+    check_arrival(arrival)
     projects = [i for i, step in enumerate(trace) if step == "P"]
     work = [step for step in trace if step not in ("P", "-")]
     if len(trace) != HORIZON or len(work) > budget:
         raise ValueError("horizon or budget exceeded")
-    if any(step.rstrip("…!") not in DURATION for step in work):
-        raise ValueError("unauthorized work")
+    # Project steps pause research without consuming part of its duration.
+    remaining = 0
+    for step in work:
+        if step == "read!":
+            step = "read"
+        if not remaining:
+            topic = step.removesuffix("…")
+            if topic not in DURATION:
+                raise ValueError("unauthorized work")
+            remaining = DURATION[topic]
+        remaining -= 1
+        expected = topic + ("…" if remaining else "")
+        if step != expected:
+            raise ValueError("invalid research duration")
+    if remaining:
+        raise ValueError("unfinished research")
     if arrival is None:
         if projects:
             raise ValueError("unexpected project")
@@ -108,6 +131,26 @@ def main():
             assert result["spent"] == 0
             if name in ("zero", "short"):
                 check_priority(result)
+    for result in results["skip"].values():
+        assert result["trace"].split() == ["cache"] + ["-"] * 11
+    for result in results["last"].values():
+        assert result["trace"].split() == ["-"] * 10 + ["P", "P"]
+
+    try:
+        measure(["type"] + ["-"] * 11)
+    except ValueError as error:
+        assert str(error) == "invalid research duration"
+        results["early_finish"] = str(error)
+    else:
+        raise AssertionError("accepted one-step type")
+    for arrival in (-1, HORIZON - 1):
+        try:
+            simulate(True, (), arrival=arrival)
+        except ValueError as error:
+            assert str(error) == "arrival outside project window"
+        else:
+            raise AssertionError("accepted invalid arrival")
+    results["rejected_arrivals"] = [-1, HORIZON - 1]
 
     delays = {"base": Counter(), "gm": Counter()}
     for budget in range(7):

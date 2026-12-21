@@ -107,6 +107,43 @@
       "completed": {}
     }
   },
+  "skip": {
+    "base": {
+      "trace": "cache - - - - - - - - - - -",
+      "spent": 1,
+      "delay": null,
+      "completed": {
+        "cache": 1
+      }
+    },
+    "gm": {
+      "trace": "cache - - - - - - - - - - -",
+      "spent": 1,
+      "delay": null,
+      "completed": {
+        "cache": 1
+      }
+    }
+  },
+  "last": {
+    "base": {
+      "trace": "- - - - - - - - - - P P",
+      "spent": 0,
+      "delay": 0,
+      "completed": {}
+    },
+    "gm": {
+      "trace": "- - - - - - - - - - P P",
+      "spent": 0,
+      "delay": 0,
+      "completed": {}
+    }
+  },
+  "early_finish": "invalid research duration",
+  "rejected_arrivals": [
+    -1,
+    11
+  ],
   "delay_histogram": {
     "base": {
       "0": 53,

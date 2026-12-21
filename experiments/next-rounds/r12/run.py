@@ -22,7 +22,7 @@ EXPIRES = 10
 
 
 def run(guarded, *, reply=CURRENT, end=9, allowed=True, second=None,
-        lost=None, interrupted=False):
+        lost=None, interrupted=False, source_revision=3):
     checkpoint = OLD
     rows = []
     attempts = 0
@@ -30,7 +30,7 @@ def run(guarded, *, reply=CURRENT, end=9, allowed=True, second=None,
 
     # Page 2 contains a previously known issue that must survive a failed scan.
     staged = {}
-    for page in [{42: 3}, None if interrupted else {55: 1}]:
+    for page in [{42: source_revision}, None if interrupted else {55: 1}]:
         if page is None:
             return "paused", rows, attempts, checkpoint, reads
         staged.update(page)
@@ -72,7 +72,7 @@ def run(guarded, *, reply=CURRENT, end=9, allowed=True, second=None,
         status = write("first")
     if lost:
         status = recover() if guarded else write("first")
-    if second:
+    if second and status != "unknown":
         status = write(second)
     return status, rows, attempts, checkpoint, reads
 
@@ -98,6 +98,9 @@ CASES = {
     "foreign_ack": (dict(reply=replace(CURRENT, project="B"), lost="ack"), "rejected", [], 1),
     "stale_unreadable": (dict(reply=replace(CURRENT, generation=1), lost="unreadable"),
                          "rejected", [], 1),
+    "source_advanced": (dict(source_revision=4), "rejected", [], 1),
+    "before_start": (dict(end=0), "rejected", [], 1),
+    "unknown_repeat": (dict(lost="unreadable", second="first"), "unknown", ONE, 1),
 }
 
 
@@ -109,10 +112,10 @@ def offline(event, args):
 def main():
     sys.addaudithook(offline)
     results = {}
+    checkpoints = {"page_2_missing": OLD, "source_advanced": (7, {42: 4, 55: 1})}
     for name, (options, state, rows, attempts) in CASES.items():
-        expected_reads = int(name in ("lost_ack", "unknown", "never_arrived"))
-        expected = (state, rows, attempts, OLD if name == "page_2_missing" else FULL,
-                    expected_reads)
+        expected_reads = int(state in ("confirmed", "unknown", "absent"))
+        expected = (state, rows, attempts, checkpoints.get(name, FULL), expected_reads)
         pair = []
         for guarded in (False, True):
             outcome = run(guarded, **options)
