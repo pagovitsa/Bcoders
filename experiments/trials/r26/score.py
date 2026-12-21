@@ -17,7 +17,7 @@ def pages(x,y,z):
     return (n,tip), [x//c,ceil(x/y),x//c+1,ceil(x/(y-1)) if z else n], [
         cap, cap-h if tip else None, x//(n-1)+h if tip else None,
         None if tip==48 else tip, y+1 if tip else None,
-        y if n==1 else tip, min(cap,48) if cap else None,
+        y if n==1 else tip, None if n==2 else tip,
         y+1 if n==1 and y<48 else tip]
 
 

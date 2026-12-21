@@ -26,6 +26,7 @@ for kind in ['debug','gate']:
 v=runpy.run_path(str(here/'r26/score.py'))
 for k,(lo,hi,a,b) in v['zones'].items():
  diff=[0]*12;cnt=0
+ masks=[bytearray() for _ in range(12)]
  for x,y,z in itertools.product(range(lo,hi+1),range(a,b+1),[False,True]):
   (res,t),m,q=v[k](x,y,z)
   if k=='pages':
@@ -36,6 +37,9 @@ for k,(lo,hi,a,b) in v['zones'].items():
    target=x-max(5,(n*(y+3*z)+9)//10)
   assert (res,t)==(n,target)
   cnt+=1
-  for i,val in enumerate(m+q):diff[i]+=int(val!=(n if i<4 else t))
+  for i,val in enumerate(m+q):
+   miss=int(val!=(n if i<4 else t))
+   diff[i]+=miss
+   masks[i].append(miss)
  print(k,cnt,diff)
- assert all(diff)
+ assert all(diff) and len(set(map(bytes,masks)))==12
