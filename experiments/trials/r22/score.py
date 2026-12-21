@@ -58,6 +58,7 @@ def gate(steps,bug):
 
 UI="""<!doctype html><meta charset="utf-8"><main></main><output></output>
 <script>
+(()=>{
 let k=0, q=[0,0], ok=[false,false]
 const bug=BUG
 function act(s){
@@ -82,6 +83,7 @@ for(let s of ['A','B','add','sub','save','reset']){
  let b=document.createElement('button');b.textContent=s;b.onclick=()=>act(s);document.querySelector('main').append(b)
 }
 act('init')
+})()
 </script>"""
 
 
