@@ -1,0 +1,43 @@
+{
+  "keys": 12,
+  "checks": {
+    "kind": "review_hold",
+    "blind": "review_hold",
+    "sha256": "review_hold",
+    "accepted": "review_hold",
+    "id": "review_hold",
+    "extern": "stopped"
+  },
+  "original_events": 16,
+  "control": "duplicate_hold",
+  "steps_and_receipts": {
+    "before": [
+      [
+        2,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "after": [
+      [
+        3,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ]
+  }
+}
