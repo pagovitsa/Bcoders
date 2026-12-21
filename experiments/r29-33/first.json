@@ -1,0 +1,176 @@
+{
+  "east-harbor": {
+    "sha256": "f89b1b0e475b27889050c0237a6efc189fd2d00d69771939ed952f4c792f4119",
+    "size": 9587,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "east-mint": {
+    "sha256": "cc3ab941d80def53552bf472bb16f7c21ab5abe909c6db3884f4b4c6edc55b4e",
+    "size": 9992,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "lake-harbor": {
+    "sha256": "68f255673a444f5cd43d5cef0daecf56dc3cfa3a9c3c094feceff3c04d4e2d9b",
+    "size": 10683,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "lake-mint": {
+    "sha256": "2ff01b15d7cbf1b4ebe68507ef7d9e933ca4b2cfebbf20e497e84e49b5bdcfa8",
+    "size": 10219,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "reed-harbor": {
+    "sha256": "bce7ec742d1c93871312b1232f718e1602467062bcedc9d77b3b2a73ae36ab9d",
+    "size": 10396,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [],
+        "blocked": []
+      }
+    ],
+    "eligible": true,
+    "benefit": true
+  },
+  "reed-mint": {
+    "sha256": "fe511117e7692596ab0fb3a505dddcc48b56ec35c35634b22b91ce0ecc797d16",
+    "size": 9659,
+    "budget": true,
+    "views": [
+      {
+        "width": 1440,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [
+          [
+            "aria-allowed-role",
+            "minor",
+            1
+          ]
+        ],
+        "blocked": []
+      },
+      {
+        "width": 390,
+        "flow": true,
+        "overflow": false,
+        "bonus": true,
+        "errors": [],
+        "axe": [
+          [
+            "aria-allowed-role",
+            "minor",
+            1
+          ]
+        ],
+        "blocked": []
+      }
+    ],
+    "eligible": false,
+    "benefit": true
+  }
+}

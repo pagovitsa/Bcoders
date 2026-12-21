@@ -1,0 +1,12 @@
+{
+  "first": "red-sample",
+  "immediate": "1 running, the most at once is 1",
+  "after9": "1 running, the most at once is 1",
+  "after11": "red-sample",
+  "simulation": "virtual minutes, handout only, no recordStart",
+  "watchdogWithoutDeadline": false,
+  "watchdogDuring": true,
+  "watchdogAfterEnd": false,
+  "dispatchAfterEnd": false,
+  "lateDispatch": false
+}

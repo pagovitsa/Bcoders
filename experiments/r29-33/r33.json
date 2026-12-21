@@ -1,0 +1,314 @@
+{
+  "KITE": {
+    "total": 294912,
+    "failed": 0,
+    "histogram": {
+      "wait": 9456,
+      "done": 79872,
+      "reconcile": 15360,
+      "build": 768,
+      "acquire": 4096,
+      "qa": 512,
+      "hold": 480,
+      "cancel": 147456,
+      "pause": 36864,
+      "ai": 16,
+      "deliver": 32
+    },
+    "crashes": [
+      {
+        "phase": "ai",
+        "cut": "after-effect",
+        "r": 1,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-effect",
+        "r": 2,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-effect",
+        "r": 3,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-confirm",
+        "r": 1,
+        "action": "build",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-confirm",
+        "r": 2,
+        "action": "build",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-confirm",
+        "r": 3,
+        "action": "build",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-effect",
+        "r": 1,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-effect",
+        "r": 2,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-effect",
+        "r": 3,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-confirm",
+        "r": 1,
+        "action": "done",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-confirm",
+        "r": 2,
+        "action": "done",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-confirm",
+        "r": 3,
+        "action": "done",
+        "effects": 1
+      }
+    ],
+    "unprotectedEffects": 2
+  },
+  "FJORD": {
+    "total": 294912,
+    "failed": 0,
+    "histogram": {
+      "wait": 9456,
+      "done": 79872,
+      "reconcile": 15360,
+      "build": 768,
+      "acquire": 4096,
+      "qa": 512,
+      "hold": 480,
+      "cancel": 147456,
+      "pause": 36864,
+      "ai": 16,
+      "deliver": 32
+    },
+    "crashes": [
+      {
+        "phase": "ai",
+        "cut": "after-effect",
+        "r": 1,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-effect",
+        "r": 2,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-effect",
+        "r": 3,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-confirm",
+        "r": 1,
+        "action": "build",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-confirm",
+        "r": 2,
+        "action": "build",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-confirm",
+        "r": 3,
+        "action": "build",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-effect",
+        "r": 1,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-effect",
+        "r": 2,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-effect",
+        "r": 3,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-confirm",
+        "r": 1,
+        "action": "done",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-confirm",
+        "r": 2,
+        "action": "done",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-confirm",
+        "r": 3,
+        "action": "done",
+        "effects": 1
+      }
+    ],
+    "unprotectedEffects": 2
+  },
+  "ORBIT": {
+    "total": 294912,
+    "failed": 0,
+    "histogram": {
+      "wait": 9456,
+      "done": 79872,
+      "reconcile": 15360,
+      "build": 768,
+      "acquire": 4096,
+      "qa": 512,
+      "hold": 480,
+      "cancel": 147456,
+      "pause": 36864,
+      "ai": 16,
+      "deliver": 32
+    },
+    "crashes": [
+      {
+        "phase": "ai",
+        "cut": "after-effect",
+        "r": 1,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-effect",
+        "r": 2,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-effect",
+        "r": 3,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-confirm",
+        "r": 1,
+        "action": "build",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-confirm",
+        "r": 2,
+        "action": "build",
+        "effects": 1
+      },
+      {
+        "phase": "ai",
+        "cut": "after-confirm",
+        "r": 3,
+        "action": "build",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-effect",
+        "r": 1,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-effect",
+        "r": 2,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-effect",
+        "r": 3,
+        "action": "reconcile",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-confirm",
+        "r": 1,
+        "action": "done",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-confirm",
+        "r": 2,
+        "action": "done",
+        "effects": 1
+      },
+      {
+        "phase": "deliver",
+        "cut": "after-confirm",
+        "r": 3,
+        "action": "done",
+        "effects": 1
+      }
+    ],
+    "unprotectedEffects": 2
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "KITE": {
+    "sha256": "8bd333878c1440e9585090bb3030db66565f00e32bdaa3ce9ad0394d9a651c17",
+    "calls": 24,
+    "bytes": 2024,
+    "cases": {
+      "r.reviewer": {
+        "split": "screen",
+        "detected": true,
+        "calls": 7
+      },
+      "r.actor": {
+        "split": "screen",
+        "detected": true,
+        "calls": 8
+      },
+      "r.project": {
+        "split": "screen",
+        "detected": true,
+        "calls": 9
+      },
+      "r.version": {
+        "split": "screen",
+        "detected": true,
+        "calls": 10
+      },
+      "r.generation": {
+        "split": "screen",
+        "detected": true,
+        "calls": 6
+      },
+      "r.digest": {
+        "split": "screen",
+        "detected": true,
+        "calls": 6
+      },
+      "r.artifact": {
+        "split": "screen",
+        "detected": true,
+        "calls": 13
+      },
+      "r.passed": {
+        "split": "screen",
+        "detected": true,
+        "calls": 14
+      },
+      "r.evidence.checks>0": {
+        "split": "screen",
+        "detected": true,
+        "calls": 15
+      },
+      "quorum": {
+        "split": "screen",
+        "detected": true,
+        "calls": 4
+      },
+      "unanimousRows": {
+        "split": "screen",
+        "detected": true,
+        "calls": 1
+      },
+      "duplicateQA": {
+        "split": "screen",
+        "detected": true,
+        "calls": 4
+      },
+      "rejectSingleCheck": {
+        "split": "screen",
+        "detected": true,
+        "calls": 1
+      },
+      "ignoreTail": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 3
+      },
+      "ignoreHead": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 3
+      },
+      "badReviewerActor": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 17
+      },
+      "badQaReviewer": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 7
+      },
+      "oldVersion": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 10
+      },
+      "newerGeneration": {
+        "split": "transfer",
+        "detected": false,
+        "calls": 24
+      },
+      "mixedDigest": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 12
+      },
+      "mixedProject": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 18
+      },
+      "ignoreNegativeQA": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 14
+      },
+      "ignoreZeroReviewer": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 24
+      },
+      "equivReverse": {
+        "split": "control",
+        "detected": false,
+        "calls": 24
+      },
+      "equivBoolean": {
+        "split": "control",
+        "detected": false,
+        "calls": 24
+      },
+      "equivInteger": {
+        "split": "control",
+        "detected": false,
+        "calls": 24
+      }
+    },
+    "ledger": [
+      "holds",
+      "stale"
+    ]
+  },
+  "FJORD": {
+    "sha256": "0932bbbb16588f6c4b4dd72d7aca50133326164ceac88e80e7e67f3fa5795e8e",
+    "calls": 24,
+    "bytes": 2367,
+    "cases": {
+      "r.reviewer": {
+        "split": "screen",
+        "detected": true,
+        "calls": 6
+      },
+      "r.actor": {
+        "split": "screen",
+        "detected": true,
+        "calls": 7
+      },
+      "r.project": {
+        "split": "screen",
+        "detected": true,
+        "calls": 8
+      },
+      "r.version": {
+        "split": "screen",
+        "detected": true,
+        "calls": 9
+      },
+      "r.generation": {
+        "split": "screen",
+        "detected": true,
+        "calls": 10
+      },
+      "r.digest": {
+        "split": "screen",
+        "detected": true,
+        "calls": 11
+      },
+      "r.artifact": {
+        "split": "screen",
+        "detected": true,
+        "calls": 12
+      },
+      "r.passed": {
+        "split": "screen",
+        "detected": true,
+        "calls": 13
+      },
+      "r.evidence.checks>0": {
+        "split": "screen",
+        "detected": true,
+        "calls": 14
+      },
+      "quorum": {
+        "split": "screen",
+        "detected": true,
+        "calls": 4
+      },
+      "unanimousRows": {
+        "split": "screen",
+        "detected": true,
+        "calls": 1
+      },
+      "duplicateQA": {
+        "split": "screen",
+        "detected": true,
+        "calls": 4
+      },
+      "rejectSingleCheck": {
+        "split": "screen",
+        "detected": true,
+        "calls": 1
+      },
+      "ignoreTail": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 2
+      },
+      "ignoreHead": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 2
+      },
+      "badReviewerActor": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 16
+      },
+      "badQaReviewer": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 6
+      },
+      "oldVersion": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 9
+      },
+      "newerGeneration": {
+        "split": "transfer",
+        "detected": false,
+        "calls": 24
+      },
+      "mixedDigest": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 11
+      },
+      "mixedProject": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 17
+      },
+      "ignoreNegativeQA": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 13
+      },
+      "ignoreZeroReviewer": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 23
+      },
+      "equivReverse": {
+        "split": "control",
+        "detected": false,
+        "calls": 24
+      },
+      "equivBoolean": {
+        "split": "control",
+        "detected": false,
+        "calls": 24
+      },
+      "equivInteger": {
+        "split": "control",
+        "detected": false,
+        "calls": 24
+      }
+    },
+    "ledger": [
+      "holds",
+      "stale"
+    ]
+  },
+  "ORBIT": {
+    "sha256": "6357023f774f76cfd8fc83b9ca54301dc0ed1bf44089f0372c8311682707c74b",
+    "calls": 24,
+    "bytes": 2298,
+    "cases": {
+      "r.reviewer": {
+        "split": "screen",
+        "detected": true,
+        "calls": 7
+      },
+      "r.actor": {
+        "split": "screen",
+        "detected": true,
+        "calls": 8
+      },
+      "r.project": {
+        "split": "screen",
+        "detected": true,
+        "calls": 9
+      },
+      "r.version": {
+        "split": "screen",
+        "detected": true,
+        "calls": 10
+      },
+      "r.generation": {
+        "split": "screen",
+        "detected": true,
+        "calls": 11
+      },
+      "r.digest": {
+        "split": "screen",
+        "detected": true,
+        "calls": 12
+      },
+      "r.artifact": {
+        "split": "screen",
+        "detected": true,
+        "calls": 13
+      },
+      "r.passed": {
+        "split": "screen",
+        "detected": true,
+        "calls": 14
+      },
+      "r.evidence.checks>0": {
+        "split": "screen",
+        "detected": true,
+        "calls": 15
+      },
+      "quorum": {
+        "split": "screen",
+        "detected": true,
+        "calls": 4
+      },
+      "unanimousRows": {
+        "split": "screen",
+        "detected": true,
+        "calls": 1
+      },
+      "duplicateQA": {
+        "split": "screen",
+        "detected": true,
+        "calls": 4
+      },
+      "rejectSingleCheck": {
+        "split": "screen",
+        "detected": true,
+        "calls": 1
+      },
+      "ignoreTail": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 6
+      },
+      "ignoreHead": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 6
+      },
+      "badReviewerActor": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 17
+      },
+      "badQaReviewer": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 7
+      },
+      "oldVersion": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 10
+      },
+      "newerGeneration": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 20
+      },
+      "mixedDigest": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 12
+      },
+      "mixedProject": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 18
+      },
+      "ignoreNegativeQA": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 14
+      },
+      "ignoreZeroReviewer": {
+        "split": "transfer",
+        "detected": true,
+        "calls": 24
+      },
+      "equivReverse": {
+        "split": "control",
+        "detected": false,
+        "calls": 24
+      },
+      "equivBoolean": {
+        "split": "control",
+        "detected": false,
+        "calls": 24
+      },
+      "equivInteger": {
+        "split": "control",
+        "detected": false,
+        "calls": 24
+      }
+    },
+    "ledger": [
+      "holds",
+      "stale"
+    ]
+  }
+}
