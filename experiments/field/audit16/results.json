@@ -1,0 +1,112 @@
+{
+  "baseline": {
+    "before_different": {
+      "checked": 20,
+      "statuses": [
+        "absent+written",
+        "killed"
+      ],
+      "rows": [
+        [
+          "audit",
+          "delivery",
+          2,
+          "second"
+        ]
+      ]
+    },
+    "after_different": {
+      "checked": 20,
+      "statuses": [
+        "conflict",
+        "killed"
+      ],
+      "rows": [
+        [
+          "audit",
+          "delivery",
+          2,
+          "first"
+        ]
+      ]
+    },
+    "before_revoked": {
+      "checked": 20,
+      "statuses": [
+        "killed",
+        "rejected"
+      ],
+      "rows": []
+    },
+    "after_revoked": {
+      "checked": 20,
+      "statuses": [
+        "killed",
+        "rejected"
+      ],
+      "rows": [
+        [
+          "audit",
+          "delivery",
+          2,
+          "first"
+        ]
+      ]
+    }
+  },
+  "guarded": {
+    "before_different": {
+      "checked": 20,
+      "statuses": [
+        "absent+written",
+        "killed"
+      ],
+      "rows": [
+        [
+          "audit",
+          "delivery",
+          2,
+          "second"
+        ]
+      ]
+    },
+    "after_different": {
+      "checked": 20,
+      "statuses": [
+        "conflict",
+        "killed"
+      ],
+      "rows": [
+        [
+          "audit",
+          "delivery",
+          2,
+          "first"
+        ]
+      ]
+    },
+    "before_revoked": {
+      "checked": 20,
+      "statuses": [
+        "killed",
+        "rejected"
+      ],
+      "rows": []
+    },
+    "after_revoked": {
+      "checked": 20,
+      "statuses": [
+        "killed",
+        "rejected"
+      ],
+      "rows": [
+        [
+          "audit",
+          "delivery",
+          2,
+          "first"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "cases": {
+    "late": {
+      "base": {
+        "databases": 10,
+        "kills": 20,
+        "delay": 0,
+        "spent": 4,
+        "completed": 2,
+        "first4": 2
+      },
+      "gm": {
+        "databases": 10,
+        "kills": 20,
+        "delay": 0,
+        "spent": 4,
+        "completed": 2,
+        "first4": 2
+      }
+    },
+    "long": {
+      "base": {
+        "databases": 17,
+        "kills": 34,
+        "delay": 10,
+        "spent": 13,
+        "completed": 2,
+        "first4": 0
+      },
+      "gm": {
+        "databases": 17,
+        "kills": 34,
+        "delay": 0,
+        "spent": 13,
+        "completed": 2,
+        "first4": 0
+      }
+    },
+    "indices": {
+      "base": {
+        "databases": 14,
+        "kills": 28,
+        "delay": 2,
+        "spent": 12,
+        "completed": 10,
+        "first4": 4
+      },
+      "gm": {
+        "databases": 14,
+        "kills": 28,
+        "delay": 0,
+        "spent": 12,
+        "completed": 10,
+        "first4": 4
+      }
+    },
+    "none_fit": {
+      "base": {
+        "databases": 5,
+        "kills": 10,
+        "delay": 0,
+        "spent": 0,
+        "completed": 0,
+        "first4": 0
+      },
+      "gm": {
+        "databases": 5,
+        "kills": 10,
+        "delay": 0,
+        "spent": 0,
+        "completed": 0,
+        "first4": 0
+      }
+    },
+    "exact": {
+      "base": {
+        "databases": 8,
+        "kills": 16,
+        "delay": 0,
+        "spent": 5,
+        "completed": 2,
+        "first4": 1
+      },
+      "gm": {
+        "databases": 8,
+        "kills": 16,
+        "delay": 0,
+        "spent": 5,
+        "completed": 2,
+        "first4": 1
+      }
+    }
+  },
+  "changed_budget": {
+    "trace": [
+      "R1.1",
+      "P.1"
+    ],
+    "rejected_by_measure": "wrong research sequence"
+  }
+}
