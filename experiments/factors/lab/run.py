@@ -22,7 +22,7 @@ def run(args,browser,product):
     cwd=dest/code/product
     report=dest/"evidence"/product/code
     report.mkdir(parents=True,exist_ok=True)
-    key=assemble(code,product,cwd)
+    key=assemble(code,product,cwd,args.protected)
     if args.deps:
         (cwd/"node_modules").symlink_to(args.deps.resolve(),target_is_directory=True)
     else:
@@ -52,6 +52,7 @@ if __name__=="__main__":
     cli.add_argument("code",choices=CHOICE)
     cli.add_argument("projects",nargs="*",default=list(TITLES))
     cli.add_argument("--deps",type=Path)
+    cli.add_argument("--protected",action="store_true",help="Separate post-score recovery run")
     args=cli.parse_args()
     os.environ.update(CI="1",NEXT_TELEMETRY_DISABLED="1",npm_config_audit="false",npm_config_fund="false")
     with sync_playwright() as pw:

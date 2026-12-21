@@ -1,0 +1,13 @@
+--- a/useSaved.ts
++++ b/useSaved.ts
+@@ -9,0 +10 @@
++  const saved = useRef<string | null>(null);
+@@ -19,0 +21 @@
++      saved.current = raw;
+@@ -33 +35,5 @@
+-      localStorage.setItem(key, JSON.stringify(next));
++      // Detect a stale tab. This check is not atomic across simultaneous writers.
++      if (localStorage.getItem(key) !== saved.current) throw Error("Stored value changed");
++      const raw = JSON.stringify(next);
++      localStorage.setItem(key, raw);
++      saved.current = raw;
