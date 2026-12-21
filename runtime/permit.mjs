@@ -38,7 +38,10 @@ export async function exchange(socket,input,authorize){
  for(let n=0;n<=expected.length;n++){
   const row=await read()
   if(!row?.requestStart){
-   if(row?.allowed===true&&n!==expected.length)throw Error('incomplete')
+   const ran=input.action==='exec'&&n>=4
+   if(ran&&row?.started!==true)throw Error('ambiguous')
+   const failedCheck=ran&&row.after?.allowed===false&&Array.isArray(row.after.reasons)&&row.after.reasons.length>0
+   if(row?.allowed===true&&n!==expected.length&&!failedCheck)throw Error('incomplete')
    return row
   }
   if(row.requestStart!==expected[n])throw Error('command')
