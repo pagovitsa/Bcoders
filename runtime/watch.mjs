@@ -4,7 +4,7 @@ import {one,db,boss,tx,pool,event,revision,startQueue,close} from './db.mjs'
 import {call} from './rpc.mjs'
 
 export function stamp(){
- return {utc:Date.now(),mono:Math.round(process.hrtime.bigint()/1000000n),
+ return {utc:Date.now(),mono:Number(process.hrtime.bigint()/1000000n),
   boot:readFileSync('/proc/sys/kernel/random/boot_id','utf8').trim(),revision}
 }
 export function interval(a,b){
