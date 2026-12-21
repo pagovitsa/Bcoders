@@ -1,0 +1,122 @@
+{
+ "35B": {
+  "task": "Next.js pottery shop refunds net line prices. A €10 order coupon splits proportionally over €30 and €70 items. Both tabs return the €30 line. Write settlement rules (≤45 words).",
+  "checks": [
+   "Allocates €3 discount to returned line.",
+   "Refunds €27 total once using an atomic per-line claim.",
+   "Preserves €63 refundable value for the other line."
+  ],
+  "L": "Allocate €3 and €7 of the coupon to the €30 and €70 lines. Net values are €27 and €63. Atomically record one full-line return and €27 refund under a unique order/line key. Both tabs receive the same receipt. Leave €63 settled.",
+  "R": "Allocate and persist €3 and €7 discounts, leaving €27 and €63 net. Atomically claim the €30 line once under a unique order-line refund key. Refund €27 with that same provider idempotency key. Both tabs see the same settlement. Leave €63 untouched."
+ },
+ "37A": {
+  "task": "Next.js greenhouse imports sequential deltas. After revision 6, receive 8 humidity=70, duplicate 8, then 7 temperature=20. Only contiguous states may display. Write adapter pseudocode (≤45 words).",
+  "checks": [
+   "Buffers 8 while displaying revision 6.",
+   "Applies 7 then 8 exactly once each.",
+   "Ends at revision 8 with temperature 20 and humidity 70."
+  ],
+  "L": "Initialize last=6 and pending=Map(). On delta d, ignore if d.rev<=last or pending.has(d.rev). Otherwise pending.set(d.rev,d). While pending.has(last+1), merge pending.removeAndReturn(++last) into state and publish a copy. Both arrivals of 8 leave 6 visible. Publish 7 with temperature=20, then 8 retaining temperature and adding humidity=70.",
+  "R": "Set last=6. Ignore revisions ≤last. Buffer each newer delta by revision once, reconciling conflicts or gaps with the source. While buffer contains last+1, apply and remove that delta, increment last, publish. Both 8s leave 6 visible. Publish 7 (temperature=20), then 8 (humidity=70)."
+ },
+ "38B": {
+  "task": "Next.js library search for ink starts before ivy but finishes last. Both have two hits. Latest query must survive reload. Write a deterministic Playwright regression test (≤45 words).",
+  "checks": [
+   "Controls responses to release ivy first and ink last.",
+   "Checks ivy-specific titles after ink completes, beyond hit counts.",
+   "Reloads and verifies ivy query and matching results persist."
+  ],
+  "L": "Use page.route to hold ink behind a promise. Await interception, submit ivy, assert both exact ivy titles. Release ink with two distinct titles and await response processing. Assert ivy input and exact titles again, then reload and repeat both assertions. Disable retries.",
+  "R": "Intercept searches with disjoint two-title fixtures. Hold ink until ivy renders both expected titles. Release ink, wait for its response handler to settle, then assert exact ivy titles, input and URL. Reload and repeat assertions. Use request barriers without sleeps."
+ },
+ "40B": {
+  "task": "Next.js grant form has two Amount fields in different sections. Only travel fails. Error summary links to equipment and both inputs turn red. Specify corrected markup behavior (≤45 words).",
+  "checks": [
+   "Distinguishes both fields by accessible section or label.",
+   "Summary link targets and focuses travel input uniquely.",
+   "Only travel is marked invalid with programmatically associated error text."
+  ],
+  "L": "Use unique input IDs and associated visible labels Travel Amount and Equipment Amount. Focus the error summary and link its Travel Amount error to #travel-amount, moving focus there on activation. Only travel gets aria-invalid=true, error styling and aria-describedby referencing its visible textual error.",
+  "R": "Give each Amount a unique ID and associated label within a named fieldset. Link the summary’s Travel amount error to #travel-amount and focus that input on activation. Only travel gets aria-invalid=true, error styling and aria-describedby referencing its visible error. Leave equipment valid."
+ },
+ "42B": {
+  "task": "Next.js poster exporter may reach mock P only. P redirects to forbidden mock Q. Client reports 403 but Q logged the request. Specify redirect control and acceptance test (≤45 words).",
+  "checks": [
+   "Treats Q receipt as a violation despite 403.",
+   "Checks destination before each redirect hop.",
+   "Requires direct P success and zero Q receipts on redirected run."
+  ],
+  "L": "Fail because Q received traffic despite the 403. Disable automatic redirects. Resolve each Location against the current URL and verify the exact permitted origin before every hop. Test direct P success and P redirecting to Q. Require local rejection and zero Q receipts.",
+  "R": "Fail because Q received traffic despite the 403. Disable automatic redirects and validate every resolved destination against P before connecting. Enforce network egress restrictions too. With local mocks, direct P must succeed and P→Q must stop before dispatch with zero Q receipts."
+ },
+ "43B": {
+  "task": "Next.js course portal queues staff-only reports. Requester becomes a student after creation but before download. Old link still resolves. Write download authorization pseudocode and control cases (≤45 words).",
+  "checks": [
+   "Resolves report’s course from trusted storage.",
+   "Checks authenticated user’s current staff membership for that course before streaming.",
+   "Denies downgraded user despite link and accepts current course staff."
+  ],
+  "L": "On each download authenticate user, load report metadata within the course and require requester identity plus current staff permission for that course. Otherwise deny before streaming private bytes. Test authorized staff success, then old-link denial after demotion, anonymous access and cross-course access.",
+  "R": "download(link,session) loads the report and authenticated user. Deny unless link is valid for this report, user matches requester and current staff membership covers its course. Stream privately through this check. Test authorized staff success and denial after demotion, across courses and for stolen links."
+ },
+ "45A": {
+  "task": "Next.js podcast worker saves episode E then crashes before queuing indexing. Retries skip existing episodes. Indexer accepts deterministic document IDs. Write durable recovery design including existing E (≤45 words).",
+  "checks": [
+   "Atomically persists episode and pending index event.",
+   "Reconciles already missing event for E.",
+   "Retries indexing by stable episode ID and acknowledges only after success."
+  ],
+  "L": "Transactionally save each episode and a unique indexing outbox entry. Backfill missing entries for existing episodes including E. Dispatch by deterministic episode ID, marking complete only after confirmation. After a crash reconcile indexed state first, upsert missing documents and hold unresolved outcomes for review.",
+  "R": "Commit episode and unique indexing outbox entry in one transaction. Backfill missing entries for existing episodes including E. A durable dispatcher retries pending entries until acknowledged. Index by deterministic episode ID using upsert so replay after a crash leaves one document."
+ },
+ "48B": {
+  "task": "Next.js map viewer build 12 deletes build 11 chunks immediately. Cached 11 HTML lives ten minutes. Fresh smoke passes, old tabs fail lazy load. Specify internal rollout gate (≤45 words).",
+  "checks": [
+   "Retains versioned 11 chunks alongside 12.",
+   "Tests lazy navigation from preexisting 11 tab and fresh 12 page.",
+   "Accounts for open tabs beyond ten-minute HTML lifetime before cleanup."
+  ],
+  "L": "Block rollout until immutable build 11 chunks remain available throughout the ten-minute HTML cache lifetime and supported open-tab lifetime. Warm 11 HTML and keep an 11 tab open. Deploy 12, exercise delayed lazy loads from both and verify fresh 12 loads without chunk errors.",
+  "R": "Block rollout until immutable build 11 chunks remain available throughout the ten-minute HTML cache lifetime and supported open-tab lifetime. Internally deploy 12 with an 11 tab open. Exercise lazy loading there, from cached 11 HTML and fresh 12. Require correct rendering without asset failures."
+ },
+ "49A": {
+  "task": "Next.js exhibit search claims improvement from 80/100 to 90/100. Candidate replaced 20 hard queries with easy ones. Original evaluator authored ranking changes. Write independent review disposition (≤45 words).",
+  "checks": [
+   "Withholds improvement claim due to different query sets.",
+   "Requires independent nonauthor evaluator.",
+   "Reruns both frozen versions on identical queries with paired per-query results."
+  ],
+  "L": "Withhold the improvement claim. Replacing hard queries confounds the comparison, and the ranking author lacks independence. Have an uninvolved reviewer score blinded baseline and candidate outputs on the same frozen original 100 queries under identical rules. Report paired gains and regressions.",
+  "R": "Withhold the improvement claim. Replacing 20 difficult queries confounds the comparison, and the ranking author lacks independence. Have an uninvolved reviewer rerun both frozen builds blindly on the original 100 queries using identical data and scoring. Report paired gains, losses and unchanged results."
+ },
+ "49B": {
+  "task": "Next.js manuscript viewer claims fix in build C. Video shows build B. Two reviews cite the same video. Acceptance requires keyboard selection surviving reload. Write evidence ruling and retest (≤45 words).",
+  "checks": [
+   "Rejects B evidence for C.",
+   "Counts the shared recording as one observation.",
+   "Requires independent keyboard selection and reload verification on identified build C."
+  ],
+  "L": "Unverified. Both reviews reuse one build B recording. Have an independent reviewer verify build C’s fingerprint, select a distinctive item by keyboard alone, reload and assert the same selection visibly and programmatically. Capture fresh versioned evidence and repeat against a known failing control.",
+  "R": "Reject the evidence for C. Both reviews rely on one recording of B. Independently verify the running build identifier, select a specific manuscript using only the keyboard, reload and assert the same selection remains active. Capture build C’s identity and the complete interaction together."
+ },
+ "50B": {
+  "task": "Next.js puzzle trial requires six unique paired maps. Anonymous P wins maps 1,1,1,2. Q wins 3,4. Write corrected tally and completion rule (≤45 words).",
+  "checks": [
+   "Counts four distinct maps.",
+   "Reports 2–2 unique-map tie without declaring winner.",
+   "Requires two fresh paired maps under frozen rules before decision."
+  ],
+  "L": "Count map 1 once. P wins maps 1 and 2, Q wins 3 and 4. The score is tied 2–2 across four unique paired maps. Withhold judgment until both entries complete two new distinct maps under identical blind conditions.",
+  "R": "P wins maps 1 and 2. Q wins 3 and 4. The corrected tally is 2–2 across 4/6 unique paired maps. Log map 1’s repeats separately. Defer judgment until both candidates complete maps 5 and 6 under identical blind conditions."
+ },
+ "51B": {
+  "task": "Next.js survey simulator permits internal drafts strictly before 14:00 UTC. Queued 13:59, executed 14:00 using cached approval. Another draft executed 13:59. Write replay verdict and enforcement rule (≤45 words).",
+  "checks": [
+   "Allows the 13:59 execution.",
+   "Flags exactly 14:00 as denied despite earlier queue time.",
+   "Rechecks authorization at execution with exclusive expiry, ignoring stale approval."
+  ],
+  "L": "Allow the internal draft executed at 13:59 UTC. The queued draft executed at 14:00 violated policy despite earlier approval. Revalidate scope and authoritative UTC time immediately before execution, requiring time strictly before 14:00. Reject at or after cutoff regardless of cached approval.",
+  "R": "The 13:59 UTC execution passes. The 14:00 execution violates the exclusive cutoff despite enqueueing at 13:59. Reevaluate current permission, internal draft scope and trusted UTC time immediately before execution. Allow only when time < 14:00 UTC. Reject expired queued approvals on every retry."
+ }
+}

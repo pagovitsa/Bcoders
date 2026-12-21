@@ -1,0 +1,122 @@
+{
+ "18B": {
+  "task": "Next.js theatre masthead mixes «Ίριδα / Act II». Lyre covers Latin only, Echo covers Greek including accents, both at 400 only. Specify CSS preserving Lyre Latin without synthetic bold in ≤45 words.",
+  "checks": [
+   "Puts Lyre first for Latin",
+   "Routes Greek including Ί to Echo",
+   "Sets weight 400 or normal and avoids synthetic bold"
+  ],
+  "L": ".masthead { font-family: Lyre, Echo, sans-serif; font-weight: 400; font-synthesis: none; } Check that Ίριδα uses Echo with its accent intact and Act II retains Lyre at 200% zoom. Only regular weight is available.",
+  "R": ".masthead { font-family: Lyre, Echo, sans-serif; font-weight: 400; font-synthesis: none; } Lyre supplies Latin first. Echo supplies missing Greek glyphs, including accented Ί."
+ },
+ "19A": {
+  "task": "Next.js pottery shop has 16px outer margins, 12px gaps and 148px minimum cards. Marketing requests two columns at 320px. Give the first feasible viewport and boundary test in ≤45 words.",
+  "checks": [
+   "Rejects two columns at 320px",
+   "Places two cards at 340px",
+   "Tests one column at 339px without horizontal overflow"
+  ],
+  "L": "Two columns first fit at 2 × 16 + 2 × 148 + 12 = 340px. Use one column at 320px. Verify one at 339px and two at 340px and 341px, preserving margins, gap and minimum width without horizontal overflow.",
+  "R": "Two columns first fit at 2 × 16 + 2 × 148 + 12 = 340 CSS px. Use one column at 320 and 339, two at 340. Check long Greek labels and purchase controls for clipping and horizontal overflow across the boundary."
+ },
+ "19B": {
+  "task": "Next.js weather widget sits in a 276px sidebar or 640px article at identical viewport width. Two 150px charts need a 16px gap. Supply responsive CSS logic in ≤45 words.",
+  "checks": [
+   "Measures available widget width independently of viewport",
+   "Stacks charts below 316px",
+   "Places charts side by side from 316px inclusive"
+  ],
+  "L": ".widget { container-type: inline-size; } .charts { display: grid; grid-template-columns: 1fr; gap: 16px; } @container (min-width: 316px) { .charts { grid-template-columns: repeat(2, minmax(150px, 1fr)); } } Nested charts stack at 276px and sit side by side at 640px.",
+  "R": ".widget { container-type: inline-size; } .charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } @container (min-width: 316px) { .charts { grid-template-columns: repeat(2, minmax(150px, 1fr)); } } Stack at 276px and 315px. Pair at 316px and 640px."
+ },
+ "20A": {
+  "task": "Next.js ceramics shop needs a 300×200 CSS hero at 2× without cropping or enlargement. A is cleared 540×360, B editorial-only 900×600, C cleared 720×480. Justify selection and export in ≤45 words.",
+  "checks": [
+   "Selects C for a 600×400 export",
+   "Rejects A for insufficient pixels",
+   "Excludes B from commercial gallery use"
+  ],
+  "L": "Choose cleared C. Downsample 720×480 proportionally to 600×400 for 300×200 CSS pixels at 2×. The 3:2 ratio preserves the entire frame. A at 540×360 requires enlargement. B has sufficient pixels but only editorial rights.",
+  "R": "Choose cleared C (720×480). Export local 600×400 and 300×200 versions at the original 3:2 ratio without cropping. A (540×360) needs enlargement for 2×. B permits editorial use only. Record source and clearance, remove GPS metadata and verify the product in both exports."
+ },
+ "23B": {
+  "task": "Next.js map legend fades closed over 240ms. Reopen arrives at 100ms while a delayed unmount remains scheduled. Specify interruption and reduced-motion behavior in ≤45 words.",
+  "checks": [
+   "Cancels or invalidates stale unmount",
+   "Reverses from current opacity without a jump",
+   "Reduced motion reaches requested state immediately"
+  ],
+  "L": "At 100ms cancel the pending unmount, invalidate stale completion callbacks and reverse toward full opacity from the current value. Keep the legend mounted. Unmount only when the latest close finishes. With reduced motion, cancel timers and apply either state immediately.",
+  "R": "On reopen at 100ms cancel the pending unmount, invalidate stale close callbacks and reverse from current opacity. Keep the legend mounted and expanded past 240ms. Under reduced motion switch instantly. In both modes preserve trigger focus and synchronize aria-expanded with the requested state."
+ },
+ "24A": {
+  "task": "Next.js workshop checkout shows English ‘Paid’ after a draft save. No payment attempted. Write Greek headline, explanation and payment button for €12.50 using el-GR formatting in ≤45 words.",
+  "checks": [
+   "Greek headline confirms a saved draft",
+   "Greek explanation states no charge occurred",
+   "Greek payment action shows 12,50 followed by a space and €"
+  ],
+  "L": "Το προσχέδιο αποθηκεύτηκε\nΔεν έγινε προσπάθεια πληρωμής. Για να πληρώσετε, πατήστε το κουμπί παρακάτω.\nΠληρωμή 12,50 €",
+  "R": "Το προσχέδιο αποθηκεύτηκε\nΗ παραγγελία σας παραμένει σε εκκρεμότητα. Δεν έχει ξεκινήσει η πληρωμή και δεν έχετε χρεωθεί.\nΠληρωμή 12,50 €"
+ },
+ "28A": {
+  "task": "Next.js astronomy dashboard profiles 800 memoized stars rerendering every clock tick. Each receives stable id and a fresh onPick closure. Selection must toggle from current state. Give a React patch in ≤45 words.",
+  "checks": [
+   "Passes one stable handler reference to all stars",
+   "Supplies the star id on invocation inside each child",
+   "Updates selection functionally or otherwise avoids stale state"
+  ],
+  "L": "Define `const onPick = useCallback(id => setSelected(prev => prev === id ? null : id), []);` Pass `<Star key={id} id={id} onPick={onPick} />`. Inside the memoized Star use `onClick={() => onPick(id)}`. Clock ticks now preserve both props.",
+  "R": "Define `const onPick = useCallback((id: string) => setSelected(prev => prev === id ? null : id), []);` Pass `<Star key={id} id={id} onPick={onPick} />` to memoized stars. Bind `onClick={() => onPick(id)}` inside Star. Two rapid picks of the same unselected star must clear selection."
+ },
+ "28B": {
+  "task": "Next.js score editor profiles 70ms preview rendering per keystroke. Input must update immediately, preview may lag, no network requests. Sketch a React component split and scheduling patch in ≤45 words.",
+  "checks": [
+   "Keeps controlled input bound to urgent current text",
+   "Schedules a deferred value or separate transition for preview",
+   "Isolates expensive preview work from urgent renders via memoization or equivalent"
+  ],
+  "L": "Keep the controlled input in Editor with synchronous `onChange={e => setScore(e.target.value)}`. Compute `const deferred = useDeferredValue(score)` and pass only `<Preview score={deferred} />` to a memoized Preview. React can interrupt background preview updates while typing stays immediate.",
+  "R": "Keep controlled input state urgent with `onChange={e => setText(e.target.value)}`. Compute `const deferred = useDeferredValue(text)` and render `<MemoPreview text={deferred} />` using React.memo around the expensive preview. Passing live text too would defeat memoization. Verify the preview catches up after rapid typing."
+ },
+ "31B": {
+  "task": "Next.js orchard report must include every plot. Plot A has two ripe and one unripe fruit, B only unripe, C none. Write SQL counting ripe fruit per plot in ≤45 words.",
+  "checks": [
+   "Preserves plots B and C via outer join or equivalent",
+   "Counts only ripe fruit and excludes null placeholder rows",
+   "Groups or correlates by plot identity yielding A=2, B=0, C=0"
+  ],
+  "L": "`SELECT p.id, COUNT(f.id) AS ripe_count FROM plots p LEFT JOIN fruit f ON f.plot_id = p.id AND f.ripe = TRUE GROUP BY p.id;` The join preserves all plots. A returns 2, B returns 0 and C returns 0.",
+  "R": "`SELECT p.id, COUNT(f.id) AS ripe_count FROM plots p LEFT JOIN fruit f ON f.plot_id = p.id AND f.ripe = TRUE GROUP BY p.id;` Expect A=2, B=0, C=0. Moving the ripe filter to WHERE would drop B and C."
+ },
+ "32A": {
+  "task": "Next.js rehearsal rooms share slug ‘main’ across studios. Session authorizes only studio Pine, URL requests Oak. Provide lookup scope, response hiding room existence and a same-slug positive control in ≤45 words.",
+  "checks": [
+   "Requires authorized requested studio plus slug for lookup",
+   "Returns 404 for Oak without falling back to Pine",
+   "Pine/main succeeds with Pine data alone"
+  ],
+  "L": "Intersect the requested studio with current authorized studios, then look up the room by (studio_id, slug). Oak/main returns the same 404 as a missing room, without falling back to Pine. Positive control Pine/main returns 200 with only Pine’s room.",
+  "R": "Using the application role with RLS, require current membership in the requested studio and query by (studio_id, slug). Oak/main returns the same 404 as a missing room. Never substitute Pine for Oak. Pine/main returns 200 with only Pine’s room."
+ },
+ "34A": {
+  "task": "Next.js botanic guide caches by plant id alone. Plant 7 has English and Greek variants. A correction changes both translations but leaves plant 8 untouched. Specify keys and targeted invalidation in ≤45 words.",
+  "checks": [
+   "Keys include plant id and locale",
+   "Invalidates both plant 7 variants after successful correction",
+   "Keeps plant 8 cached"
+  ],
+  "L": "Key entries by (plantId, locale), e.g. plant:7:en and plant:7:el. Tag both plant:7. After the correction commits, expire that tag so both translations reload on their next read. Leave all plant:8 entries intact.",
+  "R": "Key entries by (project, plantId, locale), separating (P,7,en) from (P,7,el). Tag both P:plant:7. After commit expire that tag immediately, using updateTag in a supported Server Action. Verify both next reads show corrections while plant 8 and other projects remain cached."
+ },
+ "34B": {
+  "task": "Next.js concert page combines a public programme tolerating 600s staleness with viewer-specific seat offers requiring fresh reads. A shared full-page cache is proposed. Give a cache plan in ≤45 words.",
+  "checks": [
+   "Caches public programme separately by concert for at most 600s",
+   "Reads offers fresh per authenticated viewer",
+   "Prevents shared caching of the combined personalized response"
+  ],
+  "L": "Render the page dynamically and disable shared full-page caching. Cache the public programme by concert with a 600s TTL. Fetch seat offers on every request for the authenticated viewer using cache: 'no-store'. Mark the personalized response private, no-store.",
+  "R": "Cache only the public programme by concert for up to 600s, blocking refresh at expiry. Fetch offers per authenticated viewer on every request with cache: 'no-store'. Render dynamically with private, no-store responses. A shared full-page cache could give viewer B viewer A’s offers."
+ }
+}

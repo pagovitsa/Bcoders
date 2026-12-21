@@ -1,0 +1,82 @@
+{
+ "2A": {
+  "task": "Next.js kiln planner has two work slots. Charts and alerts both claim units.ts. Alerts await sensor credentials. Fixtures are ready. Write an ownership and integration schedule in ≤45 words.",
+  "checks": [
+   "Assigns one units.ts owner",
+   "Advances chart and fixture work without credentials within two slots",
+   "Gates integration on matching chart and alert units"
+  ],
+  "L": "Agree on units and fixture outputs first. Slot 1 owns units.ts exclusively and builds charts. Slot 2 builds alerts against those fixtures in parallel. Merge units first, then both consumers after fixture checks pass. Keep live sensor verification blocked pending credentials.",
+  "R": "Slot 1 owns units.ts, charts and integration. Slot 2 owns alerts. Agree on conversion examples first. Build charts and fixture-backed alerts in parallel. Merge units.ts, then both consumers. Check threshold crossings in both units. Slot 2 verifies live alerts when credentials arrive."
+ },
+ "2B": {
+  "task": "Next.js theatre roster has one worker. Importer awaits UI field names. UI awaits importer output. Signed sample defines columns. Write an ordered handoff with owners and acceptance in ≤45 words.",
+  "checks": [
+   "Derives shared field contract from signed sample first",
+   "Orders importer and UI work serially with named owners",
+   "Verifies imported sample values under correct UI labels"
+  ],
+  "L": "One worker owns all three stages. Freeze field names and types from the signed sample. Build the importer against that contract, then bind the UI to its output. Accept when every sample cell appears under the correct heading and missing required columns trigger errors.",
+  "R": "The sole worker first freezes field names and types from the signed sample. As importer owner, produce a fixture and verify every column and value. Then switch to UI owner, bind those fields and accept only when importing the sample reproduces every row on screen."
+ },
+ "3B": {
+  "task": "Next.js map editor, 2026-06-11. D17 mandates manual save. Auto-save proposal D18 failed offline test F6. Log contains token DEMO77. Write the decision record and reconsideration trigger in ≤45 words.",
+  "checks": [
+   "Dates D18 and keeps D17 operative",
+   "Requires an offline F6 pass before reconsideration",
+   "Omits token value"
+  ],
+  "L": "D18 · 2026-06-11 · Reject map editor autosave for now. Offline test F6 failed. D17 manual save remains in force. Retain sanitized F6 evidence with credentials redacted. Reconsider after F6 passes and independent offline and reconnect tests confirm all edits survive exactly once.",
+  "R": "D18 · 2026-06-11. Reject map editor autosave after offline failure F6. Retain D17 manual save and its explicit save step. Preserve a redacted F6 report. Reconsider only when offline edits survive reopening and reconnecting without loss or duplicate writes."
+ },
+ "7A": {
+  "task": "Next.js exhibit catalog repeatedly loses Greek line breaks in PDF captions. HTML captions and PDF invoices pass. Draft a trial reviewer card with exclusions, baseline and safe stop in ≤45 words.",
+  "checks": [
+   "Triggers on Greek PDF exhibit captions only",
+   "Explicitly excludes HTML captions and invoices",
+   "Compares line breaks with existing review and pauses if reference missing"
+  ],
+  "L": "Trial reviewer for Greek exhibit PDF caption line breaks only. Blindly compare detected losses against unaided review of identical seeded and intact exports. HTML captions and PDF invoices are passing controls outside scope. Flag evidence only. Stop on false alarms or no detection gain.",
+  "R": "Trial reviewer for Greek PDF exhibit captions only. Compare detected line-break losses against ordinary review on identical seeded exports. HTML captions and PDF invoices must stay unflagged. Withhold judgment when the source or rendered PDF is missing. Retire on false alarms or no gain."
+ },
+ "7B": {
+  "task": "Next.js recipe scaler misrounds fractional gram totals. Whole counts and temperatures pass. Original units sometimes absent. Write a proposed skill trigger, negative controls and retirement rule in ≤45 words.",
+  "checks": [
+   "Targets fractional gram scaling and abstains on missing units",
+   "Uses whole counts and temperatures as negative controls",
+   "Retires if no fewer errors than current workflow"
+  ],
+  "L": "Proposed trigger for scaled fractional gram totals only. Compare against exact sums rounded once under the agreed rule. Skip whole counts and temperatures. Pause for missing source units. Retire if paired trials show no improvement over ordinary review or either control triggers.",
+  "R": "Trigger on fractional gram totals in recipe scaling. Check original units before summing precisely and rounding once under the agreed rule. Flag missing units for clarification. Keep whole counts and temperatures as negative controls. Retire if paired trials show no gain or controls regress."
+ },
+ "8A": {
+  "task": "Next.js subtitle benchmark, same ten clips. L accepts 8 for 24 total credits in 90s. M accepts 6 for 21 in 60s. Write a unit-cost comparison with uncertainty in ≤45 words.",
+  "checks": [
+   "Reports L at 3 and M at 3.5 credits per acceptance",
+   "Contrasts M's shorter run with L's higher acceptance",
+   "Marks run-to-run variance unknown"
+  ],
+  "L": "Across ten identical clips, L accepted 8/10 at 24/8 = 3 credits per acceptance in 90s total. M accepted 6/10 at 21/6 = 3.5 in 60s. L wins on yield and unit cost, M on speed. Variance remains unknown. Repeat paired hidden trials.",
+  "R": "L accepted 8/10 at 24/8 = 3 credits per acceptance in 90s. M accepted 6/10 at 21/6 = 3.5 in 60s. L wins on unit cost and acceptance, M on elapsed time. Ten shared clips warrant more paired trials before generalizing."
+ },
+ "9A": {
+  "task": "Next.js mosaic renderer has 50 shared units, 31 spent, 11 reserved, five protected. Two sibling jobs concurrently request three each. Write the ledger admission rule and balance in ≤45 words.",
+  "checks": [
+   "Computes three initially spendable units",
+   "Uses an atomic shared reservation admitting exactly one sibling",
+   "Leaves zero spendable and five protected"
+  ],
+  "L": "Shared availability is 50 − 31 spent − 11 reserved − 5 protected = 3. Atomically check and reserve three against the shared ledger using a unique job key. Admit one sibling, queue the other. Reservations become 14, protected stays five and free balance becomes",
+  "R": "All descendants share 50 − 31 − 11 − 5 = 3 available units. Atomically check and reserve three for one sibling. Defer the other with zero available and five protected. Ten simultaneous claims on one final unit must yield one reservation."
+ },
+ "14B": {
+  "task": "Next.js museum locator compares floor list, route overlay and landmark prompts. Overlay shortens paths but sometimes uses closed stairs. Write a five-route simulated trial and rejection rule in ≤45 words.",
+  "checks": [
+   "Tests all three methods on five matched routes with identical closures",
+   "Tracks steps and completion per route",
+   "Rejects closed-stair use without inferring visitor preference"
+  ],
+  "L": "Freeze five simulated routes including closed stairs and an accessible detour. Test floor list, route overlay and landmark prompts on each with identical endpoints, closures and time budgets. Independently reject any method using a closed or forbidden edge. Compare completions, distance and time.",
+  "R": "Simulate the same five routes with floor list, route overlay and landmark prompts. Include a closed staircase on the shortest route. Log steps, distance, time, cost, detours and failures per route. Reject any closure breach or unreachable destination. Simulation cannot establish visitor preference."
+ }
+}
