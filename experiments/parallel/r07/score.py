@@ -37,7 +37,7 @@ def evaluate():
     for idx in [10,11,12]:
         pair=[]
         for side in [0,1]:
-            votes=[t[idx]['XY'][side^source(idx,i)]['marks'] for i,t in enumerate(panels)]
+            votes=[t[idx]['XY'[side^source(idx,i)]]['marks'] for i,t in enumerate(panels)]
             assert all(len(v)==3 and all(m in range(5) for m in v) for v in votes)
             pair.append([median(column) for column in zip(*votes)])
         marks.append(pair)

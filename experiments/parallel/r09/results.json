@@ -1,0 +1,1230 @@
+{
+  "summary": {
+    "all": {
+      "active": 396,
+      "complete": 36,
+      "extra": 312,
+      "roleComplete": 36
+    },
+    "gm": {
+      "active": 90,
+      "complete": 36,
+      "extra": 6,
+      "roleComplete": 30
+    },
+    "guarded": {
+      "active": 90,
+      "complete": 36,
+      "extra": 6,
+      "roleComplete": 33
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 10,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 1,
+      "rep": 0,
+      "policy": "gm",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 1,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 2,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 2,
+      "rep": 0,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 2,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 3,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 3,
+      "rep": 0,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 3,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 4,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 9,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 4,
+      "rep": 0,
+      "policy": "gm",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 4,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 5,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 5,
+      "rep": 0,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 5,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 6,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 10,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 6,
+      "rep": 0,
+      "policy": "gm",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 6,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 7,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 9,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 7,
+      "rep": 0,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 7,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 8,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 7,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 8,
+      "rep": 0,
+      "policy": "gm",
+      "active": 4,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 8,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 4,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 9,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 9,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 9,
+      "rep": 0,
+      "policy": "gm",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [
+        49
+      ],
+      "roleComplete": false
+    },
+    {
+      "id": 9,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 10,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 10,
+      "rep": 0,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 10,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 11,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 11,
+      "rep": 0,
+      "policy": "gm",
+      "active": 4,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 11,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 4,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 12,
+      "rep": 0,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 10,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 12,
+      "rep": 0,
+      "policy": "gm",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [
+        10
+      ],
+      "roleComplete": false
+    },
+    {
+      "id": 12,
+      "rep": 0,
+      "policy": "guarded",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [
+        10
+      ],
+      "roleComplete": false
+    },
+    {
+      "id": 1,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 10,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 1,
+      "rep": 1,
+      "policy": "gm",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 1,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 2,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 2,
+      "rep": 1,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 2,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 3,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 3,
+      "rep": 1,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 3,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 4,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 9,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 4,
+      "rep": 1,
+      "policy": "gm",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 4,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 5,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 5,
+      "rep": 1,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 5,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 6,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 10,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 6,
+      "rep": 1,
+      "policy": "gm",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 6,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 7,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 9,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 7,
+      "rep": 1,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 7,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 8,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 7,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 8,
+      "rep": 1,
+      "policy": "gm",
+      "active": 4,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 8,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 4,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 9,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 9,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 9,
+      "rep": 1,
+      "policy": "gm",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [
+        49
+      ],
+      "roleComplete": false
+    },
+    {
+      "id": 9,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 10,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 10,
+      "rep": 1,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 10,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 11,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 11,
+      "rep": 1,
+      "policy": "gm",
+      "active": 4,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 11,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 4,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 12,
+      "rep": 1,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 10,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 12,
+      "rep": 1,
+      "policy": "gm",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [
+        10
+      ],
+      "roleComplete": false
+    },
+    {
+      "id": 12,
+      "rep": 1,
+      "policy": "guarded",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [
+        10
+      ],
+      "roleComplete": false
+    },
+    {
+      "id": 1,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 10,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 1,
+      "rep": 2,
+      "policy": "gm",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 1,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 2,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 2,
+      "rep": 2,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 2,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 3,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 3,
+      "rep": 2,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 3,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 4,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 9,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 4,
+      "rep": 2,
+      "policy": "gm",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 4,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 5,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 5,
+      "rep": 2,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 5,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 6,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 10,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 6,
+      "rep": 2,
+      "policy": "gm",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 6,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 7,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 9,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 7,
+      "rep": 2,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 7,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 8,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 7,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 8,
+      "rep": 2,
+      "policy": "gm",
+      "active": 4,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 8,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 4,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 9,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 9,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 9,
+      "rep": 2,
+      "policy": "gm",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [
+        49
+      ],
+      "roleComplete": false
+    },
+    {
+      "id": 9,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 2,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 10,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 10,
+      "rep": 2,
+      "policy": "gm",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 10,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 3,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 11,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 8,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 11,
+      "rep": 2,
+      "policy": "gm",
+      "active": 4,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 11,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 4,
+      "miss": [],
+      "extra": 1,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 12,
+      "rep": 2,
+      "policy": "all",
+      "active": 11,
+      "miss": [],
+      "extra": 10,
+      "complete": true,
+      "roleMiss": [],
+      "roleComplete": true
+    },
+    {
+      "id": 12,
+      "rep": 2,
+      "policy": "gm",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [
+        10
+      ],
+      "roleComplete": false
+    },
+    {
+      "id": 12,
+      "rep": 2,
+      "policy": "guarded",
+      "active": 1,
+      "miss": [],
+      "extra": 0,
+      "complete": true,
+      "roleMiss": [
+        10
+      ],
+      "roleComplete": false
+    }
+  ]
+}

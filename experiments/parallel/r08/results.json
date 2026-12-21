@@ -1,0 +1,1142 @@
+{
+  "summary": {
+    "base": {
+      "exact": 32,
+      "right": 96,
+      "missed": 0,
+      "falsePositive": 0,
+      "action": 64,
+      "raw": 192
+    },
+    "added": {
+      "exact": 32,
+      "right": 96,
+      "missed": 0,
+      "falsePositive": 0,
+      "action": 62,
+      "raw": 188
+    }
+  },
+  "rows": [
+    {
+      "id": 3,
+      "role": "Υπεύθυνος τεκμηρίωσης",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "lima",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "riva",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "casa",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "rosa",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "role": "Υπεύθυνος καινοτομίας",
+      "deltas": [
+        -1,
+        -1
+      ],
+      "entries": [
+        {
+          "tag": "lima",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "riva",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            1,
+            1,
+            2
+          ],
+          "action": 1
+        },
+        {
+          "tag": "casa",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            1,
+            1,
+            2
+          ],
+          "action": 1
+        },
+        {
+          "tag": "rosa",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "role": "Σχεδιαστής ρόλων",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "lima",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "riva",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "casa",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "rosa",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "role": "R&D Lead · Καινοτομία",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "lima",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "riva",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "casa",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "rosa",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "role": "Σχεδιαστής UX",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "alba",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "gala",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "luna",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "seta",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "role": "Σχεδιαστής UI",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "alba",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "gala",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "luna",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "seta",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "role": "Σχεδιαστής responsive",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "alba",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "gala",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "luna",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "seta",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "role": "Ειδικός τεχνικού SEO",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "alba",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "gala",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "luna",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "seta",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "role": "Μηχανικός επιδόσεων React",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "uva",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "pera",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "timo",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "faro",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "role": "Μηχανικός βάσεων δεδομένων",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "uva",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "pera",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "timo",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "faro",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "role": "Ελεγκτής κώδικα",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "uva",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "pera",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "timo",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "faro",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "role": "Έλεγχος ροών",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "uva",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "pera",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "timo",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "faro",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "role": "Οπτικές παλινδρομήσεις",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "iris",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "nova",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "mare",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "nido",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "role": "Προσβασιμότητα",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "iris",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "nova",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "mare",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "nido",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "role": "Αξιοπιστία",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "iris",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "nova",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "mare",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "nido",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "role": "Εσωτερικές εκδόσεις",
+      "deltas": [
+        0,
+        0
+      ],
+      "entries": [
+        {
+          "tag": "iris",
+          "group": "base",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "nova",
+          "group": "added",
+          "rep": 1,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "mare",
+          "group": "added",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        },
+        {
+          "tag": "nido",
+          "group": "base",
+          "rep": 2,
+          "exact": true,
+          "right": 3,
+          "missed": 0,
+          "falsePositive": 0,
+          "votes": [
+            2,
+            2,
+            2
+          ],
+          "action": 2
+        }
+      ]
+    }
+  ]
+}

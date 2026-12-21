@@ -1,0 +1,751 @@
+{
+  "A": {
+    "quality": 72.6667,
+    "innovation": 21.6667,
+    "score": 94.3333
+  },
+  "C": {
+    "quality": 72,
+    "innovation": 23,
+    "score": 95
+  },
+  "methods": {
+    "historical": {
+      "E": {
+        "quality": 71.1111,
+        "innovation": 23.3333,
+        "score": 94.4444
+      },
+      "F": {
+        "quality": 72.2222,
+        "innovation": 23.3333,
+        "score": 95.5556
+      },
+      "old": {
+        "correct": 7,
+        "ties": 0,
+        "misses": 2,
+        "regret": 0.8889,
+        "loss": 8,
+        "margins": [
+          0,
+          0,
+          0,
+          3,
+          5,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "picks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "P": {
+      "E": {
+        "quality": 71.1111,
+        "innovation": 22.6667,
+        "score": 93.7778
+      },
+      "F": {
+        "quality": 72.2222,
+        "innovation": 22.6667,
+        "score": 94.8889
+      },
+      "picks": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "unanimous": 9,
+      "old": {
+        "correct": 5,
+        "ties": 0,
+        "misses": 4,
+        "regret": 1.5556,
+        "loss": 14,
+        "margins": [
+          0,
+          3,
+          0,
+          3,
+          5,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "new": {
+        "correct": 2,
+        "ties": 1,
+        "misses": 0,
+        "regret": 0,
+        "loss": 0,
+        "margins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "workers": [
+        {
+          "picks": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "old": {
+            "correct": 4,
+            "ties": 0,
+            "misses": 5,
+            "regret": 1.6667,
+            "loss": 15,
+            "margins": [
+              0,
+              3,
+              0,
+              3,
+              5,
+              0,
+              1,
+              0,
+              3
+            ]
+          },
+          "new": {
+            "correct": 2,
+            "ties": 1,
+            "misses": 0,
+            "regret": 0,
+            "loss": 0,
+            "margins": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "picks": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "old": {
+            "correct": 6,
+            "ties": 0,
+            "misses": 3,
+            "regret": 1,
+            "loss": 9,
+            "margins": [
+              0,
+              3,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          },
+          "new": {
+            "correct": 2,
+            "ties": 1,
+            "misses": 0,
+            "regret": 0,
+            "loss": 0,
+            "margins": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "picks": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "old": {
+            "correct": 4,
+            "ties": 0,
+            "misses": 5,
+            "regret": 2.2222,
+            "loss": 20,
+            "margins": [
+              6,
+              3,
+              0,
+              3,
+              5,
+              0,
+              0,
+              0,
+              3
+            ]
+          },
+          "new": {
+            "correct": 2,
+            "ties": 1,
+            "misses": 0,
+            "regret": 0,
+            "loss": 0,
+            "margins": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "withoutProject": [
+        1.8333,
+        1,
+        1.8333
+      ]
+    },
+    "T": {
+      "E": {
+        "quality": 71.3333,
+        "innovation": 21.6667,
+        "score": 93
+      },
+      "F": {
+        "quality": 72.4444,
+        "innovation": 21.6667,
+        "score": 94.1111
+      },
+      "picks": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "unanimous": 9,
+      "old": {
+        "correct": 4,
+        "ties": 0,
+        "misses": 5,
+        "regret": 2.3333,
+        "loss": 21,
+        "margins": [
+          6,
+          3,
+          6,
+          3,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "new": {
+        "correct": 1,
+        "ties": 1,
+        "misses": 1,
+        "regret": 0.3333,
+        "loss": 1,
+        "margins": [
+          1,
+          0,
+          0
+        ]
+      },
+      "workers": [
+        {
+          "picks": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "old": {
+            "correct": 5,
+            "ties": 0,
+            "misses": 4,
+            "regret": 1.6667,
+            "loss": 15,
+            "margins": [
+              6,
+              3,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          },
+          "new": {
+            "correct": 2,
+            "ties": 1,
+            "misses": 0,
+            "regret": 0,
+            "loss": 0,
+            "margins": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "picks": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "old": {
+            "correct": 4,
+            "ties": 0,
+            "misses": 5,
+            "regret": 2.3333,
+            "loss": 21,
+            "margins": [
+              6,
+              3,
+              6,
+              3,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          },
+          "new": {
+            "correct": 1,
+            "ties": 1,
+            "misses": 1,
+            "regret": 0.3333,
+            "loss": 1,
+            "margins": [
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "picks": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "old": {
+            "correct": 5,
+            "ties": 0,
+            "misses": 4,
+            "regret": 2,
+            "loss": 18,
+            "margins": [
+              6,
+              3,
+              6,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "new": {
+            "correct": 1,
+            "ties": 1,
+            "misses": 1,
+            "regret": 0.3333,
+            "loss": 1,
+            "margins": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "withoutProject": [
+        2,
+        3,
+        2
+      ]
+    },
+    "D": {
+      "E": {
+        "quality": 71.1111,
+        "innovation": 23,
+        "score": 94.1111
+      },
+      "F": {
+        "quality": 72.2222,
+        "innovation": 23,
+        "score": 95.2222
+      },
+      "picks": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "unanimous": 10,
+      "old": {
+        "correct": 5,
+        "ties": 0,
+        "misses": 4,
+        "regret": 1.2222,
+        "loss": 11,
+        "margins": [
+          0,
+          3,
+          0,
+          3,
+          0,
+          3,
+          0,
+          2,
+          0
+        ]
+      },
+      "new": {
+        "correct": 2,
+        "ties": 1,
+        "misses": 0,
+        "regret": 0,
+        "loss": 0,
+        "margins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "workers": [
+        {
+          "picks": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "old": {
+            "correct": 5,
+            "ties": 0,
+            "misses": 4,
+            "regret": 1.2222,
+            "loss": 11,
+            "margins": [
+              0,
+              3,
+              0,
+              3,
+              0,
+              3,
+              0,
+              2,
+              0
+            ]
+          },
+          "new": {
+            "correct": 2,
+            "ties": 1,
+            "misses": 0,
+            "regret": 0,
+            "loss": 0,
+            "margins": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "picks": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "old": {
+            "correct": 6,
+            "ties": 0,
+            "misses": 3,
+            "regret": 0.8889,
+            "loss": 8,
+            "margins": [
+              0,
+              3,
+              0,
+              3,
+              0,
+              0,
+              0,
+              2,
+              0
+            ]
+          },
+          "new": {
+            "correct": 2,
+            "ties": 1,
+            "misses": 0,
+            "regret": 0,
+            "loss": 0,
+            "margins": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "picks": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "old": {
+            "correct": 5,
+            "ties": 0,
+            "misses": 4,
+            "regret": 1.2222,
+            "loss": 11,
+            "margins": [
+              0,
+              3,
+              0,
+              3,
+              0,
+              3,
+              0,
+              2,
+              0
+            ]
+          },
+          "new": {
+            "correct": 1,
+            "ties": 1,
+            "misses": 1,
+            "regret": 0.3333,
+            "loss": 1,
+            "margins": [
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "withoutProject": [
+        1.3333,
+        1,
+        1.3333
+      ]
+    }
+  },
+  "historicalPairs": [
+    [
+      90,
+      96
+    ],
+    [
+      91,
+      94
+    ],
+    [
+      88,
+      94
+    ],
+    [
+      96,
+      93
+    ],
+    [
+      96,
+      91
+    ],
+    [
+      91,
+      94
+    ],
+    [
+      97,
+      98
+    ],
+    [
+      96,
+      94
+    ],
+    [
+      94,
+      91
+    ]
+  ],
+  "newPairs": [
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      14,
+      15
+    ]
+  ],
+  "newMedians": [
+    [
+      [
+        3,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4
+      ]
+    ],
+    [
+      [
+        3,
+        4,
+        4
+      ],
+      [
+        3,
+        4,
+        4
+      ]
+    ],
+    [
+      [
+        3,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        4
+      ]
+    ]
+  ]
+}
