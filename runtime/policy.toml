@@ -1,0 +1,25 @@
+[bcoders]
+profile = "local-test"
+target_profile = "local-pro"
+timezone = "Europe/Athens"
+max_concurrent_codex_jobs = 1
+external_model_api_budget_eur = 0
+allow_api_key_auth = false
+allow_provider_fallback = false
+allow_credit_purchases = false
+allow_reset_redemption = false
+allow_paid_cloud = false
+allow_customer_contact = false
+allow_public_delivery = false
+
+[bcoders.pro]
+required_login = "chatgpt"
+reserve_percent = 10
+max_quota_age_seconds = 60
+hold_on_unknown_quota = true
+hold_on_credit_risk = true
+continue_local_work_during_ai_hold = true
+
+[bcoders.health]
+local_probe_interval_seconds = 300
+missed_probes_before_incident = 2
