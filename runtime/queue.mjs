@@ -5,6 +5,7 @@ const availableMiB=()=>Number(readFileSync('/proc/meminfo','utf8').match(/MemAva
 import {pool,boss,tx,db,one,event,revision,lab,file} from './db.mjs'
 import {hash,call} from './rpc.mjs'
 import {manager,allowed,steps,reviewValid,policy} from './policy.mjs'
+import {convene} from './proposals.mjs'
 import {sendPro} from './permit.mjs'
 import {level} from './level.mjs'
 import {integrate} from './proposal.mjs'
@@ -155,6 +156,7 @@ export async function renew(t){
 async function execute(t){
  const {fixture,goal}=t.j
  if(t.step==='produce'){
+  try{await convene(t)}catch{return {ok:false,started:false,allowed:false,reasons:['PLAN_HOLD'],reason:'Αδυναμία επαλήθευσης προτάσεων',transient:true}}
   if(t.real){
    const ctrl=await one(pool,'SELECT * FROM control')
    if(lab||!freshAI(ctrl)||ctrl.active_ai!==t.lease||!allowed(ctrl,t.j)||
@@ -249,13 +251,13 @@ export async function finish(t,result){
   if(t.step!=='release')return next(c,j,steps[t.step].next,digest,t.id)
   const build=await artifact(c,t,'build'), source=await artifact(c,t,'produce')
   const votes=(await c.query("SELECT r.*,t.actor,t.project,t.version,t.generation FROM reviews r JOIN tasks t ON r.task=t.id WHERE r.artifact=$1 AND t.state='accepted'",[build.task])).rows
-  if(j.criteria.revision!==revision||source.info.revision!==revision||build.info.revision!==revision||
+  if(j.plan.decision?.revision!==revision||j.criteria.revision!==revision||source.info.revision!==revision||build.info.revision!==revision||
     votes.some(v=>v.evidence.revision!==revision))throw Error('release changed')
   if(!reviewValid(j,build,votes)||hash(build.data)!==build.digest||hash(source.data)!==source.digest)throw Error('approval')
   const receipt=randomUUID()
   const seconds=await one(c,'SELECT sum(seconds) AS total FROM attempts a JOIN tasks t ON a.task=t.id WHERE t.project=$1',[j.project])
   const manifest={...info,receipt,project:j.project,brief:j.version,generation:t.generation,hash:build.digest,
-    source:source.digest,lock:hash(file('template/package-lock.json')),reviews:votes,seconds:seconds.total,criteria:j.criteria,
+    source:source.digest,decision:j.plan.decision,lock:hash(file('template/package-lock.json')),reviews:votes,seconds:seconds.total,criteria:j.criteria,
     scope:'Ιδιωτική συνθετική δοκιμή χωρίς παραγωγικά δεδομένα',instructions:'Δες START.txt στο πακέτο.'}
   await c.query('INSERT INTO deliveries(project,version,generation,task,artifact,receipt,manifest) VALUES($1,$2,$3,$4,$5,$6,$7)',
     [j.project,j.version,j.generation,t.id,build.task,receipt,manifest])

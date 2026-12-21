@@ -141,6 +141,26 @@ def local_probe(data):
                 rssKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
 
+def propose(role, data):
+    # Independent deterministic proposals. Same input, process limits and cost units.
+    brief = data['brief']
+    if digest(brief.encode()) != data['id'] or len(brief) > 16000:
+        raise ValueError()
+    item = json.loads(brief)
+    if item['fixture'] not in ('hotel', 'hotel-full'):
+        raise ValueError()
+    common = ['localisation', 'selection', 'price']
+    if role == 'product':
+        return dict(id=data['id'], uid=os.geteuid(), candidate='A', coverage=common,
+                    specialists=[27, 38, 49], alternative='Σύγκριση σε μία οθόνη με άμεσο σύνολο',
+                    gap='Χωρίς επαναφορά κράτησης')
+    return dict(id=data['id'], uid=os.geteuid(), candidate='Z',
+                coverage=common + ['persistence', 'cancellation', 'competition'],
+                specialists=[27, 29, 31, 38, 49],
+                alternative='Κράτηση, ανάκτηση και επαναφορά διαθεσιμότητας',
+                gap='Υψηλότερη πολυπλοκότητα σε απλή επιλογή')
+
+
 def dispatch(role, data):
     if data.get('probe') is True:
         return dict(role=role, uid=os.geteuid(), interfaces=[name for _, name in socket.if_nameindex()],
@@ -148,6 +168,8 @@ def dispatch(role, data):
                     privileged=any(k.endswith(('_KEY','TOKEN')) for k in os.environ), **local_probe(data))
     with tempfile.TemporaryDirectory() as work:
         os.chdir(work)
+        if role in ('product', 'resilience'):
+            return propose(role, data)
         if role == 'author':
             return source(data)
         if role == 'build':

@@ -6,7 +6,7 @@ cd /opt/bcoders/current/runtime || return 1
 sudo -n unshare --mount --pid --fork --mount-proc --kill-child --net --propagation private /bin/bash -s <<'ROOT'
 set -euo pipefail
 mount -t tmpfs -o size=32M,mode=1777 tmpfs /tmp
-for worker in author build qa review; do
+for worker in product resilience author build qa review; do
   test -S "/run/bc-$worker.sock"
   touch "/tmp/bc-$worker.sock"
   mount --bind "/run/bc-$worker.sock" "/tmp/bc-$worker.sock"
@@ -174,6 +174,8 @@ try:
                   AND r.digest=d.manifest->>'hash')""")=='2'
     service.terminate()
     assert service.wait(12)==0
+    assert sql("SELECT count(*) FROM runs WHERE plan->'decision'->>'winner' IN ('A','Z') AND jsonb_array_length(plan->'decision'->'offers')=2")=='2'
+    assert sql("SELECT count(DISTINCT plan->'decision'->>'winner') FROM runs")=='2'
     stage='hotel ZIP'
     small_checks=check_zip(hotel,'hotel')
     stage='hotel-full ZIP'

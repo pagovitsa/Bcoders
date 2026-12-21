@@ -1,7 +1,7 @@
 [Unit]
 Description=Bcoders coordinator
-After=bc-db.service bc-build.socket bc-qa.socket bc-review.socket bc-author.socket
-Wants=bc-pro.socket bc-egress.socket bc-db.service bc-build.socket bc-qa.socket bc-review.socket bc-author.socket
+After=bc-db.service bc-build.socket bc-qa.socket bc-review.socket bc-author.socket bc-product.socket bc-resilience.socket
+Wants=bc-pro.socket bc-egress.socket bc-db.service bc-build.socket bc-qa.socket bc-review.socket bc-author.socket bc-product.socket bc-resilience.socket
 StartLimitIntervalSec=120
 StartLimitBurst=8
 [Service]

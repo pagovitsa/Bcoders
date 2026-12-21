@@ -5,7 +5,7 @@ root=/opt/bcoders/current/runtime
 node=/opt/bcoders/node/bin/node
 cd "$root"
 core(){ sudo -n -u bc-core /usr/bin/env -i PATH=/opt/bcoders/node/bin:/usr/bin:/bin "$node" cli.mjs "$@"; }
-units=(bc-db.service bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-owner.socket bc-egress.socket bc-pro.socket bc-core.service bc-web.service bc-watch.timer bc-backup.timer)
+units=(bc-db.service bc-product.socket bc-resilience.socket bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-owner.socket bc-egress.socket bc-pro.socket bc-core.service bc-web.service bc-watch.timer bc-backup.timer)
 case "$*" in
  'setup --profile local-test') bash ops/lab.sh;;
  install-service) sudo -n /bin/bash "$root/ops/sockets.sh"; sudo -n install -m0644 "$root/ops/bc-db.service" /etc/systemd/system/
@@ -15,10 +15,10 @@ case "$*" in
  down|uninstall-service)
   if systemctl is-active --quiet bc-core;then core pause --all;fi
   sudo -n systemctl stop bc-backup.timer bc-watch.timer bc-watch.service bc-backup.service bc-web.service bc-owner.socket bc-owner.service bc-core.service
-  sudo -n systemctl stop bc-egress.socket bc-pro.socket bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-db.service
+  sudo -n systemctl stop bc-egress.socket bc-pro.socket bc-product.socket bc-resilience.socket bc-author.socket bc-review.socket bc-build.socket bc-qa.socket bc-db.service
   if [[ $1 == uninstall-service ]];then
     sudo -n systemctl disable "${units[@]}"
-    for u in "${units[@]}" bc-watch.service bc-backup.service bc-owner.service bc-{pro,egress,author,build,qa,review}@.service;do
+    for u in "${units[@]}" bc-watch.service bc-backup.service bc-owner.service bc-{pro,egress,product,resilience,author,build,qa,review}@.service;do
        sudo -n /usr/bin/unlink "/etc/systemd/system/$u"
     done
     sudo -n systemctl daemon-reload
@@ -46,7 +46,7 @@ case "$*" in
   test -t 0 && test -t 1 || exit 1
   core "$@";;
  'verify --suite local'|'verify --suite recovery'|'verify --suite pro-guards')
-  exec /usr/bin/python3 -B ops/verify.py "$3";;
+  exec /usr/bin/python3 -I -B ops/verify.py "$3";;
  backup|restore-test|standby)
   sudo -n -u bc-pg bash "$root/ops/backup.sh" "$1";;
  'pause --project p-'*|'resume --project p-'*|'status'|'doctor'|'history'|'pilot start'|'pilot status'|'pilot report'|'pilot plan --duration 72h'|'pro check'|'pro pause'|'pro resume'|'pro enable'|'pause --all'|'resume --all'|'submit --fixture hotel'|'submit --fixture hotel-full') core "$@";;

@@ -8,4 +8,13 @@ node(){ sudo -n -u bc-core /opt/bcoders/node/bin/node "$@"; }
 pg "CREATE DATABASE $lab OWNER \"bc-core\""
 trap 'pg "DROP DATABASE $lab"' EXIT
 node cli.mjs init-lab --lab="$lab" >/dev/null
-node tests/"$1".mjs --lab="$lab"
+if [[ $1 == outage ]];then
+  sudo -n unshare --mount --propagation private /bin/bash -s -- "$lab" <<'LAB'
+set -eu
+mount -t tmpfs -o size=1M,mode=0755 tmpfs /etc/bcoders
+touch /etc/bcoders/installer
+exec runuser -u bc-core -- /opt/bcoders/node/bin/node tests/outage.mjs --lab="$1"
+LAB
+else
+  node tests/"$1".mjs --lab="$lab"
+fi

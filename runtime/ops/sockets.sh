@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd /etc/systemd/system
-for role in author build qa review;do
+for role in product resilience author build qa review;do
  cat > "bc-$role.socket" <<EOF
 [Unit]
 Description=Bcoders $role private input
@@ -65,4 +65,4 @@ ExecStart=/usr/bin/python3 -B /opt/task/worker.py $role
 EOF
 done
 systemctl daemon-reload
-for role in author build qa review;do systemctl enable --now "bc-$role.socket";done
+for role in product resilience author build qa review;do systemctl enable --now "bc-$role.socket";done

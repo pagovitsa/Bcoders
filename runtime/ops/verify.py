@@ -9,6 +9,8 @@ import subprocess
 import sys
 import time
 
+if not __debug__:
+    raise SystemExit('Verification requires assertions')
 os.umask(0o077)
 root = Path('/opt/bcoders/current/runtime').resolve(strict=True)
 os.chdir(root)
@@ -107,6 +109,13 @@ if suite!='pro-guards':
         batch(['T06'],['bash','ops/test-db.sh','outage'])
         if len([line for line in data.get('guardChecks',[]) if ' T06 ' in line])<2: checks['T06']['status']='FAIL'
         batch(['T08','T15'],node+['tests/isolation.mjs'])
+        try:
+            capacity=['sudo','-n','-u','bc-core','/usr/bin/python3','-I','-B','tests/capacity.py']
+            sample=json.loads(subprocess.check_output(capacity,timeout=80,text=True))['samples']
+            assert [r['workers'] for r in sample]==[3,6,12,30] and all(r['workers']==r['accepted'] for r in sample)
+            checks['T15']['extra'].update(capacity=sample,capacityCommand=' '.join(capacity))
+        except Exception:
+            checks['T15'].update(status='FAIL',observed='Capacity sample incomplete')
         batch(['T11','T14'],['bash','ops/test-db.sh','learn'])
 assert root==Path('/opt/bcoders/current/runtime').resolve(strict=True)
 ok=all(c['status']=='PASS' for key,c in checks.items() if (key!='T12' or c['status']!='BLOCKED') and (suite=='local' or c['status']!='NOT_RUN'))

@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 export const hash = data => createHash('sha256').update(data).digest('hex')
 
 export function call(role, input, timeout=165_000) {
-  if (!['author','build','qa','review'].includes(role)) throw Error('role')
+  if (!['product','resilience','author','build','qa','review'].includes(role)) throw Error('role')
   return new Promise((resolve,reject) => {
     const socket = createConnection('/run/bc-'+role+'.sock')
     let buffer=''
