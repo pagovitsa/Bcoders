@@ -1,0 +1,32 @@
+[
+  [
+    "read",
+    "      warn(offline)\n    }\n    setReady",
+    "      if (source !== null) warn(offline)\n    }\n    setReady"
+  ],
+  [
+    "corrupt",
+    "      writable.current = false\n      warn(offline)",
+    "      if (source !== null) localStorage.removeItem(key)\n      writable.current = false\n      warn(offline)"
+  ],
+  [
+    "conflict",
+    "if (current !== saved.current)",
+    "if (current === null && saved.current !== null)"
+  ],
+  [
+    "quota",
+    "      } catch {\n        pause()\n      }",
+    "      } catch {\n        warn(offline)\n      }"
+  ],
+  [
+    "ack",
+    "          if (localStorage.getItem(key) !== raw) throw Error()",
+    "          throw Error()"
+  ],
+  [
+    "legacy",
+    "  if (!('v' in item) && valid(item)) return item",
+    "  if (!('v' in item) && valid(item)) return initial"
+  ]
+]
