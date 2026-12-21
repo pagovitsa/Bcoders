@@ -8,6 +8,22 @@ const shows=[
   {name:'Λευκή αίθουσα',sub:'Εκθέματα',works:['Ακτή','Εστία','Γυαλί','Ροή','Νήμα'],unit:'χώρος'},
   {name:'Δεύτερη λήψη',sub:'Ηχογράφηση',works:['Μυρτώ','Άρης','Ίριδα','Πέτρος','Ζωή'],unit:'ώρες'}
 ]
+// Only the presentation copy changes after judging. Both solvers remain frozen.
+function display(text:string) {
+  return text.replace(/(?<!\d)1 μονάδες/g,'1 μονάδα')
+    .replace(/(?<!\d)1 μονάδων/g,'1 μονάδας')
+    .replace(/(?<!\d)1 βαθμών/g,'1 βαθμού')
+    .replace(/(?<!\d)1 βαθμοί/g,'1 βαθμός')
+    .replace(/(?<!\d)1 επιπλέον ώρες/g,'1 επιπλέον ώρα')
+    .replace(/(?<!\d)1 ώρες/g,'1 ώρα')
+    .replace('τις 1 κατηγορίες','τη 1 κατηγορία')
+    .replace('έναντι 1 διαθέσιμων','έναντι 1 διαθέσιμης')
+    .replace('Με υποχρεωτική παρουσία του «','Με υποχρεωτική παρουσία του εκθέματος «')
+    .replace('Το «','Το έκθεμα «')
+    .replace('Αν χαθούν 1,','Αν χαθεί 1 μονάδα,')
+    .replace('κράτησε κανένα έργο','δεν χωρά κανένα έργο')
+    .replace('επίλεξε κανένα έργο','δεν χωρά άλλο έργο')
+}
 export default function Studio(){
   const [kind,pick]=useState(0)
   const [limit,change]=useState(10)
@@ -30,7 +46,7 @@ export default function Studio(){
     </section>
     <aside><div className="stats" aria-live="polite"><div>Βαθμοί<strong data-testid="score">{total('value')}</strong></div><div>Χρήση<strong data-testid="used">{total('cost')}/{limit}</strong></div></div>
       <div className="choice">{['Α','Β'].map((m,i)=><button data-testid={'s'+i} key={m} aria-pressed={side===i} onClick={()=>slot(i)}>Ιδέα {m}</button>)}</div>
-      <p data-testid="tip" aria-live="polite">{tip}</p></aside></div>
+      <p data-testid="tip" aria-live="polite">{display(tip)}</p></aside></div>
     <footer>Μετακίνησε το όριο για να δεις ποια έργα επιλέγονται και πόσο κοστίζει η εναλλακτική. Το γράμμα δίπλα στο έργο δείχνει την κατηγορία.</footer>
   </main>
 }
