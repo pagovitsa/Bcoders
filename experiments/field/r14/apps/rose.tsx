@@ -16,19 +16,16 @@ function Board({ people, seats, boat }: { people: number; seats: number; boat: b
   const trips = Math.ceil(remaining / seats)
   const free = trips * seats - remaining
   const last = people - (seats - free) + 1
-  const notice = [
-    people ? 'Επιβίβαση κατά σειρά προσέλευσης.' : '0 ταξιδιώτες. Καμία αναχώρηση.',
-    small > 0 && `${numbers(1, small)} στο μικρό σκάφος, σε 1 διαδρομή.`,
-    trips > 1 && `${numbers(small + 1, last - 1)} στο βασικό, ${departures(trips - 1, seats)}.`,
-    trips > 0 ? `${numbers(last, people)} στην ${trips}η αναχώρηση του βασικού.` : 'Το βασικό σκάφος δεν αναχωρεί.',
-  ].filter(Boolean).join(' ')
 
   return <>
     <div className="sea">
       <h2>Βασικό σκάφος</h2>
       <div className="totals">
         <div><strong data-testid="main">{trips}</strong>{trips === 1 ? 'αναχώρηση' : 'αναχωρήσεις'}</div>
-        <div><strong data-testid="secondary">{free}</strong>{free === 1 ? 'κενή θέση' : 'κενές θέσεις'} στην τελευταία</div>
+        <div>
+          <strong data-testid="secondary">{free}</strong>
+          {trips ? `${free === 1 ? 'κενή θέση' : 'κενές θέσεις'} στην τελευταία` : 'κενές θέσεις · χωρίς δρομολόγιο'}
+        </div>
       </div>
       {trips > 0 ? <>
         <div className="places" aria-hidden="true">
@@ -41,7 +38,14 @@ function Board({ people, seats, boat }: { people: number; seats: number; boat: b
     </div>
     <div className="notice">
       <h2>Ανακοίνωση επιβίβασης</h2>
-      <p data-testid="extra">{notice}</p>
+      <div data-testid="extra">
+        <p>{people ? 'Επιβίβαση κατά σειρά προσέλευσης.' : '0 ταξιδιώτες. Καμία αναχώρηση.'}</p>
+        {small > 0 && <p><b>{numbers(1, small)}</b>{small === people && small > 1 ? ' όλοι μαζί' : ''} στο μικρό σκάφος, σε 1 διαδρομή.</p>}
+        {trips > 1 && <p><b>{numbers(small + 1, last - 1)}</b> στο βασικό, {departures(trips - 1, seats)}.</p>}
+        {trips > 0
+          ? <p><b>{numbers(last, people)}</b> στην <b>{trips}η αναχώρηση</b> του βασικού.</p>
+          : <p>Το βασικό σκάφος δεν αναχωρεί.</p>}
+      </div>
     </div>
   </>
 }
@@ -112,7 +116,7 @@ const styles = `
 .port svg {width:23%;max-width:196px;flex-shrink:0}
 .port .ticket {display:grid;background:white;border:1px solid #becbc9;border-radius:12px;overflow:hidden}
 .port form,.port .sea,.port .notice {padding:var(--pad)}
-.port form {display:grid;align-content:start;gap:24px}
+.port form {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;align-content:start;gap:24px}
 .port label {display:block;font-weight:bold;cursor:pointer}
 .port small {font:normal 14px/1.45 Arial,sans-serif;color:#456173;margin-left:4px}
 .port input[type=number] {display:block;width:100%;margin-top:8px;border:1px solid #698193;border-radius:6px;padding:12px 16px;font:bold 24px Arial;color:var(--ink)}
@@ -134,7 +138,8 @@ const styles = `
 .port .taken {background:#98ebdf;border-color:#98ebdf}
 .port p {margin:12px 0 0}
 .port .notice {background:#dff4ee;border-top:2px dashed var(--teal)}
-.port .notice p {font:clamp(18px,2vw,21px)/1.45 Georgia,serif}
+.port .notice p {font:clamp(18px,2vw,21px)/1.45 Georgia,serif;margin-top:8px}
+.port .notice b {color:#075753}
 @media(min-width:760px){.port .ticket {grid-template-columns:40% 60%}}
 @media(max-width:420px){.port header {align-items:center}.port form {gap:16px}.port .totals {gap:8px}}
 `

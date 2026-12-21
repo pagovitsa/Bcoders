@@ -12,6 +12,7 @@ export default function PrintDesk() {
   const [large, setLarge] = useState(false)
   const x = Number(content)
   const y = Number(copies)
+  const hasError = invalid(x,64) || invalid(y,40)
   const capacity = large ? 8 : 4
   const count = Math.ceil(x / capacity)
   const total = count * capacity
@@ -43,11 +44,13 @@ export default function PrintDesk() {
         .press button {color:inherit;cursor:pointer;background:none;padding:0 4px;min-height:44px;border:0}
         .press button:hover {text-decoration:underline;color:var(--red)}
         .press :focus-visible {outline:3px solid #0064ac;outline-offset:4px}
-        .press h1 {font:normal clamp(34px,6.6vw,80px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:28px 0}
+        .press h1 {font:normal clamp(34px,6.6vw,80px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:28px 0;text-wrap:balance}
         .press h2 {font:700 14px/1.4 Arial,sans-serif;letter-spacing:.07em}
         .press section {border-top:2px solid;padding:20px 0}
         .press .controls h2 {margin-bottom:8px}
         .press label {padding:12px 0;border-bottom:1px solid var(--rule);font-weight:bold;cursor:pointer}
+        .press label:focus-within {border-color:var(--ink)}
+        .press input {flex:none}
         .press small {display:block;font:normal 14px/1.5 Arial,sans-serif;color:#595650}
         .press input[type=number] {
           width:88px;padding:8px 4px 8px 12px;color:inherit;background:#fffef9;
@@ -55,9 +58,14 @@ export default function PrintDesk() {
         }
         .press input[aria-invalid=true] {border:2px solid var(--red)}
         .press input[type=checkbox] {width:24px;height:24px;margin:0 4px;accent-color:var(--red);cursor:pointer}
-        .press .figures {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+        .press .figures {display:grid;grid-template-columns:1fr 1fr;align-items:baseline;gap:12px;margin:16px 0}
         .press .figures p {font-weight:bold}
-        .press .figures strong {display:block;font:normal clamp(48px,12vw,92px)/1 Georgia,serif;letter-spacing:-.055em}
+        .press .figures strong {
+          display:block;font:normal clamp(48px,12vw,92px)/1 Georgia,serif;letter-spacing:-.055em;
+          font-variant-numeric:lining-nums tabular-nums;margin-bottom:4px
+        }
+        .press .figures p+p {border-left:1px solid var(--rule);padding-left:12px}
+        .press .figures p+p strong {font-size:clamp(36px,8vw,60px)}
         .press .figures p:first-child,.press .error {color:var(--red)}
         .press .math {color:#514e48}
         .press figure {margin-top:20px;padding-top:16px;border-top:1px solid var(--rule)}
@@ -65,8 +73,10 @@ export default function PrintDesk() {
         .press .proof {display:flex;gap:4px;margin-top:12px}
         .press .proof span {
           flex:1;min-width:0;height:72px;color:white;background:var(--red);padding:4px;
-          display:flex;flex-direction:column;justify-content:space-between;font:bold 14px Georgia,serif
+          display:flex;flex-direction:column;justify-content:space-between;font:bold 14px Georgia,serif;
+          font-variant-numeric:lining-nums
         }
+        .press .proof span:nth-child(even):not(:last-child) {margin-right:4px}
         .press .proof span:not(.empty):after {
           content:"";height:16px;width:75%;
           background:repeating-linear-gradient(#fff9 0 1px,transparent 1px 5px)
@@ -76,10 +86,18 @@ export default function PrintDesk() {
           background:repeating-linear-gradient(135deg,transparent 0 6px,#ddd8cb 6px 7px)
         }
         .press aside {background:var(--ink);color:var(--paper);padding:24px;align-items:stretch;gap:20px;flex-direction:column}
-        .press aside div {flex:1}
+        .press aside div {flex:1;text-wrap:pretty;line-height:1.55}
         .press aside b {display:block;margin-bottom:8px;color:#ffad90;font:normal 24px/1.15 Georgia,serif}
         .press aside div+div {border-top:1px solid #837e76;padding-top:20px}
-        .press .error {font-weight:bold}
+        .press .error {font-weight:bold;margin-top:16px}
+        @media(max-width:480px) {
+          .press header,.press header b,.press button {gap:4px}
+          .press header b,.press button {font-size:14px}
+          .press h1 {margin-block:20px}
+          .press section {padding-block:16px}
+          .press .proof span {height:56px}
+          .press aside {padding:20px}
+        }
         @media(min-width:740px) {
           .press .layout {display:grid;grid-template-columns:34% 1fr;gap:5%;margin-bottom:16px}
           .press label {padding:16px 0}
@@ -124,7 +142,7 @@ export default function PrintDesk() {
           </section>
           <section aria-live="polite" aria-atomic="true">
             <h2>ΣΥΝΟΛΟ ΕΚΤΥΠΩΣΗΣ</h2>
-            {invalid(x,64) || invalid(y,40) ? (
+            {hasError ? (
               <p data-testid="error" className="error">Συμπλήρωσε ακέραιους αριθμούς από 1 έως 64 για τις σελίδες και από 1 έως 40 για τα αντίτυπα.</p>
             ) : (
               <>
@@ -149,7 +167,7 @@ export default function PrintDesk() {
             )}
           </section>
         </div>
-        {!invalid(x,64) && !invalid(y,40) && (
+        {!hasError && (
           <aside data-testid="extra" aria-label="Εκδοτικές επιλογές" aria-live="polite" aria-atomic="true">
             {blank ? (
               <div><b>Συμπλήρωση</b>Πρόσθεσε {pages(blank)} ανά αντίτυπο για να φτάσεις τις {total} σελίδες χωρίς επιπλέον φύλλα.</div>

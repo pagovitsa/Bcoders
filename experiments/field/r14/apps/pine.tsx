@@ -56,16 +56,17 @@ export default function Studio() {
         font-variant-numeric:tabular-nums;min-height:100svh;padding:clamp(16px,6vw,88px) 12px}
       .studio article{max-width:980px;margin:auto}
       .studio header,.studio label,.studio .face,.studio .line{display:flex;align-items:center;justify-content:space-between;gap:12px}
-      .studio header{border-bottom:2px solid;padding-bottom:12px;font-weight:bold}
+      .studio header{border-bottom:2px solid;padding-bottom:12px;font-weight:bold;flex-wrap:wrap}
       .studio header span,.studio .toggle{display:flex;gap:12px;align-items:center;justify-content:start}
       .studio header svg{width:36px;flex-shrink:0}
       .studio button{font:inherit;font-size:14px;border:1px solid;border-radius:4px;
-        color:inherit;background:none;cursor:pointer;padding:10px 12px}
+        color:inherit;background:none;cursor:pointer;padding:10px 12px;margin-left:auto;min-height:44px}
       .studio button:hover{background:#e2ded1}
       .studio :focus-visible{outline:3px solid #1853bb;outline-offset:3px}
-      .studio h1{margin:28px 0;font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;line-height:1.1}
-      .studio .layout{display:grid;gap:24px}
+      .studio h1{margin:28px 0;font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+      .studio .layout{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
       .studio label{font-weight:bold;font-size:17px}
+      .studio label[for=start] span{font:700 19px/1.2 monospace}
       .studio small{display:block;color:var(--muted);font:14px/1.45 Arial,sans-serif;margin:4px 0 12px}
       .studio input[type=number]{background:#fffcf5;color:inherit;width:100%;border:1px solid #837e73;
         padding:8px 12px;border-radius:4px;font:bold 24px/1.3 monospace;margin-bottom:20px}
@@ -74,14 +75,26 @@ export default function Studio() {
       .studio .toggle small{margin-bottom:0}
       .studio input[type=checkbox]{width:24px;height:24px;flex:none;margin:0;accent-color:var(--ink)}
       .studio .screen{background:var(--ink);color:#fffaf0;padding:clamp(16px,3vw,32px);border-radius:8px 8px 0 0}
-      .studio .face svg{width:42%;max-width:200px}
-      .studio .face strong{display:block;font:bold clamp(44px,12vw,80px)/1.15 Arial;letter-spacing:-.04em;color:var(--sun)}
-      .studio .line{border-top:1px solid #595850;margin-top:16px;padding-top:16px;flex-wrap:wrap;font-size:15px}
+      .studio .face svg{width:42%;max-width:200px;min-width:0}
+      .studio .face strong{display:block;font:bold clamp(44px,12vw,80px)/1.15 Arial;letter-spacing:-.04em;color:var(--sun);
+        font-variant-numeric:tabular-nums;margin:4px 0}
+      .studio .line{border-top:1px solid #595850;margin-top:16px;padding-top:16px;flex-wrap:wrap;font-size:15px;gap:4px 16px}
+      .studio .line b{color:var(--sun);font-size:18px}
       .studio .advice{background:var(--sun);border-radius:0 0 8px 8px;padding:20px clamp(16px,3vw,32px)}
       .studio h2{font-size:20px;margin:0 0 8px}
-      .studio p{margin:0}
-      .studio .reason{margin-top:12px;font-size:14px}
+      .studio p{margin:0;text-wrap:pretty;line-height:1.5}
+      .studio .reason{margin-top:12px;font-size:14px;border-top:1px solid #1e1e1b66;padding-top:12px}
       .studio .error{border-left:4px solid #a43515;padding:20px;color:#802408;background:#ffe4d2}
+      @media(max-width:480px){
+        .studio{padding-top:16px}
+        .studio header,.studio header span{gap:8px}
+        .studio header span{font-size:14px;flex:1}
+        .studio button{padding-inline:8px}
+        .studio h1{margin:20px 0}
+        .studio small{margin-bottom:8px}
+        .studio input[type=number]{margin-bottom:16px}
+        .studio .layout{gap:16px}
+      }
       @media(min-width:740px){
         .studio{padding-inline:32px}
         .studio .layout{grid-template-columns:33% 1fr;gap:5%}
@@ -142,7 +155,7 @@ export default function Studio() {
                   στις {time(1439 - total)}, για να κρατήσεις {minutes(y)} ανά λήψη και να τελειώσεις στις 23:59.
                 </> : <>
                   {delta ? `${action} ${shot} κατά ${minutes(Math.abs(delta))}. ` : 'Είσαι ήδη στο όριο. '}
-                  Στο όριο των <b>{limit} {limit === 1 ? 'λεπτού' : 'λεπτών'} ανά λήψη</b> τελειώνεις στις <b>{time(x + count * limit + gap)}</b>.
+                  Με τη μέγιστη διάρκεια, <b>{minutes(limit)} ανά λήψη</b>, τελειώνεις στις <b>{time(x + count * limit + gap)}</b>.
                 </>}
               </p>
               <p className="reason">
