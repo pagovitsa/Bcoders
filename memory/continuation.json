@@ -20,8 +20,14 @@
       "evidence": "experiments/r38/inventory.md",
       "startedAt": "2026-12-21T15:41:28+02:00",
       "trigger": "Codex heartbeat, scheduler last_run_at 2026-12-21T13:41:28.300Z"
+    },
+    {
+      "step": "R38.2",
+      "verified": true,
+      "commit": "9b305bf6f2761c19461a0874198adc5685783d18",
+      "evidence": "experiments/r38/mapping.md",
+      "startedAt": "2026-12-21T15:56:29+02:00"
     }
   ],
-  "active": "R38.2",
-  "startedAt": "2026-12-21T15:56:29+02:00"
+  "active": null
 }
