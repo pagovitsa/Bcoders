@@ -1,0 +1,296 @@
+{
+  "workloads": 120,
+  "jobs_per_run": 12,
+  "urgent_per_run": 3,
+  "groups": {
+    "steady": {
+      "fifo": {
+        "delivered": 480,
+        "timely": 453,
+        "urgent": 93,
+        "startWait": 670,
+        "duration": 2569,
+        "work": 5031,
+        "overhead": 0,
+        "vsPriority": [
+          1,
+          27,
+          12
+        ]
+      },
+      "priority": {
+        "delivered": 480,
+        "timely": 465,
+        "urgent": 107,
+        "startWait": 581,
+        "duration": 2562,
+        "work": 5031,
+        "overhead": 0,
+        "vsPriority": [
+          0,
+          40,
+          0
+        ]
+      },
+      "borrow": {
+        "delivered": 480,
+        "timely": 478,
+        "urgent": 118,
+        "startWait": 290,
+        "duration": 2518,
+        "work": 5950,
+        "overhead": 919,
+        "vsPriority": [
+          9,
+          30,
+          1
+        ]
+      },
+      "capped": {
+        "delivered": 480,
+        "timely": 469,
+        "urgent": 111,
+        "startWait": 433,
+        "duration": 2530,
+        "work": 5465,
+        "overhead": 434,
+        "vsPriority": [
+          8,
+          24,
+          8
+        ]
+      },
+      "capped3": {
+        "delivered": 480,
+        "timely": 460,
+        "urgent": 109,
+        "startWait": 665,
+        "duration": 2600,
+        "work": 5238,
+        "overhead": 207,
+        "vsPriority": [
+          3,
+          33,
+          4
+        ]
+      }
+    },
+    "burst": {
+      "fifo": {
+        "delivered": 480,
+        "timely": 321,
+        "urgent": 28,
+        "startWait": 3228,
+        "duration": 2312,
+        "work": 5021,
+        "overhead": 0,
+        "vsPriority": [
+          11,
+          4,
+          25
+        ]
+      },
+      "priority": {
+        "delivered": 480,
+        "timely": 370,
+        "urgent": 107,
+        "startWait": 2991,
+        "duration": 2318,
+        "work": 5021,
+        "overhead": 0,
+        "vsPriority": [
+          0,
+          40,
+          0
+        ]
+      },
+      "borrow": {
+        "delivered": 480,
+        "timely": 426,
+        "urgent": 114,
+        "startWait": 2337,
+        "duration": 2254,
+        "work": 6165,
+        "overhead": 1144,
+        "vsPriority": [
+          24,
+          12,
+          4
+        ]
+      },
+      "capped": {
+        "delivered": 480,
+        "timely": 419,
+        "urgent": 112,
+        "startWait": 2269,
+        "duration": 2259,
+        "work": 5500,
+        "overhead": 479,
+        "vsPriority": [
+          24,
+          8,
+          8
+        ]
+      },
+      "capped3": {
+        "delivered": 480,
+        "timely": 325,
+        "urgent": 97,
+        "startWait": 3006,
+        "duration": 2385,
+        "work": 5360,
+        "overhead": 339,
+        "vsPriority": [
+          6,
+          11,
+          23
+        ]
+      }
+    },
+    "specialist": {
+      "fifo": {
+        "delivered": 480,
+        "timely": 170,
+        "urgent": 19,
+        "startWait": 386,
+        "duration": 4072,
+        "work": 6940,
+        "overhead": 0,
+        "vsPriority": [
+          6,
+          14,
+          20
+        ]
+      },
+      "priority": {
+        "delivered": 480,
+        "timely": 188,
+        "urgent": 87,
+        "startWait": 347,
+        "duration": 4079,
+        "work": 6940,
+        "overhead": 0,
+        "vsPriority": [
+          0,
+          40,
+          0
+        ]
+      },
+      "borrow": {
+        "delivered": 480,
+        "timely": 354,
+        "urgent": 85,
+        "startWait": 2265,
+        "duration": 3105,
+        "work": 8058,
+        "overhead": 1118,
+        "vsPriority": [
+          40,
+          0,
+          0
+        ]
+      },
+      "capped": {
+        "delivered": 480,
+        "timely": 349,
+        "urgent": 100,
+        "startWait": 2009,
+        "duration": 3259,
+        "work": 7611,
+        "overhead": 671,
+        "vsPriority": [
+          40,
+          0,
+          0
+        ]
+      },
+      "capped3": {
+        "delivered": 480,
+        "timely": 172,
+        "urgent": 50,
+        "startWait": 3007,
+        "duration": 3745,
+        "work": 7534,
+        "overhead": 594,
+        "vsPriority": [
+          9,
+          10,
+          21
+        ]
+      }
+    }
+  },
+  "total": {
+    "fifo": {
+      "delivered": 1440,
+      "timely": 944,
+      "urgent": 140,
+      "startWait": 4284,
+      "duration": 8953,
+      "work": 16992,
+      "overhead": 0,
+      "vsPriority": [
+        18,
+        45,
+        57
+      ]
+    },
+    "priority": {
+      "delivered": 1440,
+      "timely": 1023,
+      "urgent": 301,
+      "startWait": 3919,
+      "duration": 8959,
+      "work": 16992,
+      "overhead": 0,
+      "vsPriority": [
+        0,
+        120,
+        0
+      ]
+    },
+    "borrow": {
+      "delivered": 1440,
+      "timely": 1258,
+      "urgent": 317,
+      "startWait": 4892,
+      "duration": 7877,
+      "work": 20173,
+      "overhead": 3181,
+      "vsPriority": [
+        73,
+        42,
+        5
+      ]
+    },
+    "capped": {
+      "delivered": 1440,
+      "timely": 1237,
+      "urgent": 323,
+      "startWait": 4711,
+      "duration": 8048,
+      "work": 18576,
+      "overhead": 1584,
+      "vsPriority": [
+        72,
+        32,
+        16
+      ]
+    },
+    "capped3": {
+      "delivered": 1440,
+      "timely": 957,
+      "urgent": 256,
+      "startWait": 6678,
+      "duration": 8730,
+      "work": 18132,
+      "overhead": 1140,
+      "vsPriority": [
+        18,
+        54,
+        48
+      ]
+    }
+  },
+  "recommend": true
+}
