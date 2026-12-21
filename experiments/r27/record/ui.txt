@@ -1,0 +1,14 @@
+PASS anonymous GET 401, invalid POST origin/header/MIME 403
+PASS sign-in, empty envelope 400, cross-origin GET 403
+PASS state, revision a5e06fe2222c jobs 4
+PASS private synthetic screenshot
+PASS hotel zip bytes 404986 sha256 b4b31282f952235edb5b88961034743f09b0bc99ef1eff4825dc5be5096d5c2a
+PASS hotel-full zip bytes 341223 sha256 fc3ef2f9f5a2d0a6ace5918a347ae84b5f686b6a2db0c03621b8c4b4bafae0f4
+PASS hotel-full zip bytes 341257 sha256 9083a473ea65c4ee598eea2bf4e1f084a19c332c8950d27b163eec705fb55a26
+PASS hotel zip bytes 405037 sha256 867afe620f679f8009d71c10ec0a3ea84efe425d87e61e0ff4ac42ba04653115
+PASS 1440 px, visible controls, layout and axe
+PASS 768 px, visible controls, layout and axe
+PASS 390 px, visible controls, layout and axe
+PASS 320 px, visible controls, layout and axe
+PASS 320 px, visible controls, layout and axe
+PASS keyboard, roles, unchanged version, pause and receipts

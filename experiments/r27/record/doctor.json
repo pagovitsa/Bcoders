@@ -1,0 +1,48 @@
+{
+  "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f",
+  "level": "L1",
+  "profile": "local-test",
+  "paused": false,
+  "healthy": true,
+  "metrics": {
+    "cpu": 2.66,
+    "freeMiB": 5083,
+    "diskMiB": 51253,
+    "backupAt": "2026-12-21T05:24:48.431Z",
+    "uptimeSeconds": 197,
+    "oldestSeconds": 0,
+    "gaps": 1,
+    "interruptions": [
+      {
+        "at": "2026-12-21T05:25:00.255Z",
+        "message": "Ασυνέχεια ρολογιού ή κενό επόπτη"
+      }
+    ],
+    "workers": 0,
+    "aiActive": false,
+    "deliveriesToday": 4,
+    "failuresToday": 2
+  },
+  "installer": true,
+  "ai": {
+    "auth": null,
+    "windows": [],
+    "otherAuthAttempted": null,
+    "autoReload": null,
+    "reserve": 10,
+    "remaining": null,
+    "reasons": [
+      "AUTH_REQUIRED",
+      "QUOTA_UNKNOWN",
+      "CREDIT_HOLD"
+    ],
+    "reason": "Απαιτείται σύνδεση και επιβεβαίωση υπολοίπου",
+    "allowed": false,
+    "paused": false,
+    "checkedAt": null,
+    "nextAt": null,
+    "proOnly": true
+  },
+  "approvedAPI": 0,
+  "endpoint": "http://127.0.0.1:39270/"
+}

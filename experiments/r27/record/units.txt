@@ -1,0 +1,14 @@
+bc-core enabled active
+bc-db enabled active
+bc-web enabled active
+bc-pro.socket enabled active
+bc-egress.socket enabled active
+bc-backup.timer enabled active
+bc-watch.timer enabled active
+bc-qa.socket enabled active
+bc-build.socket enabled active
+bc-product.socket enabled active
+bc-resilience.socket enabled active
+bc-review.socket enabled active
+bc-owner.socket enabled active
+bc-author.socket enabled active

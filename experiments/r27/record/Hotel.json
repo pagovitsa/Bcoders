@@ -1,0 +1,211 @@
+{
+  "hash": "b4b31282f952235edb5b88961034743f09b0bc99ef1eff4825dc5be5096d5c2a",
+  "lock": "249cac1b739293fb0f09119f3c39474547153eeb3a1c9bb0f2540470b02aaecb",
+  "brief": 1,
+  "scope": "Ιδιωτική συνθετική δοκιμή χωρίς παραγωγικά δεδομένα",
+  "origin": "SIMULATED_AI",
+  "source": "227cee8b4c681e8ce1e09a44cd278c3e8162c37b92ea05d8a5fc5045a11dec57",
+  "project": "p-e45ca90f-7157-4bc3-8b97-2c740bfe46ba",
+  "receipt": "0245dce7-d7c4-42c1-8be0-6c6d5f09f19a",
+  "reviews": [
+    {
+      "task": "820c455d-5e74-42e6-b9a6-2140cc8859fe",
+      "actor": "qa",
+      "digest": "b4b31282f952235edb5b88961034743f09b0bc99ef1eff4825dc5be5096d5c2a",
+      "passed": true,
+      "project": "p-e45ca90f-7157-4bc3-8b97-2c740bfe46ba",
+      "version": 1,
+      "artifact": "822f0c79-c57c-420d-be59-2459f6ab9ab3",
+      "evidence": {
+        "hash": "b4b31282f952235edb5b88961034743f09b0bc99ef1eff4825dc5be5096d5c2a",
+        "checks": 42,
+        "origin": "SIMULATED_AI",
+        "passed": true,
+        "details": {
+          "next": {
+            "axe": {
+              "320": {
+                "serious": [],
+                "contrast": true,
+                "incomplete": 2
+              },
+              "1280": {
+                "serious": [],
+                "contrast": true,
+                "incomplete": 2
+              }
+            },
+            "live": true,
+            "passed": [
+              "default-el",
+              "desktop-access",
+              "keyboard-filter",
+              "english",
+              "mobile-access",
+              "empty",
+              "greek",
+              "capacity-1",
+              "capacity-4",
+              "capacity-5",
+              "sea",
+              "guests-blank",
+              "guests-0",
+              "guests-7",
+              "guests-2.5",
+              "nights-blank",
+              "nights-0",
+              "nights-15",
+              "nights-2.5",
+              "reset-invalid",
+              "reset-valid"
+            ]
+          },
+          "portable": {
+            "axe": {
+              "320": {
+                "serious": [],
+                "contrast": true,
+                "incomplete": 2
+              },
+              "1280": {
+                "serious": [],
+                "contrast": true,
+                "incomplete": 2
+              }
+            },
+            "live": true,
+            "passed": [
+              "default-el",
+              "desktop-access",
+              "keyboard-filter",
+              "english",
+              "mobile-access",
+              "empty",
+              "greek",
+              "capacity-1",
+              "capacity-4",
+              "capacity-5",
+              "sea",
+              "guests-blank",
+              "guests-0",
+              "guests-7",
+              "guests-2.5",
+              "nights-blank",
+              "nights-0",
+              "nights-15",
+              "nights-2.5",
+              "reset-invalid",
+              "reset-valid"
+            ]
+          }
+        },
+        "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f"
+      },
+      "reviewer": "qa",
+      "generation": 2
+    },
+    {
+      "task": "08399558-9f93-4462-8991-da0554538715",
+      "actor": "review",
+      "digest": "b4b31282f952235edb5b88961034743f09b0bc99ef1eff4825dc5be5096d5c2a",
+      "passed": true,
+      "project": "p-e45ca90f-7157-4bc3-8b97-2c740bfe46ba",
+      "version": 1,
+      "artifact": "822f0c79-c57c-420d-be59-2459f6ab9ab3",
+      "evidence": {
+        "hash": "b4b31282f952235edb5b88961034743f09b0bc99ef1eff4825dc5be5096d5c2a",
+        "checks": 4,
+        "origin": "SIMULATED_AI",
+        "passed": true,
+        "details": {},
+        "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f"
+      },
+      "reviewer": "review",
+      "generation": 2
+    }
+  ],
+  "seconds": 18.200037,
+  "criteria": {
+    "smoke": false,
+    "tests": "hotel-v1",
+    "limits": {
+      "ai": 1,
+      "api": 0,
+      "local": 2,
+      "retries": 2,
+      "corrections": 2
+    },
+    "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f",
+    "approvals": [
+      "qa",
+      "review"
+    ]
+  },
+  "decision": {
+    "id": "978434b4fa7a85055584ffb42b9e6f5a45b749ab80de09289ff8dfac85665a24",
+    "need": [
+      "localisation",
+      "selection",
+      "price"
+    ],
+    "scope": "local rules",
+    "offers": [
+      {
+        "id": "978434b4fa7a85055584ffb42b9e6f5a45b749ab80de09289ff8dfac85665a24",
+        "ok": true,
+        "gap": "Χωρίς επαναφορά κράτησης",
+        "uid": 64984,
+        "extra": [],
+        "missing": [],
+        "coverage": [
+          "localisation",
+          "selection",
+          "price"
+        ],
+        "candidate": "A",
+        "alternative": "Σύγκριση σε μία οθόνη με άμεσο σύνολο",
+        "specialists": [
+          27,
+          38,
+          49
+        ]
+      },
+      {
+        "id": "978434b4fa7a85055584ffb42b9e6f5a45b749ab80de09289ff8dfac85665a24",
+        "ok": true,
+        "gap": "Υψηλότερη πολυπλοκότητα σε απλή επιλογή",
+        "uid": 64870,
+        "extra": [
+          "persistence",
+          "cancellation",
+          "competition"
+        ],
+        "missing": [],
+        "coverage": [
+          "localisation",
+          "selection",
+          "price",
+          "persistence",
+          "cancellation",
+          "competition"
+        ],
+        "candidate": "Z",
+        "alternative": "Κράτηση, ανάκτηση και επαναφορά διαθεσιμότητας",
+        "specialists": [
+          27,
+          29,
+          31,
+          38,
+          49
+        ]
+      }
+    ],
+    "winner": "A",
+    "evidence": "R20 · Α 98,00 και Ζ 96,67. Ανεπαρκές δείγμα για μόνιμη επιλογή.",
+    "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f",
+    "rationale": "Πλήρης κάλυψη 3/3 με 0 πρόσθετες απαιτήσεις. Σύγκριση σε μία οθόνη με άμεσο σύνολο."
+  },
+  "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f",
+  "generation": 2,
+  "instructions": "Δες START.txt στο πακέτο."
+}

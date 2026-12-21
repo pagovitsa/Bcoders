@@ -1,0 +1,157 @@
+{
+  "hash": "fc3ef2f9f5a2d0a6ace5918a347ae84b5f686b6a2db0c03621b8c4b4bafae0f4",
+  "lock": "249cac1b739293fb0f09119f3c39474547153eeb3a1c9bb0f2540470b02aaecb",
+  "brief": 1,
+  "scope": "Ιδιωτική συνθετική δοκιμή χωρίς παραγωγικά δεδομένα",
+  "origin": "SIMULATED_AI",
+  "source": "fe8931cdc6de8cc2c0a53d95e1ce8ede68b28cad250b7ef76ad67ea358256597",
+  "project": "p-a1b3e725-4dc8-4e92-b2cd-5163516ade51",
+  "receipt": "8a2cc047-fc28-4f74-acab-3893fce5cb20",
+  "reviews": [
+    {
+      "task": "f9ad9b30-2b5a-4610-b792-c7f88494fc0c",
+      "actor": "qa",
+      "digest": "fc3ef2f9f5a2d0a6ace5918a347ae84b5f686b6a2db0c03621b8c4b4bafae0f4",
+      "passed": true,
+      "project": "p-a1b3e725-4dc8-4e92-b2cd-5163516ade51",
+      "version": 1,
+      "artifact": "9014f622-f08c-4d34-8384-2665db3c23cf",
+      "evidence": {
+        "hash": "fc3ef2f9f5a2d0a6ace5918a347ae84b5f686b6a2db0c03621b8c4b4bafae0f4",
+        "checks": 17,
+        "origin": "SIMULATED_AI",
+        "passed": true,
+        "details": {
+          "passed": [
+            "sessions",
+            "access",
+            "availability",
+            "validation",
+            "last-room",
+            "ownership",
+            "adjacent",
+            "guest-cancel",
+            "double-submit",
+            "lost-response",
+            "admin-cancel",
+            "restart",
+            "ui-desktop",
+            "ui-language",
+            "ui-320",
+            "ui-book",
+            "ui-cancel"
+          ]
+        },
+        "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f"
+      },
+      "reviewer": "qa",
+      "generation": 1
+    },
+    {
+      "task": "77a95773-7486-4cb9-8771-7982a20c4433",
+      "actor": "review",
+      "digest": "fc3ef2f9f5a2d0a6ace5918a347ae84b5f686b6a2db0c03621b8c4b4bafae0f4",
+      "passed": true,
+      "project": "p-a1b3e725-4dc8-4e92-b2cd-5163516ade51",
+      "version": 1,
+      "artifact": "9014f622-f08c-4d34-8384-2665db3c23cf",
+      "evidence": {
+        "hash": "fc3ef2f9f5a2d0a6ace5918a347ae84b5f686b6a2db0c03621b8c4b4bafae0f4",
+        "checks": 4,
+        "origin": "SIMULATED_AI",
+        "passed": true,
+        "details": {},
+        "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f"
+      },
+      "reviewer": "review",
+      "generation": 1
+    }
+  ],
+  "seconds": 8.892308,
+  "criteria": {
+    "smoke": false,
+    "tests": "booking-v1",
+    "limits": {
+      "ai": 1,
+      "api": 0,
+      "local": 2,
+      "retries": 2,
+      "corrections": 2
+    },
+    "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f",
+    "approvals": [
+      "qa",
+      "review"
+    ]
+  },
+  "decision": {
+    "id": "8c0262b003ac52bd085f6f46c6b0ab20d4adb47302846a5bed5e4d5ef0067f64",
+    "need": [
+      "localisation",
+      "selection",
+      "price",
+      "persistence",
+      "cancellation",
+      "competition"
+    ],
+    "scope": "local rules",
+    "offers": [
+      {
+        "id": "8c0262b003ac52bd085f6f46c6b0ab20d4adb47302846a5bed5e4d5ef0067f64",
+        "ok": true,
+        "gap": "Χωρίς επαναφορά κράτησης",
+        "uid": 64984,
+        "extra": [],
+        "missing": [
+          "persistence",
+          "cancellation",
+          "competition"
+        ],
+        "coverage": [
+          "localisation",
+          "selection",
+          "price"
+        ],
+        "candidate": "A",
+        "alternative": "Σύγκριση σε μία οθόνη με άμεσο σύνολο",
+        "specialists": [
+          27,
+          38,
+          49
+        ]
+      },
+      {
+        "id": "8c0262b003ac52bd085f6f46c6b0ab20d4adb47302846a5bed5e4d5ef0067f64",
+        "ok": true,
+        "gap": "Υψηλότερη πολυπλοκότητα σε απλή επιλογή",
+        "uid": 64870,
+        "extra": [],
+        "missing": [],
+        "coverage": [
+          "localisation",
+          "selection",
+          "price",
+          "persistence",
+          "cancellation",
+          "competition"
+        ],
+        "candidate": "Z",
+        "alternative": "Κράτηση, ανάκτηση και επαναφορά διαθεσιμότητας",
+        "specialists": [
+          27,
+          29,
+          31,
+          38,
+          49
+        ]
+      }
+    ],
+    "winner": "Z",
+    "evidence": "R20 · Α 98,00 και Ζ 96,67. Ανεπαρκές δείγμα για μόνιμη επιλογή.",
+    "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f",
+    "rationale": "Πλήρης κάλυψη 6/6 με 0 πρόσθετες απαιτήσεις. Κράτηση, ανάκτηση και επαναφορά διαθεσιμότητας."
+  },
+  "revision": "a5e06fe2222c9b8dbb590c3b69aa1b480669974f",
+  "generation": 1,
+  "instructions": "Δες START.txt στο πακέτο."
+}

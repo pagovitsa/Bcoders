@@ -1,0 +1,11 @@
+{
+  "snapshot": "20261221T052448431Z",
+  "rpo_ms": 257,
+  "rto_ms": 660,
+  "events_lost": 0,
+  "deliveries": 4,
+  "rollback": true,
+  "incompatible_rejected": true,
+  "paused": true,
+  "within_target": true
+}
