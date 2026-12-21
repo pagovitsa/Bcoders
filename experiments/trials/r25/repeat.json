@@ -1,0 +1,53 @@
+{
+  "mode": "accelerated",
+  "elapsed_s": 5.537064,
+  "wall_s": 5.53706,
+  "cpu_s": 3.254075,
+  "arrivals": 6480,
+  "start_utc": "2026-12-21T02:55:07.322405+00:00",
+  "stop_utc": "2026-12-21T02:55:12.859464+00:00",
+  "runner_sha256": "78d7e5448dbbfe0f3dff34dbb47719af483f63a66a2d6e0823e850dcdb7acc4c",
+  "protocol_sha256": "4521858a6fdd4573118ebecc417c22d998e37d0b81f64906fc48bf88ff2efd3f",
+  "wait_slots": {
+    "fifo": {
+      "projects": {
+        "count": 1680,
+        "total": 18680,
+        "mean": 11.119,
+        "p95": 18,
+        "maximum": 19
+      },
+      "research": {
+        "count": 4800,
+        "total": 33080,
+        "mean": 6.8917,
+        "p95": 16,
+        "maximum": 18
+      }
+    },
+    "gm": {
+      "projects": {
+        "count": 1680,
+        "total": 0,
+        "mean": 0.0,
+        "p95": 0,
+        "maximum": 0
+      },
+      "research": {
+        "count": 4800,
+        "total": 51760,
+        "mean": 10.7833,
+        "p95": 22,
+        "maximum": 23
+      }
+    }
+  },
+  "rejected_controls": [
+    "incomplete run",
+    "arrival mismatch",
+    "incomplete trace",
+    "wrong dispatch",
+    "wrong result"
+  ],
+  "trace_sha256": "a46dbc20eb3f9ae8c41ff7a21f236fd830318c7f6ec359e86ce0fc9771bdbf3f"
+}
