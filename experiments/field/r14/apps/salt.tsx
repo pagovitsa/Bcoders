@@ -47,27 +47,30 @@ export default function Booklet() {
         }
         .press button:hover {background:var(--ink);color:var(--paper)}
         .press :focus-visible {outline:3px solid var(--blue); outline-offset:4px}
+        .press h1,.press h2 {text-wrap:balance}
         .press h1 {font:normal clamp(32px,6vw,72px)/1.07 Georgia,serif; letter-spacing:-.04em;
           margin:24px 0 0; padding-bottom:24px; border-bottom:1px solid}
         .press .layout {display:grid; gap:28px; padding-top:28px}
         .press .controls {display:grid; align-content:start; gap:20px}
         .press label {font-weight:bold; cursor:pointer}
         .press small {font:normal 14px/1.5 Arial,sans-serif; color:#485261}
-        .press .controls>label>small {float:right}
+        .press .controls>label:not(.check) {display:grid; grid-template-columns:1fr auto;
+          column-gap:8px; align-items:end}
         .press input[type=number] {
-          display:block; margin-top:8px; width:100%; min-width:0; background:white;
+          grid-column:1/-1; margin-top:8px; width:100%; min-width:0; background:white;
           color:var(--ink); border:1px solid #838894; border-radius:0;
           padding:12px; font:bold 24px/1.2 Arial,sans-serif;
         }
         .press input[aria-invalid=true] {border-color:var(--red)}
         .press .check {border-top:1px dashed var(--line); padding-top:16px}
-        .press .check input {accent-color:var(--blue); width:24px; height:24px; margin:0}
+        .press .check input {flex:none; accent-color:var(--blue); width:24px; height:24px; margin:0}
         .press .check small {display:block}
         .press .totals {display:grid; grid-template-columns:1fr 1fr; gap:12px; font-weight:bold}
         .press .totals strong {display:block; font-size:clamp(52px,8vw,92px); letter-spacing:-.06em;
           line-height:1; margin-bottom:8px}
         .press .total {color:var(--blue)}
         .press .blanks {padding-left:16px; border-left:1px solid var(--line)}
+        .press .blanks strong {font-size:clamp(39px,6vw,69px); padding-top:clamp(13px,2vw,23px)}
         .press figure {margin:24px 0; border-top:1px solid var(--line); padding-top:16px}
         .press figcaption {font-size:15px; gap:4px}
         .press .strip {display:grid; grid-auto-flow:column; grid-auto-columns:1fr;
@@ -76,13 +79,14 @@ export default function Booklet() {
           display:grid; align-content:space-between; height:clamp(64px,9vw,100px);
           background:var(--blue); color:white; padding:8px 12%; font:bold 14px monospace;
         }
-        .press .strip span:not(.empty):before {content:''; height:15px;
-          background:repeating-linear-gradient(#ffffffad 0 2px,transparent 2px 6px)}
+        .press .strip span:not(.empty):before {content:''; height:20px;
+          background:repeating-linear-gradient(#ffffffce 0 2px,transparent 2px 6px)}
         .press .strip .empty {align-content:end; border:1px dashed var(--ink); color:var(--ink);
           background:repeating-linear-gradient(135deg,transparent 0 6px,#d8dce2 6px 7px)}
-        .press aside {border-top:3px solid var(--red); padding:16px; background:#f6e8d9}
+        .press aside,.press .error {border-top:3px solid var(--red); padding:16px; background:#f6e8d9}
         .press h2 {margin:0; font: bold 22px/1.2 Georgia,serif; color:var(--red)}
-        .press p {margin:8px 0 0}
+        .press aside p {margin:8px 0 0; text-wrap:pretty; line-height:1.55}
+        .press aside b {color:var(--red)}
         .press .error {color:var(--red); font-weight:bold; margin:0}
         @media(min-width:760px) {
           .press .layout {grid-template-columns:32% 1fr; gap:4%}
@@ -94,7 +98,10 @@ export default function Booklet() {
           .press h1 {margin-top:16px; padding-bottom:16px}
           .press .controls,.press .layout {gap:16px}
           .press .layout {padding-top:16px}
-          .press .strip span {font-size:12px}
+          .press .totals {font-size:15px}
+          .press .blanks {padding-left:12px}
+          .press figure {margin:16px 0}
+          .press .strip span {font-size:12px; padding-inline:3px}
         }
       `}</style>
       <article>
@@ -144,8 +151,8 @@ export default function Booklet() {
               </div>
               <figure>
                 <figcaption>
-                  <b>Τελευταίο φύλλο ανά αντίτυπο</b>
-                  <span>{count - previous} από {size} σελίδες με κείμενο</span>
+                  <b>Χωρητικότητα τελευταίου φύλλου</b>
+                  <span>{count - previous} από {size} σελίδες με περιεχόμενο</span>
                 </figcaption>
                 <div className="strip" aria-hidden="true">
                   {Array.from({ length: size }, (_, i) => previous + i + 1).map(page =>

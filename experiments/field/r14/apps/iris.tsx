@@ -25,10 +25,12 @@ function schedule(start: number, length: number, second: boolean) {
       '. Ξεκίνα ' + duration(finish - 1439) + ' νωρίτερα, στις ' + time(1439 - total) +
       ', για να κρατήσεις τα ίδια χρονικά διαστήματα και να τελειώσεις στις 23:59.'
   } else {
-    const change = delta === 0 ? 'Έχεις φτάσει στο όριο. ' :
+    const change = delta === 0 ? 'Δεν υπάρχει περιθώριο παράτασης. ' :
       (delta > 0 ? 'Μπορείς να παρατείνεις ' : 'Συντόμευσε ') + each + ' κατά ' + duration(Math.abs(delta)) + '. '
-    tip = change + 'Με ' + duration(limit) + ' ανά λήψη' + (second ? ' και 15 λεπτά για αλλαγή' : '') +
-      ' τελειώνεις στις ' + time(start + count * limit + gap) + '.'
+    const reason = limit === 180 ? 'Το ανώτατο όριο διάρκειας είναι 180 λεπτά ανά λήψη.' :
+      'Με όριο τις 23:59 έχεις έως ' + duration(limit) + ' ανά λήψη.'
+    tip = change + reason + ' Στη μέγιστη διάρκεια τελειώνεις στις ' + time(start + count * limit + gap) +
+      (second ? ', μαζί με την αλλαγή των 15 λεπτών.' : '.')
   }
   return { total, finish, tip }
 }
@@ -90,10 +92,14 @@ export default function ShootPlanner() {
       <h1>Πλάνο λήψεων</h1>
       <div className="desk">
         <div className="controls">
-          <label>Έναρξη σε λεπτά από τις 00:00
-            <input data-testid="x" type="number" min="0" max="1439" required value={offset}
-              aria-invalid={!startOk} onChange={e => setOffset(e.target.value)} />
-          </label>
+          <div>
+            <label htmlFor="shoot-start">Έναρξη σε λεπτά από τις 00:00</label>
+            <div className="start">
+              <input id="shoot-start" data-testid="x" type="number" min="0" max="1439" required value={offset}
+                aria-invalid={!startOk} onChange={e => setOffset(e.target.value)} />
+              {startOk && <time>{time(start)}</time>}
+            </div>
+          </div>
           <label>Λεπτά ανά λήψη
             <input data-testid="y" type="number" min="1" max="180" required value={minutes}
               aria-invalid={!lengthOk} onChange={e => setMinutes(e.target.value)} />
@@ -109,12 +115,14 @@ export default function ShootPlanner() {
               <div>
                 <h2>Ώρα λήξης</h2>
                 <strong data-testid="main">{time(result.finish)}</strong>
-                <div>{result.finish >= 1440 ? 'Επόμενη μέρα' : 'Ίδια μέρα'} · +<b data-testid="secondary">{Math.floor(result.finish / 1440)}</b></div>
+                <div className={result.finish >= 1440 ? 'tomorrow' : ''}>
+                  {result.finish >= 1440 ? 'Επόμενη μέρα' : 'Ίδια μέρα'} · +<b data-testid="secondary">{Math.floor(result.finish / 1440)}</b>
+                </div>
               </div>
               <Dial start={start} length={length} finish={result.finish} />
             </div>
             <div className="strip">
-              <span>Έναρξη <b>{time(start)}</b></span>
+              <span>Συνολική διάρκεια</span>
               <span>{second && `2 × ${length} + 15 = `}{duration(result.total)}</span>
             </div>
             <div className="tip">
@@ -148,6 +156,11 @@ const styles = `
 .shoot h1 {font:normal clamp(38px,6vw,72px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:28px 0}
 .shoot .desk {display:grid;grid-template-columns:34% 1fr;gap:5%}
 .shoot .controls {display:grid;gap:24px;align-content:start;padding-top:12px}
+.shoot .controls > * {min-width:0}
+.shoot .start {display:flex;align-items:center;gap:12px}
+.shoot .start input {min-width:0}
+.shoot time {margin-top:8px;font-size:23px;font-weight:bold}
+.shoot .tomorrow {color:var(--light);font-weight:bold;font-size:15px}
 .shoot label {font-weight:bold;display:block}
 .shoot input[type=number] {display:block;width:100%;margin-top:8px;padding:12px;font:26px monospace;background:#fff;color:inherit;border:1px solid #878a83;border-radius:4px}
 .shoot input[aria-invalid=true] {border:2px solid #ac301a}
