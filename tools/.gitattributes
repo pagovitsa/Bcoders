@@ -3,3 +3,5 @@ l2-device.mjs text eol=lf
 l2-browser.mjs text eol=lf
 bcoders_l2.py text eol=lf
 test_bcoders_l2.py text eol=lf
+reconcile-smoke text eol=lf
+monitor/** text eol=lf

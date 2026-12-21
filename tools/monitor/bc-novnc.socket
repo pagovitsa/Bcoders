@@ -1,0 +1,11 @@
+[Unit]
+Description=Local Unix socket for the private noVNC tunnel
+
+[Socket]
+ListenStream=/run/bc-novnc.sock
+SocketUser=ubuntu
+SocketMode=0600
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

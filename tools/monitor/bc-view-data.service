@@ -1,0 +1,23 @@
+[Unit]
+Description=Bcoders read-only screen statistics
+After=bc-core.service
+
+[Service]
+User=bc-core
+Group=bc-screen
+SupplementaryGroups=bc-core
+RuntimeDirectory=bc-view-data
+RuntimeDirectoryMode=0750
+UMask=0027
+WorkingDirectory=/opt/bcoders/monitor
+ExecStart=/usr/bin/python3 -IB /opt/bcoders/monitor/snapshot.py
+Restart=always
+RestartSec=8
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectHome=yes
+PrivateTmp=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=240M
+CPUQuota=12%

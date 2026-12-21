@@ -1,0 +1,119 @@
+#!/bin/bash
+# One operator reconciliation for the timed-out, text-only R27 L2 pilot.
+# No signal, re-login, delivery or direct call to the model. Default is rollback.
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+closing=false
+case "${1:-}" in
+  --dry-run) finish=ROLLBACK;;
+  --release-once) finish=COMMIT;;
+  --dry-close) closing=true; finish=ROLLBACK;;
+  --close-failed) closing=true; finish=COMMIT;;
+  *) exit 2;;
+esac
+[[ $# == 2 && $2 =~ ^p-[a-f0-9-]{36}$ ]]
+revision=8a506f39da38520cf8d318db97e16a084995d09c
+[[ $(cat /opt/bcoders/current/runtime/revision) == "$revision" ]]
+[[ ! -e /etc/bcoders/installer ]]
+/usr/local/bin/bcoders doctor | python3 -c 'import json,sys
+s=json.load(sys.stdin)
+sys.exit(0 if s["healthy"] and not s["paused"] and s["level"]=="L1" else 1)'
+systemctl is-active --quiet bc-pro.socket
+[[ $(systemctl show bc-pro.socket -p NConnections --value) == 0 ]]
+[[ -z $(ps -eo user:32= | awk '$1=="bc-pro"{print $1}') ]]
+sudo -n test ! -e /var/lib/bc-pro/active-group
+files=$(sudo -n find /var/lib/bc-pro \( -name 'work-*' -o -name result.json \) -print -quit)
+[[ -z $files ]]
+sudo -n test -f /var/lib/bc-pro/cli.lock
+sudo -n flock -n /var/lib/bc-pro/cli.lock sudo -n -u bc-core /usr/bin/env -i \
+  PATH=/usr/bin:/bin LD_LIBRARY_PATH=/opt/bcoders/pg/usr/lib/x86_64-linux-gnu \
+  /opt/bcoders/pg/usr/lib/postgresql/16/bin/psql -Xw -h /run/bc-db -p 55427 -d studio \
+  -v ON_ERROR_STOP=1 -v project="$2" -v revision="$revision" -v closing="$closing" -v finish="$finish" <<'SQL'
+BEGIN;
+SET LOCAL lock_timeout='2s';
+SET LOCAL statement_timeout='5s';
+SET LOCAL bc.project=:'project';
+SET LOCAL bc.revision=:'revision';
+SET LOCAL bc.closing=:'closing';
+DO $$
+DECLARE
+  p text := current_setting('bc.project');
+  rev text := current_setting('bc.revision');
+  closing boolean := current_setting('bc.closing')::boolean;
+  prev uuid;
+  work uuid;
+BEGIN
+  IF NOT pg_try_advisory_xact_lock(27003) THEN RAISE EXCEPTION 'busy'; END IF;
+  PERFORM 1 FROM control FOR UPDATE;
+  SELECT a.lease,t.id INTO STRICT prev,work FROM control c
+    JOIN attempts a ON a.lease=c.active_ai JOIN tasks t ON t.id=a.task
+    JOIN runs r ON (t.project,t.generation,t.version)=(r.project,r.generation,r.version)
+    JOIN briefs b ON (b.project,b.version)=(r.project,r.version)
+    JOIN cycles s ON s.slot=rev AND s.kind='smoke' AND s.completed IS NULL
+    WHERE c.profile='local-pro' AND NOT c.paused AND NOT c.ai_paused AND c.enabled_revision=rev
+      AND c.heartbeat>now()-interval '30 seconds' AND c.backup>now()-interval '24 hours'
+      AND c.ai @> '{"started":true,"allowed":false,"auth":"chatgpt","plan":"pro"}'
+      AND c.ai->'reasons'='["RECONCILE"]'::jsonb
+      AND (c.ai->>'elapsedMs')::int BETWEEN 170000 AND 174999
+      AND (c.ai->>'expiresAt')::timestamptz>now()+interval '10 minutes'
+      AND a.finished BETWEEN now()-interval '24 hours' AND
+          now()-CASE WHEN closing THEN interval '2 minutes' ELSE interval '5 minutes' END
+      AND a.outcome='reconcile' AND a.message=t.message AND a.actor=t.actor
+      AND a.usage->>'thread' ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+      AND a.usage->'usage'='null'::jsonb
+      AND t.project=p AND t.state='reconcile' AND t.step='produce' AND t.lease IS NULL
+      AND t.version=1 AND t.generation=2 AND t.attempts=CASE WHEN closing THEN 2 ELSE 1 END AND t.deadline IS NULL
+      AND t.input_hash=encode(sha256(convert_to(b.goal,'utf8')),'hex')
+      AND b.fixture='hotel' AND b.profile='local-pro' AND b.criteria->>'revision'=rev
+      AND b.criteria->>'smoke'='true' AND s.info->>'project'=p
+      AND NOT r.paused AND r.status='held' AND r.step=t.step
+      AND EXISTS(SELECT FROM pgboss.job WHERE id=t.message AND name=t.step AND state='completed')
+      AND EXISTS(SELECT FROM events WHERE project=p AND details->>'lease'=a.lease::text)
+      AND NOT EXISTS(SELECT FROM events WHERE project=p AND details->>'lease'=a.lease::text
+                     AND actor='reconciliation')
+      AND NOT EXISTS(SELECT FROM events WHERE project=p AND at>=a.started AND message='Επιβεβαίωση produce')
+      AND (SELECT count(*) FROM attempts WHERE task=t.id)=t.attempts
+      AND (NOT closing OR EXISTS(
+        SELECT FROM attempts old JOIN events e ON e.details->>'lease'=old.lease::text
+        WHERE old.task=t.id AND old.lease<>a.lease AND old.outcome='reconcile'
+          AND old.finished<a.started AND old.usage->'usage'='null'::jsonb
+          AND old.usage->>'thread'<>a.usage->>'thread' AND e.project=p
+          AND e.actor='reconciliation' AND e.details->>'scope'='one_retry'))
+      AND NOT EXISTS(SELECT FROM outputs WHERE task=t.id OR lease=a.lease)
+      AND NOT EXISTS(SELECT FROM deliveries WHERE project=p)
+      AND NOT EXISTS(SELECT FROM tasks WHERE project=p AND generation>=2 AND id<>t.id)
+      AND NOT EXISTS(SELECT FROM observation WHERE closed IS NULL)
+    FOR UPDATE OF a,t,r;
+  IF closing THEN
+    IF EXISTS(SELECT FROM tasks WHERE state IN ('assigned','running','ready')) THEN
+      RAISE EXCEPTION 'work in progress';
+    END IF;
+    INSERT INTO events(project,actor,message,details) VALUES
+      (p,'reconciliation','Δεύτερη διακοπή χωρίς ανακτήσιμο αποτέλεσμα. Τερματισμός δοκιμής. Άγνωστη κατανάλωση.',
+       jsonb_build_object('task',work,'lease',prev,'scope','close_failed','revision',rev));
+    UPDATE tasks SET state='failed' WHERE id=work AND state='reconcile';
+    IF NOT FOUND THEN RAISE EXCEPTION 'stale task'; END IF;
+    UPDATE runs SET status='failed', reason='Δύο διακοπές στο όριο χρόνου', updated=now()
+      WHERE project=p AND status='held' AND generation=2;
+    IF NOT FOUND THEN RAISE EXCEPTION 'stale run'; END IF;
+    UPDATE cycles SET completed=now(),info=info||'{"verdict":"FAILED_TIMEOUT"}'::jsonb
+      WHERE kind='smoke' AND slot=rev AND completed IS NULL AND info->>'project'=p;
+    IF NOT FOUND THEN RAISE EXCEPTION 'stale cycle'; END IF;
+    UPDATE control SET active_ai=NULL, paused=true, enabled_revision=NULL, measured_at=NULL,
+      version=version+1, ai=ai || '{"allowed":false,"reasons":["RECHECK"],"reason":"Παύση για επαλήθευση έκδοσης"}'::jsonb
+      WHERE active_ai=prev;
+    IF NOT FOUND THEN RAISE EXCEPTION 'stale slot'; END IF;
+    RETURN;
+  END IF;
+  INSERT INTO events(project,actor,message,details) VALUES
+    (p,'reconciliation','Εκτελεστής ανενεργός, χωρίς τοπικό αποτέλεσμα. Άγνωστη κατανάλωση. Νέος έλεγχος Pro.',
+     jsonb_build_object('task',work,'lease',prev,'scope','one_retry','revision',rev));
+  UPDATE tasks SET state='paused' WHERE id=work AND state='reconcile';
+  IF NOT FOUND THEN RAISE EXCEPTION 'stale task'; END IF;
+  UPDATE control SET active_ai=NULL, next_check=NULL, measured_at=NULL, version=version+1,
+      ai=ai || '{"allowed":false,"reasons":["RECHECK"],"reason":"Απαιτείται νέα μέτρηση Pro"}'::jsonb
+    WHERE active_ai=prev;
+  IF NOT FOUND THEN RAISE EXCEPTION 'stale slot'; END IF;
+END $$;
+:finish;
+SQL
