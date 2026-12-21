@@ -31,7 +31,7 @@ case "$*" in
   test -t 0 && test -t 1 && test -t 2 || exit 1
   [[ ! -e /etc/bcoders/installer ]] || { echo INSTALLER_ACTIVE; exit 1; }
   core login-ready
-  sudo -n systemd-run --quiet --pty --wait --collect --uid=bc-pro --working-directory=/var/lib/bc-pro -p PrivateNetwork=yes -p PrivateTmp=yes -p ProtectHome=yes -p NoNewPrivileges=yes -p ProtectSystem=strict -p ReadWritePaths=/var/lib/bc-pro /usr/bin/env -i HOME=/var/lib/bc-pro CODEX_HOME=/var/lib/bc-pro/codex CODEX_BIN="$root/node_modules/.bin/codex" PATH=/opt/bcoders/node/bin:/usr/bin:/bin /usr/bin/flock -n /var/lib/bc-pro/cli.lock "$node" "$root/pro/login.mjs";;
+  sudo -n systemd-run --quiet --pipe --wait --collect --uid=bc-pro --working-directory=/var/lib/bc-pro -p PrivateNetwork=yes -p PrivateTmp=yes -p ProtectHome=yes -p NoNewPrivileges=yes -p ProtectSystem=strict -p ReadWritePaths=/var/lib/bc-pro /usr/bin/env -i HOME=/var/lib/bc-pro CODEX_HOME=/var/lib/bc-pro/codex CODEX_BIN="$root/node_modules/.bin/codex" PATH=/opt/bcoders/node/bin:/usr/bin:/bin /usr/bin/flock -n /var/lib/bc-pro/cli.lock "$node" "$root/pro/login.mjs";;
  'handoff --installer-closed')
   test -t 0 && test -t 1 || exit 1
   if [[ -f /etc/bcoders/installer ]];then sudo -n /usr/bin/flock -n /etc/bcoders/setup.lock /usr/bin/unlink /etc/bcoders/installer;fi

@@ -57,6 +57,23 @@ test('T18 · private stdio only reads effective settings, account and usage', as
   assert.equal(calls.at(-1), null)
 })
 
+test('T17 · initial routing ready for the same Pro owner is not a change of identity', async () => {
+  const route = { method:'account/updated', params:{ reason:'workspaceRoutingReady', authMode:'chatgpt', planType:'pro' } }
+  const usage = {id:4,result:limits}
+  const ok = rpcFixture(init,config,route,auth,usage)
+  assert.deepEqual((await inspectServer(ok.io, '/synthetic')).session,session)
+  for (const change of [{reason:'unknown'}, {reason:null}, {authMode:'apikey'}, {planType:'plus'},
+    {authMode:null}, {planType:null}, {newField:true}]) {
+    const bad=rpcFixture(init,config,{...route,params:{...route.params,...change}},auth,usage)
+    await assert.rejects(inspectServer(bad.io,'/synthetic'),/CONFIG_HOLD/)
+    assert.ok(!bad.calls.some(call=>call?.method==='account/rateLimits/read'))
+  }
+  for(const rows of [[route,route,auth,usage],[auth,route,usage],[{...route,id:3},auth,usage]]) {
+    await assert.rejects(inspectServer(rpcFixture(init,config,...rows).io,'/synthetic'),/CONFIG_HOLD/)
+  }
+  await assert.rejects(inspectServer(rpcFixture(init,config,route,{id:3,result:{account:null}}).io,'/synthetic'),/AUTH_REQUIRED/)
+})
+
 test('T21 · locked credential store, disconnected or ambiguous session stops before quota call', async () => {
   for (const msg of [{ id: 3, error: { message: 'locked keyring private' } }, { id: 3, result: { account: null } },
     { id: 3, result: { requiresOpenaiAuth: true, account: { type: 'apiKey' } } }]) {
