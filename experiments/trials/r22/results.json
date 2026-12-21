@@ -1,0 +1,784 @@
+{
+  "wren": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 4,
+    "outputs": [
+      [
+        "B|2+|0-",
+        "B|2-|0-",
+        "B|2+|2+",
+        "B|2+|0-",
+        "B|3-|0-",
+        "B|2+|0-",
+        "B|2-|0-",
+        "B|2+|0+",
+        "B|2+|0-",
+        "B|2+|0-"
+      ],
+      [
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "B|0-|0-"
+      ],
+      [
+        "B|1+|0-",
+        "B|1-|0-",
+        "B|1+|1-",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0+",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0-"
+      ],
+      [
+        "A|0-|2-",
+        "A|0-|2-",
+        "A|1-|2-",
+        "A|-1-|2-",
+        "A|0-|2-",
+        "A|0-|2+",
+        "A|0-|2-",
+        "A|0-|2-",
+        "A|0+|2-",
+        "A|0-|2-"
+      ]
+    ]
+  },
+  "owl": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 4,
+    "outputs": [
+      [
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "B|0-|0-"
+      ],
+      [
+        "A|0-|2+",
+        "A|0-|2-",
+        "A|2-|2+",
+        "A|0-|2+",
+        "A|0-|3-",
+        "A|0-|2+",
+        "A|0-|2-",
+        "A|0-|2+",
+        "A|0+|2-",
+        "A|0-|2+"
+      ],
+      [
+        "B|2-|0-",
+        "B|2-|0-",
+        "B|2-|1+",
+        "B|2-|-1-",
+        "B|2-|0-",
+        "B|2+|0-",
+        "B|2-|0-",
+        "B|2-|0+",
+        "B|2-|0-",
+        "B|2-|0-"
+      ],
+      [
+        "B|1+|0-",
+        "B|1-|0-",
+        "B|1+|1-",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0+",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0-"
+      ]
+    ]
+  },
+  "dove": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "distinct": 4,
+    "outputs": [
+      [
+        "c|-|LIME",
+        "c|LIME|LIME",
+        "c|LIME|LIME",
+        "c|-|-",
+        "c|-|LIME",
+        "c|-|LIME",
+        "c|-|-",
+        "c|-|LIME",
+        "c|-|LIME",
+        "c|-|LIME"
+      ],
+      [
+        "c|LIME|TEA",
+        "c|LIME|TEA",
+        "c|LIME|TEA",
+        "c|LIME|-",
+        "c|LIME| TEA ",
+        "c|LIME|TEA",
+        "c|LIME|TEA",
+        "c|LIME|TEA",
+        "c|LIME|TEA",
+        "c|LIME|TEA"
+      ],
+      [
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|Tea",
+        "-|-|-",
+        "-|-|TEA",
+        "-|-|-",
+        "-|-|TEA"
+      ],
+      [
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a| TEA |-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|TEA|TEA"
+      ]
+    ]
+  },
+  "swift": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 5,
+    "outputs": [
+      [
+        "a|-|TEA",
+        "a|TEA|TEA",
+        "a|TEA|TEA",
+        "a|-|-",
+        "a|-| TEA ",
+        "a|-|TEA",
+        "a|-|-",
+        "a|-|TEA",
+        "a|-|TEA",
+        "a|-|TEA"
+      ],
+      [
+        "b|TEA|LIME",
+        "b|TEA|LIME",
+        "b|TEA|LIME",
+        "b|TEA|-",
+        "b|TEA|LIME",
+        "b|Tea|LIME",
+        "b|TEA|LIME",
+        "b|TEA|LIME",
+        "b|TEA|LIME",
+        "b|TEA|LIME"
+      ],
+      [
+        "-|-|LIME",
+        "-|-|LIME",
+        "-|-|LIME",
+        "-|-|LIME",
+        "-|-|LIME",
+        "-|-|LIME",
+        "-|-|-",
+        "-|-|LIME",
+        "-|-|-",
+        "-|-|LIME"
+      ],
+      [
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a| TEA |-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|-|-",
+        "a|TEA|-",
+        "a|TEA|TEA"
+      ]
+    ]
+  },
+  "kite": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 4,
+    "outputs": [
+      [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "HOLD",
+        "PASS"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "PASS",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD",
+        "PASS"
+      ]
+    ]
+  },
+  "hawk": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 4,
+    "outputs": [
+      [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "HOLD",
+        "PASS"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "PASS",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD",
+        "PASS"
+      ]
+    ]
+  },
+  "duck": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 4,
+    "outputs": [
+      [
+        "A|0-|2+",
+        "A|0-|2-",
+        "A|2-|2+",
+        "A|0-|2+",
+        "A|0-|3-",
+        "A|0-|2+",
+        "A|0-|2-",
+        "A|0-|2+",
+        "A|0+|2-",
+        "A|0-|2+"
+      ],
+      [
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "B|0-|0-"
+      ],
+      [
+        "B|2-|0-",
+        "B|2-|0-",
+        "B|2-|1+",
+        "B|2-|-1-",
+        "B|2-|0-",
+        "B|2+|0-",
+        "B|2-|0-",
+        "B|2-|0+",
+        "B|2-|0-",
+        "B|2-|0-"
+      ],
+      [
+        "B|1+|0-",
+        "B|1-|0-",
+        "B|1+|1-",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0+",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0-"
+      ]
+    ]
+  },
+  "ibis": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 4,
+    "outputs": [
+      [
+        "B|2+|0-",
+        "B|2-|0-",
+        "B|2+|2+",
+        "B|2+|0-",
+        "B|3-|0-",
+        "B|2+|0-",
+        "B|2-|0-",
+        "B|2+|0+",
+        "B|2+|0-",
+        "B|2+|0-"
+      ],
+      [
+        "B|1+|0-",
+        "B|1-|0-",
+        "B|1+|1-",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0+",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0-",
+        "B|1+|0-"
+      ],
+      [
+        "A|0-|2-",
+        "A|0-|2-",
+        "A|1-|2-",
+        "A|-1-|2-",
+        "A|0-|2-",
+        "A|0-|2+",
+        "A|0-|2-",
+        "A|0-|2-",
+        "A|0+|2-",
+        "A|0-|2-"
+      ],
+      [
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "A|0-|0-",
+        "B|0-|0-"
+      ]
+    ]
+  },
+  "gull": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 3,
+    "outputs": [
+      [
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|Tea",
+        "-|-|-",
+        "-|-|TEA",
+        "-|-|-",
+        "-|-|TEA"
+      ],
+      [
+        "a|-|TEA",
+        "a|TEA|TEA",
+        "a|TEA|TEA",
+        "a|-|-",
+        "a|-| TEA ",
+        "a|-|TEA",
+        "a|-|-",
+        "a|-|TEA",
+        "a|-|TEA",
+        "a|-|TEA"
+      ],
+      [
+        "b|-|LIME",
+        "b|TEA|LIME",
+        "b|-|LIME",
+        "b|-|-",
+        "b|-|LIME",
+        "b|-|LIME",
+        "b|-|LIME",
+        "b|-|LIME",
+        "b|-|LIME",
+        "b|-|LIME"
+      ],
+      [
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a| TEA |-",
+        "a|TEA|-",
+        "a|TEA|-",
+        "a|-|-",
+        "a|TEA|-",
+        "a|TEA|TEA"
+      ]
+    ]
+  },
+  "lark": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "distinct": 3,
+    "outputs": [
+      [
+        "a|-|TEA",
+        "a|TEA|TEA",
+        "a|TEA|TEA",
+        "a|-|-",
+        "a|-| TEA ",
+        "a|-|TEA",
+        "a|-|-",
+        "a|-|TEA",
+        "a|-|TEA",
+        "a|-|TEA"
+      ],
+      [
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|Tea",
+        "-|-|TEA",
+        "-|-|TEA",
+        "-|-|-",
+        "-|-|TEA"
+      ],
+      [
+        "a|TEA|LIME",
+        "a|TEA|LIME",
+        "a|TEA|LIME",
+        "a|TEA|-",
+        "a| TEA |LIME",
+        "a|TEA|LIME",
+        "a|TEA|LIME",
+        "a|TEA|LIME",
+        "a|TEA|LIME",
+        "a|TEA|LIME"
+      ],
+      [
+        "b|TEA|-",
+        "b|TEA|-",
+        "b|TEA|-",
+        "b|TEA|-",
+        "b|TEA|-",
+        "b|Tea|-",
+        "b|TEA|-",
+        "b|TEA|-",
+        "b|TEA|-",
+        "b|TEA|LIME"
+      ]
+    ]
+  },
+  "crane": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 4,
+    "outputs": [
+      [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "HOLD",
+        "PASS"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "PASS",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD",
+        "PASS"
+      ]
+    ]
+  },
+  "tern": {
+    "positive": true,
+    "false_alarms": 0,
+    "detected": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "distinct": 4,
+    "outputs": [
+      [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "HOLD",
+        "PASS"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "PASS",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS"
+      ],
+      [
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "HOLD",
+        "PASS",
+        "HOLD",
+        "HOLD",
+        "PASS"
+      ]
+    ]
+  }
+}
