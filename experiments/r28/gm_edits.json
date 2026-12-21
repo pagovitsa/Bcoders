@@ -1,0 +1,74 @@
+[
+  {
+    "file": "decision.py",
+    "find": "tuple(ORDER[1:])",
+    "replace": "ORDER[1:]",
+    "why": "accept combined names"
+  },
+  {
+    "file": "decision.py",
+    "find": "if not permitted:",
+    "replace": "if False:",
+    "why": "ignore policy"
+  },
+  {
+    "file": "decision.py",
+    "find": "item.version == versions[key]",
+    "replace": "True",
+    "why": "ignore revision"
+  },
+  {
+    "file": "decision.py",
+    "find": "item.sample == sample",
+    "replace": "True",
+    "why": "ignore sample"
+  },
+  {
+    "file": "decision.py",
+    "find": "item.independent is True",
+    "replace": "True",
+    "why": "ignore independent reviewer"
+  },
+  {
+    "file": "decision.py",
+    "find": "item.stable is True",
+    "replace": "True",
+    "why": "ignore stability"
+  },
+  {
+    "file": "decision.py",
+    "find": "all(type(v) is bool for v in item.passed.values())",
+    "replace": "True",
+    "why": "accept non-boolean evidence"
+  },
+  {
+    "file": "decision.py",
+    "find": "if faults:",
+    "replace": "if False:",
+    "why": "skip explicit guard"
+  },
+  {
+    "file": "decision.py",
+    "find": "elif lost:",
+    "replace": "elif False:",
+    "why": "ignore regressions"
+  },
+  {
+    "file": "decision.py",
+    "find": "< DELTA:",
+    "replace": "<= DELTA:",
+    "why": "wrong minimum gain"
+  },
+  {
+    "file": "decision.py",
+    "find": "<= EPSILON]",
+    "replace": "< EPSILON]",
+    "why": "exclude boundary ties"
+  },
+  {
+    "file": "decision.py",
+    "find": "max(band, key=innovation.get)",
+    "replace": "min(band, key=innovation.get)",
+    "why": "prefer less innovation"
+  }
+]

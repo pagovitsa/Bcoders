@@ -1,0 +1,40 @@
+== unchanged ==
+$ python3 -B test_decision.py
+mutate unchanged
+files decision.py
+planted 12 edits from the list you wrote.
+killed    12. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     12 of 12 caught of the defects that ran, 100%.
+== behavioral ==
+$ python3 -B test_decision.py
+mutate behavioral
+files decision.py
+planted 12 edits from the list you wrote.
+killed    9. The check failed on a planted defect.
+survived  3. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     9 of 12 caught of the defects that ran, 75%.
+  survived  decision.py:24  edit: accept combined names
+  survived  decision.py:58  edit: skip explicit guard
+  survived  decision.py:62  edit: wrong minimum gain
+== local ==
+$ python3 -B test_decision.py
+mutate local
+files decision.py
+planted 12 edits from the list you wrote.
+killed    11. The check failed on a planted defect.
+survived  1. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     11 of 12 caught of the defects that ran, 91.7%.
+  survived  decision.py:58  edit: skip explicit guard
+== extended ==
+$ python3 -B -m unittest -q test_decision test_boundaries
+mutate extended
+files decision.py
+planted 12 edits from the list you wrote.
+killed    12. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     12 of 12 caught of the defects that ran, 100%.
