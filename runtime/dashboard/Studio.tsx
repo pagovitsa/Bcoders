@@ -183,7 +183,7 @@ function System({ data }: { data: Live }) {
         <Fact name="Παύση AI από ιδιοκτήτη">{ai.paused ? "Ναι" : "Όχι"}</Fact>
         <Fact name="Εγκεκριμένο όριο API">0 €</Fact>
         <Fact name="Αυτόματη αναφόρτιση">{ai.autoReload}</Fact>
-        <Fact name="Μόνο προσαρμογέας Pro">{ai.proOnly ? "Ναι" : "Όχι"}</Fact>
+        <Fact name="Μόνη επιτρεπόμενη σύνδεση AI μέσω Pro">{ai.proOnly ? "Ναι" : "Όχι"}</Fact>
         <Fact name="Απόπειρα άλλης σύνδεσης">{ai.otherAuthAttempted === null ? "Άγνωστο" : ai.otherAuthAttempted ? "Ναι" : "Όχι"}</Fact>
       </dl>
       {!ai.windows.length && <p>Άγνωστα όρια ανά περίοδο.</p>}

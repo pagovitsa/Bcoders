@@ -9,6 +9,7 @@ const seconds=d=>Math.max(0,Math.floor((Date.now()-new Date(d).getTime())/1000))
 export async function state(){
  return tx(async c=>{
   await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+  await c.query("SET LOCAL TIME ZONE 'Europe/Athens'")
   const ctrl=await one(c,'SELECT * FROM control')
   const {version,profile,paused,heartbeat}=ctrl
   const healthy=!!heartbeat&&seconds(heartbeat)<30&&heartbeat.getTime()<=Date.now()+1000
@@ -49,7 +50,7 @@ export async function state(){
   ai.allowed=!!(ai.allowed&&healthy&&profile==='local-pro'&&!ctrl.ai_paused&&!paused&&!ctrl.active_ai&&
     ctrl.measured_at&&seconds(ctrl.measured_at)<60&&Date.parse(ai.expiresAt)>Date.now())
   if(ai.confirmedAt)ai.autoReload='Δήλωση απενεργοποίησης μέχρι '+ai.expiresAt
-  const daily='Σήμερα (UTC) · '+stats.done+' παραδόσεις · '+stats.failed+' αποτυχημένες προσπάθειες. '+
+  const daily='Σήμερα (ώρα Ελλάδας) · '+stats.done+' παραδόσεις · '+stats.failed+' αποτυχημένες προσπάθειες. '+
     (stats.learned||'Χωρίς νέα πειραματική απόφαση.')+' '+(profile==='local-test'?'Συνθετικό AI. ':'')+
     (paused?'Παύση ιδιοκτήτη.':!healthy?'Καθυστερημένα δεδομένα.':stats.oldest?'Αναμονή στην ουρά.':stats.workers?'Ενεργή εργασία.':'Άδεια ουρά εκτέλεσης.')
   return {generatedAt:new Date(),revision,version,profile,healthy,heartbeat,paused,ai,jobs,daily,metrics,
