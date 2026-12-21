@@ -8,6 +8,9 @@ assert hashlib.sha256(gate.encode()).hexdigest() == '0e661326bddd85bfd89e77a4126
 gate = re.search(r'export function reviewValid\(.*?\n}', gate, re.S).group()+'\n'
 faults = json.loads((here / 'faults.json').read_text())
 assert len(faults)==26 and all(gate.count(x['find'])==1 for x in faults)
+additional=json.loads((here / 'holdout.json').read_text())
+assert len(additional)==10 and all(gate.count(x['find'])==1 for x in additional)
+faults.extend({**x,'split':'independent','why':'independent-'+str(i)} for i,x in enumerate(additional,1))
 runner = """
 import {probes} from './rules.mjs'
 import {reviewValid} from './gate.mjs'
@@ -41,14 +44,14 @@ for arm in ['KITE','FJORD','ORBIT']:
         run('100x','verify','mutate','gate','--edits','edits.json')
         report=(d/'verify/mutation/gate.txt').read_text()
         observed=re.findall(r'^  (survived|killed) +gate.mjs:\d+  edit: (.+?)(?:\. exit \d+)?$',report,re.M)
-        assert len(observed)==26,report[:440]
+        assert len(observed)==len(faults),report[:440]
         checked={}
         for label,name in observed:
             f=next(t for t in faults if t['why']==name)
             (d/'gate.mjs').write_text(gate.replace(f['find'],f['replace']))
             n=int(run('node','runner.mjs',expect=int(label=='killed')))
             checked[name]=dict(split=f['split'],detected=label=='killed',calls=n)
-        assert len(checked)==26
+        assert len(checked)==len(faults)
         (d/'gate.mjs').write_text(gate)
         status=run('100x','verify','status').split()[0]
         (d/'gate.mjs').write_text(gate+'// changed\n')

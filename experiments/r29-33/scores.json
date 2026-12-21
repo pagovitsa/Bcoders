@@ -1,0 +1,428 @@
+{
+  "panels": {
+    "north": {
+      "duplicate": true,
+      "broken": true,
+      "twinScores": [
+        83,
+        83
+      ]
+    },
+    "south": {
+      "duplicate": true,
+      "broken": true,
+      "twinScores": [
+        90,
+        90
+      ]
+    },
+    "west": {
+      "duplicate": true,
+      "broken": true,
+      "twinScores": [
+        83,
+        83
+      ]
+    }
+  },
+  "scores": {
+    "last/lake-harbor": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 11238,
+      "totals": [
+        83,
+        90,
+        83
+      ],
+      "mean": 85.33,
+      "axes": [
+        35.33,
+        27.67,
+        22.33
+      ]
+    },
+    "first/lake-harbor": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 10683,
+      "totals": [
+        84,
+        91,
+        83
+      ],
+      "mean": 86,
+      "axes": [
+        36,
+        27.67,
+        22.33
+      ]
+    },
+    "last/east-harbor": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 10900,
+      "totals": [
+        81,
+        80,
+        80
+      ],
+      "mean": 80.33,
+      "axes": [
+        34.67,
+        26,
+        19.67
+      ]
+    },
+    "first/reed-mint": {
+      "eligible": false,
+      "bonus": true,
+      "bytes": 9659,
+      "totals": [
+        80,
+        76,
+        81
+      ],
+      "mean": 79,
+      "axes": [
+        31.67,
+        25.33,
+        22
+      ]
+    },
+    "first/lake-mint": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 10219,
+      "totals": [
+        83,
+        84,
+        81
+      ],
+      "mean": 82.67,
+      "axes": [
+        33.67,
+        26.33,
+        22.67
+      ]
+    },
+    "last/east-mint": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 10676,
+      "totals": [
+        84,
+        79,
+        82
+      ],
+      "mean": 81.67,
+      "axes": [
+        35.33,
+        26,
+        20.33
+      ]
+    },
+    "last/lake-mint": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 11038,
+      "totals": [
+        91,
+        94,
+        94
+      ],
+      "mean": 93,
+      "axes": [
+        37.67,
+        27.67,
+        27.67
+      ]
+    },
+    "first/reed-harbor": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 10396,
+      "totals": [
+        93,
+        92,
+        94
+      ],
+      "mean": 93,
+      "axes": [
+        38,
+        27.67,
+        27.33
+      ]
+    },
+    "first/east-mint": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 9992,
+      "totals": [
+        79,
+        74,
+        77
+      ],
+      "mean": 76.67,
+      "axes": [
+        31.67,
+        26,
+        19
+      ]
+    },
+    "last/reed-harbor": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 11185,
+      "totals": [
+        93,
+        92,
+        94
+      ],
+      "mean": 93,
+      "axes": [
+        38,
+        27.67,
+        27.33
+      ]
+    },
+    "last/reed-mint": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 10836,
+      "totals": [
+        93,
+        88,
+        91
+      ],
+      "mean": 90.67,
+      "axes": [
+        37.33,
+        27.67,
+        25.67
+      ]
+    },
+    "first/east-harbor": {
+      "eligible": true,
+      "bonus": true,
+      "bytes": 9587,
+      "totals": [
+        82,
+        80,
+        80
+      ],
+      "mean": 80.67,
+      "axes": [
+        35,
+        26,
+        19.67
+      ]
+    }
+  },
+  "comparisons": {
+    "harbor": {
+      "valid": true,
+      "eligible": [
+        "last/east-harbor",
+        "last/lake-harbor",
+        "last/reed-harbor"
+      ],
+      "A": "last/east-harbor",
+      "B": "last/reed-harbor",
+      "C": "tie",
+      "independent": "last/reed-harbor",
+      "matrix": [
+        {
+          "l": "last/east-harbor",
+          "r": "last/lake-harbor",
+          "orders": [
+            "last/lake-harbor",
+            "last/lake-harbor"
+          ],
+          "b": "last/lake-harbor",
+          "outcome": "win",
+          "c": "tie",
+          "deltas": [
+            -2,
+            -10
+          ],
+          "ref": "last/lake-harbor"
+        },
+        {
+          "l": "last/reed-harbor",
+          "r": "last/east-harbor",
+          "orders": [
+            "last/reed-harbor",
+            "last/reed-harbor"
+          ],
+          "b": "last/reed-harbor",
+          "outcome": "win",
+          "c": "last/reed-harbor",
+          "deltas": [
+            12,
+            12
+          ],
+          "ref": "last/reed-harbor"
+        },
+        {
+          "l": "last/lake-harbor",
+          "r": "last/reed-harbor",
+          "orders": [
+            "last/reed-harbor",
+            "last/reed-harbor"
+          ],
+          "b": "last/reed-harbor",
+          "outcome": "win",
+          "c": "tie",
+          "deltas": [
+            -10,
+            -2
+          ],
+          "ref": "last/reed-harbor"
+        }
+      ]
+    },
+    "mint": {
+      "valid": true,
+      "eligible": [
+        "last/east-mint",
+        "last/lake-mint",
+        "last/reed-mint"
+      ],
+      "A": "last/east-mint",
+      "B": "tie",
+      "C": "tie",
+      "independent": "last/lake-mint",
+      "matrix": [
+        {
+          "l": "last/east-mint",
+          "r": "last/lake-mint",
+          "orders": [
+            "last/lake-mint",
+            "last/lake-mint"
+          ],
+          "b": "last/lake-mint",
+          "outcome": "win",
+          "c": "last/lake-mint",
+          "deltas": [
+            -7,
+            -15
+          ],
+          "ref": "last/lake-mint"
+        },
+        {
+          "l": "last/lake-mint",
+          "r": "last/reed-mint",
+          "orders": [
+            "last/reed-mint",
+            "last/lake-mint"
+          ],
+          "b": "tie",
+          "outcome": "flip",
+          "c": "tie",
+          "deltas": [
+            -2,
+            6
+          ],
+          "ref": "last/lake-mint"
+        },
+        {
+          "l": "last/reed-mint",
+          "r": "last/east-mint",
+          "orders": [
+            "last/reed-mint",
+            "last/reed-mint"
+          ],
+          "b": "last/reed-mint",
+          "outcome": "win",
+          "c": "last/reed-mint",
+          "deltas": [
+            9,
+            9
+          ],
+          "ref": "last/reed-mint"
+        }
+      ]
+    }
+  },
+  "gains": {
+    "last/east-harbor": {
+      "passed": [
+        true,
+        true
+      ],
+      "additionalBytes": 1313,
+      "meanChange": -0.33,
+      "changes": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "last/lake-harbor": {
+      "passed": [
+        true,
+        true
+      ],
+      "additionalBytes": 555,
+      "meanChange": -0.67,
+      "changes": [
+        -1,
+        -1,
+        0
+      ]
+    },
+    "last/reed-harbor": {
+      "passed": [
+        true,
+        true
+      ],
+      "additionalBytes": 789,
+      "meanChange": 0,
+      "changes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "last/east-mint": {
+      "passed": [
+        true,
+        true
+      ],
+      "additionalBytes": 684,
+      "meanChange": 5,
+      "changes": [
+        5,
+        5,
+        5
+      ]
+    },
+    "last/lake-mint": {
+      "passed": [
+        true,
+        true
+      ],
+      "additionalBytes": 819,
+      "meanChange": 10.33,
+      "changes": [
+        8,
+        10,
+        13
+      ]
+    },
+    "last/reed-mint": {
+      "passed": [
+        false,
+        true
+      ],
+      "additionalBytes": 1177,
+      "meanChange": 11.67,
+      "changes": [
+        13,
+        12,
+        10
+      ]
+    }
+  }
+}

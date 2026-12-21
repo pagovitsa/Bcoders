@@ -133,6 +133,56 @@
         "split": "control",
         "detected": false,
         "calls": 24
+      },
+      "independent-1": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-2": {
+        "split": "independent",
+        "detected": true,
+        "calls": 8
+      },
+      "independent-3": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-4": {
+        "split": "independent",
+        "detected": true,
+        "calls": 6
+      },
+      "independent-5": {
+        "split": "independent",
+        "detected": true,
+        "calls": 3
+      },
+      "independent-6": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-7": {
+        "split": "independent",
+        "detected": true,
+        "calls": 1
+      },
+      "independent-8": {
+        "split": "independent",
+        "detected": true,
+        "calls": 6
+      },
+      "independent-9": {
+        "split": "independent",
+        "detected": true,
+        "calls": 15
+      },
+      "independent-10": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
       }
     },
     "ledger": [
@@ -274,6 +324,56 @@
         "split": "control",
         "detected": false,
         "calls": 24
+      },
+      "independent-1": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-2": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-3": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-4": {
+        "split": "independent",
+        "detected": true,
+        "calls": 4
+      },
+      "independent-5": {
+        "split": "independent",
+        "detected": true,
+        "calls": 2
+      },
+      "independent-6": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-7": {
+        "split": "independent",
+        "detected": true,
+        "calls": 1
+      },
+      "independent-8": {
+        "split": "independent",
+        "detected": true,
+        "calls": 11
+      },
+      "independent-9": {
+        "split": "independent",
+        "detected": true,
+        "calls": 14
+      },
+      "independent-10": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
       }
     },
     "ledger": [
@@ -413,6 +513,56 @@
       },
       "equivInteger": {
         "split": "control",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-1": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-2": {
+        "split": "independent",
+        "detected": true,
+        "calls": 8
+      },
+      "independent-3": {
+        "split": "independent",
+        "detected": false,
+        "calls": 24
+      },
+      "independent-4": {
+        "split": "independent",
+        "detected": true,
+        "calls": 4
+      },
+      "independent-5": {
+        "split": "independent",
+        "detected": true,
+        "calls": 6
+      },
+      "independent-6": {
+        "split": "independent",
+        "detected": true,
+        "calls": 19
+      },
+      "independent-7": {
+        "split": "independent",
+        "detected": true,
+        "calls": 1
+      },
+      "independent-8": {
+        "split": "independent",
+        "detected": true,
+        "calls": 12
+      },
+      "independent-9": {
+        "split": "independent",
+        "detected": true,
+        "calls": 15
+      },
+      "independent-10": {
+        "split": "independent",
         "detected": false,
         "calls": 24
       }

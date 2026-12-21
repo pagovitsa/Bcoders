@@ -1,0 +1,35 @@
+{
+  "scores": {
+    "A": [35, 27, 21],
+    "B": [4, 5, 1],
+    "C": [33, 26, 22],
+    "D": [37, 28, 26],
+    "E": [38, 28, 28],
+    "F": [34, 26, 20],
+    "G": [35, 26, 21],
+    "H": [35, 27, 21],
+    "I": [35, 27, 21],
+    "J": [38, 28, 28],
+    "K": [38, 28, 28],
+    "L": [32, 26, 19],
+    "M": [33, 25, 23],
+    "N": [34, 26, 20]
+  },
+  "reasons": {
+    "A": "The destination and time carry into a compact phone banner. Remaining seats sit directly above the explicit one-seat action, though the helper text is small.",
+    "B": "The highlighted row and yellow bar stand out, but blur obscures destinations, quantities and action labels in both views.",
+    "C": "Distinct foliage and the count beside the filter help identify today's work. The small next-plant cue has no corresponding emphasis on the fern.",
+    "D": "The highlighted name in the heading matches the fern's marked due label. Full and outlined buttons distinguish today from tomorrow even in narrow rows.",
+    "E": "The halo, colored name and single solid action all identify the next plant. The outlined second action and quieter tomorrow link preserve the order on the phone.",
+    "F": "The selected row and matching dark summary give a clear reading order. The yellow action is prominent, but the reservation duration and stepper are quite fine.",
+    "G": "A compact mobile summary keeps the count and next plant visible. The outlined tomorrow action helps scanning, though the large flowers give no row-specific cue.",
+    "H": "A strong selected-route banner and remaining-seat count frame the booking. The small 1–5 range beside a sailing with three seats leaves the current limit ambiguous.",
+    "I": "The destination banner, selected sailing and red one-seat action stand out. The remaining-seat forecast is useful but visually small.",
+    "J": "Filled pennants alongside numeric counts make availability comparable across sailings. The checked row, matching time and post-booking count support a clear decision.",
+    "K": "The pennant rows and counts make capacity scannable on both screens. The selected trip is repeated next to the group controls and a contrasting action.",
+    "L": "The summary names the next plant and the rows align cleanly. Equally strong buttons leave the small date labels to distinguish tomorrow's task.",
+    "M": "The individual plant portraits and heading aid recognition. Uniform actions obscure priority, and extra lines under the phone portraits distract from the due labels.",
+    "N": "The list leads naturally to the illustrated booking summary, with an explicit seat count on the action. The thin controls and small duration note take effort to read."
+  },
+  "picks": ["F", "K", "D", "I", "E", "K", "=", "E"]
+}

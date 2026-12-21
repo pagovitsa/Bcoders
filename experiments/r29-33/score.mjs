@@ -82,7 +82,7 @@ for(const app of products){
  result.comparisons[app]={valid,eligible:ok,A,B:by('b'),C:by('c'),independent:by('ref'),matrix}
  for(const name of all){
   const first=result.scores[name.replace('last/','first/')], last=result.scores[name]
-  result.gains[name]={passed:[first.eligible,last.eligible],additionalBytes:last.bytes-first.bytes,meanChange:+(last.mean-first.mean).toFixed(2),changes:first.totals.map((v,i)=>last.totals[i]-v)}
+  result.gains[name]={passed:[first.eligible,last.eligible],additionalBytes:last.bytes-first.bytes,meanChange:average(first.totals.map((v,i)=>last.totals[i]-v)),changes:first.totals.map((v,i)=>last.totals[i]-v)}
  }
 }
 writeFileSync('scores.json',JSON.stringify(result,null,2)+'\n')

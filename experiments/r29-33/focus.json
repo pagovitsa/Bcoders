@@ -1,0 +1,50 @@
+{
+  "first/east-harbor": {
+    "afterAction": "undo",
+    "afterUndo": null
+  },
+  "first/east-mint": {
+    "afterAction": null,
+    "afterUndo": null
+  },
+  "first/lake-harbor": {
+    "afterAction": "undo",
+    "afterUndo": "hold"
+  },
+  "first/lake-mint": {
+    "afterAction": "water1",
+    "afterUndo": "water0"
+  },
+  "first/reed-harbor": {
+    "afterAction": null,
+    "afterUndo": null
+  },
+  "first/reed-mint": {
+    "afterAction": null,
+    "afterUndo": null
+  },
+  "last/east-harbor": {
+    "afterAction": "undo",
+    "afterUndo": "hold"
+  },
+  "last/east-mint": {
+    "afterAction": "undo",
+    "afterUndo": "water0"
+  },
+  "last/lake-harbor": {
+    "afterAction": "undo",
+    "afterUndo": "hold"
+  },
+  "last/lake-mint": {
+    "afterAction": "water1",
+    "afterUndo": "water0"
+  },
+  "last/reed-harbor": {
+    "afterAction": "undo",
+    "afterUndo": "hold"
+  },
+  "last/reed-mint": {
+    "afterAction": "water1",
+    "afterUndo": "water0"
+  }
+}

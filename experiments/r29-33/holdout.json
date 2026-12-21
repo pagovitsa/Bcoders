@@ -1,0 +1,62 @@
+[
+  {
+    "file": "gate.mjs",
+    "find": "r.project===job.project",
+    "replace": "r.project.startsWith(job.project)",
+    "why": "A project prefix is treated as a namespace. A qa row for team2 incorrectly completes a review for team."
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.reviewer===actor&&r.actor===actor",
+    "replace": "r.reviewer===actor&&['qa','review'].includes(r.actor)",
+    "why": "Membership replaces binding to the signer. A qa approval and a review signed by qa now suffice."
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.reviewer===actor&&r.actor===actor",
+    "replace": "r.reviewer.toLowerCase()===actor&&r.actor.toLowerCase()===actor",
+    "why": "Distinct case-sensitive identities collapse. A QA row signed by QA substitutes for qa alongside a valid review."
+  },
+  {
+    "file": "gate.mjs",
+    "find": "return ['qa','review'].every",
+    "replace": "return rows.length>=2&&['qa','review'].some",
+    "why": "The number of records is used as a quorum once one role validates. Two identical valid qa records pass without review."
+  },
+  {
+    "file": "gate.mjs",
+    "find": "actor=>rows.some(",
+    "replace": "actor=>rows.filter(x=>x.reviewer===actor).slice(-1).some(",
+    "why": "The last record for a reviewer overwrites earlier approvals. Appending a qa record for another project breaks a valid pair, while prepending it does not."
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.version===job.version",
+    "replace": "r.version>=job.version",
+    "why": "A minimum-version check accepts a qa approval for version 3 against version 2 with matching generation and a valid review."
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.generation===job.generation",
+    "replace": "r.generation===job.version",
+    "why": "The job version is reused as the generation. A correct pair for version 2 and generation 5 is rejected."
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.digest===artifact.digest&&r.artifact===artifact.task",
+    "replace": "(r.digest===artifact.digest||r.artifact===artifact.task)",
+    "why": "Task name and content are treated as alternative identifiers. A matching task with an outdated digest now qualifies."
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.evidence.checks>0",
+    "replace": "rows.some(x=>x.evidence.checks>0)",
+    "why": "Evidence is pooled across approvals. A passing qa with zero checks borrows the positive count from review."
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.passed===true&&r.evidence.checks>0",
+    "replace": "(r.passed===true)===(r.evidence.checks>0)",
+    "why": "Consistency of the pass flag and evidence replaces success. A failed qa with zero checks counts alongside a successful review."
+  }
+]
