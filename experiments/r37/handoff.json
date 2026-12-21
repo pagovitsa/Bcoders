@@ -1,0 +1,11 @@
+{
+ "crash": 73,
+ "counts": {
+  "alpha": 19,
+  "beta": 41
+ },
+ "staleWrites": 0,
+ "wrongOwnerWrites": 0,
+ "duplicateWrites": 0,
+ "equalDecisions": 300
+}

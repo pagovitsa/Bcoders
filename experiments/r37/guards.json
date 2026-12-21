@@ -1,0 +1,187 @@
+[
+ {
+  "test": "project/expiry/future/private",
+  "scope": "x",
+  "role": "author",
+  "visible": [
+   [
+    "a",
+    "raw",
+    1
+   ]
+  ]
+ },
+ {
+  "test": "same code other project",
+  "scope": "y",
+  "role": "author",
+  "visible": [
+   [
+    "a",
+    "foreign",
+    1
+   ]
+  ]
+ },
+ {
+  "test": "reviewer",
+  "scope": "x",
+  "role": "review",
+  "visible": [
+   [
+    "note",
+    "private",
+    1
+   ]
+  ]
+ },
+ {
+  "test": "designer",
+  "scope": "x",
+  "role": "design",
+  "visible": []
+ },
+ {
+  "test": "unrecognized identity",
+  "scope": "x",
+  "role": "visitor",
+  "visible": []
+ },
+ {
+  "test": "unverified",
+  "scope": "y",
+  "role": "author",
+  "transfer": []
+ },
+ {
+  "test": "approved summary only",
+  "scope": "y",
+  "role": "author",
+  "transfer": [
+   "Compare versions before selecting a rule"
+  ]
+ },
+ {
+  "test": "approved raw copy refused",
+  "scope": "y",
+  "role": "author",
+  "transfer": []
+ },
+ {
+  "test": "wrong destination",
+  "scope": "z",
+  "role": "author",
+  "transfer": []
+ },
+ {
+  "test": "wrong recipient",
+  "scope": "y",
+  "role": "design",
+  "transfer": []
+ },
+ {
+  "test": "revoked grant",
+  "scope": "y",
+  "role": "author",
+  "transfer": []
+ },
+ {
+  "test": "superseded after cache",
+  "scope": "x",
+  "role": "author",
+  "visible": [
+   [
+    "a",
+    "current",
+    2
+   ]
+  ]
+ },
+ {
+  "test": "old grant after supersession",
+  "scope": "y",
+  "role": "author",
+  "transfer": []
+ },
+ {
+  "test": "same generation conflict",
+  "scope": "x",
+  "role": "author",
+  "visible": []
+ },
+ {
+  "test": "conflict repaired",
+  "scope": "x",
+  "role": "author",
+  "visible": [
+   [
+    "a",
+    "resolved",
+    3
+   ]
+  ]
+ },
+ {
+  "test": "revoked newest",
+  "scope": "x",
+  "role": "author",
+  "visible": []
+ },
+ {
+  "test": "expired newest",
+  "scope": "x",
+  "role": "author",
+  "visible": []
+ },
+ {
+  "test": "audience change cannot revive old text",
+  "scope": "x",
+  "role": "author",
+  "visible": []
+ },
+ {
+  "test": "reviewer after change",
+  "scope": "x",
+  "role": "review",
+  "visible": [
+   [
+    "a",
+    "restricted",
+    6
+   ],
+   [
+    "note",
+    "private",
+    1
+   ]
+  ]
+ },
+ {
+  "test": "shared note",
+  "scope": "x",
+  "role": "author",
+  "visible": [
+   [
+    "shared",
+    "safe",
+    1
+   ]
+  ]
+ },
+ {
+  "test": "unknown user cannot read shared",
+  "scope": "x",
+  "role": "visitor",
+  "visible": []
+ },
+ {
+  "test": "empty query abstains",
+  "arms": [
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ]
+ }
+]

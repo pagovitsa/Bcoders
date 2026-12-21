@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bcoders · Οργάνωση και ρόλοι</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#162d38;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto}header,footer,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:24px 0 16px;border-bottom:1px solid #bac8c5;padding-bottom:14px}
+b{font-size:20px;letter-spacing:-.4px}small,.tag{font-weight:650;font-size:13px;color:#41606a}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);line-height:1.13;letter-spacing:-1px;margin:6px 0}
+#map{text-align:center}.box{border-radius:13px;padding:12px 18px;background:white;border:1px solid #becece}
+.centre{max-width:660px;margin:auto}.owner{border-color:#e4c38e;background:#fff2db}
+.gm{background:#123d47;color:white;border:0;padding:16px}.gm p{color:#d7eeee}.gm b{font-size:24px}
+.line{width:2px;height:24px;margin:auto;background:#749194;position:relative}
+.line:after{position:absolute;content:"";bottom:0;left:-4px;border:5px solid transparent;border-top:7px solid #749194;border-bottom:0}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}.flow:before{content:"";position:absolute;top:-12px;left:25%;right:25%;height:11px;border:solid #749194;border-width:2px 2px 0}
+.fork:after{display:none}.fork{height:12px}
+h3{font-size:18px}.box p{font-size:15px;margin-top:3px}
+.path{text-align:left;padding:14px 18px}.path h3{color:#125f58;margin-bottom:7px}
+.qa{background:#deefe9;border-color:#94c8b7}.note{font-size:14px;max-width:88ch;margin:12px auto;color:#435b65}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left;margin:16px 0 0}
+.strip section{border-top:3px solid #446773;padding:9px 5px 0;font-size:14px}
+.strip strong{display:block;color:#115e58;margin-bottom:4px}.strip section:last-child{border-color:#b66e27}
+#people{margin:40px 0;border-top:1px solid #bac8c5;padding-top:24px}
+label{display:grid;gap:5px;font-weight:600;flex:1}
+input,select{width:100%;min-width:0;font:inherit;color:inherit;border:1px solid #aebfbe;border-radius:8px;padding:10px;background:white}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:22px 0}details{border-bottom:1px solid #ccdad8;background:white;padding:2px 16px}
+summary{cursor:pointer;padding:12px 0}summary small{display:block;padding-left:22px}
+dl{display:grid;grid-template-columns:190px 1fr;gap:6px;margin:0 20px 20px}dt{font-weight:bold}dd{margin:0}
+footer{padding:18px 0 28px}a{color:#00615b}#count{margin:12px 0}
+@media(max-width:680px){.flow,.strip,.filters,dl{grid-template-columns:1fr;gap:9px}.flow:before{display:none}.box{padding:12px}.box p{font-size:14px}small{font-size:12px}dt{padding-top:8px}dl{margin:0 0 10px}.strip{padding-top:10px}summary small{padding-left:0}dd,summary,small{overflow-wrap:anywhere}}
+@media print{body{print-color-adjust:exact}#people,footer,header a{display:none}}
+</style>
+<main><header><div><small>BCODERS　/　UBUNTU HQ　·　R35.9</small><h1>Πώς δουλεύει το γραφείο</h1></div>
+<a href="#people">11 γραφεία　·　51 ρόλοι ↓</a></header>
+<div id="map">
+<div class="box centre owner"><b>Ιδιοκτήτης</b>　 Στόχος, όρια και παρέμβαση όταν χρειάζεται</div>
+<div class="line"></div>
+<div class="box centre gm"><b>General Manager</b><p>Δέχεται την ανάθεση, ορίζει κριτήρια και διαλέγει ομάδες.</p>
+<p>Ο Project Lead συντονίζει τις εξαρτήσεις όταν χρειάζεται.</p></div>
+<div class="line"></div>
+<div class="box centre"><h3>Επικεφαλής και ειδικοί</h3><p>Κάθε ομάδα παίρνει δικό της ερώτημα. Οι ειδικοί δίνουν στοιχεία και κινδύνους. Ο επικεφαλής συνθέτει την πρόταση.</p></div>
+<div class="line fork"></div>
+<div class="flow">
+<section class="box path"><h3>Α　/　Επιλογή πριν από την κατασκευή</h3><p>1–3 ομάδες υποβάλλουν προτάσεις. Ο GM τεκμηριώνει την επιλογή του. Ο μηχανικός διεπαφών φτιάχνει ένα πρωτότυπο Next.js.</p></section>
+<section class="box path"><h3>Ζ　/　Σύγκριση δύο πρωτοτύπων</h3><p>Δύο ισομεγέθεις ομάδες. Δοκιμή κάθε λύσης και έλεγχος πρόσθετης αξίας. Σε προβλεπόμενη ισοβαθμία γίνονται δύο ανώνυμες κρίσεις πριν από την απόφαση.</p></section>
+</div>
+<div class="line"></div>
+<div class="box centre qa"><h3>Ανεξάρτητος έλεγχος</h3><p>Ανασκόπηση κώδικα → Build → Δοκιμές ροών → Ακεραιότητα πακέτου</p><p>Αστοχία → διόρθωση και επανέλεγχος ή διακοπή παράδοσης.</p></div>
+<div class="line"></div>
+<div class="box centre owner"><b>Ιδιωτική παράδοση στον ιδιοκτήτη</b><p>Προεπισκόπηση, ελεγμένο πακέτο και τεκμήρια. Χωρίς επαφή με πελάτες.</p></div>
+<div class="strip">
+<section><strong>Στελέχωση ανά έργο</strong>Έως 6 συμβουλευτικές αναθέσεις μαζί με τους επικεφαλής. Έως 3 επιπλέον ειδικοί σε κάθε ομάδα. Μία θέση Pro στη VM με διαδοχικές συνεδρίες.</section>
+<section><strong>Εταιρική μνήμη</strong>Η τοπική βάση κρατά εργασίες, αποφάσεις και αποδείξεις. Οι εναλλακτικές μνήμης του R37 δοκιμάζονται χωριστά από την υπηρεσία.</section>
+<section><strong>Skills ανά ειδικότητα</strong>Ο ρόλος έχει μέθοδο και κριτήριο ελέγχου. Δύο προφίλ δηλώνουν skills. Η δήλωση από μόνη της δεν αποδεικνύει φόρτωση ή πιστοποίηση.</section>
+</div></div>
+<!--ROLES-->
+</main></html>

@@ -7,6 +7,8 @@ CREATE TABLE notes(
  UNIQUE(project,code,generation,body)
 );
 CREATE INDEX note_scope ON notes(project,code,generation DESC);
+-- Transfer grants can only refer to an independently curated public pattern.
+CREATE TABLE patterns(pattern_key text PRIMARY KEY, public_text text NOT NULL);
 CREATE TABLE transfer(
  source_project text, target_project text, code text, generation int, audience text,
  summary text NOT NULL, verified boolean NOT NULL, revoked boolean NOT NULL DEFAULT false,
@@ -39,7 +41,7 @@ CREATE FUNCTION retrieve(p text,who text,q text) RETURNS json LANGUAGE SQL STABL
 $$;
 -- Approved transfer never copies private source text. Both projects are explicit.
 CREATE FUNCTION portable(p text,who text) RETURNS json LANGUAGE SQL STABLE AS $$
- SELECT coalesce(json_agg(t.summary ORDER BY t.code),'[]')
- FROM transfer t WHERE t.target_project=p AND t.audience=who AND t.verified AND NOT t.revoked
+ SELECT coalesce(json_agg(d.public_text ORDER BY t.code),'[]')
+ FROM transfer t JOIN patterns d ON t.summary=d.pattern_key WHERE t.target_project=p AND t.audience=who AND t.verified AND NOT t.revoked
    AND EXISTS(SELECT 1 FROM visible(t.source_project,who) v WHERE v.code=t.code AND v.generation=t.generation)
 $$;
