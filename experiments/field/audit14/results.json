@@ -1,0 +1,84 @@
+{
+  "base": {
+    "dune": 95.0,
+    "north": 94.6667,
+    "leaf": 94.3333,
+    "river": 94.0
+  },
+  "without_judge": {
+    "0": {
+      "north": 95.3333,
+      "dune": 95.0,
+      "leaf": 95.0,
+      "river": 94.0
+    },
+    "1": {
+      "leaf": 94.8333,
+      "north": 94.5,
+      "river": 94.1667,
+      "dune": 93.1667
+    },
+    "2": {
+      "north": 96.1667,
+      "leaf": 95.5,
+      "river": 95.1667,
+      "dune": 94.1667
+    }
+  },
+  "without_project": {
+    "print": {
+      "leaf": 95.0,
+      "north": 95.0,
+      "river": 94.5,
+      "dune": 94.0
+    },
+    "light": {
+      "dune": 95.5,
+      "north": 95.5,
+      "leaf": 93.0,
+      "river": 93.0
+    },
+    "ferry": {
+      "dune": 95.5,
+      "leaf": 95.0,
+      "river": 94.5,
+      "north": 93.5
+    }
+  },
+  "quality_weight": {
+    "65": {
+      "north": 94.2325,
+      "leaf": 93.9474,
+      "river": 93.6623,
+      "dune": 92.7083
+    },
+    "85": {
+      "dune": 96.875,
+      "north": 95.0219,
+      "leaf": 94.6491,
+      "river": 94.2763
+    }
+  },
+  "bids": {
+    "dune": {
+      "print": "sky",
+      "light": "sky",
+      "ferry": "sky"
+    },
+    "leaf": {
+      "print": "sun",
+      "light": "sun",
+      "ferry": "sun"
+    },
+    "north": {
+      "print": "sun",
+      "light": "sun",
+      "ferry": "sun"
+    },
+    "river": {
+      "print": "sun",
+      "light": "sun",
+      "ferry": "sun"
+    }
+  }
+}

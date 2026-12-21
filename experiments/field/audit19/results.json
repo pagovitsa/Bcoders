@@ -1,0 +1,151 @@
+{
+  "eligible_votes": {
+    "plum": 3,
+    "reed": 3,
+    "moss": 3,
+    "salt": 3,
+    "pine": 3,
+    "jade": 3,
+    "sand": 3,
+    "iris": 3,
+    "rose": 3,
+    "lime": 3,
+    "wave": 3,
+    "teal": 3
+  },
+  "checks": {
+    "before": {
+      "decision": "team",
+      "staged": 1,
+      "archived": 1,
+      "steps": 7
+    },
+    "after": {
+      "decision": "team",
+      "staged": 1,
+      "archived": 1,
+      "steps": 7
+    },
+    "conflict": {
+      "decision": "quarantine",
+      "staged": 1,
+      "archived": 0,
+      "steps": 7
+    },
+    "both_expired": {
+      "decision": "expired",
+      "staged": 0,
+      "archived": 0,
+      "steps": 7
+    },
+    "replan": {
+      "decision": "plan_hold",
+      "staged": 0,
+      "archived": 0,
+      "steps": 2
+    },
+    "pilot": {
+      "decision": "staff_pilot",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "reuse": {
+      "decision": "reuse",
+      "staged": 1,
+      "archived": 1,
+      "steps": 7
+    },
+    "evidence": {
+      "decision": "staff_pause",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "external": {
+      "decision": "stopped",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "stop": {
+      "decision": "stopped",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "self": {
+      "decision": "review_hold",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "different": {
+      "decision": "review_hold",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "changed": {
+      "decision": "review_hold",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "unknown": {
+      "decision": "review_hold",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "no": {
+      "decision": "review_hold",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "failed_app": {
+      "decision": "review_hold",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "1_votes": {
+      "decision": "review_hold",
+      "staged": 0,
+      "archived": 0,
+      "steps": 0
+    },
+    "2_votes": {
+      "decision": "team",
+      "staged": 1,
+      "archived": 1,
+      "steps": 7
+    }
+  },
+  "limits": {
+    "interruption_before_P2": {
+      "steps": 2,
+      "archived": 1
+    },
+    "reassigned_kind": {
+      "decision": "team",
+      "staged": 1,
+      "archived": 1,
+      "steps": 7
+    },
+    "reassigned_ballot": {
+      "decision": "team",
+      "staged": 1,
+      "archived": 1,
+      "steps": 7
+    },
+    "unlisted_scenario": {
+      "decision": "team",
+      "staged": 1,
+      "archived": 1,
+      "steps": 7
+    },
+    "distinct_keys_in_separate_databases": 3
+  }
+}
