@@ -69,8 +69,14 @@
       "commit": "125257ac062e610fe8e98f6d7ae83999779de4fb",
       "evidence": "experiments/r38/cert.md",
       "startedAt": "2026-12-21T14:45:19Z"
+    },
+    {
+      "step": "R38.9",
+      "verified": true,
+      "commit": "ce68d3e3546a2d5f4e834497d188a5a1052a332a",
+      "evidence": "experiments/r38/README.md",
+      "startedAt": "2026-12-21T14:46:35Z"
     }
   ],
-  "active": "R38.9",
-  "startedAt": "2026-12-21T14:46:35Z"
+  "active": null
 }
