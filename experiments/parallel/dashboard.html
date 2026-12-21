@@ -19,7 +19,7 @@ details small{font-weight:500;display:inline-block;max-width:100%;margin-left:12
 <main><header><b>bcoders / lab</b><span>21.12.2026 · Εσωτερική έρευνα</span></header>
 <h1>Πώς εργάζεται η ομάδα</h1>
 <p>Σύγκρινε αποφάσεις, άνοιξε τις κάρτες ειδικοτήτων και δες πώς μεταβάλλεται η εκτίμηση κόστους όταν οι θέσεις μένουν δεσμευμένες.</p>
-<nav aria-label="Έρευνες"><button aria-pressed="true" data-view="7">R07 · Διοίκηση</button><button aria-pressed="false" data-view="8">R08 · Skills</button><button aria-pressed="false" data-view="9">R09 · Γραφεία</button><button aria-pressed="false" data-view="11">R11 · Κόστος</button></nav>
+<nav aria-label="Έρευνες"><button aria-pressed="true" data-view="7">R07 · Διοίκηση</button><button aria-pressed="false" data-view="8">R08 · Skills</button><button aria-pressed="false" data-view="9">R09 · Γραφεία</button><button aria-pressed="false" data-view="11">R11 · Κόστος</button><button aria-pressed="false" data-view="13">R10 · R12 · R13</button></nav>
 <section id="s7">
 <h2>Πότε βελτιώνεται η επιλογή του GM;</h2>
 <p>Διάλεξε ποια τεκμήρια είχε ο GM. Τα πρώτα εννέα ζεύγη προέρχονται από το R06. Οι τρεις νέες εργασίες βασίζονται σε ξεχωριστά πρωτότυπα και έχουν άλλη κλίμακα.</p>
@@ -41,6 +41,16 @@ details small{font-weight:500;display:inline-block;max-width:100%;margin-left:12
 <p class="info">Ευρώ προ ΦΠΑ, χωρίς AI, εφεδρικά αντίγραφα, εργασία διαχείρισης και λοιπές υπηρεσίες. Τέσσερις μόνιμες VM, μία IPv4 πύλης και 160 GB ανά πρόσθετη VM. Δεν επιβεβαιώθηκε διαθεσιμότητα σε λογαριασμό. Οι τιμές χρειάζονται νέο έλεγχο πριν από αγορά.</p>
 <h3>Τοπική VM · χρόνος παρτίδας 12 εργασιών</h3><div id="times"></div>
 <p>Διάμεσος τεσσάρων επαναλήψεων σε 4 vCPU. Πρόκειται για διεργασίες Node που υπολογίζουν εναλλακτικές συνθέσεις. Οι πραγματικές κλήσεις μοντέλων δεν περιλαμβάνονται.</p></section>
+<section hidden id="s13"><h2>Τι συμβαίνει όταν κάτι πάει στραβά;</h2>
+<div id="validation"></div>
+<h3>R10 · Χρήση με πληκτρολόγιο</h3>
+<p>Δώδεκα διαδρομές στο φορητό πρωτότυπο σε Chromium Linux. Ο έλεγχος εντόπισε τις τέσσερις σκόπιμες αποκοπές του τίτλου. Δεν δοκιμάστηκαν πραγματικά κινητά ή αναγνώστες οθόνης.</p>
+<h3>R12 · Συγχρονισμός σε εικονική ουρά</h3>
+<div class="tools"><label>Περιστατικό <select id="fault"><option value="unknown_repeat">Άγνωστη έκβαση και νέα απόπειρα</option><option value="lost_ack">Χαμένη επιβεβαίωση</option><option value="never_arrived">Το αίτημα δεν έφτασε</option><option value="source_advanced">Νεότερη αναθεώρηση</option><option value="duplicate">Διπλή παράδοση</option><option value="at_expiry">Λήξη ανάθεσης</option></select></label></div>
+<div class="box" id="traces" aria-live="polite"></div><p>Η αρχική σειρά των 17 δοκιμών έχασε την επανάληψη σε άγνωστη έκβαση. Μετά τη διόρθωση, η ροή σταματά μέχρι να επιβεβαιωθεί το αποτέλεσμα. Αυτό επαληθεύτηκε σε μία κλήση στη μνήμη.</p>
+<h3>R13 · Όταν φτάνει νέο έργο</h3>
+<p>Σε μία εικονική θέση ο GM διέκοψε την έρευνα αμέσως και στις 63 συνθήκες. Η απλή πολιτική καθυστέρησε την έναρξη του έργου σε 10 από αυτές. Το μοντέλο χρησιμοποιεί γνωστούς χρόνους και 12 βήματα.</p>
+<p class="info">Οι μετρήσεις αφορούν συνθετικά σενάρια. Δεν ενεργοποιήθηκε συνεχής υπηρεσία και δεν έγιναν πραγματικές συναλλαγές.</p></section>
 <footer>Συνθετικές δοκιμές · Καμία πραγματική παραγγελία υποδομής · Ο κατάλογος ειδικοτήτων αποτελεί πρόταση στελέχωσης</footer></main>
 <script>
 const data=__DATA__, $=x=>document.getElementById(x);
@@ -96,4 +106,12 @@ $('slots').onchange=cost;$('plan').onchange=cost;cost();
 for(let [n,o] of Object.entries(data.local.summary)){
  const row=node($('times'),'div','','row');node(row,'span',n+' × Node');node(row,'b',Math.round(o.median*1000)+' ms');node(node($('times'),'div','','scale'),'i','').style.width=100*o.median/data.local.summary[1].median+'%';
 }
+const states=data.keyboard.chromium.rows.reduce((s,r)=>s+r.states,0);
+cards('validation',[[states+' / 72','Καταστάσεις χωρίς ανιχνευμένη υπερχείλιση'],[data.queue.passed[1]+' / '+Object.keys(data.queue.cases).length,'Επιτυχείς δοκιμές συγχρονισμού μετά τις διορθώσεις'],[data.idle.delay_histogram.gm[0]+' / 63','Περιπτώσεις άμεσης έναρξης έργου']]);
+function traces(){
+ const labels={accepted:'Αποδοχή',confirmed:'Επιβεβαίωση',unknown:'Εκκρεμεί',absent:'Απουσία',duplicate:'Διπλό',rejected:'Απόρριψη'};
+ const rows=data.queue.cases[$('fault').value].map(([ok,state,writes,tries,cursor,reads],i)=>[i?'Με ελέγχους':'Απλή βάση',labels[state],tries,writes,reads,ok?'Πέρασε':'Απέτυχε']);
+ table('traces',[['Ροή','Έκβαση','Απόπειρες','Εγγραφές','Αναγνώσεις','Κριτήριο'],...rows])
+}
+$('fault').onchange=traces;traces();
 </script></html>

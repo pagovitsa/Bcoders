@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch()
+    browser = pw.chromium.launch(channel="chromium", chromium_sandbox=True)
     for width in [320, 390, 1440]:
         page = browser.new_page(viewport={"width": width, "height": 1050}, offline=True)
         errors = []
@@ -13,7 +13,7 @@ with sync_playwright() as pw:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
             assert not page.locator("main").text_content().count('undefined')
         check()
-        for tab in [7, 8, 9, 11]:
+        for tab in [7, 8, 9, 11, 13]:
             page.locator('[data-view="%s"]' % tab).click()
             assert page.locator("#s%s" % tab).is_visible()
             assert page.locator("section:visible").count() == 1
@@ -40,6 +40,12 @@ with sync_playwright() as pw:
                 page.select_option("#office", index=1)
                 page.locator("#directory summary").first.click()
                 check()
+            elif tab == 13:
+                assert "20 / 20" in page.inner_text("#validation")
+                for f in page.locator("#fault option").all():
+                    page.select_option("#fault", f.get_attribute("value"))
+                    assert page.locator("#traces tr").last.inner_text().endswith("Πέρασε")
+                    check()
             else:
                 assert page.locator("#slots option").count() == 6
                 assert "310,84" in page.inner_text("#prices")
