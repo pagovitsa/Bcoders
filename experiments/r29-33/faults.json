@@ -1,0 +1,184 @@
+[
+  {
+    "file": "gate.mjs",
+    "find": "r.reviewer===actor",
+    "replace": "true",
+    "why": "r.reviewer",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.actor===actor",
+    "replace": "true",
+    "why": "r.actor",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.project===job.project",
+    "replace": "true",
+    "why": "r.project",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.version===job.version",
+    "replace": "true",
+    "why": "r.version",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.generation===job.generation",
+    "replace": "true",
+    "why": "r.generation",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.digest===artifact.digest",
+    "replace": "true",
+    "why": "r.digest",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.artifact===artifact.task",
+    "replace": "true",
+    "why": "r.artifact",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.passed===true",
+    "replace": "true",
+    "why": "r.passed",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.evidence.checks>0",
+    "replace": "true",
+    "why": "r.evidence.checks>0",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": ".every(",
+    "replace": ".some(",
+    "why": "quorum",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": ".some(",
+    "replace": ".every(",
+    "why": "unanimousRows",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "'qa','review'",
+    "replace": "'qa','qa'",
+    "why": "duplicateQA",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.evidence.checks>0",
+    "replace": "r.evidence.checks>1",
+    "why": "rejectSingleCheck",
+    "split": "screen"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "rows.some",
+    "replace": "rows.slice(0,2).some",
+    "why": "ignoreTail",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "rows.some",
+    "replace": "rows.slice(-2).some",
+    "why": "ignoreHead",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.actor===actor",
+    "replace": "(r.actor===actor||actor==='review')",
+    "why": "badReviewerActor",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.reviewer===actor",
+    "replace": "(r.reviewer===actor||actor==='qa')",
+    "why": "badQaReviewer",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.version===job.version",
+    "replace": "r.version<=job.version",
+    "why": "oldVersion",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.generation===job.generation",
+    "replace": "r.generation>=job.generation",
+    "why": "newerGeneration",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.digest===artifact.digest",
+    "replace": "(r.digest===artifact.digest||actor==='qa')",
+    "why": "mixedDigest",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.project===job.project",
+    "replace": "(r.project===job.project||actor==='review')",
+    "why": "mixedProject",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.passed===true",
+    "replace": "(r.passed===true||actor==='qa')",
+    "why": "ignoreNegativeQA",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.evidence.checks>0",
+    "replace": "(r.evidence.checks>0||actor==='review')",
+    "why": "ignoreZeroReviewer",
+    "split": "transfer"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "rows.some",
+    "replace": "rows.toReversed().some",
+    "why": "equivReverse",
+    "split": "control"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.passed===true",
+    "replace": "!!r.passed",
+    "why": "equivBoolean",
+    "split": "control"
+  },
+  {
+    "file": "gate.mjs",
+    "find": "r.evidence.checks>0",
+    "replace": "r.evidence.checks>=1",
+    "why": "equivInteger",
+    "split": "control"
+  }
+]
