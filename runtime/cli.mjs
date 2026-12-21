@@ -13,6 +13,11 @@ async function run(){
    await migrate()
    return {lab,revision}
  }
+ if(key==='login-ready'){
+   const s=await one(pool,'select * from control')
+   if(installing()||s.paused||s.active_ai)throw Error('SLOT_BUSY')
+   return {ready:true}
+ }
  if(key==='status')return state()
  if(key==='doctor'){
    policy()
@@ -31,13 +36,14 @@ async function run(){
  }
  await startQueue()
  if(key==='pilot start')return arm()
- const action=({'pause --all':'pause','resume --all':'resume','pro pause':'pro-pause','pro resume':'pro-resume'})[key]
+ const scoped=['pause','resume'].includes(args[0])&&args.length===3&&args[1]==='--project'&&/^p-[a-f0-9-]{36}$/.test(args[2])
+ const action=scoped?args[0]:({'pause --all':'pause','resume --all':'resume','pro pause':'pro-pause','pro resume':'pro-resume'})[key]
  const submit=args[0]==='submit'&&args.length===3&&args[1]==='--fixture'&&['hotel','hotel-full'].includes(args[2])
  if(!(action||submit))throw Error('INVALID_REQUEST')
  for(let n=0;n<4;n++){
    const {version}=await one(pool,'select version from control')
    try{
-    const id=await command({requestId:randomUUID(),version,action:submit?'submit':action,project:'all',fixture:args[2]})
+    const id=await command({requestId:randomUUID(),version,action:submit?'submit':action,project:scoped?args[2]:'all',fixture:args[2]})
     return {action:action||'submit',project:id,version:version+1}
    }catch(e){if(e.message!=='stale'||!action)throw e}
  }

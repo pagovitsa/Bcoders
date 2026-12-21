@@ -11,7 +11,7 @@ export function retryIn(ai,now=Date.now()){
 }
 export async function inspect(action='check',auto=false){
  policy()
- if(lab||installing())throw Error('INSTALLER_ACTIVE')
+ if(installing()||lab)throw Error('INSTALLER_ACTIVE')
  if(!['confirm','check','enable'].includes(action))throw Error('INVALID_REQUEST')
  const db=await pool.connect()
  try{

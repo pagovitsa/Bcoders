@@ -48,7 +48,7 @@ export async function exchange(socket,input,authorize){
   await authorize(input,async()=>{
    const limit=setTimeout(()=>socket.destroy(Error('timeout')),2000)
    try{
-    socket.write('go\n')
+    socket.write(JSON.stringify({until:Number(process.hrtime.bigint()/1000000n)+750})+'\n')
     if((await read()).spawned!==true)throw Error('unconfirmed')
    }finally{clearTimeout(limit)}
   })

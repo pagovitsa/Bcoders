@@ -26,7 +26,7 @@ for row in Path('PLAN.md').read_text().splitlines():
         _, case, goal, expected, _ = [s.strip() for s in row.split('|')]
         checks[case] = dict(id=case, goal=goal, expected=expected, status='NOT_RUN', observed='Εκτός επιλεγμένου συνόλου')
 assert list(checks)==[f'T{i:02}' for i in range(1,25)]
-data = dict(revision=revision, uncommitted='excluded by git archive', suite=suite, environment=platform.platform(),
+data = dict(boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),revision=revision, uncommitted='excluded by git archive', suite=suite, environment=platform.platform(),
             path=str(report), real='Ubuntu guest, local processes and tools. PostgreSQL for state tests.',
             simulated='AI, auth, billing, context, reset, guest sleep. No billable endpoint.',
             tests=list(checks.values()))
@@ -53,8 +53,9 @@ def batch(ids, cmd, kind='json'):
         if kind=='json':
             parsed = json.loads(p.stdout)
         elif kind=='tap':
-            assert not code and 'not ok' not in p.stdout
-            assert int(re.search(r'^# tests (\d+)$',p.stdout,re.M)[1]) >= 22
+            assert not code and 'not ok' not in p.stdout and not re.search(r'(?im)^ok .*# (skip|todo)',p.stdout)
+            counts={key:int(value) for key,value in re.findall(r'^# (tests|pass|fail|skipped|todo|cancelled) (\d+)$',p.stdout,re.M)}
+            assert counts['tests']==counts['pass']>=24 and all(counts[k]==0 for k in ('fail','skipped','todo','cancelled'))
             assert 'reject before DNS and TCP' in p.stdout and 'permit each CLI operation' in p.stdout
             for case in ids:
                 n=len(re.findall(r'^ok \d+ - '+case+r' ',p.stdout,re.M))
@@ -78,7 +79,7 @@ def batch(ids, cmd, kind='json'):
         # A partial recovery drill cannot certify a guest boot.
         partial=case=='T12' and code==0 and item.get('pass') is False and 'guest' in item.get('observed','')
         checks[case].update(status='BLOCKED' if partial else 'PASS' if ok else 'FAIL',
-            observed=item.get('observed','Missing evidence'),exit=code,ended=now(),seconds=round(time.monotonic()-start,3),
+            observed=item.get('observed','Missing evidence'),exit=code,ended=now(),batchSeconds=round(time.monotonic()-start,3),
             extra={k:v for k,v in item.items() if k not in ('pass','observed')})
     save()
     print(' '.join(i+':'+checks[i]['status'] for i in ids),flush=True)
@@ -89,8 +90,17 @@ if suite!='recovery':
     if len([line for line in data.get('guardChecks',[]) if ' T06 ' in line])<2:
         for i in ['T17','T22']:checks[i]['status']='FAIL'
 if suite!='pro-guards':
-    batch(['T24'],node+['tests/time.mjs'])
+    batch(['T24'],['bash','ops/test-db.sh','time'])
     batch(['T01','T02','T12','T16'],['bash','ops/lab.sh'])
+    log=root.parent/'installations.log'
+    entries=log.read_text().splitlines() if log.is_file() else []
+    data['installations']=entries[-2:]
+    if checks['T01']['status']=='PASS':
+        if (len(entries)<2 or any(not item.startswith(revision+' ') for item in entries[-2:])
+                or entries[-1].split()[-1]!=entries[-2].split()[-1]):
+            checks['T01'].update(status='BLOCKED',observed='Need two consistent installation records for this revision')
+        else:
+            checks['T01']['observed']+=' Δύο επιτυχείς εγκαταστάσεις ίδιας έκδοσης και ίδιοι μετρητές, ρόλοι και παύσεις.'
     batch('T03 T04 T05 T07 T09 T10 T23'.split(),['bash','ops/test-db.sh','queue'])
     batch(['T13'],['bash','ops/test-backup.sh'],'backup')
     if suite=='local':

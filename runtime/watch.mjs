@@ -12,7 +12,7 @@ export function interval(a,b){
  const mono=b.mono-a.mono
  const discontinuity=a.boot!==b.boot||mono<=0||Math.abs(elapsed-mono)>30000||elapsed>360000
  const verified=!discontinuity&&a.ok&&b.ok?Math.min(elapsed,mono,300000):0
- return {elapsed,discontinuity,unknown:discontinuity||!a.ok||!b.ok?elapsed:0,verified,
+ return {elapsed,discontinuity,unknown:elapsed-verified,verified,
    ai:verified&&a.ai&&b.ai?verified:0,busy:verified&&a.busy&&b.busy?verified:0}
 }
 export async function maintain(){

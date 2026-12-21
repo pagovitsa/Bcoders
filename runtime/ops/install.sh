@@ -73,4 +73,14 @@ REVOKE ALL ON DATABASE studio FROM PUBLIC;
 SQL
 bash "$src/ops/sockets.sh"
 bash "$prefix/current/runtime/ops/activate.sh"
+for unit in bc-core bc-db bc-web bc-pro.socket bc-egress.socket bc-backup.timer bc-watch.timer;do
+ systemctl is-active --quiet "$unit"
+ systemctl is-enabled --quiet "$unit"
+done
+test "$(readlink -f "$prefix/current")" = "$release"
+(
+ cd /tmp
+ dbstate=$(runuser -u bc-pg -- "$pgbin/psql" -XAt -v ON_ERROR_STOP=1 -h /run/bc-db -p 55427 -d studio -c "SELECT paused,ai_paused,(SELECT count(*) FROM roles),(SELECT count(*) FROM migrations),(SELECT count(*) FROM deliveries),(SELECT count(*) FROM commands) FROM control")
+ printf '%s %s %s\n' "$rev" "$(date -u +%FT%TZ)" "$dbstate" >> "$release/installations.log"
+)
 echo "Prepared $rev"

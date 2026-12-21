@@ -1,15 +1,21 @@
+import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
 import {level} from './level.mjs'
 export {level}
 import {one,pool,tx,event,revision,lab} from './db.mjs'
 import {submit,freshAI} from './queue.mjs'
 import {stamp,interval} from './watch.mjs'
+function reboot(){
+ if(level()!=='L1')return false
+ const baseline=JSON.parse(readFileSync('/etc/bcoders/verified.json','utf8'))
+ return !!baseline.boot&&stamp().boot!==baseline.boot
+}
 const active=ctrl=>!ctrl.paused&&!ctrl.ai_paused&&!ctrl.active_ai&&ctrl.profile==='local-pro'&&freshAI(ctrl)&&
   ctrl.heartbeat&&Date.now()-ctrl.heartbeat<30000&&ctrl.backup&&Date.now()-ctrl.backup<900000
 export async function plan(){
  const ctrl=await one(pool,'select * from control')
  return {revision,title:'R27 · Αυτόνομος πιλότος του studio',level:level(),clock:stamp(),
-  eligibleForSmoke:!!active(ctrl)&&level()==='L1'&&!lab,measured:ctrl.measured_at,remaining:ctrl.ai.remaining,
+  rebootVerified:reboot(),eligibleForSmoke:!!active(ctrl)&&level()==='L1'&&!lab,measured:ctrl.measured_at,remaining:ctrl.ai.remaining,
   reasons:ctrl.ai.reasons,paused:ctrl.paused,aiPaused:ctrl.ai_paused,
   stages:['hotel Pro smoke','hotel-full Pro synthetic data','local secondary','urgent local during research'],
   resources:{local:2,ai:1,reserve:10,api:0},checks:'booking-v1, 17+4, one receipt, no chargeable action',
@@ -50,7 +56,7 @@ export async function advance(){
    }
    return
   }
-  if(smoke.completed||!active(ctrl))return
+  if(smoke.completed||!active(ctrl)||!reboot())return
   const row=await one(c,`SELECT d.manifest FROM deliveries d JOIN briefs b USING(project,version)
     WHERE d.project=$1 AND b.profile='local-pro' AND d.manifest->>'revision'=$2`,[smoke.info.project,revision])
   if(!row||row.manifest.origin!=='CODEX_PRO'||row.manifest.generation<2)return
@@ -68,7 +74,7 @@ export async function advance(){
 export async function report(){
  const o=await one(pool,'SELECT * FROM observation ORDER BY started DESC LIMIT 1')
  const smoke=await one(pool,"SELECT info->>'project' AS project FROM cycles WHERE kind='smoke' AND slot=$1",[revision])
- if(!o)return {revision,smoke:smoke||null,measurement:'NOT_RUN'}
+ if(!o)return {revision,smoke:smoke||null,rebootVerified:reboot(),measurement:'NOT_RUN'}
  const rows=(await pool.query("SELECT info FROM cycles WHERE kind='watch' AND started >= $1 AND started <= coalesce($2,now()) ORDER BY started",[o.started,o.closed])).rows.map(r=>r.info)
  const windows=[]
  for(const hours of [72,168,720]){
@@ -89,6 +95,8 @@ export async function report(){
    confirmed,unknown:unknown+tail,longest:Math.max(longest,tail),ai,complete:elapsed>=hours*3600000})
  }
  const attempts=await one(pool,`SELECT count(*)::int attempts, sum(a.seconds) FILTER (WHERE t.step='produce' AND b.profile='local-pro') AS ai_seconds,
-   count(*) FILTER(WHERE a.outcome='failed')::int failures FROM attempts a JOIN tasks t ON t.id=a.task JOIN briefs b USING(project,version) WHERE a.started>=$1`,[o.started])
+   count(*) FILTER(WHERE a.outcome='failed')::int failures FROM attempts a JOIN tasks t ON t.id=a.task JOIN briefs b USING(project,version)
+   WHERE a.started>=$1 AND a.started<=coalesce($2,now()) AND (t.project=ANY($3) OR t.project IN
+      (SELECT info->>'project' FROM cycles WHERE kind='arrival' AND slot=$4))`,[o.started,o.closed,[o.plan.primary,o.plan.secondary],o.id])
  return {...o,windows,attempts,overlap:true,verdict:'Απαιτείται ανεξάρτητη αξιολόγηση'}
 }

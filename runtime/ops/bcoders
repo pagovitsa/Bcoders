@@ -30,6 +30,7 @@ case "$*" in
  'pro login')
   test -t 0 && test -t 1 && test -t 2 || exit 1
   [[ ! -e /etc/bcoders/installer ]] || { echo INSTALLER_ACTIVE; exit 1; }
+  core login-ready
   sudo -n systemd-run --quiet --pty --wait --collect --uid=bc-pro --working-directory=/var/lib/bc-pro -p PrivateNetwork=yes -p PrivateTmp=yes -p ProtectHome=yes -p NoNewPrivileges=yes -p ProtectSystem=strict -p ReadWritePaths=/var/lib/bc-pro /usr/bin/env -i HOME=/var/lib/bc-pro CODEX_HOME=/var/lib/bc-pro/codex CODEX_BIN="$root/node_modules/.bin/codex" PATH=/opt/bcoders/node/bin:/usr/bin:/bin /usr/bin/flock -n /var/lib/bc-pro/cli.lock "$node" "$root/pro/login.mjs";;
  'handoff --installer-closed')
   test -t 0 && test -t 1 || exit 1
@@ -48,6 +49,6 @@ case "$*" in
   exec /usr/bin/python3 -B ops/verify.py "$3";;
  backup|restore-test|standby)
   sudo -n -u bc-pg bash "$root/ops/backup.sh" "$1";;
- 'status'|'doctor'|'history'|'pilot start'|'pilot status'|'pilot report'|'pilot plan --duration 72h'|'pro check'|'pro pause'|'pro resume'|'pro enable'|'pause --all'|'resume --all'|'submit --fixture hotel'|'submit --fixture hotel-full') core "$@";;
+ 'pause --project p-'*|'resume --project p-'*|'status'|'doctor'|'history'|'pilot start'|'pilot status'|'pilot report'|'pilot plan --duration 72h'|'pro check'|'pro pause'|'pro resume'|'pro enable'|'pause --all'|'resume --all'|'submit --fixture hotel'|'submit --fixture hotel-full') core "$@";;
  *) echo 'Unknown command' >&2; exit 64;;
 esac

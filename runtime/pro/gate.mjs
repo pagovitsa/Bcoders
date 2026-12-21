@@ -14,6 +14,11 @@ const receiptPath = join(home, 'confirmation.json')
 const marker = join(home, 'active-group')
 let started = false
 
+export function currentGrant(line,now=Number(process.hrtime.bigint()/1000000n)){
+  const {until}=JSON.parse(line)
+  return Number.isSafeInteger(until)&&until>now&&until-now<=750
+}
+
 export function deployment() {
   verifyEnvironment(process.env)
   requireSafe(!existsSync('/etc/bcoders/installer'), 'SLOT_BUSY')
@@ -63,14 +68,15 @@ async function invoke(request, cwd, fd, lines, url) {
   childEnv.HTTPS_PROXY=childEnv.HTTP_PROXY=url
   const run = async (args, timeout, fallback, handler) => {
     process.stdout.write(JSON.stringify({requestStart:args[0]})+'\n')
-    requireSafe((await lines.next()).value === 'go', 'SLOT_BUSY')
+    const grant=(await lines.next()).value
     requireSafe(!existsSync('/etc/bcoders/installer'), 'SLOT_BUSY')
     if(args[0]==='exec'){
       const now=Date.now()
       requireSafe(now>=Date.parse(before.checkedAt)&&now-Date.parse(before.checkedAt)<=60000&&
         Date.parse(before.expiresAt)>now&&before.windows.every(w=>w.resetsAt==null||w.resetsAt*1000>now),'QUOTA_UNKNOWN')
-      started=true
     }
+    requireSafe(currentGrant(grant),'SLOT_BUSY')
+    if(args[0]==='exec')started=true
     const pending = runChild({ bin, args, env: childEnv, cwd, fd, timeout, fallback, marker }, handler)
     process.stdout.write('{"spawned":true}\n')
     return pending
