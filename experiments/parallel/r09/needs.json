@@ -1,0 +1,127 @@
+[
+  {
+    "id": 1,
+    "roles": [
+      24,
+      25
+    ],
+    "flags": []
+  },
+  {
+    "id": 2,
+    "roles": [
+      19,
+      27,
+      40
+    ],
+    "flags": [
+      "ui",
+      "code"
+    ]
+  },
+  {
+    "id": 3,
+    "roles": [
+      33,
+      38,
+      46
+    ],
+    "flags": [
+      "write"
+    ]
+  },
+  {
+    "id": 4,
+    "roles": [
+      11,
+      13
+    ],
+    "flags": [
+      "evidence"
+    ]
+  },
+  {
+    "id": 5,
+    "roles": [
+      14,
+      15,
+      50
+    ],
+    "flags": [
+      "experiment"
+    ]
+  },
+  {
+    "id": 6,
+    "roles": [
+      18,
+      21,
+      22
+    ],
+    "flags": []
+  },
+  {
+    "id": 7,
+    "roles": [
+      28,
+      41
+    ],
+    "flags": [
+      "code"
+    ]
+  },
+  {
+    "id": 8,
+    "roles": [
+      32,
+      34,
+      43,
+      51
+    ],
+    "flags": [
+      "code",
+      "boundary"
+    ]
+  },
+  {
+    "id": 9,
+    "roles": [
+      44,
+      47,
+      49
+    ],
+    "flags": [
+      "release"
+    ]
+  },
+  {
+    "id": 10,
+    "roles": [
+      8,
+      9,
+      50
+    ],
+    "flags": [
+      "experiment"
+    ]
+  },
+  {
+    "id": 11,
+    "roles": [
+      27,
+      42,
+      45
+    ],
+    "flags": [
+      "code",
+      "offline"
+    ]
+  },
+  {
+    "id": 12,
+    "roles": [
+      10
+    ],
+    "flags": []
+  }
+]
