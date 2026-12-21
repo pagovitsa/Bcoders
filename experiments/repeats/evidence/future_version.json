@@ -1,0 +1,56 @@
+[
+  {
+    "mode": "initial",
+    "original": {
+      "v": 2,
+      "doc": {
+        "path": [
+          0,
+          1
+        ]
+      }
+    },
+    "preserved": false
+  },
+  {
+    "mode": "score",
+    "original": {
+      "v": 2,
+      "doc": {
+        "path": [
+          0,
+          1
+        ]
+      }
+    },
+    "preserved": true
+  },
+  {
+    "mode": "initial",
+    "original": {
+      "v": 2,
+      "doc": {
+        "path": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "preserved": false
+  },
+  {
+    "mode": "score",
+    "original": {
+      "v": 2,
+      "doc": {
+        "path": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "preserved": true
+  }
+]

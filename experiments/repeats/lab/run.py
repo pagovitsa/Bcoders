@@ -9,14 +9,14 @@ def save(path,data):
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
 
 
-def run(browser,args,c,p):
+def run(browser,args,c,p,builder=assemble):
     dest=args.dest.resolve()
     r=args.round
     mode=args.mode
     cwd=dest/r/c/p
     out=dest/"evidence"/r/p/c
     out.mkdir(parents=True,exist_ok=True)
-    key=assemble(cwd,r,c,p,mode)
+    key=builder(cwd,r,c,p,mode)
     if args.deps:
         (cwd/"node_modules").symlink_to(args.deps.resolve(),target_is_directory=True)
     else:

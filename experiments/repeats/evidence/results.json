@@ -1,0 +1,1532 @@
+{
+  "summary": {
+    "A": {
+      "core": 20,
+      "recovery": 24,
+      "design": 28.6667,
+      "quality": 72.6667,
+      "innovation": 21.6667,
+      "score": 94.3333,
+      "passed": 9,
+      "eligible": true
+    },
+    "B": {
+      "core": 20,
+      "recovery": 24,
+      "design": 27.5556,
+      "quality": 71.5556,
+      "innovation": 21.6667,
+      "score": 93.2222,
+      "passed": 9,
+      "eligible": true
+    },
+    "C": {
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 23,
+      "score": 95,
+      "passed": 9,
+      "eligible": true
+    },
+    "D": {
+      "core": 20,
+      "recovery": 24,
+      "design": 26.8889,
+      "quality": 70.8889,
+      "innovation": 23,
+      "score": 93.8889,
+      "passed": 9,
+      "eligible": true
+    },
+    "E": {
+      "core": 20,
+      "recovery": 24,
+      "design": 27.1111,
+      "quality": 71.1111,
+      "innovation": 23.3333,
+      "score": 94.4444,
+      "passed": 9,
+      "eligible": true
+    }
+  },
+  "leaders": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "pairs": {
+    "B-A": {
+      "quality": -1.1111,
+      "design": -1.1111,
+      "innovation": 0,
+      "score": -1.1111,
+      "wins": 0,
+      "ties": 5,
+      "losses": 4
+    },
+    "D-C": {
+      "quality": -1.1111,
+      "design": -1.1111,
+      "innovation": 0,
+      "score": -1.1111,
+      "wins": 0,
+      "ties": 5,
+      "losses": 4
+    },
+    "C-A": {
+      "quality": -0.6667,
+      "design": -0.6667,
+      "innovation": 1.3333,
+      "score": 0.6667,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "D-B": {
+      "quality": -0.6667,
+      "design": -0.6667,
+      "innovation": 1.3333,
+      "score": 0.6667,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "E-B": {
+      "quality": -0.4444,
+      "design": -0.4444,
+      "innovation": 1.6667,
+      "score": 1.2222,
+      "wins": 5,
+      "ties": 2,
+      "losses": 2
+    },
+    "E-D": {
+      "quality": 0.2222,
+      "design": 0.2222,
+      "innovation": 0.3333,
+      "score": 0.5556,
+      "wins": 2,
+      "ties": 7,
+      "losses": 0
+    }
+  },
+  "rounds": {
+    "1": {
+      "A": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28.6667,
+        "quality": 72.6667,
+        "innovation": 19,
+        "score": 91.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "B": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26.6667,
+        "quality": 70.6667,
+        "innovation": 19,
+        "score": 89.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "C": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28.6667,
+        "quality": 72.6667,
+        "innovation": 24,
+        "score": 96.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "D": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26.6667,
+        "quality": 70.6667,
+        "innovation": 24,
+        "score": 94.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "E": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26.6667,
+        "quality": 70.6667,
+        "innovation": 24,
+        "score": 94.6667,
+        "passed": 3,
+        "eligible": true
+      }
+    },
+    "2": {
+      "A": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28.6667,
+        "quality": 72.6667,
+        "innovation": 23,
+        "score": 95.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "B": {
+        "core": 20,
+        "recovery": 24,
+        "design": 27.3333,
+        "quality": 71.3333,
+        "innovation": 23,
+        "score": 94.3333,
+        "passed": 3,
+        "eligible": true
+      },
+      "C": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28,
+        "quality": 72,
+        "innovation": 22,
+        "score": 94,
+        "passed": 3,
+        "eligible": true
+      },
+      "D": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26.6667,
+        "quality": 70.6667,
+        "innovation": 22,
+        "score": 92.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "E": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26.6667,
+        "quality": 70.6667,
+        "innovation": 22,
+        "score": 92.6667,
+        "passed": 3,
+        "eligible": true
+      }
+    },
+    "3": {
+      "A": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28.6667,
+        "quality": 72.6667,
+        "innovation": 23,
+        "score": 95.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "B": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28.6667,
+        "quality": 72.6667,
+        "innovation": 23,
+        "score": 95.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "C": {
+        "core": 20,
+        "recovery": 24,
+        "design": 27.3333,
+        "quality": 71.3333,
+        "innovation": 23,
+        "score": 94.3333,
+        "passed": 3,
+        "eligible": true
+      },
+      "D": {
+        "core": 20,
+        "recovery": 24,
+        "design": 27.3333,
+        "quality": 71.3333,
+        "innovation": 23,
+        "score": 94.3333,
+        "passed": 3,
+        "eligible": true
+      },
+      "E": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28,
+        "quality": 72,
+        "innovation": 24,
+        "score": 96,
+        "passed": 3,
+        "eligible": true
+      }
+    }
+  },
+  "projects": {
+    "mix": {
+      "A": {
+        "core": 20,
+        "recovery": 24,
+        "design": 29.3333,
+        "quality": 73.3333,
+        "innovation": 21,
+        "score": 94.3333,
+        "passed": 3,
+        "eligible": true
+      },
+      "B": {
+        "core": 20,
+        "recovery": 24,
+        "design": 29.3333,
+        "quality": 73.3333,
+        "innovation": 21,
+        "score": 94.3333,
+        "passed": 3,
+        "eligible": true
+      },
+      "C": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28.6667,
+        "quality": 72.6667,
+        "innovation": 23,
+        "score": 95.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "D": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28.6667,
+        "quality": 72.6667,
+        "innovation": 23,
+        "score": 95.6667,
+        "passed": 3,
+        "eligible": true
+      },
+      "E": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28.6667,
+        "quality": 72.6667,
+        "innovation": 23,
+        "score": 95.6667,
+        "passed": 3,
+        "eligible": true
+      }
+    },
+    "moon": {
+      "A": {
+        "core": 20,
+        "recovery": 24,
+        "design": 29.3333,
+        "quality": 73.3333,
+        "innovation": 23,
+        "score": 96.3333,
+        "passed": 3,
+        "eligible": true
+      },
+      "B": {
+        "core": 20,
+        "recovery": 24,
+        "design": 27.3333,
+        "quality": 71.3333,
+        "innovation": 23,
+        "score": 94.3333,
+        "passed": 3,
+        "eligible": true
+      },
+      "C": {
+        "core": 20,
+        "recovery": 24,
+        "design": 28,
+        "quality": 72,
+        "innovation": 23,
+        "score": 95,
+        "passed": 3,
+        "eligible": true
+      },
+      "D": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26,
+        "quality": 70,
+        "innovation": 23,
+        "score": 93,
+        "passed": 3,
+        "eligible": true
+      },
+      "E": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26.6667,
+        "quality": 70.6667,
+        "innovation": 23,
+        "score": 93.6667,
+        "passed": 3,
+        "eligible": true
+      }
+    },
+    "front": {
+      "A": {
+        "core": 20,
+        "recovery": 24,
+        "design": 27.3333,
+        "quality": 71.3333,
+        "innovation": 21,
+        "score": 92.3333,
+        "passed": 3,
+        "eligible": true
+      },
+      "B": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26,
+        "quality": 70,
+        "innovation": 21,
+        "score": 91,
+        "passed": 3,
+        "eligible": true
+      },
+      "C": {
+        "core": 20,
+        "recovery": 24,
+        "design": 27.3333,
+        "quality": 71.3333,
+        "innovation": 23,
+        "score": 94.3333,
+        "passed": 3,
+        "eligible": true
+      },
+      "D": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26,
+        "quality": 70,
+        "innovation": 23,
+        "score": 93,
+        "passed": 3,
+        "eligible": true
+      },
+      "E": {
+        "core": 20,
+        "recovery": 24,
+        "design": 26,
+        "quality": 70,
+        "innovation": 24,
+        "score": 94,
+        "passed": 3,
+        "eligible": true
+      }
+    }
+  },
+  "without_round": {
+    "1": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "2": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "3": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ]
+  },
+  "without_project": {
+    "mix": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "moon": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "front": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ]
+  },
+  "without_panel_slot": {
+    "1": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "2": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "3": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ]
+  },
+  "rows": [
+    {
+      "code": "A",
+      "project": "mix",
+      "round": "1",
+      "alias": "A",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 18,
+      "score": 90,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "code": "B",
+      "project": "mix",
+      "round": "1",
+      "alias": "B",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 18,
+      "score": 90,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "code": "C",
+      "project": "mix",
+      "round": "1",
+      "alias": "C",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "D",
+      "project": "mix",
+      "round": "1",
+      "alias": "D",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "E",
+      "project": "mix",
+      "round": "1",
+      "alias": "D",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "A",
+      "project": "mix",
+      "round": "2",
+      "alias": "A",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "B",
+      "project": "mix",
+      "round": "2",
+      "alias": "B",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "C",
+      "project": "mix",
+      "round": "2",
+      "alias": "C",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 21,
+      "score": 93,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "code": "D",
+      "project": "mix",
+      "round": "2",
+      "alias": "D",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 21,
+      "score": 93,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "code": "E",
+      "project": "mix",
+      "round": "2",
+      "alias": "D",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 21,
+      "score": 93,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "code": "A",
+      "project": "mix",
+      "round": "3",
+      "alias": "A",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 32,
+      "quality": 76,
+      "innovation": 21,
+      "score": 97,
+      "marks": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    },
+    {
+      "code": "B",
+      "project": "mix",
+      "round": "3",
+      "alias": "B",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 32,
+      "quality": 76,
+      "innovation": 21,
+      "score": 97,
+      "marks": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    },
+    {
+      "code": "C",
+      "project": "mix",
+      "round": "3",
+      "alias": "C",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 30,
+      "quality": 74,
+      "innovation": 24,
+      "score": 98,
+      "marks": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "D",
+      "project": "mix",
+      "round": "3",
+      "alias": "D",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 30,
+      "quality": 74,
+      "innovation": 24,
+      "score": 98,
+      "marks": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "E",
+      "project": "mix",
+      "round": "3",
+      "alias": "D",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 30,
+      "quality": 74,
+      "innovation": 24,
+      "score": 98,
+      "marks": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "A",
+      "project": "moon",
+      "round": "1",
+      "alias": "A",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 30,
+      "quality": 74,
+      "innovation": 21,
+      "score": 95,
+      "marks": [
+        4,
+        4,
+        4,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "code": "B",
+      "project": "moon",
+      "round": "1",
+      "alias": "B",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 21,
+      "score": 91,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "code": "C",
+      "project": "moon",
+      "round": "1",
+      "alias": "C",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 30,
+      "quality": 74,
+      "innovation": 24,
+      "score": 98,
+      "marks": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "D",
+      "project": "moon",
+      "round": "1",
+      "alias": "D",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "E",
+      "project": "moon",
+      "round": "1",
+      "alias": "D",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "A",
+      "project": "moon",
+      "round": "2",
+      "alias": "A",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 30,
+      "quality": 74,
+      "innovation": 24,
+      "score": 98,
+      "marks": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "B",
+      "project": "moon",
+      "round": "2",
+      "alias": "B",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        3,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "C",
+      "project": "moon",
+      "round": "2",
+      "alias": "C",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 21,
+      "score": 93,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "code": "D",
+      "project": "moon",
+      "round": "2",
+      "alias": "D",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 21,
+      "score": 91,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "code": "E",
+      "project": "moon",
+      "round": "2",
+      "alias": "D",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 21,
+      "score": 91,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "code": "A",
+      "project": "moon",
+      "round": "3",
+      "alias": "A",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        3,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "B",
+      "project": "moon",
+      "round": "3",
+      "alias": "B",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        3,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "C",
+      "project": "moon",
+      "round": "3",
+      "alias": "C",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "D",
+      "project": "moon",
+      "round": "3",
+      "alias": "D",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "E",
+      "project": "moon",
+      "round": "3",
+      "alias": "B",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        3,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "A",
+      "project": "front",
+      "round": "1",
+      "alias": "A",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 18,
+      "score": 90,
+      "marks": [
+        3,
+        4,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "code": "B",
+      "project": "front",
+      "round": "1",
+      "alias": "B",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 18,
+      "score": 88,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "code": "C",
+      "project": "front",
+      "round": "1",
+      "alias": "C",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        3,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "D",
+      "project": "front",
+      "round": "1",
+      "alias": "D",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "E",
+      "project": "front",
+      "round": "1",
+      "alias": "D",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "A",
+      "project": "front",
+      "round": "2",
+      "alias": "A",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 21,
+      "score": 93,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "code": "B",
+      "project": "front",
+      "round": "2",
+      "alias": "B",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 21,
+      "score": 91,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "code": "C",
+      "project": "front",
+      "round": "2",
+      "alias": "C",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 28,
+      "quality": 72,
+      "innovation": 24,
+      "score": 96,
+      "marks": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "D",
+      "project": "front",
+      "round": "2",
+      "alias": "D",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "E",
+      "project": "front",
+      "round": "2",
+      "alias": "D",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "A",
+      "project": "front",
+      "round": "3",
+      "alias": "A",
+      "label": "M",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "B",
+      "project": "front",
+      "round": "3",
+      "alias": "B",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "code": "C",
+      "project": "front",
+      "round": "3",
+      "alias": "C",
+      "label": "L",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 21,
+      "score": 91,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "code": "D",
+      "project": "front",
+      "round": "3",
+      "alias": "D",
+      "label": "K",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 21,
+      "score": 91,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "code": "E",
+      "project": "front",
+      "round": "3",
+      "alias": "B",
+      "label": "N",
+      "passed": true,
+      "failures": [],
+      "core": 20,
+      "recovery": 24,
+      "design": 26,
+      "quality": 70,
+      "innovation": 24,
+      "score": 94,
+      "marks": [
+        3,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    }
+  ]
+}

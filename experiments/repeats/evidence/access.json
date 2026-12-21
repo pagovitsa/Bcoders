@@ -1,0 +1,1722 @@
+{
+  "1/mix/A": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "1/mix/B": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "1/mix/C": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "1/mix/D": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "1/mix/E": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "1/moon/A": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "1/moon/B": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "1/moon/C": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "1/moon/D": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "1/moon/E": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "1/front/A": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "1/front/B": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "1/front/C": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "1/front/D": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "1/front/E": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-1\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/mix/A": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "2/mix/B": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "2/mix/C": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "2/mix/D": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "2/mix/E": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "2/moon/A": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/moon/B": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/moon/C": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/moon/D": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/moon/E": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/front/A": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/front/B": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/front/C": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/front/D": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "2/front/E": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"toggle-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-2\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"toggle-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/mix/A": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "3/mix/B": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "3/mix/C": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "3/mix/D": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "3/mix/E": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 1,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"mute-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "3/moon/A": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/moon/B": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/moon/C": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/moon/D": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/moon/E": [
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 5,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-0\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [
+        {
+          "rule": "label-content-name-mismatch",
+          "count": 4,
+          "examples": [
+            {
+              "selector": "button[data-testid=\"cell-3\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-6\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "selector": "button[data-testid=\"cell-8\"]",
+              "message": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/front/A": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/front/B": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/front/C": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/front/D": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "3/front/E": [
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    },
+    {
+      "violations": [],
+      "manual": [
+        "color-contrast"
+      ]
+    }
+  ]
+}
