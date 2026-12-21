@@ -1,82 +1,36 @@
 {
   "paused": false,
-  "phase": 38,
+  "phase": 39,
   "steps": [
-    "Απογραφή skills στην HQ",
-    "Αντιστοίχιση για 51 ρόλους",
-    "Έλεγχος ασφάλειας και συμβατότητας",
-    "Φόρτωση και καταγραφή έκδοσης",
-    "Σύγκριση με και χωρίς skills",
-    "Πληρότητα γνώσης",
-    "Πολυγλωσσική ανάκτηση",
-    "Ανεξάρτητη πιστοποίηση και αναίρεση",
-    "Dashboard και επαλήθευση εγκατάστασης στην HQ"
+    "Σενάρια",
+    "Πειραματικά skills",
+    "Κλείδωμα σύγκρισης",
+    "Βασικά παραδοτέα",
+    "Παραδοτέα με οδηγίες",
+    "Τυφλή κρίση",
+    "Ανεξάρτητος έλεγχος",
+    "Απόφαση και αναίρεση",
+    "Ενσωμάτωση αποτελεσμάτων στην HQ"
   ],
   "completed": [
     {
-      "step": "R38.1",
+      "step": "R39.1",
       "verified": true,
-      "commit": "64a65d66511ce607fe8d9f75c0a265da18e61c75",
-      "evidence": "experiments/r38/inventory.md",
-      "startedAt": "2026-12-21T15:41:28+02:00",
-      "trigger": "Codex heartbeat, scheduler last_run_at 2026-12-21T13:41:28.300Z"
+      "commit": "d5ad4e670549eb67140203943ad126b936918462",
+      "evidence": "experiments/r39/protocol.md"
     },
     {
-      "step": "R38.2",
+      "step": "R39.2",
       "verified": true,
-      "commit": "9b305bf6f2761c19461a0874198adc5685783d18",
-      "evidence": "experiments/r38/mapping.md",
-      "startedAt": "2026-12-21T15:56:29+02:00"
+      "commit": "d5ad4e670549eb67140203943ad126b936918462",
+      "evidence": "experiments/r39/protocol.md"
     },
     {
-      "step": "R38.3",
+      "step": "R39.3",
       "verified": true,
-      "commit": "277cea9005deb1176bd7f27e8a271db03249c7ec",
-      "evidence": "experiments/r38/screen.md",
-      "startedAt": "2026-12-21T16:11:29+02:00"
-    },
-    {
-      "step": "R38.4",
-      "verified": true,
-      "commit": "4ff43b3e6eb38e63947edfdd0e514cab52d54730",
-      "evidence": "experiments/r38/loader.md",
-      "startedAt": "2026-12-21T16:26:29+02:00"
-    },
-    {
-      "step": "R38.5",
-      "verified": true,
-      "commit": "e190273b9ee7c9219db97d6c0e1395e41f74b743",
-      "evidence": "experiments/r38/comparison.md",
-      "startedAt": "2026-12-21T16:33:53+02:00"
-    },
-    {
-      "step": "R38.6",
-      "verified": true,
-      "commit": "6998bcad33d7e1bb8c84a63c9308207e1f562662",
-      "evidence": "experiments/r38/coverage.md",
-      "startedAt": "2026-12-21T14:40:50Z"
-    },
-    {
-      "step": "R38.7",
-      "verified": true,
-      "commit": "cb4acb28527ad2feb87af995ae0cc89bfe4e987b",
-      "evidence": "experiments/r38/language.md",
-      "startedAt": "2026-12-21T14:43:59Z"
-    },
-    {
-      "step": "R38.8",
-      "verified": true,
-      "commit": "125257ac062e610fe8e98f6d7ae83999779de4fb",
-      "evidence": "experiments/r38/cert.md",
-      "startedAt": "2026-12-21T14:45:19Z"
-    },
-    {
-      "step": "R38.9",
-      "verified": true,
-      "commit": "ce68d3e3546a2d5f4e834497d188a5a1052a332a",
-      "evidence": "experiments/r38/README.md",
-      "startedAt": "2026-12-21T14:46:35Z"
+      "commit": "d5ad4e670549eb67140203943ad126b936918462",
+      "evidence": "experiments/r39/protocol.md"
     }
   ],
-  "active": null
+  "active": "R39.4"
 }
