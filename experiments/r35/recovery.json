@@ -1,0 +1,80 @@
+{
+  "cedar": [
+    {
+      "width": 320,
+      "storageFailure": true,
+      "undoEnabled": true,
+      "observed": 3,
+      "expected": 2,
+      "passed": false
+    },
+    {
+      "width": 768,
+      "storageFailure": true,
+      "undoEnabled": true,
+      "observed": 3,
+      "expected": 2,
+      "passed": false
+    },
+    {
+      "width": 1280,
+      "storageFailure": true,
+      "undoEnabled": true,
+      "observed": 3,
+      "expected": 2,
+      "passed": false
+    }
+  ],
+  "olive": [
+    {
+      "width": 320,
+      "storageFailure": true,
+      "undoEnabled": false,
+      "observed": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "storageFailure": true,
+      "undoEnabled": false,
+      "observed": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "storageFailure": true,
+      "undoEnabled": false,
+      "observed": 2,
+      "expected": 2,
+      "passed": true
+    }
+  ],
+  "pine": [
+    {
+      "width": 320,
+      "storageFailure": true,
+      "undoEnabled": false,
+      "observed": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "storageFailure": true,
+      "undoEnabled": false,
+      "observed": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "storageFailure": true,
+      "undoEnabled": false,
+      "observed": 2,
+      "expected": 2,
+      "passed": true
+    }
+  ]
+}

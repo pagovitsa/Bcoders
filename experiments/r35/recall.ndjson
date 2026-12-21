@@ -1,0 +1,2 @@
+{"mode":"direct","cases":10,"expected":14,"useful":8,"returned":8,"medianMs":0.004583999999997701}
+{"mode":"graph","cases":10,"expected":14,"useful":14,"returned":14,"medianMs":0.004279000000000366}

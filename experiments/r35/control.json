@@ -1,0 +1,49 @@
+{
+  "source": "546a631b23351fd2c0557fe386800e29052c265bd5c6d40d81d88cbb0376a931",
+  "bytes": 315,
+  "built": true,
+  "digest": "c1a6822991ef2b888e34f1525645be329d2cf333ecf7d7d6a74c4797e0fac88c",
+  "qa": 0,
+  "review": 0,
+  "failure": "Υπολογιστής · Αστοχία στο βήμα 3. Κινητό · Αστοχία στο βήμα 3. Tablet · Αστοχία στο βήμα 3.",
+  "elapsedMs": 15547,
+  "hidden": {
+    "quality": {
+      "passed": 0,
+      "total": 21,
+      "cases": {
+        "320_controls": false,
+        "320_keyboard": false,
+        "320_sites": false,
+        "320_empty": false,
+        "320_full": false,
+        "320_stale": false,
+        "320_stale_same": false,
+        "768_controls": false,
+        "768_keyboard": false,
+        "768_sites": false,
+        "768_empty": false,
+        "768_full": false,
+        "768_stale": false,
+        "768_stale_same": false,
+        "1280_controls": false,
+        "1280_keyboard": false,
+        "1280_sites": false,
+        "1280_empty": false,
+        "1280_full": false,
+        "1280_stale": false,
+        "1280_stale_same": false
+      }
+    },
+    "innovation": {
+      "passed": 0,
+      "total": 3,
+      "cases": {
+        "320_both_hints": false,
+        "768_both_hints": false,
+        "1280_both_hints": false
+      }
+    },
+    "completed": true
+  }
+}

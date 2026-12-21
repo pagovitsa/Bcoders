@@ -1,0 +1,48 @@
+{
+  "source": "8386fc6eaabbfe803dcb5de8fa675f00e45dd47e159d1c70ddea19e4e4de50cb",
+  "bytes": 9000,
+  "built": true,
+  "digest": "4df0f9c29fccb588e807b141568568099adee9e1a44c5d56d33e61adfdc3a05d",
+  "qa": 39,
+  "review": 4,
+  "elapsedMs": 9013,
+  "hidden": {
+    "quality": {
+      "passed": 21,
+      "total": 21,
+      "cases": {
+        "320_controls": true,
+        "320_keyboard": true,
+        "320_sites": true,
+        "320_empty": true,
+        "320_full": true,
+        "320_stale": true,
+        "320_stale_same": true,
+        "768_controls": true,
+        "768_keyboard": true,
+        "768_sites": true,
+        "768_empty": true,
+        "768_full": true,
+        "768_stale": true,
+        "768_stale_same": true,
+        "1280_controls": true,
+        "1280_keyboard": true,
+        "1280_sites": true,
+        "1280_empty": true,
+        "1280_full": true,
+        "1280_stale": true,
+        "1280_stale_same": true
+      }
+    },
+    "innovation": {
+      "passed": 3,
+      "total": 3,
+      "cases": {
+        "320_both_hints": true,
+        "768_both_hints": true,
+        "1280_both_hints": true
+      }
+    },
+    "completed": true
+  }
+}
