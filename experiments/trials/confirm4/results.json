@@ -1,0 +1,59 @@
+{
+  "v3": {
+    "before": {
+      "integer": "stale_hold",
+      "boolean": "stale_hold",
+      "backup": "stale_hold",
+      "reviewer": "roster_hold"
+    },
+    "after": {
+      "integer": "confirmed",
+      "boolean": "confirmed",
+      "backup": "confirmed",
+      "reviewer": "roster_hold"
+    },
+    "reassigned": {
+      "1": "confirmed",
+      "alt": "confirmed"
+    },
+    "old_generation": "confirmed"
+  },
+  "v4": {
+    "before": {
+      "integer": "roster_hold",
+      "boolean": "roster_hold",
+      "backup": "stale_hold",
+      "reviewer": "roster_hold"
+    },
+    "after": {
+      "integer": "roster_hold",
+      "boolean": "roster_hold",
+      "backup": "stale_hold",
+      "reviewer": "roster_hold"
+    },
+    "reassigned": {
+      "1": "stale_hold",
+      "alt": "confirmed"
+    },
+    "old_generation": "stale_hold"
+  },
+  "before_pending": {
+    "processes": 8,
+    "waves": 2,
+    "receipts": 2,
+    "unauthorized_confirmations": 0
+  },
+  "after_pending": {
+    "processes": 8,
+    "waves": 2,
+    "receipts": 2,
+    "unauthorized_confirmations": 0
+  },
+  "second_lock": "stale_hold",
+  "missing_second_guard": "confirmed",
+  "bounds": {
+    "type_denials": 30,
+    "oversized_generation": "OverflowError",
+    "previous_payload_same_generation": "confirmed"
+  }
+}
