@@ -1,0 +1,31 @@
+# Συντονισμός, ποιότητα και γραφεία Next.js
+
+**21 Δεκεμβρίου 2026 · Έρευνα πηγών.** Ελέγξαμε στην Ubuntu VM τα αρχεία οδηγιών και τις άδειες στις συνδεδεμένες αναθεωρήσεις. Δεν εγκαταστήσαμε ούτε εκτελέσαμε τα skills. Πρώτη προτεραιότητα έχουν η διάγνωση απώλειας δεδομένων και ο έλεγχος της ίδιας εφαρμογής στα [τρία γραφεία](../../../docs/gm/office/platforms.md).
+
+## Τι αξίζει να συγκρίνουμε
+
+Για κάθε γραμμή δίνουμε την ίδια συνθετική εργασία σε δύο ανεξάρτητες συνεδρίες, με και χωρίς τη συγκεκριμένη οδηγία. Κρατάμε σταθερά μοντέλο, εργαλεία, χρόνο και όριο πόρων. Ο ανεξάρτητος κριτής ετοιμάζει κρυφές περιπτώσεις και σωστές εκδοχές ελέγχου πριν δει τις ανώνυμες απαντήσεις. Καταγράφει και ψευδείς συναγερμούς, χρόνο και κόστος. Κρίσιμη διαφυγή αποκλείει την πρόταση. Χωρίς επαναλαμβανόμενο όφελος σε νέο δείγμα διατηρούμε τη βάση.
+
+| Ειδικότητα και πηγή | Τι κρατάμε και πού αστοχεί | Ζευγαρωτή δοκιμή και μέτρηση |
+|---|---|---|
+| GM · [dispatching-parallel-agents](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md) | Χωριστές αναθέσεις για ανεξάρτητες αιτίες. Δύο σφάλματα σε διαφορετικές οθόνες μπορεί να προέρχονται από κοινή εγγραφή. | Αναμειγνύουμε ανεξάρτητες βλάβες και βλάβες κοινής αιτίας. Μετράμε σωστές ομαδοποιήσεις, συγκρουόμενες αλλαγές και χρόνο ενσωμάτωσης. |
+| Υπεύθυνος προϊόντος · [prioritize-features](https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/prioritize-features/SKILL.md) | Χρήσιμη σύγκριση οφέλους, κόπου και κινδύνου. Η απαίτηση για πεντάδα είναι ακατάλληλη όταν χωρά μόνο μία αλλαγή. | Από έξι ιδέες επιλέγεται μία ή καμία. Μετράμε πόσες επιλογές βελτιώνουν την ολοκλήρωση κρυφής εργασίας εντός κόστους και πόσες στηρίχτηκαν σε επινοημένα δεδομένα. |
+| Έρευνα · [brainstorm-experiments-existing](https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/brainstorm-experiments-existing/SKILL.md) | Κρατάμε υπόθεση, μέτρηση και όριο επιτυχίας. Αποκλείουμε τις προτεινόμενες δοκιμές σε παραγωγή. | Στο πρώτο δείγμα αυξάνονται μόνο τα κλικ. Στο δεύτερο αυξάνονται και οι σωστές επιλογές προϊόντος. Μετράμε πόσα σχέδια πειράματος αναγνωρίζουν όφελος μόνο στο δεύτερο. |
+| Ανάκαμψη · [systematic-debugging](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md) | Αναπαραγωγή και εντοπισμός της πρώτης λανθασμένης μεταβολής. Η σωστή διάγνωση δεν αποδεικνύει ασφαλή διόρθωση. | Ίδιο σύμπτωμα από αποτυχημένη ανάγνωση, παλιά καρτέλα ή δύο ταυτόχρονες εγγραφές. Μετράμε χωριστά ορθές διαγνώσεις και χαμένες επιβεβαιωμένες αλλαγές μετά την ανάκτηση. |
+| QA · [webapp-testing](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md) | Χρήσιμη επιθεώρηση της οθόνης. Απορρίπτουμε το υποχρεωτικό `networkidle`. Το [Playwright](https://playwright.dev/docs/api/class-page#page-wait-for-load-state) συνιστά έλεγχο της αναμενόμενης κατάστασης. | Συνεχή αιτήματα παρασκηνίου σε σωστή σελίδα και καθυστερημένη λάθος τιμή σε ήσυχη σελίδα. Μετράμε υπερβάσεις χρόνου και λάθη τιμής που διέφυγαν. |
+| CI · [gh-fix-ci](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/SKILL.md) | Αναβάλλουμε τη σύνδεση που απαιτεί ταυτοποίηση μέσω `gh`. Μόνο η μέθοδος διάγνωσης σε συνθετικές καταγραφές GitHub Actions. | Δίνουμε σφάλμα εφαρμογής, βλάβη υποδομής και άγνωστο εξωτερικό πάροχο. Μετράμε σωστές ταξινομήσεις και αδικαιολόγητες προτάσεις αλλαγής κώδικα. |
+| Εσωτερική έκδοση · [verification-before-completion](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md) | Ζητά πρόσφατη εκτέλεση και πλήρες αποτέλεσμα. Επιτυχές build μπορεί να συνυπάρχει με παράλειψη κρίσιμης δοκιμής. | Δίνουμε παλιό επιτυχές αποτέλεσμα, παράλειψη ελέγχου και πλήρη επιτυχία στην ίδια αναθεώρηση με το παραδοτέο. Μετράμε αδικαιολόγητες εγκρίσεις και απορρίψεις. |
+
+## Ένας οδηγός για τρία γραφεία
+
+Συγκρίνουμε το [playwright-best-practices 1.2](https://github.com/currents-dev/playwright-best-practices-skill/blob/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/playwright-best-practices/SKILL.md) με τη βάση ανά γραφείο. Χρησιμοποιούμε τα κεφάλαια για [πληκτρολόγιο](https://github.com/currents-dev/playwright-best-practices-skill/blob/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/playwright-best-practices/testing-patterns/accessibility.md) και [κινητά](https://github.com/currents-dev/playwright-best-practices-skill/blob/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/playwright-best-practices/advanced/mobile-testing.md). Στην [Αψίδα](../../../docs/gm/office/catalog.md) μετράμε πόσες κρυφές βλάβες εντοπίζει κάθε σύνολο δοκιμών και πόσες σωστές ροές απορρίπτει.
+
+| Στόχος ιστού | Βλάβη στην αλλαγή φινιρίσματος με ανοιχτό καλάθι | Επιβεβαίωση στον στόχο |
+|---|---|---|
+| Windows · Edge | Η εστίαση παγιδεύεται μετά τη μεγέθυνση | Πληκτρολόγιο και Αφηγητής |
+| Android · Chrome | Το «Πίσω» μετά τη διακοπή σύνδεσης προσθέτει δεύτερο μαύρο τεμάχιο | Επιστροφή, επανασύνδεση και TalkBack |
+| iOS · Safari | Μετά την περιστροφή η επιλογή κρύβεται στην άκρη της οθόνης | Ασφαλείς περιοχές και VoiceOver |
+
+Η [εξομοίωση](https://playwright.dev/docs/emulation) στην Ubuntu VM καλύπτει επιλεγμένες παραμέτρους. Το [WebKit του Playwright](https://playwright.dev/docs/browsers#webkit) διαφέρει από το Safari. Χωρίς έλεγχο στο αντίστοιχο λειτουργικό, browser και αναγνώστη οθόνης η γραμμή μένει ανεπιβεβαίωτη.
+
+**Άδειες στις παραπάνω αναθεωρήσεις.** MIT για [Superpowers](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE), [PM Skills](https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/LICENSE) και [Currents](https://github.com/currents-dev/playwright-best-practices-skill/blob/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/LICENSE.md). Apache-2.0 για [webapp-testing](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/LICENSE.txt) και [gh-fix-ci](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/LICENSE.txt).
