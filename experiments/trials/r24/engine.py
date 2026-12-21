@@ -62,7 +62,7 @@ def commit(db, phase, kill):
         os.kill(os.getpid(), signal.SIGKILL)
 
 
-def advance(folder, row, author, clock, *, safe_stop=False, kill=None, gate=None):
+def advance(folder, row, author, clock, *, safe_stop=False, kill=None, gate=None, authorize=None):
     """Return one disposition. The caller supplies the original, versioned work order."""
     def read(db, table):
         return db.execute(f"SELECT * FROM {table} WHERE {KEY}", row[:3]).fetchall()
@@ -73,6 +73,10 @@ def advance(folder, row, author, clock, *, safe_stop=False, kill=None, gate=None
             gate.wait()
         # All workers lock the queue first. The stage commit survives a queue rollback.
         queue.execute("BEGIN IMMEDIATE")
+        if authorize:
+            denial = authorize(queue, row, author)
+            if denial:
+                return denial
         pending = read(queue, 'pending')
         done = read(queue, 'p2')
         archive = read(queue, 'archive')
@@ -96,6 +100,10 @@ def advance(folder, row, author, clock, *, safe_stop=False, kill=None, gate=None
             queue.execute("INSERT INTO pending VALUES(?,?,?,?)", row)
             commit(queue, 'pending', kill)
             queue.execute("BEGIN IMMEDIATE")
+            if authorize:
+                denial = authorize(queue, row, author)
+                if denial:
+                    return denial
 
         # A competing writer may have finished, or authority may have changed.
         if read(queue, 'p2') or read(queue, 'archive'):

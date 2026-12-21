@@ -1,0 +1,29 @@
+{
+  "v3": {
+    "before": {
+      "integer": "stale_hold",
+      "boolean": "stale_hold",
+      "other_writer": "stale_hold"
+    },
+    "after": {
+      "integer": "confirmed",
+      "boolean": "confirmed",
+      "other_writer": "confirmed"
+    }
+  },
+  "v4": {
+    "before": {
+      "integer": "roster_hold",
+      "boolean": "roster_hold",
+      "other_writer": "stale_hold"
+    },
+    "after": {
+      "integer": "roster_hold",
+      "boolean": "roster_hold",
+      "other_writer": "stale_hold"
+    }
+  },
+  "wrong_generation_types": 3,
+  "reassignment": "stale_hold",
+  "v2_matrix": "identical"
+}
