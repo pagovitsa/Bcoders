@@ -5,6 +5,11 @@ from playwright.sync_api import sync_playwright
 
 base = 'http://127.0.0.1:39185'
 results = json.loads(Path(__file__).with_name('results.json').read_text())
+holds = json.loads(Path(__file__).with_name('holds.json').read_text())
+assert len(results['roles']) == len(holds) == 51
+assert {str(r['id']) for r in results['roles']} == set(holds)
+assert all(r['base'] is True and r['with'] is True and holds[str(r['id'])] == 'hold'
+           for r in results['roles'])
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chromium', chromium_sandbox=True)
     for width in (390, 1280):
