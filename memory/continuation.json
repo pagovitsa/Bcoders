@@ -55,8 +55,14 @@
       "commit": "6998bcad33d7e1bb8c84a63c9308207e1f562662",
       "evidence": "experiments/r38/coverage.md",
       "startedAt": "2026-12-21T14:40:50Z"
+    },
+    {
+      "step": "R38.7",
+      "verified": true,
+      "commit": "cb4acb28527ad2feb87af995ae0cc89bfe4e987b",
+      "evidence": "experiments/r38/language.md",
+      "startedAt": "2026-12-21T14:43:59Z"
     }
   ],
-  "active": "R38.7",
-  "startedAt": "2026-12-21T14:43:59Z"
+  "active": null
 }
