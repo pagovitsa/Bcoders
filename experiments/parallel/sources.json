@@ -1,0 +1,65 @@
+[
+  {
+    "nick": "skills",
+    "url": "https://arxiv.org/abs/2602.12670",
+    "final": "https://arxiv.org/abs/2602.12670",
+    "status": 200,
+    "sha256": "72d970a824f9489cf28f87afbf6f62e22aea6f0e0cc18e4c1361cc89bdf445fd"
+  },
+  {
+    "nick": "judge",
+    "url": "https://arxiv.org/abs/2306.05685",
+    "final": "https://arxiv.org/abs/2306.05685",
+    "status": 200,
+    "sha256": "4e956f9964ac9fc5a09d7463ab329880d3a7328569d44bab3364c43b7b2bdc02"
+  },
+  {
+    "nick": "eval",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "final": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "status": 200,
+    "sha256": "73d1cf5bf153df0abb854e79dc777b2d49a10793a7d80a7f88b45a0b83eebe10"
+  },
+  {
+    "nick": "agent",
+    "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "final": "https://www.anthropic.com/research/multi-agent-research-system",
+    "status": 200,
+    "sha256": "95100f464e2f2b7e81de88307bb8eb6d8b70488d07757d3e3032d1ba49af6c9d"
+  },
+  {
+    "nick": "team",
+    "url": "https://arxiv.org/abs/2512.08296",
+    "final": "https://arxiv.org/abs/2512.08296",
+    "status": 200,
+    "sha256": "449c4050f6d7207c5e7e8b5e7091409ab8d27ee2bd6c62ac5d38233495edc194"
+  },
+  {
+    "nick": "docker",
+    "url": "https://docs.docker.com/engine/containers/resource_constraints/",
+    "final": "https://docs.docker.com/engine/containers/resource_constraints/",
+    "status": 200,
+    "sha256": "18fa928fc311126be1f314b3948e4f6b76010a15b9a8e0b9d20cf79cf1760aec"
+  },
+  {
+    "nick": "web",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+    "final": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+    "status": 200,
+    "sha256": "56345eaa26dfb0f29fd5fa1db982ce2639f5290d744264943ec6eaa282f2ee2c"
+  },
+  {
+    "nick": "play",
+    "url": "https://playwright.dev/docs/test-retries",
+    "final": "https://playwright.dev/docs/test-retries",
+    "status": 200,
+    "sha256": "5a7f0c10706c6e7f366e49cbdc093ff767a5e33dbb6b706c3998a431e9331779"
+  },
+  {
+    "nick": "orch",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "final": "https://www.anthropic.com/research/building-effective-agents",
+    "status": 200,
+    "sha256": "8fcd7f1611c1e373440093ed5dc1b4be22c8ea63c5f4939b6cba0abf398a3a38"
+  }
+]

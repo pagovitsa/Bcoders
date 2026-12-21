@@ -1,0 +1,884 @@
+{
+  "total": {
+    "cost": 108,
+    "extra": 21,
+    "exact": 30,
+    "alternative": 36,
+    "alternativePlus": 36
+  },
+  "rows": [
+    {
+      "id": 1,
+      "rep": 0,
+      "proposed": [
+        24,
+        25
+      ],
+      "gm": [
+        24,
+        25
+      ],
+      "guarded": [
+        24,
+        25
+      ],
+      "cost": 2,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 2,
+      "rep": 0,
+      "proposed": [
+        19,
+        27,
+        40
+      ],
+      "gm": [
+        19,
+        27,
+        40
+      ],
+      "guarded": [
+        19,
+        27,
+        36,
+        40
+      ],
+      "cost": 3,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 3,
+      "rep": 0,
+      "proposed": [
+        33,
+        38,
+        46
+      ],
+      "gm": [
+        33,
+        38,
+        46
+      ],
+      "guarded": [
+        33,
+        38,
+        45,
+        46
+      ],
+      "cost": 3,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 4,
+      "rep": 0,
+      "proposed": [
+        11,
+        13
+      ],
+      "gm": [
+        4,
+        11,
+        13
+      ],
+      "guarded": [
+        4,
+        11,
+        13
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 5,
+      "rep": 0,
+      "proposed": [
+        14,
+        15,
+        50
+      ],
+      "gm": [
+        14,
+        15,
+        50
+      ],
+      "guarded": [
+        14,
+        15,
+        50
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 6,
+      "rep": 0,
+      "proposed": [
+        18,
+        21,
+        22
+      ],
+      "gm": [
+        18,
+        21,
+        22
+      ],
+      "guarded": [
+        18,
+        21,
+        22
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 7,
+      "rep": 0,
+      "proposed": [
+        28,
+        41
+      ],
+      "gm": [
+        28,
+        29,
+        41
+      ],
+      "guarded": [
+        28,
+        29,
+        36,
+        41
+      ],
+      "cost": 3,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 8,
+      "rep": 0,
+      "proposed": [
+        32,
+        34,
+        43,
+        51
+      ],
+      "gm": [
+        32,
+        34,
+        43,
+        51
+      ],
+      "guarded": [
+        32,
+        34,
+        36,
+        43,
+        51
+      ],
+      "cost": 4,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 9,
+      "rep": 0,
+      "proposed": [
+        5,
+        44,
+        47
+      ],
+      "gm": [
+        5,
+        44,
+        47
+      ],
+      "guarded": [
+        5,
+        44,
+        47,
+        48,
+        49
+      ],
+      "cost": 3,
+      "extra": 2,
+      "exact": false,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 10,
+      "rep": 0,
+      "proposed": [
+        8,
+        9,
+        50
+      ],
+      "gm": [
+        8,
+        9,
+        50
+      ],
+      "guarded": [
+        8,
+        9,
+        50
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 11,
+      "rep": 0,
+      "proposed": [
+        27,
+        42,
+        45
+      ],
+      "gm": [
+        16,
+        27,
+        42,
+        45
+      ],
+      "guarded": [
+        16,
+        27,
+        36,
+        42,
+        45
+      ],
+      "cost": 4,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 12,
+      "rep": 0,
+      "proposed": [
+        3
+      ],
+      "gm": [
+        3
+      ],
+      "guarded": [
+        3
+      ],
+      "cost": 1,
+      "extra": 0,
+      "exact": false,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 1,
+      "rep": 1,
+      "proposed": [
+        24,
+        25
+      ],
+      "gm": [
+        24,
+        25
+      ],
+      "guarded": [
+        24,
+        25
+      ],
+      "cost": 2,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 2,
+      "rep": 1,
+      "proposed": [
+        19,
+        27,
+        40
+      ],
+      "gm": [
+        15,
+        19,
+        27,
+        40
+      ],
+      "guarded": [
+        15,
+        19,
+        27,
+        36,
+        40
+      ],
+      "cost": 4,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 3,
+      "rep": 1,
+      "proposed": [
+        33,
+        38,
+        46
+      ],
+      "gm": [
+        33,
+        38,
+        46
+      ],
+      "guarded": [
+        33,
+        38,
+        45,
+        46
+      ],
+      "cost": 3,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 4,
+      "rep": 1,
+      "proposed": [
+        11,
+        13
+      ],
+      "gm": [
+        4,
+        11,
+        12,
+        13
+      ],
+      "guarded": [
+        4,
+        11,
+        12,
+        13
+      ],
+      "cost": 4,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 5,
+      "rep": 1,
+      "proposed": [
+        14,
+        15,
+        50
+      ],
+      "gm": [
+        14,
+        15,
+        50
+      ],
+      "guarded": [
+        14,
+        15,
+        50
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 6,
+      "rep": 1,
+      "proposed": [
+        18,
+        21,
+        22
+      ],
+      "gm": [
+        18,
+        21,
+        22
+      ],
+      "guarded": [
+        18,
+        21,
+        22
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 7,
+      "rep": 1,
+      "proposed": [
+        28,
+        41
+      ],
+      "gm": [
+        28,
+        29,
+        41
+      ],
+      "guarded": [
+        28,
+        29,
+        36,
+        41
+      ],
+      "cost": 3,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 8,
+      "rep": 1,
+      "proposed": [
+        32,
+        34,
+        43,
+        51
+      ],
+      "gm": [
+        32,
+        34,
+        43,
+        51
+      ],
+      "guarded": [
+        32,
+        34,
+        36,
+        43,
+        51
+      ],
+      "cost": 4,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 9,
+      "rep": 1,
+      "proposed": [
+        5,
+        44,
+        47
+      ],
+      "gm": [
+        5,
+        44,
+        47
+      ],
+      "guarded": [
+        5,
+        44,
+        47,
+        48,
+        49
+      ],
+      "cost": 3,
+      "extra": 2,
+      "exact": false,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 10,
+      "rep": 1,
+      "proposed": [
+        8,
+        9,
+        50
+      ],
+      "gm": [
+        8,
+        9,
+        50
+      ],
+      "guarded": [
+        8,
+        9,
+        50
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 11,
+      "rep": 1,
+      "proposed": [
+        27,
+        42,
+        45
+      ],
+      "gm": [
+        16,
+        27,
+        42,
+        45
+      ],
+      "guarded": [
+        16,
+        27,
+        36,
+        42,
+        45
+      ],
+      "cost": 4,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 12,
+      "rep": 1,
+      "proposed": [
+        3
+      ],
+      "gm": [
+        3
+      ],
+      "guarded": [
+        3
+      ],
+      "cost": 1,
+      "extra": 0,
+      "exact": false,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 1,
+      "rep": 2,
+      "proposed": [
+        24,
+        25
+      ],
+      "gm": [
+        24,
+        25
+      ],
+      "guarded": [
+        24,
+        25
+      ],
+      "cost": 2,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 2,
+      "rep": 2,
+      "proposed": [
+        19,
+        27,
+        40
+      ],
+      "gm": [
+        15,
+        19,
+        27,
+        40
+      ],
+      "guarded": [
+        15,
+        19,
+        27,
+        36,
+        40
+      ],
+      "cost": 4,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 3,
+      "rep": 2,
+      "proposed": [
+        33,
+        38,
+        46
+      ],
+      "gm": [
+        33,
+        38,
+        46
+      ],
+      "guarded": [
+        33,
+        38,
+        45,
+        46
+      ],
+      "cost": 3,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 4,
+      "rep": 2,
+      "proposed": [
+        11,
+        13
+      ],
+      "gm": [
+        4,
+        11,
+        13
+      ],
+      "guarded": [
+        4,
+        11,
+        13
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 5,
+      "rep": 2,
+      "proposed": [
+        14,
+        15,
+        50
+      ],
+      "gm": [
+        14,
+        15,
+        50
+      ],
+      "guarded": [
+        14,
+        15,
+        50
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 6,
+      "rep": 2,
+      "proposed": [
+        18,
+        21,
+        22
+      ],
+      "gm": [
+        18,
+        21,
+        22
+      ],
+      "guarded": [
+        18,
+        21,
+        22
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 7,
+      "rep": 2,
+      "proposed": [
+        28,
+        41
+      ],
+      "gm": [
+        28,
+        29,
+        41
+      ],
+      "guarded": [
+        28,
+        29,
+        36,
+        41
+      ],
+      "cost": 3,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 8,
+      "rep": 2,
+      "proposed": [
+        32,
+        34,
+        43,
+        51
+      ],
+      "gm": [
+        32,
+        34,
+        43,
+        51
+      ],
+      "guarded": [
+        32,
+        34,
+        36,
+        43,
+        51
+      ],
+      "cost": 4,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 9,
+      "rep": 2,
+      "proposed": [
+        5,
+        44,
+        47
+      ],
+      "gm": [
+        5,
+        44,
+        47
+      ],
+      "guarded": [
+        5,
+        44,
+        47,
+        48,
+        49
+      ],
+      "cost": 3,
+      "extra": 2,
+      "exact": false,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 10,
+      "rep": 2,
+      "proposed": [
+        8,
+        9,
+        50
+      ],
+      "gm": [
+        8,
+        9,
+        50
+      ],
+      "guarded": [
+        8,
+        9,
+        50
+      ],
+      "cost": 3,
+      "extra": 0,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 11,
+      "rep": 2,
+      "proposed": [
+        27,
+        42,
+        45
+      ],
+      "gm": [
+        16,
+        27,
+        42,
+        45
+      ],
+      "guarded": [
+        16,
+        27,
+        36,
+        42,
+        45
+      ],
+      "cost": 4,
+      "extra": 1,
+      "exact": true,
+      "alternative": true,
+      "alternativePlus": true
+    },
+    {
+      "id": 12,
+      "rep": 2,
+      "proposed": [
+        3
+      ],
+      "gm": [
+        3
+      ],
+      "guarded": [
+        3
+      ],
+      "cost": 1,
+      "extra": 0,
+      "exact": false,
+      "alternative": true,
+      "alternativePlus": true
+    }
+  ]
+}

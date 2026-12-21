@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bcoders · Αποφάσεις εργαστηρίου</title><style>
+*{box-sizing:border-box}body{overflow-wrap:anywhere;background:#f5f6f0;color:#142d30;font:16px/1.53 system-ui,sans-serif;margin:0}main{width:min(1120px,93%);margin:0 auto 42px}header,.tools,nav,.row,.title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #84968f;padding:22px 0;font-weight:730;font-size:15px}header b{font-size:23px;letter-spacing:-.05em}
+h1{font-size:clamp(34px,5.1vw,65px);margin:28px 0 18px;line-height:1.04;letter-spacing:-.047em}h2{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.03em}p{max-width:79ch}h3{margin:0 0 9px}a{color:#0a5557;text-decoration-thickness:1px;text-underline-offset:3px}
+nav{justify-content:flex-start;border-bottom:1px solid #c1ccc1;padding:13px 0 20px;margin-bottom:24px}
+button,input,select{font:inherit;max-width:100%;padding:10px 15px;border-radius:9px;color:inherit;background:white;border:1px solid #aebfb7;min-width:0}button,select{cursor:pointer}button[aria-pressed=true]{color:white;background:#103d40;border-color:#103d40}button:hover,select:hover{border-color:#11504a}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c27b15;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.card,details{background:#fff;border:1px solid #d5dad1;border-radius:14px;padding:20px}.card b{display:block;font:600 clamp(28px,3.8vw,48px)/1.2 Georgia,serif;color:#155f55;margin-bottom:6px}
+.card:first-child{background:#123d3e;color:white}.card:first-child b{color:#c6fc87}.info{background:#e2edde;border-radius:8px;padding:16px 21px;max-width:none}
+small,footer,dt{font-size:14px;color:#425955}footer{margin-top:42px;border-top:1px solid #bdc9c1;padding-top:16px}.box{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #c6cfc6;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:#415c53}
+.tools{justify-content:flex-start;margin:22px 0 14px}label{max-width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:650}summary{cursor:pointer;font-weight:660}details{margin:8px 0;padding:14px 18px}
+details small{font-weight:500;display:inline-block;max-width:100%;margin-left:12px}dt{font-weight:750}dd{margin:3px 0 12px}.num{color:#17665a;display:inline-block;min-width:32px;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.scale{background:#d4dfd4;height:14px;border-radius:6px;margin:6px 0 19px}.scale i{height:100%;background:#126960;display:block;border-radius:6px}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:7px}.card{padding:14px}header{font-size:12px}nav{gap:7px}button{padding:8px;font-size:14px}input,select{width:100%}html{font-size:15px}details small{display:block;margin-left:32px}}
+</style>
+<main><header><b>bcoders / lab</b><span>21.12.2026 · Εσωτερική έρευνα</span></header>
+<h1>Πώς εργάζεται η ομάδα</h1>
+<p>Σύγκρινε αποφάσεις, άνοιξε τις κάρτες ειδικοτήτων και δες πώς μεταβάλλεται η εκτίμηση κόστους όταν οι θέσεις μένουν δεσμευμένες.</p>
+<nav aria-label="Έρευνες"><button aria-pressed="true" data-view="7">R07 · Διοίκηση</button><button aria-pressed="false" data-view="8">R08 · Skills</button><button aria-pressed="false" data-view="9">R09 · Γραφεία</button><button aria-pressed="false" data-view="11">R11 · Κόστος</button></nav>
+<section id="s7">
+<h2>Πότε βελτιώνεται η επιλογή του GM;</h2>
+<p>Διάλεξε ποια τεκμήρια είχε ο GM. Τα πρώτα εννέα ζεύγη προέρχονται από το R06. Οι τρεις νέες εργασίες βασίζονται σε ξεχωριστά πρωτότυπα και έχουν άλλη κλίμακα.</p>
+<label>Διαθέσιμα στοιχεία <select id="mode"><option value="D">Προτάσεις και αποτελέσματα πρωτοτύπων</option><option value="P">Γραπτές προτάσεις</option><option value="T">Προτάσεις και αντίλογος</option><option value="historical">Αρχικές επιλογές R06</option></select></label>
+<div id="ratings" aria-live="polite"></div><div class="box" id="ranks"></div>
+<p class="info">Η ΣΤ συνδυάζει την επιλογή του GM με τελική παραγωγή. Οι τιμές της προκύπτουν από αντιστοίχιση των ίδιων υλοποιήσεων του R06. Διαφορά κάτω από 2 μονάδες θεωρείται πρακτική ισοπαλία.</p>
+<h3>Νέες εργασίες · βαθμός έως 16</h3><div id="examples" class="box"></div>
+</section>
+<section hidden id="s8"><h2>Ποια οδηγία βοήθησε;</h2>
+<div class="grid"><div class="card"><b>96 / 96</b>Σωστές κρίσεις και στα δύο σκέλη</div><div class="card"><b>64 → 62</b>Ποιότητα ενεργειών με την πρόσθετη οδηγία, έως 64</div><div class="card"><b>22 → 23</b>Ανιχνεύσεις ανά 24 ευκαιρίες σε χωριστή άσκηση αξιοπιστίας</div></div>
+<p>Σύγκριση σύντομων οδηγιών με ουδέτερη υπενθύμιση σε 16 ειδικότητες. Δύο επαναλήψεις ανά ρόλο. Οι σύνδεσμοι οδηγούν στην έκδοση της εξωτερικής πηγής. Καμία νέα εγκατάσταση.</p><div id="skills"></div></section>
+<section hidden id="s9"><h2>Έντεκα γραφεία, 51 ειδικότητες</h2><p>Σε 36 αναθέσεις, η στοχευμένη επιλογή κάλυψε τα απαραίτητα γραφεία με 90 ενεργοποιήσεις αντί 396. Ο έλεγχος του κατάλληλου ρόλου μέσα σε κάθε γραφείο παραμένει χωριστός.</p>
+<div class="tools"><label>Γραφείο <select id="office"><option value="">Όλα τα γραφεία</option></select></label><label>Αναζήτηση <input id="q" type="search" placeholder="π.χ. δεδομένων"></label></div>
+<p id="n" aria-live="polite"></p><div id="directory"></div></section>
+<section hidden id="s11"><h2>Μηνιαία εκτίμηση υποδομής</h2>
+<div class="tools"><label>Ταυτόχρονες θέσεις <select id="slots"></select></label>
+<label>Κατανομή <select id="plan"><option value="remote_active">160 ώρες ανά θέση</option><option value="remote_month">720 ώρες ανά θέση</option><option value="remote_active_plus_one_warm">160 ώρες και μία έτοιμη εφεδρεία</option><option value="hybrid_one_local_active_cloud_only">Μία τοπική θέση, κόστος cloud</option><option value="two_light_tasks_per_vm_active">Δύο ελαφρές εργασίες ανά VM</option></select></label></div>
+<div id="prices" aria-live="polite"></div>
+<p class="info">Ευρώ προ ΦΠΑ, χωρίς AI, εφεδρικά αντίγραφα, εργασία διαχείρισης και λοιπές υπηρεσίες. Τέσσερις μόνιμες VM, μία IPv4 πύλης και 160 GB ανά πρόσθετη VM. Δεν επιβεβαιώθηκε διαθεσιμότητα σε λογαριασμό. Οι τιμές χρειάζονται νέο έλεγχο πριν από αγορά.</p>
+<h3>Τοπική VM · χρόνος παρτίδας 12 εργασιών</h3><div id="times"></div>
+<p>Διάμεσος τεσσάρων επαναλήψεων σε 4 vCPU. Πρόκειται για διεργασίες Node που υπολογίζουν εναλλακτικές συνθέσεις. Οι πραγματικές κλήσεις μοντέλων δεν περιλαμβάνονται.</p></section>
+<footer>Συνθετικές δοκιμές · Καμία πραγματική παραγγελία υποδομής · Ο κατάλογος ειδικοτήτων αποτελεί πρόταση στελέχωσης</footer></main>
+<script>
+const data=__DATA__, $=x=>document.getElementById(x);
+const fmt=x=>Number(x).toLocaleString('el-GR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const node=(el,tag,text,cls='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=text;el.append(n);return n};
+function cards(id,pairs){
+ const parent=$(id);parent.replaceChildren();let g=node(parent,'div','','grid');
+ for(let [metric,caption] of pairs){const box=node(g,'div','','card');node(box,'b',metric);node(box,'span',caption)}
+}
+function table(id,lines){
+ const el=$(id);el.replaceChildren();const t=node(el,'table','');
+ lines.forEach((row,i)=>{const tr=node(t,'tr','');for(const c of row)node(tr,i?'td':'th',c)})
+}
+const buttons=document.querySelectorAll('nav button');
+for(const b of buttons)b.onclick=()=>{for(const t of buttons){t.setAttribute('aria-pressed',String(t===b));$('s'+t.dataset.view).hidden=t!==b}};
+function render(){
+ let x=data.gm.methods[$('mode').value];
+ cards('ratings',[[x.old.correct+' / 9','Καλύτερες επιλογές στο υλικό R06'],[fmt(x.old.regret),'Μέση απώλεια έναντι της καλύτερης επιλογής'],[fmt(x.F.score),'Σύνολο ΣΤ στα 100']]);
+ const rows=[['Δομή','Ποιότητα /76','Καινοτομία /24','Σύνολο /100']];
+ for(const [name,v] of [['Α · Προϊόν',data.gm.A],['Γ · Έρευνα',data.gm.C],['Ε · GM και κριτική',x.E],['ΣΤ · GM και παραγωγή',x.F]])rows.push([name,...[v.quality,v.innovation,v.score].map(fmt)]);
+ table('ranks',rows);
+ let fresh=[['Εφαρμογή','Προϊόν','Έρευνα','Επιλογή GM']];
+ ['Προβολές','Εκθέματα','Ηχογράφηση'].forEach((label,i)=>fresh.push([label,...data.gm.newPairs[i],x.new?['Προϊόν','Έρευνα'][x.picks[i+9]]:'Δεν υπήρχε']));
+ table('examples',fresh)
+}
+$('mode').onchange=render;render();
+function detail(parent,r,sub,items){
+ let block=node(parent,'details','');let head=node(block,'summary','');node(head,'span',String(r.id).padStart(2,'0'),'num');node(head,'span',r.role);node(head,'small',sub);
+ let list=node(block,'dl','');
+ for(let [a,b] of items){node(list,'dt',a);node(list,'dd',b)}
+ return block
+}
+for(const row of data.skills.rows){
+ const s=data.notes.find(v=>v.id===row.id);
+ const n=detail($('skills'),row,s.skill,[['Πρόσθετη οδηγία',s.guidance],['Περιορισμός',s.risk],['Μεταβολή αξιολόγησης ανά επανάληψη',row.deltas.join(' / ')+' μονάδες σε κλίμακα 0–2']]);const link=node(n,'a','Πηγή του skill ↗');link.href=s.url;link.target='_blank';link.rel='noopener noreferrer';
+}
+const roles=data.roles;for(let office of new Set(roles.map(v=>v.office)))$('office').add(new Option(office,office));
+const fold=s=>s.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
+function directory(){
+ const rows=roles.filter(v=>(!$('office').value||v.office===$('office').value)&&fold(v.role+' '+v.office+' '+v.tools.join(' ')).includes(fold($('q').value)));
+ $('n').textContent=rows.length+' ειδικότητες';$('directory').replaceChildren();
+ for(const r of rows)detail($('directory'),r,r.office,[['Ενεργοποίηση',r.activation],['Είσοδος',r.input],['Παραδοτέο',r.output],['Αποδοχή',r.accept],['Υπεύθυνος',roles[r.lead-1].role],['Ανεξάρτητος έλεγχος',roles[r.reviewer-1].role],['Εργαλεία',r.tools.join(' · ')],['Όριο',r.boundary],['Αναπλήρωση',r.fallback?roles[r.fallback-1].role:'Παύση και κλιμάκωση']])
+}
+$('q').oninput=directory;$('office').onchange=directory;directory();
+for(const x of data.cost.rows)$('slots').add(new Option(x.concurrent_tasks,x.concurrent_tasks));
+$('slots').value='30';
+function cost(){
+ const r=data.cost.rows.find(x=>x.concurrent_tasks===Number($('slots').value));const p=$('plan').value;
+ const a=Number(r.hetzner[p]),b=Number(r.scaleway[p]);
+ cards('prices',[[fmt(a)+' €','Hetzner · Ελσίνκι'],[fmt(b)+' €','Scaleway · Παρίσι'],[fmt(Math.abs(a-b))+' €','Διαφορά εκτίμησης']])
+}
+$('slots').onchange=cost;$('plan').onchange=cost;cost();
+for(let [n,o] of Object.entries(data.local.summary)){
+ const row=node($('times'),'div','','row');node(row,'span',n+' × Node');node(row,'b',Math.round(o.median*1000)+' ms');node(node($('times'),'div','','scale'),'i','').style.width=100*o.median/data.local.summary[1].median+'%';
+}
+</script></html>
