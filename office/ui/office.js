@@ -8,6 +8,10 @@ const draft = $('#draft')
 const questions = document.querySelectorAll('.actions button')
 const latest = $('#latest')
 const activity = $('#activity')
+const design = $('#design')
+const note = $('#note')
+const brief = $('#project-draft')
+const assignment = $('#assignment')
 const when = new Intl.DateTimeFormat('el-GR', {
   day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Athens'
 })
@@ -114,6 +118,38 @@ function render(rows) {
 function controls() {
   for (const button of questions) button.disabled = !token || sending
   $('#send').disabled = !token || sending || !draft.value.trim()
+  $('#new-project').disabled = !token || sending
+  $('#save-note').disabled = !token || sending || !note.value.trim()
+  $('#authorize').disabled = !token || sending || !brief.value.trim()
+  $('#back').disabled = sending
+}
+
+function workspace(local) {
+  design.hidden = !local
+  main.hidden = local
+  $('#design-tab').setAttribute('aria-pressed',String(local))
+  $('#manager-tab').setAttribute('aria-pressed',String(!local))
+  document.title=local?'Bcoders · Σχεδιασμός':'General Manager · Bcoders'
+  if (!local) {resizeDraft(); bottom()}
+}
+$('#design-tab').onclick=()=>workspace(true)
+$('#manager-tab').onclick=()=>workspace(false)
+$('#new-project').onclick=()=>{assignment.showModal();brief.focus()}
+$('#back').onclick=()=>assignment.close()
+assignment.oncancel=e=>{if(sending)e.preventDefault()}
+note.oninput=brief.oninput=controls
+$('#save-note').onclick=()=>send(note.value.trim(),false,'design')
+$('#authorize').onclick=()=>send(brief.value.trim(),false,'project')
+let renderedNotes
+function renderNotes(notes) {
+  if(renderedNotes===notes[0]?.id&&notes.length)return
+  renderedNotes=notes[0]?.id
+  $('#notes').replaceChildren()
+  for(const entry of notes){
+    const card=add($('#notes'),'article','')
+    add(card,'time',when.format(new Date(entry.at)))
+    add(card,'p',entry.text)
+  }
 }
 
 function resizeDraft() {
@@ -127,10 +163,12 @@ function resizeDraft() {
 
 function connectionError(response) {
   token = ''
+  updateOffice(null)
   activity.dataset.state = 'waiting'
   const blocked = response?.status === 401 || response?.status === 403
   let delay = 4000
   if (blocked) {
+    renderNotes([])
     render([])
     latest.hidden = true
     show(activity, 'Έλεγχος πρόσβασης')
@@ -146,6 +184,7 @@ function connectionError(response) {
     show($('#notice'), 'Η συνομιλία δεν ενημερώθηκε. Η εφαρμογή θα προσπαθήσει ξανά.')
   }
   controls()
+  if(!design.hidden)show($('#note-status'), 'Η αποθήκευση περιμένει σύνδεση με τη VM.')
   clearTimeout(timer)
   timer = setTimeout(refresh, delay)
 }
@@ -173,7 +212,9 @@ async function refresh() {
     activity.dataset.state = state.available && !state.busy ? 'online' : 'waiting'
     show(activity, typeof state.activity === 'string' && state.activity.trim() ? state.activity : status)
     render(state.messages)
-    if (uncertain && state.messages.some(m => m.id === uncertain.id && m.role === 'owner')) {
+    renderNotes(state.notes||[])
+    updateOffice(state.office)
+    if (uncertain && (uncertain.channel==='design'?(state.notes||[]):state.messages).some(m=>m.id===uncertain.id)) {
       acknowledge(uncertain)
     }
     controls()
@@ -186,30 +227,37 @@ async function refresh() {
 }
 
 function acknowledge(message) {
-  if (!message.quick && draft.value.trim() === message.text) draft.value = ''
+  const field=message.channel==='design'?note:message.channel==='project'?brief:draft
+  if (!message.quick && field.value.trim() === message.text) field.value = ''
   uncertain = null
-  show($('#feedback'), 'Το μήνυμα παραλήφθηκε.')
+  if(message.channel==='design')show($('#note-status'),'Αποθηκεύτηκε τοπικά χωρίς ανάθεση.')
+  else {
+    if(message.channel==='project'){assignment.close();show($('#project-status'),'')}
+    show($('#feedback'),message.channel==='project'?'Η εντολή καταγράφηκε.':'Το μήνυμα παραλήφθηκε.')
+  }
   resizeDraft()
 }
 
-async function send(text, quick) {
+async function send(text, quick, channel='message') {
   if (!token || sending || !text || text.length > 3000) return
-  const id = uncertain?.text === text ? uncertain.id : crypto.randomUUID()
-  const message = {id, text, quick}
+  const id = uncertain?.text === text && uncertain.channel===channel ? uncertain.id : crypto.randomUUID()
+  const message = {id, text, quick, channel}
+  const feedback=channel==='design'?$('#note-status'):channel==='project'?$('#project-status'):$('#feedback')
   sending = true
   controls()
   clearTimeout(timer)
   reader?.abort()
   reader = null
-  show($('#feedback'), 'Αποστολή…')
+  show(feedback,channel==='design'?'Αποθήκευση…':'Αποστολή…')
   try {
-    const res = await fetch('/office/message', {
+    const res = await fetch('/office/'+channel, {
       ...options, method: 'POST', signal: AbortSignal.timeout(20000),
       headers: {'Content-Type': 'application/json', 'X-Bcoders-CSRF': token},
       body: JSON.stringify({id, text})
     })
     if (!res.ok) {
-      show($('#feedback'), 'Το μήνυμα δεν στάλθηκε. Προσπάθησε ξανά.')
+      if(res.status>=500)uncertain=message
+      show(feedback,'Δεν επιβεβαιώθηκε η καταχώριση. Δοκίμασε ξανά.')
       return connectionError(res)
     }
     acknowledge(message)
@@ -217,7 +265,7 @@ async function send(text, quick) {
     await refresh()
   } catch {
     uncertain = message
-    show($('#feedback'), 'Δεν επιβεβαιώθηκε η αποστολή. Έλεγξε τη συνομιλία πριν ξαναστείλεις το μήνυμα.')
+    show(feedback, 'Δεν επιβεβαιώθηκε η καταχώριση. Έλεγξε την κατάσταση πριν ξαναδοκιμάσεις.')
     connectionError()
   } finally {
     sending = false
@@ -242,4 +290,137 @@ $('form').onsubmit = event => {
   send(draft.value.trim(), false)
 }
 for (const button of questions) button.onclick = () => send(button.textContent.trim(), true)
+
+const sheet = $('#office-sheet')
+const office = $('#office')
+const content = $('#office-content')
+const desktop = matchMedia('(min-width: 70rem)')
+const views = office.querySelectorAll('[data-page]')
+const labels = {running:'Σε εξέλιξη', queued:'Στην ουρά', pending:'Επόμενο', done:'Ολοκληρώθηκε', held:'Σε αναμονή'}
+let page = 'work'
+let snapshot
+let signature
+
+function positionOffice() {
+  if (desktop.matches) sheet.close()
+  ;(desktop.matches ? $('#rail') : sheet).append(office)
+}
+desktop.onchange = positionOffice
+positionOffice()
+$('#open-office').onclick = () => sheet.showModal()
+$('#close-office').onclick = () => sheet.close()
+
+function add(parent, tag, value, style = '') {
+  const node = document.createElement(tag)
+  node.className = style
+  node.textContent = value
+  parent.append(node)
+  return node
+}
+
+function groupBy(rows, key) {
+  const groups = new Map()
+  for (const row of rows) {
+    const name = row[key] || 'Διοίκηση'
+    if (!groups.has(name)) groups.set(name, [])
+    groups.get(name).push(row)
+  }
+  return groups
+}
+
+function chart(catalog) {
+  const titles = new Map(catalog.map(role => [role.id, role.name]))
+  add(content, 'h4', 'Οργανόγραμμα · ' + catalog.length + ' ρόλοι')
+  for (const [name, roles] of groupBy(catalog, 'office')) {
+    const group = add(content, 'details', '')
+    add(group, 'summary', name + ' · ' + roles.length)
+    for (const role of roles) {
+      const card = add(group, 'details', '')
+      add(card, 'summary', role.name)
+      const lead = titles.get(role.lead)
+      if (lead && role.lead !== role.id) add(card, 'p', 'Αναφέρεται στον ρόλο ' + lead, 'note')
+      add(card, 'p', role.mission)
+      if (role.accept) add(card, 'p', 'Κριτήριο · ' + role.accept)
+      add(card, 'p', ['Έκδοση ' + role.version, role.scope==='consultation'?'Συμβουλευτική μέσω Pro':role.available ? 'Διαθέσιμος' : 'Μη διαθέσιμος',
+        role.certified ? 'Πιστοποιημένος' : 'Χωρίς πιστοποίηση'].join(' · '), 'note')
+      if (role.skills?.length) add(card, 'p', role.skills.join(' · '), 'note')
+    }
+  }
+}
+
+const kind = step => step.kind === 'Pro' ? 'Pro' : 'Τοπικά'
+function projectView(p) {
+  const steps = p.steps
+  const current = steps.filter(s => s.state === 'running')
+  const next = steps.find(s => ['queued','pending'].includes(s.state))
+  add(content, 'h3', p.title)
+  add(content, 'p', [labels[p.state], p.stage, 'Σχήμα ' + p.mode].filter(Boolean).join(' · '), 'note')
+  if (p.hold) add(content, 'p', p.hold, 'focus hold')
+  if (current.length) add(content, 'p', 'Τώρα · ' + current.map(s => s.role + ' — ' + s.label + ' (' + kind(s) + ')').join('\n'), 'focus')
+  if (next) add(content, 'p', 'Έπεται · ' + next.label + ' με ' + next.role)
+  if (page === 'team') {
+    add(content, 'h4', 'Επιλογή του General Manager')
+    add(content, 'p', p.reason)
+    for (const [name, members] of groupBy(steps, 'group')) {
+      add(content, 'h4', name)
+      for (const [role, work] of groupBy(members, 'role')) {
+        add(content, 'strong', role)
+        for (const step of work) add(content, 'p', [step.label, kind(step), labels[step.state]].join(' · '), 'note')
+      }
+    }
+    return
+  }
+  if (p.decision) {
+    add(content, 'h4', 'Απόφαση του GM')
+    add(content, 'p', p.decision)
+  }
+  const details = add(content, 'details', '')
+  add(details, 'summary', 'Αίτημα και επιλογή ομάδας')
+  add(details, 'p', p.brief)
+  add(details, 'p', p.reason, 'note')
+  add(content, 'h4', 'Χρονολόγιο')
+  const facts = ['Κλήσεις Pro ' + p.calls]
+  if (p.qa != null) facts.push('QA ' + p.qa)
+  if (p.review != null) facts.push('Αξιολόγηση ' + p.review)
+  add(content, 'p', facts.join(' · '), 'note')
+  for (const step of steps) {
+    const row = add(content, 'div', '', 'step ' + (Object.hasOwn(labels, step.state) ? step.state : ''))
+    add(row, 'strong', step.label)
+    add(row, 'p', [step.role, kind(step), labels[step.state]].join(' · '), 'note kind')
+    if (step.summary) add(row, 'p', step.summary)
+    const times = [step.started, step.ended].filter(t => t && Number.isFinite(Date.parse(t))).map(t => when.format(new Date(t)))
+    if (step.attempts) times.push('Προσπάθειες ' + step.attempts)
+    if (times.length) add(row, 'p', times.join(' · '), 'note')
+  }
+}
+
+function updateOffice(data, switched = false) {
+  const key = JSON.stringify([page, data])
+  if (key === signature) return
+  signature = key
+  snapshot = data
+  const scroll = switched ? 0 : content.scrollTop
+  const same = !switched && content.dataset.project === (data?.project?.id || '')
+  const open = same ? [...content.querySelectorAll('details')].map(d => d.open) : []
+  const focus = [...content.querySelectorAll('summary')].indexOf(document.activeElement)
+  content.dataset.project = data?.project?.id || ''
+  content.replaceChildren()
+  show($('#office-status'), data ? [data.paused ? 'Γενική παύση' : 'Εργασίες στην ουρά', data.queue].join(' · ') : 'Δεν υπάρχουν διαθέσιμα στοιχεία')
+  if (!data) return
+  if (page === 'catalog') chart(data.catalog)
+  else if (data.project) projectView(data.project)
+  else {
+    add(content, 'h3', 'Δεν υπάρχει ενεργό έργο')
+    add(content, 'p', 'Με την πρώτη ανάθεση θα δεις εδώ την ομάδα που επέλεξε ο General Manager και την πορεία της εργασίας.', 'note')
+    chart(data.catalog)
+  }
+  content.querySelectorAll('details').forEach((d,i) => { d.open = !!open[i] })
+  if (same && focus >= 0) content.querySelectorAll('summary')[focus]?.focus({preventScroll:true})
+  content.scrollTop = same ? scroll : 0
+}
+for (const view of views) view.onclick = () => {
+  page = view.dataset.page
+  for (const option of views) option.setAttribute('aria-pressed', String(option === view))
+  updateOffice(snapshot, true)
+}
 refresh()

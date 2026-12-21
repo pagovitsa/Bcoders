@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="referrer" content="no-referrer">
-  <title>General Manager · Bcoders</title>
+  <title>Bcoders · Σχεδιασμός</title>
   <link rel="stylesheet" href="/office/office.css">
   <script defer src="/office/office.js"></script>
 </head>
@@ -19,17 +19,53 @@
         </svg>
         <span>Bcoders</span>
       </div>
-      <div class="identity">
-        <h1>General Manager</h1>
-        <p id="activity" role="status">Σύνδεση…</p>
-      </div>
+      <nav class="sections" aria-label="Χώρος εργασίας">
+        <button id="design-tab" aria-pressed="true" aria-controls="design">Σχεδιασμός</button>
+        <button id="manager-tab" aria-pressed="false" aria-controls="manager">Manager</button>
+      </nav>
       <div class="private">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
-        <span>Ιδιωτική συνομιλία</span>
+        <span>Ιδιωτικό γραφείο</span>
       </div>
+      <button id="open-office" type="button" aria-haspopup="dialog" aria-controls="office-sheet">Το γραφείο</button>
     </div>
   </header>
-  <main class="intro">
+  <section id="design" aria-labelledby="design-title">
+    <div class="column">
+      <div class="eyebrow">BCODERS HQ · ΕΣΩΤΕΡΙΚΗ ΛΕΙΤΟΥΡΓΙΑ</div>
+      <h1 id="design-title">Πώς λειτουργεί το γραφείο</h1>
+      <p class="lead">Εδώ σχεδιάζουμε τις διαδικασίες της Bcoders. Οι σημειώσεις μένουν στη VM και δεν αποστέλλονται στον Manager.</p>
+      <div class="intake">
+        <div><b>Σχεδιασμός</b><span>Τοπικές σημειώσεις</span></div>
+        <div><b>Συνομιλία</b><span>Ερωτήσεις στον Manager</span></div>
+        <div><b>Νέο έργο</b><span>Ρητή εντολή παραγωγής</span></div>
+      </div>
+      <h2>Από τον στόχο στην παράδοση</h2>
+      <ol id="process">
+        <li><b>Ιδιοκτήτης</b><span>Δίνει στόχο και όρια από το «Νέο έργο». Η απλή συνομιλία δεν ενεργοποιεί παραγωγή.</span></li>
+        <li><b>Τοπικός έλεγχος</b><span>Ελέγχει διπλές εντολές, παύση, διαθέσιμη χρήση Pro και όριο πρόσθετης δαπάνης 0 €.</span></li>
+        <li><b>General Manager</b><span>Ορίζει τα κριτήρια αποδοχής, επιλέγει δομή Α ή Ζ και αναθέτει σε επικεφαλής και ειδικούς.</span></li>
+        <li><b>Ομάδες έργου</b><span>Ο Project Lead συντονίζει τις εξαρτήσεις όπου χρειάζεται. Οι ειδικοί υποβάλλουν τεκμήρια και οι επικεφαλής συνθέτουν προτάσεις.</span></li>
+        <li><b>Απόφαση και υλοποίηση</b><span>Ο GM αιτιολογεί την επιλογή και τον όρο αναίρεσης. Ο μηχανικός υλοποιεί το πρωτότυπο Next.js.</span></li>
+        <li><b>Ανεξάρτητος έλεγχος</b><span>Δύο τοπικές υπηρεσίες ελέγχουν τη λειτουργία και το αρχείο. Μόνο η ελεγμένη έκδοση εμφανίζεται στην ιδιωτική συνομιλία.</span></li>
+      </ol>
+      <details class="rules">
+        <summary>Πώς επιλέγεται η δομή Α ή Ζ</summary>
+        <p><b>Α · Προϊόν και παραγωγή.</b> Η αρχική επιλογή για συμπληρωματικές ειδικότητες με κοινό στόχο.</p>
+        <p><b>Ζ · Σύνθεση και κριτική.</b> Όταν υπάρχει ουσιαστικό δίλημμα, συγκρίνονται εναλλακτικές και ακολουθεί χωριστή κριτική.</p>
+        <p>Πηγή · pagovitsa/Bcoders, Master Prompt §7 και §10, οδηγίες οργανογράμματος και πρωτόκολλο R20.</p>
+      </details>
+      <h2>Σημειώσεις σχεδιασμού</h2>
+      <p class="note-explain">Η καταγραφή μιας ιδέας δεν αλλάζει τον κώδικα ή τους κανόνες του γραφείου.</p>
+      <div class="local-note">
+        <textarea id="note" aria-label="Τοπική σημείωση σχεδιασμού" rows="3" maxlength="3000" placeholder="Ποια διαδικασία θέλουμε να βελτιώσουμε;"></textarea>
+        <button id="save-note" disabled>Αποθήκευση στη VM</button>
+      </div>
+      <p id="note-status" role="status"></p>
+      <div id="notes"></div>
+    </div>
+  </section>
+  <main class="intro" id="manager" hidden>
     <div id="thread" tabindex="0" role="region" aria-label="Ιστορικό συνομιλίας">
       <div id="welcome" class="column">
         <svg class="welcome-mark" viewBox="0 0 102 80" aria-hidden="true">
@@ -38,7 +74,7 @@
           <path stroke-width="4.8" d="M29 32h.2M41 32h.2M53 32h.2"/>
         </svg>
         <h2>Τι θα δουλέψουμε σήμερα;</h2>
-        <p>Περίγραψε ένα νέο έργο ή ρώτησε για την πορεία μιας εργασίας.</p>
+        <p>Ρώτησε τον Manager ή άνοιξε το «Νέο έργο» για να αναθέσεις εργασία.</p>
       </div>
       <div class="column" id="messages" role="log" aria-label="Μηνύματα" aria-relevant="additions"></div>
     </div>
@@ -49,6 +85,10 @@
       </button>
       <noscript>Η συνομιλία χρειάζεται ενεργή JavaScript.</noscript>
       <p id="notice" role="alert"></p>
+      <div class="manager-tools">
+        <div><strong>General Manager</strong><p id="activity" role="status">Σύνδεση…</p></div>
+        <button id="new-project" type="button" disabled>+ Νέο έργο</button>
+      </div>
       <div class="actions" role="group" aria-label="Άμεσες ερωτήσεις στον General Manager">
         <button type="button" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3v3M3 8h18"/></svg>
@@ -64,7 +104,7 @@
         </button>
       </div>
       <form>
-        <textarea id="draft" aria-label="Μήνυμα στον General Manager" placeholder="Γράψε ένα μήνυμα…" rows="1" maxlength="3000" required></textarea>
+        <textarea id="draft" aria-label="Ερώτηση στον General Manager" placeholder="Ρώτησε τον Manager χωρίς ανάθεση…" rows="1" maxlength="3000" required></textarea>
         <button id="send" type="submit" aria-label="Αποστολή μηνύματος" title="Αποστολή μηνύματος" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
         </button>
@@ -76,6 +116,30 @@
       </div>
     </div>
   </main>
+  <dialog id="assignment" aria-labelledby="assignment-title">
+    <h2 id="assignment-title">Νέο έργο</h2>
+    <p>Μόνο αυτή η εντολή επιτρέπει στον Manager να οργανώσει ομάδα και να ξεκινήσει παραγωγή μέσω Pro.</p>
+    <label for="project-draft">Στόχος και κριτήρια αποδοχής</label>
+    <textarea id="project-draft" maxlength="3000" rows="6" placeholder="Περίγραψε το έργο για την ομάδα…"></textarea>
+    <p id="project-status" role="status"></p>
+    <div><button id="back" type="button">Πίσω</button><button type="button" id="authorize" disabled>Ανάθεση στον Manager</button></div>
+  </dialog>
+  <aside id="rail" aria-label="Το γραφείο">
+    <div id="office">
+      <div class="office-title">
+        <h2 id="office-title">Το γραφείο</h2>
+        <button id="close-office" type="button" aria-label="Κλείσιμο γραφείου">×</button>
+      </div>
+      <p id="office-status" role="status">Σύνδεση…</p>
+      <div class="views" role="group" aria-label="Προβολές γραφείου">
+        <button type="button" data-page="work" aria-pressed="true">Πορεία</button>
+        <button type="button" data-page="team" aria-pressed="false">Ομάδα</button>
+        <button type="button" data-page="catalog" aria-pressed="false">Οργανόγραμμα</button>
+      </div>
+      <div id="office-content" tabindex="0" role="region" aria-label="Στοιχεία γραφείου"></div>
+    </div>
+  </aside>
+  <dialog id="office-sheet" aria-labelledby="office-title"></dialog>
   <template id="preview">
     <figure>
       <figcaption>

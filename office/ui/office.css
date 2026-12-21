@@ -259,3 +259,117 @@ figcaption button[aria-pressed=true] { color: var(--pine); background: var(--sag
   .keys { display: none }
   .hint:has(#feedback:empty):has(#count:empty) { display: none }
 }
+
+/* Το ίδιο γραφείο μεταφέρεται σε διάλογο στις στενές οθόνες. */
+#rail, #open-office, #close-office { display: none }
+#office-sheet {
+  margin: 0 0 0 auto;
+  width: min(100%, 28rem);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  padding: 0;
+  border: none;
+  color: var(--ink);
+}
+#office-sheet::backdrop { background: #10251c70 }
+#office {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  background: #fffefa;
+  padding: 1.4rem clamp(1rem, 2vw, 1.6rem) 0;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.office-title, .views { display: flex; align-items: center; justify-content: space-between }
+.office-title h2 { font-size: 1.85rem }
+#office-status { font-size: .82rem; margin: .35rem 0 1rem; color: var(--muted) }
+.views { padding: .2rem; background: #eef0ea; border-radius: .75rem; gap: .1rem }
+.views button { flex: 1 1 auto; font-size: .82rem; padding: 0 .45rem; color: var(--muted); border-radius: .55rem }
+.views button[aria-pressed=true] { color: white; background: var(--pine) }
+#office-content { overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem .4rem 2rem; margin: 0 -.4rem }
+#office-content:focus-visible { outline: 2px solid var(--pine); outline-offset: -2px }
+#office h3 { font-size: 1.1rem; line-height: 1.35; margin: 0 0 .5rem; letter-spacing: -.015em }
+#office h4 { margin: 1.35rem 0 .4rem; font-size: .9rem; color: var(--pine) }
+#office-content p { margin: .35rem 0; white-space: pre-wrap }
+#office .note { color: var(--muted); font-size: .83rem }
+#office .focus { padding: .8rem 1rem; margin: 1rem 0; border-left: 3px solid var(--pine); background: #edf4ee }
+#office .hold { color: var(--rust); border-color: var(--rust); background: #fff2df }
+#office summary { padding: .72rem .1rem; cursor: pointer; font-weight: 600 }
+#office summary:hover { color: var(--pine) }
+#office summary:focus-visible { outline: 2px solid var(--rust) }
+#office details { border-bottom: 1px solid var(--line) }
+#office details[open] { padding-bottom: .6rem }
+#office details details { border: none; padding-left: .85rem; border-left: 2px solid var(--line) }
+#office details details summary { font-size: .875rem; padding-left: .25rem }
+#office .step { position: relative; padding: 0 0 1rem 1.3rem; margin-left: .4rem; border-left: 1px solid #bdcfc2 }
+#office .step:last-child { border-color: transparent }
+#office .step::before {
+  content: "";
+  position: absolute;
+  left: -.36rem;
+  top: .36rem;
+  width: .56rem;
+  height: .56rem;
+  border: 1px solid #73877b;
+  background: white;
+  border-radius: 50%;
+}
+#office .done::before, #office .running::before { background: var(--pine) }
+#office .running::before { box-shadow: 0 0 0 4px #d5e9dd }
+#office .held::before { background: var(--rust) }
+#office .step p { margin: .2rem 0 }
+#office .kind { color: var(--pine); font-weight: 600 }
+@media (min-width: 70rem) {
+  body { grid-template-columns: minmax(0, 1fr) clamp(23rem, 30vw, 29rem) }
+  header { grid-column: 1 / -1 }
+  .top { max-width: none }
+  #rail { display: block; min-width: 0; border-left: 1px solid var(--line) }
+}
+@media (max-width: 69.999rem) {
+  #open-office { display: inline-flex; margin-left: auto; flex: none; padding-inline: .5rem; background: var(--sage); border-radius: .7rem }
+  #close-office { display: inline-flex; width: 2.75rem; font-size: 1.7rem }
+  .private { display: none }
+}
+.sections { display:flex; background:#e9eee7; padding:4px; border-radius:.85rem; margin-left:1rem }
+.sections button { border-radius:.65rem; padding:.45rem 1rem }
+.sections button[aria-pressed=true] { background:white; box-shadow:0 1px 5px #142b2120 }
+#design { min-width:0; overflow:auto; padding:clamp(1.3rem,4vh,3rem) 0 5rem }
+.eyebrow { font-size:.72rem; color:var(--pine); font-weight:700; letter-spacing:.12em }
+#design-title { font:normal clamp(1.9rem,3.8vw,3rem)/1.12 Georgia,serif; letter-spacing:-.04em; margin:.6rem 0 }
+.lead,.note-explain,#assignment p { color:var(--muted); line-height:1.55 }
+.intake { display:grid; grid-template-columns:repeat(3,1fr); margin:1.25rem 0; border-radius:1rem; background:var(--pine); color:white; padding:1.15rem .4rem }
+.intake div { padding:0 1rem }
+.intake div+div { border-left:1px solid #ffffff50 }
+.intake span { display:block; font-size:.84rem; color:#e7f2eb; margin-top:.15rem }
+#design h2,#assignment h2 { font:normal 1.55rem/1.26 Georgia,serif; margin:1.35rem 0 .65rem }
+#process { padding:0; margin:.4rem 0; counter-reset:phase; list-style:none }
+#process li { display:grid; grid-template-columns:2rem minmax(0,1fr); column-gap:.65rem; border-bottom:1px solid var(--line); padding:.65rem 0 }
+#process li::before { content:counter(phase,decimal-leading-zero); counter-increment:phase; grid-row:span 2; color:var(--pine); font:600 .85rem/2rem monospace; background:var(--sage); align-self:start; border-radius:50%; text-align:center }
+#process span, .rules p, .note-explain { font-size:.92rem; color:var(--muted) }
+.rules summary { color:var(--pine); cursor:pointer; padding:.8rem 0; font-weight:600 }
+.rules p { margin-bottom:.5rem }
+.manager-tools,#assignment>div { display:flex; align-items:center; justify-content:space-between; gap:.7rem; margin-bottom:.65rem }
+.manager-tools strong { font-size:.9rem }
+#new-project,#save-note,#authorize { background:var(--pine); color:white; border-radius:.7rem; padding:.6rem 1rem; flex:none }
+#new-project:disabled,#save-note:disabled,#authorize:disabled { background:#dae4dc; color:#51685b }
+#note,#project-draft { border:1px solid #9faea5; background:white; width:100%; border-radius:.8rem; margin:.5rem 0; padding:.85rem }
+#note:focus,#project-draft:focus,summary:focus-visible { outline:3px solid var(--rust); outline-offset:2px }
+#note-status,#project-status { color:var(--pine); margin:.6rem 0; font-size:.9rem }
+#notes article { border-left:3px solid var(--pine); padding-left:1rem }
+#assignment { width:min(94vw,35rem); background:var(--paper); color:var(--ink); border:none; padding:clamp(1rem,4vw,2rem); border-radius:1.2rem }
+#assignment h2 { margin-top:0 }
+#assignment label { display:block; margin-top:1.1rem; font-weight:600 }
+#assignment::backdrop { background:#12292180 }
+@media(max-width:46rem){
+ .sections { margin:0; padding:2px }
+ .sections button,#open-office { padding:0 .45rem; font-size:.8rem }
+ .top { gap:.3rem }
+ .brand svg { width:1.8rem; height:1.8rem }
+ .intake { grid-template-columns:1fr; gap:.6rem; padding:1rem 0 }
+ .intake div+div { border:none }
+ .intake span { display:inline; padding-left:.5rem }
+ #new-project { font-size:.8rem; padding:.4rem .65rem }
+}
+@media(max-width:355px){.brand {display:none}}

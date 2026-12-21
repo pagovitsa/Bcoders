@@ -152,7 +152,7 @@ async def message(req, host, cookie):
 async def forward(req, session, host, remote, security):
     delivery = DELIVERY.fullmatch(req.path)
     write = req.method == "POST"
-    if (write and req.path != "/office/message") or (not write and req.path != "/office/state" and not delivery):
+    if (write and req.path not in ("/office/message", "/office/design", "/office/project")) or (not write and req.path != "/office/state" and not delivery):
         raise web.HTTPNotFound()
     name = "__Host-bc-office" if remote else "bc-office-local"
     cookie = req.cookies.get(name, "")

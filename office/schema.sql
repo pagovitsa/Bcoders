@@ -17,3 +17,11 @@ CREATE TABLE IF NOT EXISTS office_attempts (
  lease uuid PRIMARY KEY, job uuid REFERENCES office_jobs NOT NULL, stage text NOT NULL,
  started timestamptz NOT NULL DEFAULT clock_timestamp(), ended timestamptz, result jsonb
 );
+-- Local owner notes are not chat, jobs or material for a model prompt.
+CREATE TABLE IF NOT EXISTS office_design_notes (
+ seq bigserial PRIMARY KEY, id uuid UNIQUE NOT NULL, body text NOT NULL CHECK(length(body) BETWEEN 1 AND 3000),
+ created timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE TABLE IF NOT EXISTS office_project_requests (
+ id uuid PRIMARY KEY REFERENCES office_messages(id), accepted timestamptz NOT NULL DEFAULT clock_timestamp()
+);
