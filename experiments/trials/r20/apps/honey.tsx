@@ -16,14 +16,21 @@ function groups(n:number) {
   return n === 1 ? '1 ομάδα' : n + ' ομάδες'
 }
 
-function Row({total,limit,n}:{total:number,limit:number,n:number}) {
+function SetSize({count,size}:{count:number,size:number}) {
+  return <div className="set">
+    <b>{count} × </b>
+    <div><Voices size={size}/>{size} {size===1 ? 'χορωδός' : 'χορωδοί'}</div>
+  </div>
+}
+
+function Row({total,limit,n,proposal}:{total:number,limit:number,n:number,proposal?:boolean}) {
   const big = total % n
   const small = Math.floor(total/n)
   return <div className="row">
-    <div><b>Όριο {limit}</b><br/>{groups(n)}</div>
+    <b>{proposal ? 'Πρόταση' : 'Τώρα'} · όριο {limit} · {groups(n)}</b>
     <div className="parts">
-      {big > 0 && <><div><Voices size={small+1}/>{big} × {small+1}</div><span>+</span></>}
-      <div><Voices size={small}/>{n-big} × {small}</div>
+      {big > 0 && <><SetSize count={big} size={small+1}/><span>+</span></>}
+      <SetSize count={n-big} size={small}/>
     </div>
   </div>
 }
@@ -86,7 +93,7 @@ export default function Studio() {
             Ομάδες × χορωδοί ανά ομάδα{z && ' (χωρίς τον δάσκαλο)'}
             <Row total={total} limit={limit} n={n}/>
             {needed <= 24 ? <>
-              <Row total={total} limit={needed} n={next}/>
+              <Row proposal total={total} limit={needed} n={next}/>
               <p>Αν το επιτρέπει η αίθουσα, αύξησε το όριο από {limit} σε {needed}.
                 Για να μείνουν το πολύ {groups(n-1)}, χρειάζονται τουλάχιστον {needed-teacher} θέσεις χορωδών
                 {z && ' και μία για τον δάσκαλο'} ανά ομάδα.</p>
@@ -103,7 +110,7 @@ export default function Studio() {
 const styles = `
 body{background:#f8f6ef;color:#143938;font:16px/1.45 Arial,sans-serif}
 main{max-width:1072px;margin:auto;padding:clamp(16px,4vw,48px)}
-header,.parts,.row,.check{display:flex;align-items:center}
+header,.parts,.set,.check{display:flex;align-items:center}
 header{gap:20px;border-bottom:3px double;padding:8px 0 24px;margin-bottom:32px}
 header>svg{margin-left:auto;color:#ae3821;max-width:24%}
 h1,h2{font:normal clamp(32px,5vw,56px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
@@ -129,9 +136,11 @@ button:hover{text-decoration:underline}
 strong{display:block;font:normal 64px/1 Georgia,serif;color:#ffdd88;margin-bottom:8px}
 .score p{grid-column:1/-1;color:#dfede6;margin:16px 0 0;font-size:15px}
 article{margin-top:28px}
-.row{justify-content:space-between;padding:12px 0;border-bottom:1px solid #c6cfc6}
+.row{padding:12px 0;border-bottom:1px solid #c6cfc6}
 .row:first-of-type{margin-top:12px;border-top:1px solid #c6cfc6}
-.parts{gap:12px;text-align:center;font-size:18px;font-weight:bold;max-width:73%}
+.parts{gap:16px;text-align:center;margin-top:12px}
+.set{gap:8px}
+.set b{white-space:nowrap;font-size:20px}
 .row+.row,.row+.row .voices{color:#a6351f}
 [role=alert]{padding:16px;background:#ffe5de;color:#842619}
 input[aria-invalid=true]{border:2px solid #ad361f}
@@ -146,10 +155,8 @@ label{margin-top:12px}
 strong{font-size:48px}
 }
 @media(max-width:460px){
-.row{display:block}
-.row br{display:none}
-.row b{margin-right:12px}
-.parts{max-width:none;justify-content:center;margin-top:8px}
+.parts{display:grid;gap:4px}
+.set b,.parts span{width:64px;text-align:right}
 .score div{padding:0 4px;font-size:15px}
 }
 `

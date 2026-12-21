@@ -49,9 +49,10 @@ export default function Studio() {
       .row{gap:12px;margin:14px 0;font-variant-numeric:tabular-nums}
       .row span{width:64px}
       .row b{width:45px;text-align:right;font-size:20px}
-      .row div{flex:1;background:#e6e3d8}
+      .row div{flex:1;display:flex;background:#e6e3d8}
       i{display:block;height:18px;background:#226557}
-      .row:last-child i{background:#b7482b}
+      i+i,.gain{background:#a64028}
+      .gain{color:white;padding:7px 12px 14px;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
       @media(max-width:800px){
         section,article{grid-template-columns:1fr;gap:24px}
         main{max-width:570px;margin:24px auto}
@@ -123,9 +124,13 @@ export default function Studio() {
           <button onClick={()=>setX(String(next))}>Δοκίμασε το μήκος</button>
         </div>
         <div>
-          <strong>Βιβλία ανά μήκος ραφιού</strong>
+          <div className="line"><strong>Βιβλία ανά μήκος ραφιού</strong>
+            <b className="gain">+{gain} {gain===1?'βιβλίο':'βιβλία'}</b>
+          </div>
           {[[cm,n],[next,total]].map(([length,count])=><div key={length} className="row">
-            <span>{length} cm</span><div><i style={{width:100*count/total+'%'}}/></div><b>{count}</b>
+            <span>{length} cm</span>
+            <div><i style={{width:100*n/total+'%'}}/>{count>n&&<i style={{flex:1}}/>}</div>
+            <b>{count}</b>
           </div>)}
         </div>
       </>}

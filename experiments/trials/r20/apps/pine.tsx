@@ -13,6 +13,7 @@ export default function Studio() {
   const capacity = y - Number(teacher)
   const groups = Math.ceil(x / capacity)
   const larger = x % groups
+  const smaller = groups - larger
   const base = Math.floor(x / groups)
 
   function field(id: string, label: string, min: number, max: number, value: string,
@@ -72,6 +73,13 @@ export default function Studio() {
         </div>
         <div data-testid="extra">
           <h2>Σειρά εκφώνησης</h2>
+          <p>{groups === 1 ? 'Όλοι χωρούν σε μία ομάδα, οπότε δεν υπάρχει μεγαλύτερη ομάδα.'
+            : larger ? <>
+              {larger === 1 ? 'Η πρώτη ομάδα έχει' : `Οι πρώτες ${larger} ομάδες έχουν από`} {base + 1} χορωδούς
+              και {smaller === 1 ? 'η τελευταία' : `οι επόμενες ${smaller} από`} {base}. Η διαφορά είναι μόνο ένα άτομο.
+            </> : `Κάθε ομάδα έχει ${base} ${base === 1 ? 'χορωδό' : 'χορωδούς'}, επομένως καμία δεν είναι μεγαλύτερη.`}
+            {teacher && ' Ο δάσκαλος προστίθεται χωριστά σε κάθε ομάδα.'}
+          </p>
           <p>Αρίθμησε μόνο τους παρόντες χορωδούς από το 1 έως το {x}. Κάλεσέ τους με τη σειρά του πίνακα.</p>
           <table>
             <thead><tr><th>Ομάδα</th><th>Αριθμοί</th><th aria-hidden="true"/><th>Χορωδοί</th></tr></thead>
@@ -94,11 +102,6 @@ export default function Studio() {
               </tr>
             })}</tbody>
           </table>
-          <footer>{groups === 1 ? 'Όλοι χωρούν σε μία ομάδα.' : larger
-            ? 'Οι πρώτες ομάδες παίρνουν από έναν επιπλέον χορωδό. Έτσι τα μεγέθη διαφέρουν μόνο κατά ένα άτομο.'
-            : 'Οι χορωδοί μοιράζονται ακριβώς, οπότε όλες οι ομάδες έχουν το ίδιο μέγεθος.'}
-            {teacher && ' Ο δάσκαλος προστίθεται χωριστά σε κάθε ομάδα.'}
-          </footer>
         </div>
       </section>}
     </div>
@@ -131,7 +134,7 @@ input[type=number]{min-width:0;width:100%;border:0;color:inherit;font:bold 24px 
 input::-webkit-inner-spin-button{appearance:none}
 .teacher{border-top:1px solid var(--line);padding-top:22px;margin-top:26px;cursor:pointer}
 input[type=checkbox]{width:21px;height:21px;accent-color:var(--ink);margin:0;flex:none}
-p,footer{margin:9px 0 0;color:#625b6c;font-size:15px}
+p{margin:9px 0 0;color:#625b6c;font-size:15px}
 [role=alert]{color:#a72413}
 .sheet{padding:0;overflow:hidden}
 .totals{background:var(--ink);color:white;padding:24px 0;align-items:stretch}
@@ -139,8 +142,10 @@ p,footer{margin:9px 0 0;color:#625b6c;font-size:15px}
 .totals div+div{border-left:1px solid #ffffff50}
 strong{display:block;color:#ffcb98;font-size:48px;line-height:1.15}
 [data-testid=extra]{padding:var(--pad)}
-table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;margin:22px 0 16px}
+table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;margin-top:18px}
 th,td{border-bottom:1px solid var(--line);padding:10px 0}
+tbody tr:nth-child(5n)>*{border-bottom:3px double #c2b5dc}
+td:nth-child(2){color:var(--ink);font-family:Consolas,monospace}
 thead{font-size:14px;color:#625b6c}
 th:first-child{width:19%}
 th:nth-child(2){width:25%}

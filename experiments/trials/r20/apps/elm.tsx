@@ -13,7 +13,9 @@ export default function Studio() {
   const count = Math.ceil(people / capacity)
   const small = Math.floor(people / count)
   const larger = people % count
-  const trial = Math.ceil(people / (count - 1)) + Number(z)
+  const seats = Math.ceil(people / (count - 1))
+  const trial = seats + Number(z)
+  const groups = Math.ceil(people / seats)
 
   return <main lang="el">
     <style>{`
@@ -35,10 +37,10 @@ export default function Studio() {
       label{display:block;font-weight:bold;margin:20px 0}
       label span{float:right;color:var(--muted);font-size:14px;font-weight:400}
       input,button{color:inherit;font:inherit}
-      input[type=number]{display:block;background:#fffdf7;border:1px solid #94847c;
+      input[type=number]{background:#fffdf7;border:1px solid #94847c;
         width:100%;margin-top:6px;border-radius:4px;font-size:24px;padding:8px 12px}
       input:invalid{border:2px solid #a41624}
-      input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:var(--wine)}
+      .check input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--wine)}
       .check{cursor:pointer;font-weight:400}
       button{cursor:pointer;color:var(--wine);font-weight:bold;background:none;
         border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
@@ -82,8 +84,8 @@ export default function Studio() {
         header{padding:16px 0}
         header svg{display:none}
         label{font-size:15px;display:flex;flex-direction:column;justify-content:end}
-        .check{grid-column:1/-1;flex-direction:row;justify-content:start}
-        section button{grid-column:1/-1;justify-self:start;padding:4px 0}
+        .check,section button{grid-column:1/-1;justify-self:start}
+        .check{flex-direction:row}
         section{padding-top:12px}
         aside{padding:16px 12px;align-items:start}
         aside p{font-size:15px;padding-right:4px}
@@ -109,7 +111,7 @@ export default function Studio() {
           <input type="number" required min={3} max={240} step={1} data-testid="x"
             value={x} onChange={e => setX(e.target.value)} aria-invalid={badX}/>
         </label>
-        <label>Άτομα ανά ομάδα <span>2–24</span>
+        <label>Όριο ανά ομάδα <span>2–24 άτομα</span>
           <input type="number" required min={2} max={24} step={1} data-testid="y"
             value={y} onChange={e => setY(e.target.value)} aria-invalid={badY}/>
         </label>
@@ -130,7 +132,7 @@ export default function Studio() {
         </aside>
         <div data-testid="extra">
           {count > 1 && trial <= 24 && <footer>
-            <p>Για λιγότερες ομάδες χρειάζονται τουλάχιστον <b>{trial} θέσεις</b> ανά ομάδα. Αν χωρά η αίθουσα, άλλαξε το όριο.</p>
+            <p>Αν χωρά η αίθουσα, το ελάχιστο όριο για λιγότερες ομάδες είναι {trial} άτομα. Με {seats} θέσεις χορωδών{z && ' και μία για δάσκαλο'} ανά ομάδα θα έχεις <b>{groups} {groups === 1 ? 'ομάδα' : 'ομάδες'}</b>.</p>
             <button onClick={() => setY(String(trial))}>Δοκιμή με {trial} →</button>
           </footer>}
           <h2>Σειρά κλήσης</h2>

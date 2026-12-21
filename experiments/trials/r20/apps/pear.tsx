@@ -20,7 +20,10 @@ function strip(books: number, used: number, limit: number, total: number) {
       <div className="gap" style={{width:`${100*(limit-used)/total}%`}}/>
       {limit<total && <div className="reserve"/>}
     </div>
-    <div className="ruler"/>
+    <div className="ruler">
+      <i className="books" style={{left:`${100*used/total}%`}}/>
+      <i style={{left:`${100*limit/total}%`}}/>
+    </div>
     <div className="axis"><span>0 mm</span><span>{total} mm</span></div>
   </div>
 }
@@ -62,16 +65,19 @@ export default function Studio() {
       .counts div+div{padding-left:12%;border-left:1px solid #66877d}
       .counts b{display:block;font:clamp(48px,6vw,80px)/1 Georgia,serif;margin-bottom:10px;letter-spacing:-.035em}
       .counts div:first-child b{color:var(--gold)}
-      .shelf{display:flex;height:88px;border-bottom:3px solid #fffdf1}
-      .gap,.gap i{background:#fffdf1}
+      .shelf{display:flex;height:88px}
+      .gap{background:#fffdf1}
       .reserve{width:10%;background:repeating-linear-gradient(130deg,transparent 0 5px,#9ab9ac 5px 7px)}
-      .ruler{height:9px;background:repeating-linear-gradient(to right,#97b4aa 0 1px,transparent 1px 2%);border-right:1px solid #97b4aa}
+      .ruler{position:relative;height:14px;border-top:1px solid}
+      .ruler i{position:absolute;transform:translateX(-50%)}
+      .ruler .books{bottom:102px}
       .axis{font-size:13px;color:#d0dfd6;margin:4px 0 24px}
       h2{font-size:24px;line-height:1.2}
       .marks div{gap:12px;padding:10px 0;border-bottom:1px solid #507267}
       .marks b{white-space:nowrap;color:var(--gold)}
-      i{display:inline-block;width:16px!important;height:14px;margin-right:8px;vertical-align:middle}
-      i.books{background:var(--gold)}
+      i{display:inline-block;width:2px;height:13px;margin:0 15px 0 6px;background:currentColor;vertical-align:middle}
+      .books{width:14px;margin:0 9px 0 0;background:var(--gold);clip-path:polygon(0 0,100% 0,50% 100%)}
+      .ruler i{margin:0}
       p{margin:16px 0 0;line-height:1.55}
       [role=alert]{color:#ffdc9e;font-size:19px}
       @media(max-width:780px){
@@ -132,8 +138,8 @@ export default function Studio() {
             <div className="marks" data-testid="extra">
               <h2>Σημάδια από το αριστερό άκρο</h2>
               <div><span><i className="books"/>Τέλος βιβλίων</span><b>{used} mm</b></div>
-              <div><span><i className={z?'reserve':'gap'}/>{z?'Αρχή εφεδρείας':'Τέλος ραφιού'}</span><b>{limit} mm</b></div>
-              <p>{gap ? `Άφησε κενό ${gap} mm ανάμεσα στα σημάδια. Ένα ακόμη βιβλίο χρειάζεται ${y} mm.` : 'Τα σημάδια συμπίπτουν. Βάλε ένα μόνο σημάδι, αφού τα βιβλία καλύπτουν ακριβώς το ωφέλιμο μήκος.'}</p>
+              <div><span><i/>{z?'Αρχή εφεδρείας':'Τέλος ραφιού'}</span><b>{limit} mm</b></div>
+              <p>{gap ? `Άφησε κενό ${gap} mm ανάμεσα στα σημάδια. Ένα ακόμη βιβλίο χρειάζεται ${y} mm.` : `Βάλε ένα σημάδι στα ${used} mm. Τα όρια συμπίπτουν, αφού τα βιβλία καλύπτουν ακριβώς το ωφέλιμο μήκος.`}</p>
             </div>
           </>}
         </section>

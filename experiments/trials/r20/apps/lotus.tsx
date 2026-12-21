@@ -6,10 +6,10 @@ export default function Studio() {
   const [y, setY] = useState('8')
   const [z, setZ] = useState(false)
   const count = Number(x), limit = Number(y)
-  const badX = !Number.isInteger(count) || count < 3 || count > 240
-  const badY = !Number.isInteger(limit) || limit < 2 || limit > 24
+  const badX = !Number.isInteger(count) || count<3 || count>240
+  const badY = !Number.isInteger(limit) || limit<2 || limit>24
   const seats = limit - Number(z)
-  const groups = badX || badY ? 1 : Math.ceil(count / seats)
+  const groups = seats>0 ? Math.ceil(count/seats) : 1
   const size = Math.floor(count / groups), larger = count % groups
 
   function field(first: boolean) {
@@ -34,9 +34,8 @@ export default function Studio() {
   return <main lang="el">
     <style>{`
       main{background:#f8f5ed;color:#153e40;min-height:100vh;padding:32px max(5%,(100% - 1120px)/2);font:16px/1.5 Arial,sans-serif}
-      header,.bar,label,.stats,header div{display:flex;align-items:center;justify-content:space-between}
+      header,.bar,label,.stats{display:flex;align-items:center;justify-content:space-between}
       header{margin-bottom:26px}
-      header div{display:block}
       h1,h2,p,ol{margin:0}
       h1{font:700 clamp(34px,4.7vw,62px)/1.15 Georgia,serif;letter-spacing:-.04em}
       p,small{color:#4d6260}
@@ -51,8 +50,6 @@ export default function Studio() {
       button,input[type=checkbox]{cursor:pointer}
       button{border-radius:8px;font-size:14px;min-height:40px}
       button:hover{background:#e2eee8}
-      button:active{background:#d2dfd8}
-      .bar button{color:#21635c}
       label{font-size:15px;font-weight:bold}
       small{font-weight:400;font-size:14px}
       .field{margin:22px 0}
@@ -69,7 +66,10 @@ export default function Studio() {
       .stats div{width:50%;padding:0 6px}
       .stats div+div{border-left:1px solid #537373}
       .stats b{font-size:54px;line-height:1.15;display:block;color:#ffca91}
-      ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:10px;margin:18px 0}
+      ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--w,120px),1fr));gap:10px;margin:16px 0}
+      .solo{--w:84px;gap:6px}
+      .solo li{padding:6px 0}
+      .solo b{margin:0}
       li{text-align:center;padding:15px 2px;font-size:14px;border-radius:12px}
       li b{font-size:25px;display:block;margin:4px 0 10px;letter-spacing:-.03em}
       li svg{display:block;margin:0 auto 8px}
@@ -83,7 +83,6 @@ export default function Studio() {
         <p>Οι λιγότερες δυνατές ομάδες, με διαφορά το πολύ ενός χορωδού.</p>
       </div>
       <svg viewBox="0 0 300 144" aria-hidden="true">
-        <path d="M5 61Q60 30 146 55T295 39M5 72Q60 41 146 66T295 50M5 83Q60 52 146 77T295 61" fill="none" stroke="#dac6ac" strokeWidth="2"/>
         <path fill="#bc4b24" d="M47 11v27a10 7 -20 1 1-3-6V14l25-9v25a10 7 -20 1 1-3-6V13zM251 11v29a10 7 -20 1 1-3-6V8q29 8 15 21 5-10-12-13"/>
         {['#d56b3d','#134b49','#dfa337'].map((coat,i)=>
           <g key={coat} transform={`translate(${76+i*74} ${i===1?10:34}) rotate(${(1-i)*7})`}>
@@ -115,24 +114,25 @@ export default function Studio() {
         </div>
         <div data-testid="extra">
           <h2>Σειρά εκφώνησης</h2>
-          <p>Αρίθμησε μόνο τους παρόντες από το 1 έως το {count}. {larger
-            ? 'Μοίρασε όσους περισσεύουν έναν ανά ομάδα, ξεκινώντας από την πρώτη, για ομοιόμορφη κατανομή.'
-            : 'Χώρισέ τους ισόποσα, αφού ο αριθμός τους διαιρείται ακριβώς.'}</p>
-          <ol>{Array.from({length:groups},(_,i)=>{
+          <p>Αρίθμησε μόνο τους παρόντες από το 1 έως το {count}. {seats===1
+            ? 'Χωρά ένας χορωδός ανά ομάδα. Ο αριθμός του είναι και ο αριθμός της ομάδας.'
+            : larger ? 'Για ισορροπία, μοίρασε όσους περισσεύουν ανά έναν στις πρώτες ομάδες.'
+            : 'Χώρισέ τους ισόποσα, αφού διαιρούνται ακριβώς.'}</p>
+          {seats>1 && <small>Κάθε φιγούρα δείχνει μία θέση χορωδού. Οι αχνές μένουν κενές.</small>}
+          <ol className={seats===1?'solo':''}>{Array.from({length:groups},(_,i)=>{
             const start = 1 + i * size + Math.min(i, larger)
             const n = size + Number(i < larger)
             return <li key={i} className={i < larger ? 'big' : ''}>
               Ομάδα {i+1}
               <b>{n===1 ? start : start+'–'+(start+n-1)}</b>
-              <svg width={12*Math.min(seats,8)} height={15*Math.ceil(seats/8)} aria-hidden="true">
+              {seats>1 && <><svg width={12*Math.min(seats,8)} height={15*Math.ceil(seats/8)} aria-hidden="true">
                 {Array.from({length:seats},(_,j)=>
                   <path key={j} transform={`translate(${12*(j%8)} ${15*Math.floor(j/8)})`} fill="currentColor"
                     opacity={j<n ? 1 : .15} d="M3 4a3 3 0 1 1 6 0 3 3 0 1 1-6 0M1 13q0-5 5-5t5 5Z"/>)}
               </svg>
-              {n} {n===1?'χορωδός':'χορωδοί'}
+              {n} {n===1?'χορωδός':'χορωδοί'}</>}
             </li>
           })}</ol>
-          <small>Κάθε φιγούρα δείχνει μία θέση χορωδού. Οι αχνές θέσεις μένουν κενές.{z && ' Ο δάσκαλος έχει ξεχωριστή θέση μέσα στο όριο.'}</small>
         </div>
       </section>}
     </article>

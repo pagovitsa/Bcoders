@@ -67,7 +67,8 @@ export default function Studio() {
       .rack{display:flex;gap:1px;height:26px}
       i{background:#e5ddd3;flex:1}
       .tile{background:var(--clay)}
-      .test{background:#165d5b}
+      .test{background:linear-gradient(45deg,#165d5b 42%,#ffc48e 42% 58%,#165d5b 58%)}
+      .sheet small{margin-top:8px;color:#165d5b}
       .legend{font-size:14px;margin:16px 0 24px;flex-wrap:wrap}
       .legend i{display:inline-block;width:12px;height:12px;margin-right:6px}
       p{border-left:3px solid var(--clay);padding-left:16px}
@@ -126,20 +127,21 @@ export default function Studio() {
           </div> : <>
             <div className="totals">
               <div><b data-testid="main">{n}</b>Ελάχιστα ψησίματα</div>
-              <div><b data-testid="secondary">{n * capacity - x}</b>Κενές θέσεις παραγωγής</div>
+              <div><b data-testid="secondary">{n * capacity - x}</b>Κενές θέσεις συνολικά</div>
             </div>
             <div className="sheet" data-testid="extra">
               <h2>Δελτίο φόρτωσης</h2>
-              <div className="titles"><span>Ψήσιμο</span><span>Πλακίδια ανά ψήσιμο</span></div>
+              {sample && <small>Πρόσθεσε 1 δείγμα σε κάθε φόρτωση. Οι αριθμοί δεξιά αφορούν μόνο την παραγγελία.</small>}
+              <div className="titles"><span>Ψήσιμο αρ.</span><span>Πλακίδια ανά ψήσιμο</span></div>
               {larger > 0 && load(1, larger, size + 1)}
               {load(larger + 1, n, size)}
               <div className="legend">
                 <span><i className="tile"/>Πλακίδιο</span>
                 <span><i/>Κενή θέση</span>
-                {sample && <span><i className="test"/>1 δείγμα ανά ψήσιμο</span>}
+                {sample && <span><i className="test"/>Δείγμα</span>}
               </div>
               <p>{n === 1 ? 'Όλη η παραγγελία χωράει στον κλίβανο με μία φόρτωση.'
-                : last < size ? `Με γεμάτα τα πρώτα ψησίματα, το τελευταίο θα είχε ${last === 1 ? 'μόνο ένα πλακίδιο' : last + ' πλακίδια'}. Η ομοιόμορφη κατανομή το ανεβάζει στα ${size}.`
+                : last < size ? `Έτσι το τελευταίο ψήσιμο έχει ${size} πλακίδια. Αν γέμιζες πρώτα τον κλίβανο, θα είχε ${last === 1 ? 'μόνο ένα' : last}.`
                 : larger ? 'Η διαφορά στα φορτία είναι η μικρότερη δυνατή, μόλις ένα πλακίδιο.'
                 : `Τα ${x} πλακίδια μοιράζονται ακριβώς σε ${n} ίσα φορτία.`}</p>
             </div>

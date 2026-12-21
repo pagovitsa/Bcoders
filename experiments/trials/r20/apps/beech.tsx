@@ -98,6 +98,10 @@ export default function Studio() {
             </div>
             <div data-testid="extra" className="row">
               {next<=600 ? <>
+                <div>Για {count+1} βιβλία χρειάζονται {used+y} mm.
+                  Κάθε cm δίνει {rate} ωφέλιμα mm{reserve && ' λόγω της εφεδρείας 10%'}.
+                  Στα {next-1} cm διαθέτεις {(next-1)*rate} mm, ενώ στα {next} cm φτάνεις τα {next*rate} mm.
+                </div>
                 <div>Με <strong>{next-x} cm επιπλέον</strong> χωρούν {Math.floor(next*rate/y)} βιβλία.</div>
                 <button onClick={()=>setLength(String(next))}>Δοκιμή στα {next} cm →</button>
               </> : <div>Έφτασες το όριο για αυτό το πάχος. Ακόμη και στα 600 cm χωρούν μόνο {count} βιβλία.</div>}

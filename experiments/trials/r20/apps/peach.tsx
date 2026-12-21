@@ -39,7 +39,10 @@ i{display:inline-grid;place-items:center;aspect-ratio:1;border:1px solid #8b9189
 .sample:after{content:'';width:50%;height:50%;background:#ffcb86;border-radius:50%}
 .row{padding:16px 0;border-top:1px solid var(--line)}
 .row b{font-size:18px}
-.grid{display:grid;gap:3px;margin-top:12px}
+.grid{display:grid;gap:3px;margin:8px 0}
+.grid i{width:100%}
+.row .line{margin-bottom:4px}
+.row strong{color:var(--clay)}
 p{margin-top:8px;padding:14px 16px;background:#efe8d8;border-left:4px solid var(--clay)}
 [role=alert]{color:#8e2010}
 @media(max-width:780px){
@@ -75,11 +78,15 @@ export default function Studio() {
 
   function row(start: number, end: number, load: number) {
     const columns = Math.ceil(slots / Math.ceil(slots / 24))
+    const times = end - start + 1
+    const empty = capacity - load
+    const emptyLabel = (n: number) => n === 1 ? '1 κενή θέση' : n + ' κενές θέσεις'
     return <div className="row">
       <div className="line">
         <b>{start}ο{end > start && `–${end}ο`} ψήσιμο</b>
-        <span>{load} {load === 1 ? 'πλακίδιο' : 'πλακίδια'}{end > start && ' ανά ψήσιμο'}</span>
+        <strong>{times === 1 ? '1 φορτίο' : times + ' ίδια φορτία'}</strong>
       </div>
+      <div>{load} {load === 1 ? 'πλακίδιο' : 'πλακίδια'}{sample && ' + 1 δείγμα'} + {emptyLabel(empty)}{times > 1 && ' το καθένα'}</div>
       <div className="grid" aria-hidden="true" style={{
         gridTemplateColumns: `repeat(${columns},1fr)`, maxWidth: columns * 26
       }}>
@@ -87,6 +94,7 @@ export default function Studio() {
           <i key={i} className={i < load ? 'tile' : i === capacity ? 'sample' : ''}/>
         )}
       </div>
+      {times > 1 && <small>{times} × {empty} = {emptyLabel(times * empty)} συνολικά</small>}
     </div>
   }
 
@@ -144,7 +152,7 @@ export default function Studio() {
             </div>
             {more > 0 && row(1,more,base+1)}
             {row(more+1,runs,base)}
-            <p>{runs === 1 ? `Η παρτίδα χωράει ολόκληρη στις ${capacity} διαθέσιμες θέσεις παραγωγής.`
+            <p>{runs === 1 ? 'Η παρτίδα χωράει ολόκληρη σε ένα ψήσιμο.'
               : last < base ? `Με πλήρη φορτία στην αρχή θα έμεν${last === 1 ? 'ε 1 πλακίδιο' : 'αν '+last+' πλακίδια'} για το τέλος. Έτσι βάζεις ${base} στο τελευταίο φορτίο, με τα ίδια ${runs} ψησίματα.`
               : more ? 'Δίνοντας ένα πλακίδιο παραπάνω στα πρώτα φορτία, κρατάς τη διαφορά στο ένα πλακίδιο χωρίς επιπλέον ψήσιμο.'
               : 'Η παρτίδα μοιράζεται ακριβώς σε ίσα φορτία, χωρίς επιπλέον ψήσιμο.'}</p>

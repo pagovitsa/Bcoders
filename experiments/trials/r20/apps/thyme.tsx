@@ -66,6 +66,13 @@ export default function Studio() {
       </section>
       <article data-testid="extra">
         <h2>Σειρά κλήσης</h2>
+        {capacity === 1 ? <>
+          <p>Κάλεσε έναν χορωδό κάθε φορά, με τη σειρά 1–{x}. Ο αριθμός του είναι και ο αριθμός της ομάδας του.</p>
+          <p>Με τη θέση του δασκάλου μένει χώρος για <em>1 χορωδό ανά ομάδα</em>.</p>
+          <ol className="solo" aria-label="Αριθμός χορωδού και ομάδας">
+            {Array.from({length:x}, (_,i) => <li key={i}>{i+1}</li>)}
+          </ol>
+        </> : <>
         <p>Αρίθμησε τους χορωδούς από το 1 έως το {x}. Κάλεσε μαζί τους αριθμούς κάθε ομάδας.</p>
         <p>{large
           ? `Ξεκίνα με ${base+1} χορωδούς ανά ομάδα και συνέχισε με ${base}, ώστε η διαφορά να είναι μόνο ένα άτομο.`
@@ -85,6 +92,7 @@ export default function Studio() {
             </li>
           })}
         </ol>
+        </>}
       </article>
     </>}
   </main>
@@ -121,6 +129,10 @@ b{display:block;font-size:32px;margin:8px 0;color:#17283b}
 .voices{margin:12px auto 0;max-width:120px;display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
 i{width:8px;height:10px;border:1px solid #99a2ad;border-radius:8px}
 .full{background:var(--red);border:none}
+.solo{grid-template-columns:repeat(10,1fr);gap:4px 1px;max-width:680px}
+.solo li{padding:6px 0;font-size:clamp(14px,4vw,18px);border:0}
+.solo li:nth-child(10n+1){background:#17283b;color:white}
+.solo li:nth-child(10n){background:#ffbe61;color:#17283b}
 @media(max-width:900px){
 .fields{grid-template-columns:1fr 1fr;gap:16px}
 .teacher{grid-column:1/-1;max-width:none;min-height:36px}

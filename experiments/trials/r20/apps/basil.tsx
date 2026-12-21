@@ -1,10 +1,11 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 export default function Studio() {
   const [length, setLength] = useState('237')
   const [width, setWidth] = useState('32')
   const [reserve, setReserve] = useState(false)
+  const focusLimit = useRef(false)
   const x = Number(length), y = Number(width)
   const badX = !Number.isInteger(x) || x < 40 || x > 600
   const badY = !Number.isInteger(y) || y < 5 || y > 120
@@ -16,6 +17,11 @@ export default function Studio() {
   const total = Math.floor(next * rate / y)
   const possible = next <= 600
   const gain = total - count
+
+  function applyLength() {
+    focusLimit.current = (total + 1) * y > 600 * rate
+    setLength(String(next))
+  }
 
   function reset() {
     setLength('237')
@@ -92,9 +98,14 @@ export default function Studio() {
               <div className="bar proposed"><div/></div>
               <p>Για το επόμενο βιβλίο {y-spare === 1 ? 'λείπει' : 'λείπουν'} {y-spare} mm.
                 Κάθε επιπλέον cm δίνει {rate} mm ωφέλιμου χώρου, άρα το ελάχιστο μήκος σε ακέραια cm είναι <b>{next} cm</b>.</p>
-              <button onClick={() => setLength(String(next))}>Δοκίμασε τα {next} cm　→</button>
+              <button onClick={applyLength}>Δοκίμασε τα {next} cm　→</button>
             </> : <>
-              <h2>Έφτασες τη μέγιστη χωρητικότητα</h2>
+              <h2 tabIndex={-1} ref={node => {
+                if (node && focusLimit.current) {
+                  focusLimit.current = false
+                  node.focus()
+                }
+              }}>Έφτασες τη μέγιστη χωρητικότητα</h2>
               <p>Με αυτές τις ρυθμίσεις, για ένα ακόμη βιβλίο χρειάζονται τουλάχιστον {next} cm.
                 Το όριο του εργαλείου είναι 600 cm.</p>
             </>}

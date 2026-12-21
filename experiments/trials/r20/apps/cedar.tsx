@@ -68,12 +68,15 @@ export default function Studio() {
           <div data-testid="extra">
             <h2>Φόρτωση ανά ψήσιμο</h2>
             <p>{runs === 1 ? 'Η παρτίδα χωράει ολόκληρη στον φούρνο.'
-              : larger ? 'Μοίρασε την παρτίδα με διαφορά μόνο ενός πλακιδίου, ώστε να μη μείνει ελαφρύ το τελευταίο φορτίο.'
-              : 'Η παρτίδα διαιρείται ακριβώς σε ίσα φορτία.'}</p>
+              : larger ? 'Η διαφορά ενός πλακιδίου κρατά τα φορτία σχεδόν ίσα.'
+              : 'Η παρτίδα διαιρείται ακριβώς σε ίσα φορτία.'} Κάθε σειρά δείχνει ένα φόρτωμα.</p>
             {loads.map(([first, last, amount]) => <div key={first} className="load">
               <div className="line">
                 <b>{first}ο{first !== last && `–${last}ο`} ψήσιμο</b>
-                <b>{first !== last && 'από '}{amount} {amount === 1 ? 'πλακίδιο' : 'πλακίδια'}</b>
+                <div className="quantity">
+                  <span><strong>{amount}</strong> {amount === 1 ? 'πλακίδιο' : 'πλακίδια'}{first !== last && ' στο καθένα'}</span>
+                  {sample && <span><i className="sample"/>+ 1 δείγμα</span>}
+                </div>
               </div>
               <div className="tray" aria-hidden="true" style={{
                 gridTemplateColumns: `repeat(${Math.ceil(y / Math.ceil(y / 24))},1fr)`,
@@ -126,7 +129,7 @@ input[type=checkbox]{flex:none;margin:0;width:24px;height:24px;accent-color:#ffc
 .results{display:grid;grid-template-columns:1fr 1fr;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:24px}
 .results div+div{padding-left:var(--pad);border-left:1px solid var(--line)}
 .results strong{display:block;font:normal clamp(52px,7vw,80px)/1 Georgia,serif;margin-bottom:8px}
-.results div:first-child strong,.load b+b,.error{color:var(--clay)}
+.results div:first-child strong,.quantity strong,.error{color:var(--clay)}
 p{margin:8px 0 0;color:var(--dim)}
 .load{margin-top:20px}
 .tray{display:grid;gap:2px;margin-top:8px}
@@ -136,8 +139,12 @@ i{display:block;aspect-ratio:1;border-radius:2px;box-shadow:inset 0 0 0 1px #999
 .sample{background:var(--ink);box-shadow:none}
 .sample:after{transform:rotate(45deg) scale(.5);background:#fffdf7;border-radius:0}
 .legend{justify-content:flex-start;gap:8px 20px;margin-top:24px;color:var(--dim);font-size:14px}
-.legend span{display:flex;align-items:center;gap:8px}
-.legend i{width:16px}
+.legend span,.quantity,.quantity span{display:flex;align-items:center;gap:6px}
+.legend i,.quantity i{width:16px}
+.quantity{flex-wrap:wrap;font-size:15px;gap:4px 12px}
+.quantity strong{font-size:22px}
+.plan{container-type:inline-size}
+@container(max-width:450px){.load .line{flex-direction:column;align-items:flex-start}}
 @media(max-width:760px){
   article{display:block}
   header{margin-bottom:20px}

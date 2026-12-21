@@ -18,8 +18,13 @@ export default function Studio() {
 
   function bar(cm: number, title: string) {
     const count = Math.floor(cm * factor / y)
-    return <div className="row">
-      <div className="caption"><strong>{title} · {cm} cm</strong><span>{count} βιβλία</span></div>
+    const rest = cm * factor % y
+    return <div>
+      <div className="caption">
+        <strong>{title} · {cm} cm</strong>
+        <span><b className={cm === next ? 'gain' : ''}>{count} βιβλία</b>
+          <br/>{rest} mm {rest === 1 ? 'κενό' : 'κενά'}</span>
+      </div>
       <div className="track" aria-hidden="true">
         <div className="shelf" style={{width: cm / (fits ? next : 600) * 100 + '%'}}>
           <div style={{width: count * y / (cm * 10) * 100 + '%'}}/>
@@ -61,12 +66,16 @@ export default function Studio() {
       .figures>div{width:50%}
       .figures>div+div{padding-left:6%;border-left:1px solid #648579}
       .num{display:block;font-size:clamp(50px,6.6vw,80px);color:#ffd27c}
-      .caption{gap:4px;flex-wrap:wrap}
+      .caption{gap:4px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+      .caption span{margin-left:auto;text-align:right;font-size:14px}
+      .caption b{font-size:17px}
+      .gain{background:#ffdf99;box-shadow:0 0 0 3px #ffdf99;border-radius:3px}
       .track{border-radius:4px;background:#e6ebe2;margin:7px 0 16px}
       .shelf{background:#edb353;height:18px;border-radius:4px;overflow:hidden}
       .shelf>div:first-child,.books{background:#28745c}
-      .reserved{background:repeating-linear-gradient(130deg,#d9ddd4 0 3px,#69776e 3px 5px);width:10%;height:100%}
-      .shelf>div:first-child{height:100%}
+      .reserved{background:repeating-linear-gradient(130deg,#d9ddd4 0 3px,#69776e 3px 5px)}
+      .shelf>div{height:100%}
+      .shelf .reserved{width:10%}
       .legend{font-size:14px;justify-content:start;flex-wrap:wrap;gap:6px 18px}
       i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px}
       p{margin:20px 0 0;padding:16px 0 0;border-top:1px solid #d5dacd}
@@ -133,7 +142,7 @@ export default function Studio() {
           <div><b className="num" data-testid="secondary">{free}</b>mm που περισσεύουν στον ωφέλιμο χώρο</div>
         </div>
         <div className="compare" data-testid="extra">
-          <h2>{fits ? `Άλλα ${next-x} cm για ${gain} επιπλέον ${gain===1?'βιβλίο':'βιβλία'}` : 'Όριο μήκους'}</h2>
+          <h2>{fits ? `+${next-x} cm για ${gain} επιπλέον ${gain===1?'βιβλίο':'βιβλία'}` : 'Όριο μήκους'}</h2>
           {bar(x,'Τώρα')}
           {fits ? bar(next,'Πρόταση') : x < 600 && bar(600,'Μέγιστο')}
           <div className="legend">
@@ -141,7 +150,7 @@ export default function Studio() {
             <span><i style={{background:'#edb353'}}/>Υπόλοιπο</span>
             {reserve && <span><i className="reserved"/>Εφεδρεία</span>}
           </div>
-          <p>Για το επόμενο βιβλίο λείπουν {y-free} mm. Κάθε επιπλέον cm δίνει {factor} mm ωφέλιμου χώρου.
+          <p>Χρειάζεσαι ακόμη {y-free} mm για το επόμενο βιβλίο. Κάθε επιπλέον cm δίνει {factor} mm ωφέλιμου χώρου.
             {' '}Το ελάχιστο ακέραιο μήκος είναι {next} cm{fits ? '.' : ', πάνω από το όριο των 600 cm.'}</p>
           {fits && <button data-testid="apply" onClick={() => setLength(String(next))}>Δοκίμασε το μήκος →</button>}
         </div>

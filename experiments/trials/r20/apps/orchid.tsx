@@ -37,8 +37,9 @@ button.reset:hover{background:#f7ecdf}
 strong{display:block;font-size:76px;line-height:1;color:#ffb586;margin-bottom:8px}
 .stats div+div strong{color:inherit}
 .capacity{margin:24px 0;padding-top:20px;border-top:1px solid #62574c;color:#ece0d1}
-.bar{height:24px;margin:6px 0 16px;background:repeating-linear-gradient(135deg,#827669 0 2px,#4c4239 2px 6px);position:relative}
-.bar i{display:block;background:#ffb586;height:100%}
+.bar{display:flex;height:24px;margin:6px 0 16px;background:repeating-linear-gradient(135deg,#827669 0 2px,#4c4239 2px 6px);position:relative}
+.bar i{background:#ffb586}
+.bar i+i{background:#fff1ce;box-shadow:inset 0 0 0 1px #302923}
 .bar b{position:absolute;inset:0;background:linear-gradient(to left,#302923 1px,transparent 1px)}
 .action{margin-top:24px}
 .action p{flex:1 1 235px}
@@ -74,6 +75,7 @@ export default function Studio() {
   const total = runs * capacity
   const free = total - x
   const add = Math.min(free, 900 - x)
+  const unit = add === 1 ? 'πλακίδιο' : 'πλακίδια'
 
   function bar(label: string, count: number) {
     const empty = total - count
@@ -82,7 +84,8 @@ export default function Studio() {
         <span>{count} {count === 1 ? 'πλακίδιο' : 'πλακίδια'} · {empty} {empty === 1 ? 'κενή θέση' : 'κενές θέσεις'}</span>
       </div>
       <div className="bar" aria-hidden="true">
-        <i style={{width: count / total * 100 + '%'}} />
+        <i style={{width: x / total * 100 + '%'}} />
+        {count > x && <i style={{width: add / total * 100 + '%'}} />}
         {runs <= 20 && <b style={{backgroundSize: 100 / runs + '% 100%'}} />}
       </div>
     </div>
@@ -112,9 +115,9 @@ export default function Studio() {
         </label>
         <label className="sample">
           <input data-testid="z" type="checkbox" checked={sample} onChange={e => setSample(e.target.checked)} />
-          <span style={{color:'inherit',fontSize:16,fontWeight:700}}>Θέση για δείγμα
+          <b>Θέση για δείγμα
             <span>Κράτησε μία σε κάθε ψήσιμο.</span>
-          </span>
+          </b>
         </label>
         <button data-testid="reset" className="reset" onClick={() => {
           setTiles('73')
@@ -134,13 +137,14 @@ export default function Studio() {
             <p className="capacity">Θέσεις παραγωγής ανά ψήσιμο · {capacity}<br/>
               Σύνολο για την παρτίδα · {runs} × {capacity} = {total}</p>
             {bar('Τώρα', x)}
-            {bar('Μετά', x + add)}
+            {add > 0 && bar('Με ' + add + ' επιπλέον ' + unit, x + add)}
             <div className="line action">
               <p>{!free ? 'Η παρτίδα καλύπτει όλες τις θέσεις παραγωγής.' :
                 x === 900 ? 'Έφτασες το όριο των 900 πλακιδίων.' :
-                <>Χωράνε ακόμη {add} {add === 1 ? 'συμβατό πλακίδιο' : 'συμβατά πλακίδια'} χωρίς νέο ψήσιμο.
-                  {add < free && ' Η παρτίδα έχει όριο 900 πλακίδια.'}</>}</p>
-              <button disabled={!add} onClick={() => setTiles(String(x + add))}>Πρόσθεσε {add}</button>
+                <>{add < free && <>{free} κενές θέσεις τώρα · {free - add} μετά.<br/></>}
+                  {add === 1 ? 'Χωρά ακόμη 1 συμβατό πλακίδιο' : 'Χωρούν ακόμη ' + add + ' συμβατά πλακίδια'}
+                  {add < free ? ' μέχρι το όριο των 900, χωρίς νέο ψήσιμο.' : ' χωρίς νέο ψήσιμο.'}</>}</p>
+              <button disabled={!add} onClick={() => setTiles(String(x + add))}>Πρόσθεσε{add > 0 && ' ' + add}</button>
             </div>
           </div>
         </>}
