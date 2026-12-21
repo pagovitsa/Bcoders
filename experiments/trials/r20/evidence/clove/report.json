@@ -1,0 +1,1036 @@
+{
+  "next": {
+    "valid": 1.0,
+    "invalid": 1.0,
+    "reset": 1.0,
+    "access": 1.0,
+    "layout": 1.0,
+    "extra": 1,
+    "primary_failure": false,
+    "stale": false,
+    "stale_any": false,
+    "errors": [],
+    "checks": {
+      "name_x": true,
+      "name_y": true,
+      "name_z": true,
+      "name_reset": true,
+      "enter": true,
+      "tab_x": true,
+      "tab_y": true,
+      "tab_z": true,
+      "tab_reset": true,
+      "space": true
+    },
+    "cases": [
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "Στα 240 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 239 cm λείπουν 10 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n237 cm\n74\n240 cm\n75",
+        "error": "",
+        "width": 1152,
+        "scroll": 1152,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      },
+      {
+        "x": "237",
+        "y": "32",
+        "z": true,
+        "main": "66",
+        "secondary": "21",
+        "extra": "Στα 239 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 238 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n237 cm\n66\n239 cm\n67",
+        "error": "",
+        "width": 360,
+        "scroll": 360,
+        "fits": true,
+        "expected": [
+          "66",
+          "21"
+        ],
+        "ok": true
+      },
+      {
+        "x": "240",
+        "y": "32",
+        "z": true,
+        "main": "67",
+        "secondary": "16",
+        "extra": "Στα 242 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 241 cm λείπουν 7 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n240 cm\n67\n242 cm\n68",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "67",
+          "16"
+        ],
+        "ok": true
+      },
+      {
+        "x": "240",
+        "y": "27",
+        "z": true,
+        "main": "80",
+        "secondary": "0",
+        "extra": "Στα 243 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 242 cm λείπουν 9 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n240 cm\n80\n243 cm\n81",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "80",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "40",
+        "y": "120",
+        "z": true,
+        "main": "3",
+        "secondary": "0",
+        "extra": "Στα 54 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 53 cm λείπουν 3 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n40 cm\n3\n54 cm\n4",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "3",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "40",
+        "y": "5",
+        "z": false,
+        "main": "80",
+        "secondary": "0",
+        "extra": "Στα 41 cm χωρούν 2 ακόμη βιβλία\n\nΣτα 40 cm λείπουν 5 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+2 βιβλία\n40 cm\n80\n41 cm\n82",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "80",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "600",
+        "y": "5",
+        "z": true,
+        "main": "1080",
+        "secondary": "0",
+        "extra": "Όριο μήκους\n\nΓια ένα ακόμη βιβλίο χρειάζονται τουλάχιστον 601 cm. Το μέγιστο μήκος είναι 600 cm.",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "1080",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "600",
+        "y": "120",
+        "z": false,
+        "main": "50",
+        "secondary": "0",
+        "extra": "Όριο μήκους\n\nΓια ένα ακόμη βιβλίο χρειάζονται τουλάχιστον 612 cm. Το μέγιστο μήκος είναι 600 cm.",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "50",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "119",
+        "y": "17",
+        "z": true,
+        "main": "63",
+        "secondary": "0",
+        "extra": "Στα 121 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 120 cm λείπουν 8 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n119 cm\n63\n121 cm\n64",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "63",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "201",
+        "y": "101",
+        "z": false,
+        "main": "19",
+        "secondary": "91",
+        "extra": "Στα 202 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 201 cm λείπουν 10 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n201 cm\n19\n202 cm\n20",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "19",
+          "91"
+        ],
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "37",
+        "z": true,
+        "main": "10",
+        "secondary": "17",
+        "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "10",
+          "17"
+        ],
+        "ok": true
+      }
+    ],
+    "invalid_cases": [
+      {
+        "x": "",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "39",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "39",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "601",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "601",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "40.5",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "40.5",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "4",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "4",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "121",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "121",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "5.5",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "5.5",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      }
+    ],
+    "resets": [
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "Στα 240 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 239 cm λείπουν 10 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n237 cm\n74\n240 cm\n75",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      },
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "Στα 240 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 239 cm λείπουν 10 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n237 cm\n74\n240 cm\n75",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      }
+    ],
+    "numeric": true,
+    "live": true
+  },
+  "portable": {
+    "valid": 1.0,
+    "invalid": 1.0,
+    "reset": 1.0,
+    "access": 1.0,
+    "layout": 1.0,
+    "extra": 1,
+    "primary_failure": false,
+    "stale": false,
+    "stale_any": false,
+    "errors": [],
+    "checks": {
+      "name_x": true,
+      "name_y": true,
+      "name_z": true,
+      "name_reset": true,
+      "enter": true,
+      "tab_x": true,
+      "tab_y": true,
+      "tab_z": true,
+      "tab_reset": true,
+      "space": true
+    },
+    "cases": [
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "Στα 240 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 239 cm λείπουν 10 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n237 cm\n74\n240 cm\n75",
+        "error": "",
+        "width": 1152,
+        "scroll": 1152,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      },
+      {
+        "x": "237",
+        "y": "32",
+        "z": true,
+        "main": "66",
+        "secondary": "21",
+        "extra": "Στα 239 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 238 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n237 cm\n66\n239 cm\n67",
+        "error": "",
+        "width": 360,
+        "scroll": 360,
+        "fits": true,
+        "expected": [
+          "66",
+          "21"
+        ],
+        "ok": true
+      },
+      {
+        "x": "240",
+        "y": "32",
+        "z": true,
+        "main": "67",
+        "secondary": "16",
+        "extra": "Στα 242 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 241 cm λείπουν 7 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n240 cm\n67\n242 cm\n68",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "67",
+          "16"
+        ],
+        "ok": true
+      },
+      {
+        "x": "240",
+        "y": "27",
+        "z": true,
+        "main": "80",
+        "secondary": "0",
+        "extra": "Στα 243 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 242 cm λείπουν 9 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n240 cm\n80\n243 cm\n81",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "80",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "40",
+        "y": "120",
+        "z": true,
+        "main": "3",
+        "secondary": "0",
+        "extra": "Στα 54 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 53 cm λείπουν 3 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n40 cm\n3\n54 cm\n4",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "3",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "40",
+        "y": "5",
+        "z": false,
+        "main": "80",
+        "secondary": "0",
+        "extra": "Στα 41 cm χωρούν 2 ακόμη βιβλία\n\nΣτα 40 cm λείπουν 5 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+2 βιβλία\n40 cm\n80\n41 cm\n82",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "80",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "600",
+        "y": "5",
+        "z": true,
+        "main": "1080",
+        "secondary": "0",
+        "extra": "Όριο μήκους\n\nΓια ένα ακόμη βιβλίο χρειάζονται τουλάχιστον 601 cm. Το μέγιστο μήκος είναι 600 cm.",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "1080",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "600",
+        "y": "120",
+        "z": false,
+        "main": "50",
+        "secondary": "0",
+        "extra": "Όριο μήκους\n\nΓια ένα ακόμη βιβλίο χρειάζονται τουλάχιστον 612 cm. Το μέγιστο μήκος είναι 600 cm.",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "50",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "119",
+        "y": "17",
+        "z": true,
+        "main": "63",
+        "secondary": "0",
+        "extra": "Στα 121 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 120 cm λείπουν 8 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n119 cm\n63\n121 cm\n64",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "63",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "201",
+        "y": "101",
+        "z": false,
+        "main": "19",
+        "secondary": "91",
+        "extra": "Στα 202 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 201 cm λείπουν 10 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n201 cm\n19\n202 cm\n20",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "19",
+          "91"
+        ],
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "37",
+        "z": true,
+        "main": "10",
+        "secondary": "17",
+        "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "10",
+          "17"
+        ],
+        "ok": true
+      }
+    ],
+    "invalid_cases": [
+      {
+        "x": "",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "39",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "39",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "601",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "601",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "40.5",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "40.5",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "4",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "4",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "121",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "121",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "5.5",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "5.5",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "Στα 46 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 45 cm λείπουν 2 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n43 cm\n10\n46 cm\n11",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      }
+    ],
+    "resets": [
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "Στα 240 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 239 cm λείπουν 10 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n237 cm\n74\n240 cm\n75",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      },
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "Στα 240 cm χωρά 1 ακόμη βιβλίο\n\nΣτα 239 cm λείπουν 10 mm για το επόμενο βιβλίο.\n\nΔοκίμασε το μήκος\nΒιβλία ανά μήκος ραφιού\n+1 βιβλίο\n237 cm\n74\n240 cm\n75",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      }
+    ],
+    "numeric": true,
+    "live": true
+  }
+}
