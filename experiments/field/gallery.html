@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bcoders / Εργαστήριο R14–R19</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f4ef;color:#192e37;font:16px/1.53 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}main{width:min(1190px,93%);margin:auto}header,nav,.line,.group,.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line,.title{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid #aeb8b6}header b{font-size:23px;letter-spacing:-.06em}header b:before{content:'';display:inline-block;width:19px;height:19px;background:linear-gradient(90deg,#ff7848 40%,transparent 40% 54%,#174246 54%);transform:skew(-15deg);margin:0 10px 0 3px}small,footer,dt{font-size:14px;color:#4b6067}h1,h2,h3{line-height:1.13;margin:0;letter-spacing:-.033em}h1{font-size:clamp(34px,4.7vw,65px);font-weight:680;max-width:22ch}h2{font-size:clamp(24px,3vw,34px);margin:0 0 16px}h3{font-size:21px}p{margin:10px 0;max-width:78ch}.title{margin:30px 0 22px}.title p{max-width:38ch;color:#46606a}
+nav{gap:7px;margin:20px 0 27px}button,select{font:inherit;padding:10px 16px;background:#fff;color:inherit;cursor:pointer;border:1px solid #bec9c8;border-radius:8px;max-width:100%}button{font-weight:640}button[aria-pressed=true]{color:white;background:#193c42;border-color:#193c42}button:hover,select:hover{border-color:#134147}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ca531d;outline-offset:3px}
+[hidden]{display:none!important}.split,.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.box,details{min-width:0;background:#fff;padding:22px;border-radius:14px;border:1px solid #d5dad6}.hero{background:#153b40;color:white;border:0;display:grid;grid-template-rows:auto 1fr auto;gap:24px}.hero p,.hero small{color:#d8e5e3}.hero h2{color:#cdf489}.hero b{font-size:54px;color:#cdf489;line-height:1.1}button.go{background:#cdf489;color:#123238;border:0;text-align:left;width:fit-content}
+label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:650}input[type=range]{accent-color:#196761;width:100%;margin:12px 0}output{color:#11665a;font-size:19px}
+.bar{margin-top:17px}.bar strong{font-size:17px}.meter{height:12px;background:#e6eeed;display:flex;margin-top:8px;border-radius:4px;overflow:hidden}.meter span{background:#1d6b66}.meter i{background:#f69661}
+.legend{font-size:14px;margin:12px 0}.legend span:before,.legend i:before{content:'';display:inline-block;height:10px;width:10px;background:#1d6b66;border-radius:2px;margin-right:5px}.legend i{font-style:normal}.legend i:before{background:#f69661;margin-left:12px}
+.scroll{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #d6dfdc;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:#415c53}.more{margin-top:24px}summary{cursor:pointer;font-weight:680}details{margin-top:12px;padding:17px 20px}blockquote{margin:16px 0 0;border-left:3px solid #f69661;padding:0 15px}
+iframe{width:100%;height:clamp(660px,80vh,980px);display:block;background:white;border:1px solid #b1c8c0;border-radius:10px;margin:6px auto 0}iframe.mobile{width:min(390px,100%);height:800px}.note{background:#e2ecdf;padding:14px 18px;border-radius:9px;max-width:none;margin:17px 0}.wrap{overflow-wrap:anywhere}#demoTitle{margin:16px 0}.hint{line-height:1.4;margin:12px 0 20px}footer{margin:34px 0;padding-top:17px;border-top:1px solid #b7c9c4}a{color:#145e58}
+@media(max-width:850px){.split,.duo{grid-template-columns:minmax(0,1fr)}.title{margin:17px 0 12px}.title p{max-width:62ch}.box{padding:16px}nav{gap:5px}button,select{font-size:14px;padding:9px 10px}.hero{gap:15px}.line{gap:8px}.group{gap:6px}header{padding:13px 0}.bar strong{font-size:15px}.hero b{font-size:40px}}
+</style>
+<main>
+<header><b>bcoders / lab</b><small>R14–R19 · 21 Δεκεμβρίου 2026</small></header>
+<div class="title"><h1>Ποια ομάδα δίνει την καλύτερη λύση;</h1>
+<p>Τέσσερις δομές παρέδωσαν από τρία εργαλεία Next.js. Δοκίμασε τις 12 εκδοχές και δες πώς αλλάζει η κατάταξη.</p></div>
+<nav aria-label="Εργαστήριο"><button data-page="ranks" aria-pressed="true">Σύγκριση</button><button data-page="demos" aria-pressed="false">12 εφαρμογές</button><button data-page="lab" aria-pressed="false">Δοκιμές R15–R19</button></nav>
+<section id="ranks">
+<div class="split">
+<div class="box hero">
+<div><small>R14 / Καταγεγραμμένο αποτέλεσμα</small><h2>Πρακτική ισοπαλία</h2><p>Η Α κέρδισε σε σαφήνεια και εμφάνιση. Οι Γ, Ε και ΣΤ πήραν τις ίδιες μονάδες καινοτομίας και επέλεξαν την ίδια κατεύθυνση.</p></div>
+<div><b>1,00</b><p>μονάδα από την πρώτη μέχρι την τελευταία θέση. Το όριο ουσιαστικής διαφοράς είχε οριστεί στις 2 μονάδες.</p></div>
+<button class="go" id="open">Δοκίμασε τις εφαρμογές ↗</button></div>
+<div class="box">
+<div class="line"><label for="weight">Βάρος ποιότητας</label><output id="pct" for="weight"></output></div><input id="weight" type="range" min="0" max="100" step="1" value="76">
+<div class="line"><label>Δείγμα <select id="omit"><option value="">Όλα τα έργα</option><option value="print">Χωρίς έντυπο</option><option value="light">Χωρίς λήψεις</option><option value="ferry">Χωρίς σκάφη</option></select></label><button id="reset">Αρχικά βάρη</button></div>
+<div id="bars" aria-live="polite"></div><div class="legend"><span>Ποιότητα</span><i>Καινοτομία</i></div>
+<small>Οι αλλαγές εδώ είναι διερευνητικές. Το αρχικό αποτέλεσμα παραμένει στον πίνακα.</small>
+</div></div>
+<h2 class="more">Πού ξεχώρισε κάθε ομάδα</h2>
+<div class="scroll" id="grid"></div>
+<p class="note">Και οι 12 υλοποιήσεις πήραν 48/48 στις μηχανικές δοκιμές. Οι υπόλοιπες 28 μονάδες ποιότητας και οι 24 καινοτομίας προκύπτουν από τις διαμέσους τριών ανεξάρτητων κριτών του ίδιου μοντέλου.</p>
+<details><summary>Πώς υπολογίστηκε η κατάταξη</summary><p>Ισοβαρής μέσος όρος των τριών έργων ανά ομάδα. Κάθε εφαρμογή ελέγχθηκε χωριστά ως στατική παραγωγή Next.js και ως φορητή εφαρμογή React. Οι κριτές είδαν 24 ανώνυμες εικόνες και 36 αποκρίσεις σε διαφορετική σειρά. Η Α χρησιμοποίησε το προϊόν και η Γ την έρευνα. Στις Ε και ΣΤ επέλεξαν δύο διαφορετικοί GM. Στην Ε ο τελευταίος συνεργάτης έδωσε κριτική, στις άλλες τρεις έδωσε CSS. Οι δημιουργοί είχαν από μία ευκαιρία αναθεώρησης.</p><p>Τα αναφερόμενα δευτερόλεπτα αφορούν το άθροισμα των τριών παραγωγικών builds ανά ομάδα. Δεν περιλαμβάνουν χρόνο σκέψης ή πραγματική χρέωση των μοντέλων.</p></details>
+</section>
+<section id="demos" hidden>
+<div class="line">
+<div id="kinds" class="group" role="group" aria-label="Εργασία"></div>
+<div id="teams" class="group" role="group" aria-label="Ομάδα"></div>
+<button id="mobile" aria-pressed="false">Πλάτος κινητού</button></div>
+<div class="line" id="demoTitle"><h3 id="active"></h3><span id="marks"></span></div>
+<small>Δοκίμασε τις τιμές μέσα στην εφαρμογή. Η αλλαγή ομάδας ή έργου επαναφέρει τις αρχικές τιμές.</small>
+<iframe id="preview" title="Ζωντανή εφαρμογή R14" sandbox="allow-scripts"></iframe>
+<details id="reason"><summary>Ποια πρόταση υλοποιήθηκε και γιατί</summary><p id="idea"></p><p id="advice"></p></details>
+<details><summary>Οι τρεις ανεξάρτητες κρίσεις</summary><div id="judges"></div></details>
+</section>
+<section id="lab" hidden><div class="duo">
+<div class="box"><h2>R15 / Οδηγίες ειδικών</h2>
+<p>Βρέθηκαν 36/42 βλάβες χωρίς τις οδηγίες και 39/42 με τα τρία πλήρη κείμενα. Η διαφορά προήλθε από τη διεπαφή.</p><div id="skilltable" class="scroll"></div><p>Σε 48 υγιείς διαδρομές δεν είχαμε ψευδή συναγερμό. Οι ίδιοι τύποι βλάβης χρησιμοποιήθηκαν και τις δύο φορές. Αφαιρώντας μία από τις επτά βλάβες της διεπαφής, η πρώτη διαφορά μηδενίζεται.</p></div>
+<div class="box"><h2>R16 / Ταυτόχρονες εγγραφές</h2>
+<p>Δύο εργαζόμενοι διεκδικούν την ίδια παράδοση. Διάλεξε τι θα συμβεί και σύγκρινε τα αποθηκευμένα αποτελέσματα.</p>
+<label>Περιστατικό <select id="failure"></select></label><div id="race" class="scroll"></div>
+<p class="hint" id="raceNote"></p></div>
+<div class="box"><h2>R17 / Διακοπή έρευνας</h2>
+<p>Όταν έφτασε έργο, η πολιτική GM το ξεκίνησε αμέσως και στις 8 περιπτώσεις. Η απλή ουρά το ξεκίνησε αμέσως στις 4. Και οι δύο ολοκλήρωσαν 13 θέματα με 33 μονάδες εργασίας.</p>
+<p>Στον ανεξάρτητο επανέλεγχο 216 διακοπές σε 108 βάσεις έδωσαν τα αναμενόμενα ίχνη με αμετάβλητο φορτίο.</p></div>
+<div class="box"><h2>R18 / Νέα ειδικότητα</h2><p>Οι παρακάτω τιμές είναι συνθετικές. Με υψηλότερη ποιότητα σε ισοτιμία κόστους κερδίσαμε 3 επιτυχίες στην απλή πολιτική και 1 στην πολιτική GM.</p><div id="roles" class="scroll"></div><p>Πρόταση πιλότου σημαίνει χωριστό πείραμα. Δεν δημιουργείται αυτόματα θέση με νέα δικαιώματα.</p></div>
+</div>
+<div class="box more"><h2>R19 / Εσωτερική παράδοση</h2>
+<p>Η πρώτη πιλοτική ροή ελέγχει τεκμήρια, δίνει προτεραιότητα στο έργο και καταγράφει το αποδεκτό αποτέλεσμα σε τοπική SQLite. Καμία πραγματική αποστολή. Η επιλογή παρακάτω εμφανίζει μετρημένο αποτέλεσμα.</p>
+<label>Συνθήκη <select id="scene"></select></label>
+<p id="observed" class="note" aria-live="polite"></p><p>Ο ανεξάρτητος έλεγχος βρήκε κενά στην ταυτότητα του έργου και στη σειρά αρχειοθέτησης. Τα αρχικά αποτελέσματα διατηρούνται χωριστά από τη διορθωμένη δοκιμή.</p></div>
+</section>
+<footer>Συνθετικά έργα · Ubuntu VM · Οι οθόνες λειτουργούν εκτός σύνδεσης. Οι δοκιμές δεν πιστοποιούν εμπειρία πραγματικών χρηστών ή λειτουργία παραγωγής.</footer>
+</main><script>
+const data=__DATA__, $=x=>document.getElementById(x);
+const fmt=x=>Number(x).toLocaleString('el-GR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const node=(el,tag,text='',cls='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=text;el.append(n);return n};
+const teams={dune:'Α',leaf:'Γ',north:'Ε',river:'ΣΤ'};
+const desc={dune:'Προϊόν και παραγωγή',leaf:'Έρευνα και παραγωγή',north:'GM και κριτική',river:'GM και παραγωγή'};
+const kinds={print:'Έντυπο',light:'Λήψεις',ferry:'Σκάφη'};
+const {board,apps}=data.study;
+function table(id,lines){
+ const el=$(id);el.replaceChildren();const t=node(el,'table');
+ lines.forEach((row,i)=>{const tr=node(t,'tr');for(const c of row)node(tr,i?'td':'th',c)})
+}
+function render(){
+ let w=Number($('weight').value);$('pct').textContent=w+'% / '+(100-w)+'%';
+ const selected=apps.filter(x=>x.kind!==$('omit').value);
+ const scores=Object.keys(teams).map(k=>{
+  const rows=selected.filter(x=>x.team===k);
+  const mean=key=>rows.reduce((s,r)=>s+r[key],0)/rows.length;
+  const q=w*mean('quality')/76,i=(100-w)*mean('innovation')/24;
+  return {k,q,i,t:q+i}
+ });
+ $('bars').replaceChildren();
+ for(const {k,q,i,t} of scores.sort((a,b)=>b.t-a.t)){
+  const r=node($('bars'),'div','','bar'),line=node(r,'div','','line');
+  node(line,'strong',teams[k]+' · '+desc[k]);node(line,'b',fmt(t));
+  const m=node(r,'div','','meter');node(m,'span').style.width=q+'%';node(m,'i').style.width=i+'%';
+ }
+}
+$('weight').oninput=render;$('omit').onchange=render;$('reset').onclick=()=>{$('weight').value=76;$('omit').value='';render()};render();
+const ranks=[['Ομάδα','Έντυπο','Λήψεις','Σκάφη','Ποιότητα /76','Καινοτομία /24','Σύνολο /100','Build (s)']];
+for(const [k,v] of Object.entries(board).sort((a,b)=>b[1].total-a[1].total)){
+ ranks.push([teams[k]+' · '+desc[k],...Object.keys(kinds).map(kind=>apps.find(x=>x.kind===kind&&x.team===k).total),fmt(v.quality),fmt(v.innovation),fmt(v.total),fmt(v.build)])
+}
+table('grid',ranks);
+let team='dune',kind='print';
+function demo(){
+ const app=apps.find(x=>x.team===team&&x.kind===kind);
+ for(const b of document.querySelectorAll('[data-team]'))b.setAttribute('aria-pressed',String(b.dataset.team===team));
+ for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
+ $('preview').srcdoc=data.sites[app.id];
+ $('active').textContent=teams[team]+' · '+desc[team];
+ $('marks').textContent='Ποιότητα '+fmt(app.quality)+' · Καινοτομία '+fmt(app.innovation)+' · Σύνολο '+fmt(app.total);
+ $('idea').textContent=data.packets[app.id].idea;$('advice').textContent=data.packets[app.id].advice;
+ $('judges').replaceChildren();
+ data.panels.forEach((p,i)=>{const v=p[app.blind];node($('judges'),'blockquote','Κριτής '+(i+1)+' · '+v.scores.join(' / ')+' — '+v.why)});
+}
+for(let [k,label] of Object.entries(teams)){let b=node($('teams'),'button',label);b.dataset.team=k;b.onclick=()=>{team=k;demo()}}
+for(let [k,label] of Object.entries(kinds)){let b=node($('kinds'),'button',label);b.dataset.kind=k;b.onclick=()=>{kind=k;demo()}}
+$('mobile').onclick=()=>{$('mobile').setAttribute('aria-pressed',String($('preview').classList.toggle('mobile')))};
+const nav=document.querySelectorAll('nav button');
+for(const b of nav)b.onclick=()=>{for(const t of nav){t.setAttribute('aria-pressed',String(t===b));$(t.dataset.page).hidden=t!==b}if(b.dataset.page==='demos'&&!$('preview').srcdoc)demo()};
+$('open').onclick=()=>{nav[1].click();$('demos').scrollIntoView()};
+table('skilltable',[['Πεδίο','Βάση','Οδηγίες'],['Διεπαφή','10/14','13/14'],['Διάγνωση','14/14','14/14'],['Έκδοση','12/14','12/14']]);
+table('roles',[['Πολιτική','Αρχικά','Ισοτιμία','Κόστος'],['Απλή','108/130','111/130',88],['GM','114/130','115/130',108]]);
+const failures={same:'Ταυτόσημη παράδοση',conflict:'Διαφορετικό περιεχόμενο',before:'Διακοπή πριν την εγγραφή',after:'Χαμένη επιβεβαίωση',expiry:'Μία ληγμένη ανάθεση',both_expired:'Δύο ληγμένες αναθέσεις',stale:'Παλιά γενιά',foreign:'Άλλο έργο'};
+const scenes={same:'Κανονική παράδοση',after:'Χαμένη επιβεβαίωση',before:'Διακοπή πριν την εγγραφή',conflict:'Σύγκρουση περιεχομένου',both_expired:'Λήξη αναθέσεων',no:'Απόρριψη',self:'Αυτοέγκριση',changed:'Αλλαγμένο αρχείο',different:'Άλλο έργο',unknown:'Άγνωστη έκδοση',evidence:'Ελλιπής τεκμηρίωση',pilot:'Νέα ειδικότητα',reuse:'Υπάρχων ρόλος',external:'Αίτημα εξωτερικής εξόδου',stop:'Παύση ιδιοκτήτη',replan:'Αλλαγή ορίου κατά την επανεκκίνηση'};
+const dispositions={team:'Εσωτερική καταχώριση από προσωρινή ομάδα',reuse:'Εσωτερική καταχώριση με υφιστάμενο ρόλο',quarantine:'Δέσμευση του αποτελέσματος για διερεύνηση',expired:'Χωρίς καταχώριση λόγω λήξης',review_hold:'Παύση στον ανεξάρτητο έλεγχο',staff_pause:'Παύση κατά την επιλογή ομάδας',staff_pilot:'Μόνο εισήγηση πιλότου, χωρίς παράδοση',stopped:'Υποχρεωτική παύση',plan_hold:'Καμία νέα εγγραφή με αλλαγμένο όριο'};
+for(const [k,v] of Object.entries(failures))$('failure').add(new Option(v,k));
+for(const [k,v] of Object.entries(scenes))$('scene').add(new Option(v,k));
+$('failure').onchange=()=>{
+ const item=data.race.cases[$('failure').value];
+ table('race',[['Πολιτική','Εγγραφές','Επιτυχίες'],['Βάση',item.baseline.rows,item.baseline.passed+'/20'],['Μοναδικό κλειδί',item.guarded.rows,item.guarded.passed+'/20']]);
+ $('raceNote').textContent=item.baseline.rows===2?'Χωρίς το μοναδικό κλειδί καταγράφηκαν δύο αποτελέσματα για την ίδια ανάθεση.':'Οι δύο πολιτικές μοιράζονται τον έλεγχο επανάκτησης και εγκυρότητας.'
+};
+$('scene').onchange=()=>{const [state,n]=Object.entries(data.pilot.scenarios[$('scene').value])[0];$('observed').textContent=dispositions[state]+' · '+n+'/'+n+' αναμενόμενες εκβάσεις'};
+$('failure').onchange();$('scene').onchange();
+</script></html>
