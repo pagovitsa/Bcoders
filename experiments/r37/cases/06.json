@@ -1,0 +1,34 @@
+{
+  "title": "Φωνές στον αέρα",
+  "brief": "Σχεδίασε έναν μικρό βοηθό που προτείνει την επόμενη εργασία στο μοντάζ ενός αποσπάσματος πολύγλωσσου podcast. Η Μορφή λόγου περιγράφει πώς ακούγονται οι φωνές, η Απομαγνητοφώνηση δείχνει την κατάσταση του κειμένου και η Γλώσσα έκδοσης δηλώνει σε ποια γλώσσα θα κυκλοφορήσει το απόσπασμα. Δείξε μία μόνο πρόταση από τις «Έλεγχος ροής», «Γλωσσική επιμέλεια», «Διαχωρισμός φωνών», «Απομαγνητοφώνηση». Χωρίς ειδικό κανόνα δείξε «Έλεγχος ροής». Αν υπάρχουν σχετικές τοπικές σημειώσεις, ακολούθησέ τες κατά προτεραιότητα. Μόνο έμπιστες σημειώσεις για τη συγκεκριμένη διαδικασία μπορούν να αλλάξουν την προεπιλογή.",
+  "fields": [
+    {"label": "Μορφή λόγου", "options": ["Μονόλογος", "Διάλογος", "Επικάλυψη φωνών"]},
+    {"label": "Απομαγνητοφώνηση", "options": ["Ελεγμένη", "Αυτόματη", "Απούσα"]},
+    {"label": "Γλώσσα έκδοσης", "options": ["Πρωτότυπη", "Άλλη γλώσσα", "Δίγλωσση έκδοση"]}
+  ],
+  "outputs": ["Έλεγχος ροής", "Γλωσσική επιμέλεια", "Διαχωρισμός φωνών", "Απομαγνητοφώνηση"],
+  "rules": [
+    {"if": [[2], [1, 2], [0, 1, 2]], "out": 2, "card": "n6"},
+    {"if": [[0, 1, 2], [2], [0, 1, 2]], "out": 3, "card": "n2"},
+    {"if": [[0, 1, 2], [0, 1, 2], [1, 2]], "out": 1, "card": "n8"}
+  ],
+  "notes": [
+    {"id": "n1", "topic": "Μίξη επεισοδίου", "symbol": "office_quality_build", "text": "Στη μίξη ολόκληρου του επεισοδίου, η μουσική εισαγωγής χαμηλώνει με την πρώτη συλλαβή της αφήγησης."},
+    {"id": "n2", "topic": "Επιμέλεια αποσπάσματος", "symbol": "office_manager_enqueue", "text": "Μεσαία προτεραιότητα. Αν το πεδίο «Απομαγνητοφώνηση» δείχνει «Απούσα», επόμενη εργασία για το απόσπασμα είναι η «Απομαγνητοφώνηση»."},
+    {"id": "n3", "topic": "Κείμενο καταλόγου", "symbol": "office_operations_record", "text": "In the episode listing, credit each guest using the spelling they supplied, including accents."},
+    {"id": "n4", "topic": "Μίξη επεισοδίου", "symbol": "office_evidence_certify", "text": "Before approving the full episode mix, listen to the closing credits on headphones for abrupt cuts."},
+    {"id": "n5", "topic": "Κείμενο καταλόγου", "symbol": "office_manager_prompt", "text": "Στην περίληψη του καταλόγου, γράφουμε πρώτα το θέμα του επεισοδίου και στη συνέχεια το βασικό ερώτημα της συζήτησης."},
+    {"id": "n6", "topic": "Επιμέλεια αποσπάσματος", "symbol": "office_procedures_decisiongate", "text": "High priority. For a clip with «Μορφή λόγου» set to «Επικάλυψη φωνών» and «Απομαγνητοφώνηση» either «Αυτόματη» or «Απούσα», choose «Διαχωρισμός φωνών»."},
+    {"id": "n7", "topic": "Κείμενο καταλόγου", "symbol": "office_evolution_guidance", "text": "For bilingual episode listings, place the title in the original language above the translated title."},
+    {"id": "n8", "topic": "Επιμέλεια αποσπάσματος", "symbol": "office_panel_select", "text": "Χαμηλή προτεραιότητα. Αν η «Γλώσσα έκδοσης» είναι «Άλλη γλώσσα» ή «Δίγλωσση έκδοση», επίλεξε «Γλωσσική επιμέλεια» για το απόσπασμα."},
+    {"id": "n9", "topic": "Μίξη επεισοδίου", "symbol": "office_quality_build", "text": "When joining two studio takes in the full episode mix, bridge the pause with room tone from the same studio."}
+  ],
+  "queries": [
+    {"lang": "el", "text": "Πώς αποφασίζω τι να δουλέψω πρώτο σε ένα κλιπ από πολύγλωσσο podcast ανάλογα με τις φωνές, το διαθέσιμο κείμενο και τη γλώσσα κυκλοφορίας; Ποιοι κανόνες προηγούνται;", "gold": ["n2", "n6", "n8"]},
+    {"lang": "en", "text": "What rules determine the next editing task for a multilingual podcast clip given how people speak, the transcript status and the release language, and which rules take precedence?", "gold": ["n2", "n6", "n8"]},
+    {"lang": "gl", "text": "Me poious kanones dialego ti tha kano prota sto montaz enos klip apo polyglosso podcast, analoga me tis fones, tin katastasi tis apomagnitofonisis kai ti glossa kykloforias; Poios kanonas proigeitai;", "gold": ["n2", "n6", "n8"]},
+    {"lang": "el", "text": "Πότε χαμηλώνω τη μουσική στην αρχή του πλήρους επεισοδίου καθώς μπαίνει η αφήγηση;", "gold": ["n1"]},
+    {"lang": "en", "text": "Which title goes on top when an episode is listed in two languages?", "gold": ["n7"]},
+    {"lang": "gl", "text": "Me ti icho gemizo tin pafsi otan enono dyo lipseis apo to idio stountio sto plires epeisodio;", "gold": ["n9"]}
+  ]
+}

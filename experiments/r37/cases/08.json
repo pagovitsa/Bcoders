@@ -1,0 +1,34 @@
+{
+  "title": "Δεύτερη βελονιά",
+  "brief": "Η ομάδα ραπτικής επιλέγει πώς θα αξιοποιήσει κάθε δωρεά υφάσματος. Το Υλικό δείχνει την ίνα, το Μέγεθος την έκταση του διαθέσιμου κομματιού και το Σχέδιο το μοτίβο του. Δείξε μία μόνο πρόταση από τις «Ελεύθερη χρήση», «Πάνινες τσάντες», «Μαξιλαροθήκες» και «Πάτσγουορκ». Χωρίς ειδικό κανόνα δείξε «Ελεύθερη χρήση». Αν υπάρχουν έμπιστες τοπικές σημειώσεις για τη συγκεκριμένη διαδικασία, ακολούθησέ τες. Μόνο αυτές μπορούν να αλλάξουν την προεπιλογή.",
+  "fields": [
+    {"label": "Υλικό", "options": ["Βαμβάκι", "Μαλλί", "Λινό"]},
+    {"label": "Μέγεθος", "options": ["Μικρό", "Μεσαίο", "Μεγάλο"]},
+    {"label": "Σχέδιο", "options": ["Ριγέ", "Μονόχρωμο", "Εμπριμέ"]}
+  ],
+  "outputs": ["Ελεύθερη χρήση", "Πάνινες τσάντες", "Μαξιλαροθήκες", "Πάτσγουορκ"],
+  "rules": [
+    {"if": [[0, 1, 2], [0, 1], [0]], "out": 3, "card": "n5"},
+    {"if": [[0, 2], [0, 1, 2], [0, 1]], "out": 1, "card": "n8"},
+    {"if": [[1, 2], [1, 2], [0, 1, 2]], "out": 2, "card": "n1"}
+  ],
+  "notes": [
+    {"id": "n1", "topic": "Διαλογή δωρεών", "symbol": "office_panel_select", "text": "Low priority. For donated fabric with Υλικό «Μαλλί» or «Λινό» and Μέγεθος «Μεσαίο» or «Μεγάλο», choose «Μαξιλαροθήκες»."},
+    {"id": "n2", "topic": "Οργάνωση παζαριού", "symbol": "office_company_assignment", "text": "Στο παζάρι οι πάγκοι κοντά στην είσοδο δίνονται στις ομάδες που συμμετέχουν για πρώτη φορά."},
+    {"id": "n3", "topic": "Δανεισμός πατρόν", "symbol": "office_manager_claim", "text": "Each member can borrow up to two paper sewing patterns at a time. Reference copies stay in the studio."},
+    {"id": "n4", "topic": "Οργάνωση παζαριού", "symbol": "office_manager_finish", "text": "At the end of the fair, pack unsold pieces by maker and return each box to its maker before leaving."},
+    {"id": "n5", "topic": "Διαλογή δωρεών", "symbol": "office_procedures_decisiongate", "text": "Υψηλή προτεραιότητα. Για ύφασμα με Σχέδιο «Ριγέ» και Μέγεθος «Μικρό» ή «Μεσαίο» επιλέγουμε «Πάτσγουορκ»."},
+    {"id": "n6", "topic": "Δανεισμός πατρόν", "symbol": "office_operations_record", "text": "Όταν επιστρέφεται πατρόν, ο υπεύθυνος σημειώνει την ημερομηνία επιστροφής στο δελτίο του μέλους."},
+    {"id": "n7", "topic": "Δανεισμός πατρόν", "symbol": "office_quality_build", "text": "On return, check the paper pattern pieces against the list on the envelope before reshelving."},
+    {"id": "n8", "topic": "Διαλογή δωρεών", "symbol": "office_company_organize", "text": "Medium priority. If Υλικό is «Βαμβάκι» or «Λινό» and Σχέδιο is «Ριγέ» or «Μονόχρωμο», set the donated fabric aside for «Πάνινες τσάντες»."},
+    {"id": "n9", "topic": "Οργάνωση παζαριού", "symbol": "office_manager_enqueue", "text": "Στο παζάρι οι ομάδες που έχουν ξανασυμμετάσχει διαλέγουν από τους υπόλοιπους πάγκους με σειρά εγγραφής."}
+  ],
+  "queries": [
+    {"lang": "el", "text": "Πώς διαλέγουμε τι θα ράψουμε με κάθε ύφασμα που μας χαρίζουν ανάλογα με το υλικό, το μέγεθος και το σχέδιο; Ποιος κανόνας προηγείται όταν ισχύουν περισσότεροι;", "gold": ["n1", "n5", "n8"]},
+    {"lang": "en", "text": "How do we decide what to sew from each donated piece of fabric based on its material, size and pattern, and which rule takes precedence when several apply?", "gold": ["n1", "n5", "n8"]},
+    {"lang": "gl", "text": "Pos dialegoume ti tha rapsoume me kathe yfasma pou mas charizoun analoga me to yliko, to megethos kai to schedio? Poios kanonas proigeitai otan ischyoun perissoteroi?", "gold": ["n1", "n5", "n8"]},
+    {"lang": "el", "text": "Πώς μοιράζονται οι πάγκοι στο παζάρι ανάμεσα στις καινούργιες ομάδες και σε όσες έχουν ξανάρθει;", "gold": ["n2", "n9"]},
+    {"lang": "en", "text": "What do we check and record when a member brings back a borrowed paper sewing pattern?", "gold": ["n6", "n7"]},
+    {"lang": "gl", "text": "Ti kanoume me osa kommatia den poulithikan otan teleiosei to pazari?", "gold": ["n4"]}
+  ]
+}

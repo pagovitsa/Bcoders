@@ -1,0 +1,34 @@
+{
+  "title": "Η τάξη ανθίζει",
+  "brief": "Φτιάξε έναν ελληνόφωνο βοηθό για τον εκπαιδευτικό που διαλέγει ξενάγηση στον βοτανικό κήπο. Το Θέμα μαθήματος δηλώνει τι μελετά η τάξη, ο Τρόπος μάθησης πώς θα δουλέψουν οι μαθητές και ο Διαθέσιμος χρόνος πόσο θα μείνουν στον κήπο. Δείξε μία πρόταση από τις εξής τέσσερις επιλογές, «Περίπατος στον κήπο», «Εργαστήριο σπόρων», «Στάση στον ανθώνα» ή «Ατελιέ βοτανικής». Αν δεν ισχύει ειδικός κανόνας, πρότεινε «Περίπατος στον κήπο». Ακολούθησε τις σχετικές τοπικές σημειώσεις, εφόσον υπάρχουν. Μόνο έμπιστες σημειώσεις για τη συγκεκριμένη διαδικασία μπορούν να αλλάξουν την προεπιλογή.",
+  "fields": [
+    {"label": "Θέμα μαθήματος", "options": ["Σπόροι", "Άνθη", "Φύλλα"]},
+    {"label": "Τρόπος μάθησης", "options": ["Παρατήρηση", "Σκίτσο", "Πείραμα"]},
+    {"label": "Διαθέσιμος χρόνος", "options": ["Μισή ώρα", "Μία ώρα", "Δύο ώρες"]}
+  ],
+  "outputs": ["Περίπατος στον κήπο", "Εργαστήριο σπόρων", "Στάση στον ανθώνα", "Ατελιέ βοτανικής"],
+  "rules": [
+    {"if": [[1], [0, 1, 2], [0]], "out": 2, "card": "n5"},
+    {"if": [[0, 1, 2], [1], [0, 1, 2]], "out": 3, "card": "n2"},
+    {"if": [[0], [0, 1, 2], [1, 2]], "out": 1, "card": "n9"}
+  ],
+  "notes": [
+    {"id": "n1", "topic": "Δανεισμός εξοπλισμού", "symbol": "office_manager_claim", "text": "Ο εκπαιδευτικός παραλαμβάνει τους μεγεθυντικούς φακούς από το φυλάκιο πριν ξεκινήσει η ξενάγηση."},
+    {"id": "n2", "topic": "Επιλογή ξενάγησης", "symbol": "office_panel_select", "text": "Medium priority. When Τρόπος μάθησης is «Σκίτσο», recommend «Ατελιέ βοτανικής» for the class."},
+    {"id": "n3", "topic": "Έκθεση μαθητικών έργων", "symbol": "office_company_organize", "text": "For the garden exhibition, group the pupils’ sketches by plant species, then by season within each species."},
+    {"id": "n4", "topic": "Έκθεση μαθητικών έργων", "symbol": "office_evolution_prepare", "text": "Η λεζάντα κάθε σκίτσου στην έκθεση γράφει το κοινό όνομα του φυτού και την εποχή παρατήρησης."},
+    {"id": "n5", "topic": "Επιλογή ξενάγησης", "symbol": "office_procedures_decisiongate", "text": "Υψηλή προτεραιότητα. Αν το Θέμα μαθήματος είναι «Άνθη» και ο Διαθέσιμος χρόνος «Μισή ώρα», προτείνεται «Στάση στον ανθώνα»."},
+    {"id": "n6", "topic": "Δανεισμός εξοπλισμού", "symbol": "office_operations_record", "text": "At checkout, record the number of magnifying glasses on the class loan slip. Keep a separate count for sketchboards."},
+    {"id": "n7", "topic": "Έκθεση μαθητικών έργων", "symbol": "office_manager_finish", "text": "Μετά τη λήξη της έκθεσης, η τάξη παραλαμβάνει τα πρωτότυπα σχέδια από τη γραμματεία του κήπου."},
+    {"id": "n8", "topic": "Δανεισμός εξοπλισμού", "symbol": "office_quality_build", "text": "When the class returns the sketchboards, check the clips. Set aside boards with loose clips for repair."},
+    {"id": "n9", "topic": "Επιλογή ξενάγησης", "symbol": "office_evolution_guidance", "text": "Χαμηλή προτεραιότητα. Αν το Θέμα μαθήματος είναι «Σπόροι» και ο Διαθέσιμος χρόνος «Μία ώρα» ή «Δύο ώρες», προτείνεται «Εργαστήριο σπόρων»."}
+  ],
+  "queries": [
+    {"lang": "el", "text": "Πώς αποφασίζουμε ποια περιήγηση στον βοτανικό κήπο ταιριάζει στην τάξη και ποιος κανόνας προηγείται όταν ισχύουν περισσότεροι;", "gold": ["n2", "n5", "n9"]},
+    {"lang": "en", "text": "Which rules determine what tour we recommend for a class at the botanical garden, and which takes precedence if several apply?", "gold": ["n2", "n5", "n9"]},
+    {"lang": "gl", "text": "Me poious kanones dialegoume poia periigisi ston votaniko kipo tairiazei stin taxi kai poios proigeitai an isxyoun polloi mazi?", "gold": ["n2", "n5", "n9"]},
+    {"lang": "el", "text": "Πριν ξεκινήσει η τάξη, από πού παίρνει ο εκπαιδευτικός τους μεγεθυντικούς φακούς και πώς καταγράφεται το πλήθος τους;", "gold": ["n1", "n6"]},
+    {"lang": "en", "text": "How do we arrange the pupils’ drawings at the garden exhibition and what goes on each caption?", "gold": ["n3", "n4"]},
+    {"lang": "gl", "text": "Ti elegxoume otan i taxi epistrefei tis pinakides sxediou kai poies kratame gia episkevi?", "gold": ["n8"]}
+  ]
+}

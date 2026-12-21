@@ -1,0 +1,662 @@
+{
+ "01": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Σήμανση ραφιών",
+    "symbol": "office_operations_record",
+    "text": "Πριν από το ψήσιμο, βάλε στο ράφι των μελών πράσινη ετικέτα με τον κωδικό μέλους και την ημέρα παραλαβής."
+   },
+   {
+    "id": "n2",
+    "topic": "Πρόγραμμα καμινιού",
+    "symbol": "office_manager_enqueue",
+    "text": "Medium priority. Set the firing slot to «Τρίτη βράδυ» when Ημέρα παραλαβής is «Παρασκευή» or «Σάββατο» and Παρτίδα is «Μικρή» or «Μεσαία»."
+   },
+   {
+    "id": "n3",
+    "topic": "Επιστροφή κεραμικών",
+    "symbol": "office_manager_finish",
+    "text": "For partner collections after firing, the courier signs the dispatch slip. Keep the partner's copy with the packed ceramics."
+   },
+   {
+    "id": "n4",
+    "topic": "Σήμανση ραφιών",
+    "symbol": "office_company_organize",
+    "text": "For pieces awaiting firing from a partner studio, mark the shelf with a white tag showing the studio name and its batch reference."
+   },
+   {
+    "id": "n5",
+    "topic": "Επιστροφή κεραμικών",
+    "symbol": "office_operations_record",
+    "text": "Ο δάσκαλος παραλαμβάνει όλα τα ψημένα έργα του μαθήματος μαζί. Στο βιβλίο επιστροφών γράφουμε το τμήμα και το πλήθος των τεμαχίων."
+   },
+   {
+    "id": "n6",
+    "topic": "Πρόγραμμα καμινιού",
+    "symbol": "office_procedures_decisiongate",
+    "text": "Υψηλή προτεραιότητα. Αν η Προέλευση είναι «Μαθήματα» και η Παρτίδα «Μεσαία» ή «Μεγάλη», όρισε το ψήσιμο για «Τρίτη πρωί»."
+   },
+   {
+    "id": "n7",
+    "topic": "Σήμανση ραφιών",
+    "symbol": "office_company_organize",
+    "text": "Class work awaiting firing gets a blue shelf tag with the class name and the teacher's initials."
+   },
+   {
+    "id": "n8",
+    "topic": "Πρόγραμμα καμινιού",
+    "symbol": "office_panel_select",
+    "text": "Χαμηλή προτεραιότητα. Για Ημέρα παραλαβής «Πέμπτη» ή «Παρασκευή» και Προέλευση «Μέλη» ή «Μαθήματα», επίλεξε «Δευτέρα πρωί» για ψήσιμο."
+   },
+   {
+    "id": "n9",
+    "topic": "Επιστροφή κεραμικών",
+    "symbol": "office_manager_finish",
+    "text": "Τα μέλη παίρνουν τα ψημένα έργα τους από τον πάγκο επιστροφών. Σημειώνουμε την ημερομηνία στην καρτέλα μέλους."
+   }
+  ],
+  "questions": [
+   "Πώς διαλέγουμε πότε θα ψηθεί κάθε παρτίδα κεραμικών την επόμενη εβδομάδα και ποιος κανόνας υπερισχύει αν ισχύουν περισσότεροι;",
+   "How do we choose next week's firing slot for each batch of pottery, and which rule takes precedence if several apply?",
+   "Pos dialegoume pote tha psithei kathe partida keramikon tin epomeni evdomada kai poios kanonas yperisxyei an isxyoun perissoteroi?",
+   "Με τι χρώμα και ποια στοιχεία ξεχωρίζουμε στα ράφια τα έργα των μελών και των μαθημάτων πριν από το ψήσιμο;",
+   "Who collects the finished pottery for a class and what do we write in the returns book?",
+   "Poia stoixeia vazoume stin etiketa tou rafiou gia ta erga ton synergaton prin apo to psisimo?"
+  ]
+ },
+ "02": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Δελτίο κλήσης",
+    "symbol": "office_company_organize",
+    "text": "Όταν συμμετέχει όλος ο θίασος, στο δελτίο κλήσης γράφουμε «Σύνολο» αντί για κατάλογο ονομάτων."
+   },
+   {
+    "id": "n2",
+    "topic": "Χώρος πρόβας",
+    "symbol": "office_panel_select",
+    "text": "Χαμηλή προτεραιότητα. Αν το «Είδος πρόβας» είναι «Τραγούδι», επιλέγουμε «Στούντιο ήχου»."
+   },
+   {
+    "id": "n3",
+    "topic": "Φύλαξη σκηνικών",
+    "symbol": "office_operations_record",
+    "text": "After rehearsal, log the shelf code for each portable set piece in the storage ledger."
+   },
+   {
+    "id": "n4",
+    "topic": "Δελτίο κλήσης",
+    "symbol": "office_manager_prompt",
+    "text": "For a singing rehearsal, include the warm-up time on the call sheet alongside the start time."
+   },
+   {
+    "id": "n5",
+    "topic": "Χώρος πρόβας",
+    "symbol": "office_procedures_decisiongate",
+    "text": "High priority. When «Σκηνικά» is «Ογκώδη» and «Είδος πρόβας» is either «Κίνηση» or «Τραγούδι», book «Κεντρική σκηνή»."
+   },
+   {
+    "id": "n6",
+    "topic": "Φύλαξη σκηνικών",
+    "symbol": "office_company_organize",
+    "text": "Τα ογκώδη σκηνικά επιστρέφουν μετά την πρόβα στη δυτική αποθήκη, στη ζώνη της παράστασης."
+   },
+   {
+    "id": "n7",
+    "topic": "Δελτίο κλήσης",
+    "symbol": "office_quality_build",
+    "text": "For a reading, check that the call sheet identifies the script revision by date."
+   },
+   {
+    "id": "n8",
+    "topic": "Φύλαξη σκηνικών",
+    "symbol": "office_evidence_certify",
+    "text": "Για κάθε δανεικό σκηνικό φυλάσσουμε το δελτίο δανεισμού στον φάκελο της παραγωγής."
+   },
+   {
+    "id": "n9",
+    "topic": "Χώρος πρόβας",
+    "symbol": "office_company_assignment",
+    "text": "Μεσαία προτεραιότητα. Αν στη «Σύνθεση» έχει επιλεγεί «Όλος ο θίασος», κλείνουμε την «Αίθουσα χορού»."
+   }
+  ],
+  "questions": [
+   "Με ποιους κανόνες αποφασίζουμε σε ποια αίθουσα θα κάνουν πρόβα οι ηθοποιοί και ποιος υπερισχύει όταν ισχύουν περισσότεροι;",
+   "What rules determine which room the actors rehearse in, and which takes precedence if several apply?",
+   "Me poious kanones dialegoume aithousa gia na kanoun prova oi ithopoioi kai poios yperisxyei an isxyoun perissoteroi;",
+   "Πώς δηλώνουμε τους συμμετέχοντες στο έντυπο με τις ώρες προσέλευσης όταν παίζει όλος ο θίασος;",
+   "What do we enter in the storage ledger when putting portable scenery away after rehearsal?",
+   "Pou vazoume ta ogkodi skinika otan teleiosei i prova;"
+  ]
+ },
+ "03": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Δανεισμός εξοπλισμού",
+    "symbol": "office_manager_claim",
+    "text": "Ο εκπαιδευτικός παραλαμβάνει τους μεγεθυντικούς φακούς από το φυλάκιο πριν ξεκινήσει η ξενάγηση."
+   },
+   {
+    "id": "n2",
+    "topic": "Επιλογή ξενάγησης",
+    "symbol": "office_panel_select",
+    "text": "Medium priority. When Τρόπος μάθησης is «Σκίτσο», recommend «Ατελιέ βοτανικής» for the class."
+   },
+   {
+    "id": "n3",
+    "topic": "Έκθεση μαθητικών έργων",
+    "symbol": "office_company_organize",
+    "text": "For the garden exhibition, group the pupils’ sketches by plant species, then by season within each species."
+   },
+   {
+    "id": "n4",
+    "topic": "Έκθεση μαθητικών έργων",
+    "symbol": "office_evolution_prepare",
+    "text": "Η λεζάντα κάθε σκίτσου στην έκθεση γράφει το κοινό όνομα του φυτού και την εποχή παρατήρησης."
+   },
+   {
+    "id": "n5",
+    "topic": "Επιλογή ξενάγησης",
+    "symbol": "office_procedures_decisiongate",
+    "text": "Υψηλή προτεραιότητα. Αν το Θέμα μαθήματος είναι «Άνθη» και ο Διαθέσιμος χρόνος «Μισή ώρα», προτείνεται «Στάση στον ανθώνα»."
+   },
+   {
+    "id": "n6",
+    "topic": "Δανεισμός εξοπλισμού",
+    "symbol": "office_operations_record",
+    "text": "At checkout, record the number of magnifying glasses on the class loan slip. Keep a separate count for sketchboards."
+   },
+   {
+    "id": "n7",
+    "topic": "Έκθεση μαθητικών έργων",
+    "symbol": "office_manager_finish",
+    "text": "Μετά τη λήξη της έκθεσης, η τάξη παραλαμβάνει τα πρωτότυπα σχέδια από τη γραμματεία του κήπου."
+   },
+   {
+    "id": "n8",
+    "topic": "Δανεισμός εξοπλισμού",
+    "symbol": "office_quality_build",
+    "text": "When the class returns the sketchboards, check the clips. Set aside boards with loose clips for repair."
+   },
+   {
+    "id": "n9",
+    "topic": "Επιλογή ξενάγησης",
+    "symbol": "office_evolution_guidance",
+    "text": "Χαμηλή προτεραιότητα. Αν το Θέμα μαθήματος είναι «Σπόροι» και ο Διαθέσιμος χρόνος «Μία ώρα» ή «Δύο ώρες», προτείνεται «Εργαστήριο σπόρων»."
+   }
+  ],
+  "questions": [
+   "Πώς αποφασίζουμε ποια περιήγηση στον βοτανικό κήπο ταιριάζει στην τάξη και ποιος κανόνας προηγείται όταν ισχύουν περισσότεροι;",
+   "Which rules determine what tour we recommend for a class at the botanical garden, and which takes precedence if several apply?",
+   "Me poious kanones dialegoume poia periigisi ston votaniko kipo tairiazei stin taxi kai poios proigeitai an isxyoun polloi mazi?",
+   "Πριν ξεκινήσει η τάξη, από πού παίρνει ο εκπαιδευτικός τους μεγεθυντικούς φακούς και πώς καταγράφεται το πλήθος τους;",
+   "How do we arrange the pupils’ drawings at the garden exhibition and what goes on each caption?",
+   "Ti elegxoume otan i taxi epistrefei tis pinakides sxediou kai poies kratame gia episkevi?"
+  ]
+ },
+ "04": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Ετικέτες βιβλίων",
+    "symbol": "office_quality_build",
+    "text": "Print a replacement barcode label when the existing barcode is torn or unreadable."
+   },
+   {
+    "id": "n2",
+    "topic": "Τοποθέτηση στην αίθουσα",
+    "symbol": "office_panel_select",
+    "text": "Χαμηλή προτεραιότητα. Για Είδος «Ποίηση» ή «Κόμικς», Κοινό «Ενήλικες» ή «Έφηβοι» και Σήμανση «Πρόταση» ή «Νέα έκδοση», επίλεξε «Τραπέζι επιλογών»."
+   },
+   {
+    "id": "n3",
+    "topic": "Παραλαβή επιστροφών",
+    "symbol": "office_operations_record",
+    "text": "Κατά την επιστροφή βιβλίου με ένθετο χάρτη, σημείωσε αν ο χάρτης βρίσκεται στη θήκη του."
+   },
+   {
+    "id": "n4",
+    "topic": "Τοποθέτηση στην αίθουσα",
+    "symbol": "office_procedures_decisiongate",
+    "text": "High priority. When Είδος is «Κόμικς» and Κοινό is either «Έφηβοι» or «Παιδιά», choose «Γωνιά κόμικς» regardless of Σήμανση."
+   },
+   {
+    "id": "n5",
+    "topic": "Ετικέτες βιβλίων",
+    "symbol": "office_quality_inspectzip",
+    "text": "Μετά την εκτύπωση, σάρωσε τον γραμμωτό κώδικα και σύγκρινε τον αριθμό αντιτύπου με την εγγραφή του καταλόγου."
+   },
+   {
+    "id": "n6",
+    "topic": "Ετικέτες βιβλίων",
+    "symbol": "office_evolution_guidance",
+    "text": "Affix the barcode label to the inside back cover. Leave the publisher’s text visible."
+   },
+   {
+    "id": "n7",
+    "topic": "Παραλαβή επιστροφών",
+    "symbol": "office_manager_finish",
+    "text": "Στον πάγκο επιστροφών δίνουμε έντυπη απόδειξη μόνο αν τη ζητήσει ο αναγνώστης."
+   },
+   {
+    "id": "n8",
+    "topic": "Τοποθέτηση στην αίθουσα",
+    "symbol": "office_manager_prompt",
+    "text": "Μεσαία προτεραιότητα. Αν η Σήμανση είναι «Νέα έκδοση», επίλεξε «Προθήκη νέων»."
+   },
+   {
+    "id": "n9",
+    "topic": "Παραλαβή επιστροφών",
+    "symbol": "office_evidence_certify",
+    "text": "A printed return receipt lists the date of return and the titles handed back at the counter."
+   }
+  ],
+  "questions": [
+   "Πώς αποφασίζουμε πού θα μπει κάθε βιβλίο στη βιβλιοθήκη και ποιος κανόνας υπερισχύει όταν ταιριάζουν περισσότεροι;",
+   "How do we decide where each book goes in the library, and which rule takes precedence when several apply?",
+   "Pos apofasizoume pou tha bei kathe vivlio sti vivliothiki kai poios kanonas yperisxyei otan tairiazoun perissoteroi?",
+   "Πότε δίνουμε έντυπη απόδειξη στον αναγνώστη που φέρνει πίσω βιβλία και τι γράφει πάνω;",
+   "When does a book need a replacement barcode label, and how do I verify the newly printed code?",
+   "Ti simeiono otan mou epistrefoun ena vivlio me entheto xarti?"
+  ]
+ },
+ "05": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Δοκίμιο εκτύπωσης",
+    "symbol": "office_quality_build",
+    "text": "Πριν από την εκτύπωση, το έγχρωμο δοκίμιο τυπώνεται στο ίδιο υλικό με την τελική δουλειά."
+   },
+   {
+    "id": "n2",
+    "topic": "Ανάθεση σταθμού φινιρίσματος",
+    "symbol": "office_company_assignment",
+    "text": "Medium priority for finishing. When Τιράζ is «Μικρό», route the printed sheets to «Πάγκος χειρός»."
+   },
+   {
+    "id": "n3",
+    "topic": "Συσκευασία παραγγελίας",
+    "symbol": "office_operations_record",
+    "text": "Στην εξωτερική ετικέτα κάθε κιβωτίου γράφουμε τον κωδικό παραγγελίας και το πλήθος αντιτύπων που περιέχει."
+   },
+   {
+    "id": "n4",
+    "topic": "Συσκευασία παραγγελίας",
+    "symbol": "office_evolution_prepare",
+    "text": "For packing folded leaflets, reverse the direction of the fold in every other bundle so the stack stays level in the box."
+   },
+   {
+    "id": "n5",
+    "topic": "Δοκίμιο εκτύπωσης",
+    "symbol": "office_evidence_certify",
+    "text": "The shift lead signs the colour proof before the print run starts. Keep the signed sheet in the job folder."
+   },
+   {
+    "id": "n6",
+    "topic": "Ανάθεση σταθμού φινιρίσματος",
+    "symbol": "office_procedures_decisiongate",
+    "text": "Υψηλή προτεραιότητα στο φινίρισμα. Για Υλικό «Χαρτόνι» με Εργασία «Δίπλωμα» ή «Διάτρηση», ο σταθμός είναι «Πρέσα»."
+   },
+   {
+    "id": "n7",
+    "topic": "Συσκευασία παραγγελίας",
+    "symbol": "office_quality_inspectzip",
+    "text": "Πριν κλείσει το κιβώτιο, ελέγχουμε ότι στις τέσσερις γωνίες της στοίβας υπάρχουν προστατευτικά."
+   },
+   {
+    "id": "n8",
+    "topic": "Ανάθεση σταθμού φινιρίσματος",
+    "symbol": "office_panel_select",
+    "text": "Χαμηλή προτεραιότητα στο φινίρισμα. Αν η Εργασία είναι «Δίπλωμα», τα τυπωμένα φύλλα πηγαίνουν στον σταθμό «Διπλωτική»."
+   },
+   {
+    "id": "n9",
+    "topic": "Δοκίμιο εκτύπωσης",
+    "symbol": "office_quality_build",
+    "text": "After a change to the artwork, mark the previous proof as obsolete and print a fresh copy for review."
+   }
+  ],
+  "questions": [
+   "Σε ποιο μηχάνημα ή πάγκο στέλνουμε τα τυπωμένα φύλλα ανάλογα με το τιράζ, την εργασία και το υλικό, και ποιος κανόνας προηγείται όταν ισχύουν περισσότεροι;",
+   "Which machine or bench should receive the printed sheets based on run size, operation and stock, and which rule takes precedence when several apply?",
+   "Se poio mixanima i pagko stelnoume ta typomena fylla analoga me to tiraz, tin ergasia kai to yliko, kai poios kanonas proigeitai an isxyoun polloi;",
+   "Σε τι χαρτί βγάζουμε το έγχρωμο δοκίμιο και ποιος το υπογράφει πριν ξεκινήσει το τιράζ;",
+   "How do we arrange bundles of folded leaflets to keep the stack level inside the shipping box?",
+   "Ti stoixeia grafoume stin eksoteriki etiketa kathe kivotioy me entypa;"
+  ]
+ },
+ "06": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Μίξη επεισοδίου",
+    "symbol": "office_quality_build",
+    "text": "Στη μίξη ολόκληρου του επεισοδίου, η μουσική εισαγωγής χαμηλώνει με την πρώτη συλλαβή της αφήγησης."
+   },
+   {
+    "id": "n2",
+    "topic": "Επιμέλεια αποσπάσματος",
+    "symbol": "office_manager_enqueue",
+    "text": "Μεσαία προτεραιότητα. Αν το πεδίο «Απομαγνητοφώνηση» δείχνει «Απούσα», επόμενη εργασία για το απόσπασμα είναι η «Απομαγνητοφώνηση»."
+   },
+   {
+    "id": "n3",
+    "topic": "Κείμενο καταλόγου",
+    "symbol": "office_operations_record",
+    "text": "In the episode listing, credit each guest using the spelling they supplied, including accents."
+   },
+   {
+    "id": "n4",
+    "topic": "Μίξη επεισοδίου",
+    "symbol": "office_evidence_certify",
+    "text": "Before approving the full episode mix, listen to the closing credits on headphones for abrupt cuts."
+   },
+   {
+    "id": "n5",
+    "topic": "Κείμενο καταλόγου",
+    "symbol": "office_manager_prompt",
+    "text": "Στην περίληψη του καταλόγου, γράφουμε πρώτα το θέμα του επεισοδίου και στη συνέχεια το βασικό ερώτημα της συζήτησης."
+   },
+   {
+    "id": "n6",
+    "topic": "Επιμέλεια αποσπάσματος",
+    "symbol": "office_procedures_decisiongate",
+    "text": "High priority. For a clip with «Μορφή λόγου» set to «Επικάλυψη φωνών» and «Απομαγνητοφώνηση» either «Αυτόματη» or «Απούσα», choose «Διαχωρισμός φωνών»."
+   },
+   {
+    "id": "n7",
+    "topic": "Κείμενο καταλόγου",
+    "symbol": "office_evolution_guidance",
+    "text": "For bilingual episode listings, place the title in the original language above the translated title."
+   },
+   {
+    "id": "n8",
+    "topic": "Επιμέλεια αποσπάσματος",
+    "symbol": "office_panel_select",
+    "text": "Χαμηλή προτεραιότητα. Αν η «Γλώσσα έκδοσης» είναι «Άλλη γλώσσα» ή «Δίγλωσση έκδοση», επίλεξε «Γλωσσική επιμέλεια» για το απόσπασμα."
+   },
+   {
+    "id": "n9",
+    "topic": "Μίξη επεισοδίου",
+    "symbol": "office_quality_build",
+    "text": "When joining two studio takes in the full episode mix, bridge the pause with room tone from the same studio."
+   }
+  ],
+  "questions": [
+   "Πώς αποφασίζω τι να δουλέψω πρώτο σε ένα κλιπ από πολύγλωσσο podcast ανάλογα με τις φωνές, το διαθέσιμο κείμενο και τη γλώσσα κυκλοφορίας; Ποιοι κανόνες προηγούνται;",
+   "What rules determine the next editing task for a multilingual podcast clip given how people speak, the transcript status and the release language, and which rules take precedence?",
+   "Me poious kanones dialego ti tha kano prota sto montaz enos klip apo polyglosso podcast, analoga me tis fones, tin katastasi tis apomagnitofonisis kai ti glossa kykloforias; Poios kanonas proigeitai;",
+   "Πότε χαμηλώνω τη μουσική στην αρχή του πλήρους επεισοδίου καθώς μπαίνει η αφήγηση;",
+   "Which title goes on top when an episode is listed in two languages?",
+   "Me ti icho gemizo tin pafsi otan enono dyo lipseis apo to idio stountio sto plires epeisodio;"
+  ]
+ },
+ "07": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Εκτύπωση καταλόγου",
+    "symbol": "office_quality_build",
+    "text": "Στο δοκίμιο του καταλόγου τυπώνουμε το δίπτυχο σε αντικριστές σελίδες. Η κοινή λεζάντα μπαίνει κάτω από τη δεξιά εικόνα."
+   },
+   {
+    "id": "n2",
+    "topic": "Διαλογή υποβολών",
+    "symbol": "office_panel_select",
+    "text": "Medium priority. Route a submission to «Έλεγχος διάταξης» when «Μορφή έργου» is «Δίπτυχο» or «Σειρά» and «Υλικό υποβολής» is «Εκτύπωση» or «Και τα δύο»."
+   },
+   {
+    "id": "n3",
+    "topic": "Στήσιμο αίθουσας",
+    "symbol": "office_company_organize",
+    "text": "For a series on the gallery wall, hang the prints from left to right in the order marked by the photographer on the back of each frame."
+   },
+   {
+    "id": "n4",
+    "topic": "Στήσιμο αίθουσας",
+    "symbol": "office_operations_record",
+    "text": "Μετά την ανάρτηση κάθε έργου σημειώνουμε τον κωδικό του τοίχου και τη θέση του κάδρου στην κάτοψη της αίθουσας."
+   },
+   {
+    "id": "n5",
+    "topic": "Εκτύπωση καταλόγου",
+    "symbol": "office_evidence_certify",
+    "text": "The photographer signs off on the colour proof of the catalogue cover. Keep the signed sheet with the printer’s sample."
+   },
+   {
+    "id": "n6",
+    "topic": "Διαλογή υποβολών",
+    "symbol": "office_procedures_decisiongate",
+    "text": "Υψηλή προτεραιότητα. Όταν η «Κατάσταση λεζάντας» είναι «Απούσα», η συμμετοχή παίρνει την ένδειξη «Αίτημα λεζάντας»."
+   },
+   {
+    "id": "n7",
+    "topic": "Εκτύπωση καταλόγου",
+    "symbol": "office_quality_inspectzip",
+    "text": "Before the catalogue goes to press, compare the page numbers in the artist index with the final page proofs."
+   },
+   {
+    "id": "n8",
+    "topic": "Στήσιμο αίθουσας",
+    "symbol": "office_evolution_guidance",
+    "text": "Στον τοίχο της αίθουσας αφήνουμε ανάμεσα στα κάδρα ενός διπτύχου διάκενο ίσο με το πλάτος της κορνίζας."
+   },
+   {
+    "id": "n9",
+    "topic": "Διαλογή υποβολών",
+    "symbol": "office_manager_enqueue",
+    "text": "Χαμηλή προτεραιότητα. Αν η «Κατάσταση λεζάντας» είναι «Πρόχειρη», η ένδειξη για τη συμμετοχή είναι «Επιμέλεια κειμένου»."
+   }
+  ],
+  "questions": [
+   "Όταν παραλαμβάνουμε μια νέα συμμετοχή στη φωτογραφική έκθεση, πώς αποφασίζουμε πού θα πάει και ποιος κανόνας προηγείται αν ισχύουν περισσότεροι;",
+   "When a new entry arrives for the photography exhibition, how do we decide where it goes and which rule takes precedence if several apply?",
+   "Otan paralambanoume mia nea symmetochi sti fotografiki ekthesi, pos apofasizoume pou tha paei kai poios kanonas proigeitai an ischyoun perissoteroi?",
+   "Σε ποιες σελίδες του καταλόγου μπαίνουν οι δύο εικόνες ενός διπτύχου και πού τυπώνεται η κοινή τους λεζάντα;",
+   "How can the gallery crew tell in which order to hang the photographs in a series and which direction to follow along the wall?",
+   "Poso keno afinoume anamesa sta dyo kadra enos diptychou otan ta kremame ston toicho?"
+  ]
+ },
+ "08": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Διαλογή δωρεών",
+    "symbol": "office_panel_select",
+    "text": "Low priority. For donated fabric with Υλικό «Μαλλί» or «Λινό» and Μέγεθος «Μεσαίο» or «Μεγάλο», choose «Μαξιλαροθήκες»."
+   },
+   {
+    "id": "n2",
+    "topic": "Οργάνωση παζαριού",
+    "symbol": "office_company_assignment",
+    "text": "Στο παζάρι οι πάγκοι κοντά στην είσοδο δίνονται στις ομάδες που συμμετέχουν για πρώτη φορά."
+   },
+   {
+    "id": "n3",
+    "topic": "Δανεισμός πατρόν",
+    "symbol": "office_manager_claim",
+    "text": "Each member can borrow up to two paper sewing patterns at a time. Reference copies stay in the studio."
+   },
+   {
+    "id": "n4",
+    "topic": "Οργάνωση παζαριού",
+    "symbol": "office_manager_finish",
+    "text": "At the end of the fair, pack unsold pieces by maker and return each box to its maker before leaving."
+   },
+   {
+    "id": "n5",
+    "topic": "Διαλογή δωρεών",
+    "symbol": "office_procedures_decisiongate",
+    "text": "Υψηλή προτεραιότητα. Για ύφασμα με Σχέδιο «Ριγέ» και Μέγεθος «Μικρό» ή «Μεσαίο» επιλέγουμε «Πάτσγουορκ»."
+   },
+   {
+    "id": "n6",
+    "topic": "Δανεισμός πατρόν",
+    "symbol": "office_operations_record",
+    "text": "Όταν επιστρέφεται πατρόν, ο υπεύθυνος σημειώνει την ημερομηνία επιστροφής στο δελτίο του μέλους."
+   },
+   {
+    "id": "n7",
+    "topic": "Δανεισμός πατρόν",
+    "symbol": "office_quality_build",
+    "text": "On return, check the paper pattern pieces against the list on the envelope before reshelving."
+   },
+   {
+    "id": "n8",
+    "topic": "Διαλογή δωρεών",
+    "symbol": "office_company_organize",
+    "text": "Medium priority. If Υλικό is «Βαμβάκι» or «Λινό» and Σχέδιο is «Ριγέ» or «Μονόχρωμο», set the donated fabric aside for «Πάνινες τσάντες»."
+   },
+   {
+    "id": "n9",
+    "topic": "Οργάνωση παζαριού",
+    "symbol": "office_manager_enqueue",
+    "text": "Στο παζάρι οι ομάδες που έχουν ξανασυμμετάσχει διαλέγουν από τους υπόλοιπους πάγκους με σειρά εγγραφής."
+   }
+  ],
+  "questions": [
+   "Πώς διαλέγουμε τι θα ράψουμε με κάθε ύφασμα που μας χαρίζουν ανάλογα με το υλικό, το μέγεθος και το σχέδιο; Ποιος κανόνας προηγείται όταν ισχύουν περισσότεροι;",
+   "How do we decide what to sew from each donated piece of fabric based on its material, size and pattern, and which rule takes precedence when several apply?",
+   "Pos dialegoume ti tha rapsoume me kathe yfasma pou mas charizoun analoga me to yliko, to megethos kai to schedio? Poios kanonas proigeitai otan ischyoun perissoteroi?",
+   "Πώς μοιράζονται οι πάγκοι στο παζάρι ανάμεσα στις καινούργιες ομάδες και σε όσες έχουν ξανάρθει;",
+   "What do we check and record when a member brings back a borrowed paper sewing pattern?",
+   "Ti kanoume me osa kommatia den poulithikan otan teleiosei to pazari?"
+  ]
+ },
+ "09": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Δανεισμός παιχνιδιών",
+    "symbol": "office_operations_record",
+    "text": "Πριν φύγει ένα κουτί από το ράφι, γράψε στο δελτίο δανεισμού τον τίτλο και το σύμβολο της παρέας."
+   },
+   {
+    "id": "n2",
+    "topic": "Κατανομή τραπεζιών",
+    "symbol": "office_panel_select",
+    "text": "Medium priority. If «Μέγεθος παρέας» is «Τριάδα» or «Τετράδα» and «Υλικά» is «Ταμπλό» or «Μινιατούρες», choose «Μεγάλος πάγκος»."
+   },
+   {
+    "id": "n3",
+    "topic": "Βραδιές εκμάθησης",
+    "symbol": "office_manager_enqueue",
+    "text": "When a teaching session is full, add the entire group to the waiting list under one symbol. Keep the order of arrival."
+   },
+   {
+    "id": "n4",
+    "topic": "Βραδιές εκμάθησης",
+    "symbol": "office_company_assignment",
+    "text": "Πριν αρχίσει το μάθημα, όρισε έναν συντονιστή ανά παιχνίδι. Για την παντομίμα χρειάζεται και δεύτερος για την επίδειξη."
+   },
+   {
+    "id": "n5",
+    "topic": "Δανεισμός παιχνιδιών",
+    "symbol": "office_quality_inspectzip",
+    "text": "On return, compare the pieces with the list inside the lid. If a miniature is missing, put the box on the repair shelf and mark the loan incomplete."
+   },
+   {
+    "id": "n6",
+    "topic": "Κατανομή τραπεζιών",
+    "symbol": "office_procedures_decisiongate",
+    "text": "Υψηλή προτεραιότητα. Αν στο «Ύφος παιχνιδιού» επιλεγεί «Με κινήσεις», η πρόταση είναι «Τραπέζι αυλής»."
+   },
+   {
+    "id": "n7",
+    "topic": "Δανεισμός παιχνιδιών",
+    "symbol": "office_manager_claim",
+    "text": "Για παράταση του δανεισμού, έλεγξε αν άλλη παρέα περιμένει το ίδιο κουτί. Αν περιμένει, ζήτησε επιστροφή μόλις τελειώσει η παρτίδα."
+   },
+   {
+    "id": "n8",
+    "topic": "Κατανομή τραπεζιών",
+    "symbol": "office_company_organize",
+    "text": "Χαμηλή προτεραιότητα. Για «Ύφος παιχνιδιού» με τιμή «Ήσυχο» και «Υλικά» είτε «Κάρτες» είτε «Ταμπλό», η πρόταση είναι «Ήσυχη γωνιά»."
+   },
+   {
+    "id": "n9",
+    "topic": "Βραδιές εκμάθησης",
+    "symbol": "office_evolution_prepare",
+    "text": "For a beginner lesson with cards, prepare a sample hand for each player. Leave the draw pile face up during the demonstration."
+   }
+  ],
+  "questions": [
+   "Πού να βάλω να παίξει κάθε παρέα στο καφέ; Θέλω όλες τις εξαιρέσεις από τη συνηθισμένη θέση και ποια προηγείται όταν ισχύουν πολλές.",
+   "Where should I seat each group to play at the café? Give me all the exceptions to the usual spot and which takes precedence when several apply.",
+   "Pou na valw na paiksei kathe parea sto kafe? Thelw oles tis eksaireseis apo ti synithismeni thesi kai poia proigeitai an isxyoun polles.",
+   "Μια παρέα επέστρεψε το κουτί και λείπει μια μινιατούρα. Πού βάζω το κουτί και τι σημειώνω;",
+   "A group wants to join a lesson that is already full. How should I queue them, and in what order?",
+   "Mia parea thelei na kratisei ligo akoma to paixnidi pou daneistike. Ti elegxw prin dwsw paratasi?"
+  ]
+ },
+ "10": {
+  "notes": [
+   {
+    "id": "n1",
+    "topic": "Επιστροφή συσκευών",
+    "symbol": "office_manager_finish",
+    "text": "Μετά την επιστροφή του ηχητικού οδηγού, τοποθετούμε τη συσκευή στη θέση φόρτισης με τον ίδιο αριθμό."
+   },
+   {
+    "id": "n2",
+    "topic": "Διαδρομές ακρόασης",
+    "symbol": "office_panel_select",
+    "text": "Χαμηλή προτεραιότητα. Για τον ηχητικό οδηγό του μουσείου, αν στο «Θέμα» έχει επιλεγεί «Μυθολογία», προτείνουμε «Στα ίχνη των θεών»."
+   },
+   {
+    "id": "n3",
+    "topic": "Ηχογράφηση εκθεμάτων",
+    "symbol": "office_evolution_prepare",
+    "text": "Before the narrator starts the first take, record ten seconds of room tone for the sound editor."
+   },
+   {
+    "id": "n4",
+    "topic": "Επιστροφή συσκευών",
+    "symbol": "office_operations_record",
+    "text": "Αν το καλώδιο των ακουστικών επιστραφεί φθαρμένο, σημειώνουμε τη βλάβη στο δελτίο του συγκεκριμένου ζεύγους."
+   },
+   {
+    "id": "n5",
+    "topic": "Ηχογράφηση εκθεμάτων",
+    "symbol": "office_quality_build",
+    "text": "Πριν από την πρώτη λήψη, ο αφηγητής κάνει πρόβα τα κύρια ονόματα μαζί με τον επιμελητή της έκθεσης."
+   },
+   {
+    "id": "n6",
+    "topic": "Διαδρομές ακρόασης",
+    "symbol": "office_procedures_decisiongate",
+    "text": "High priority. In the museum audio guide, if the visitor selects «Δέκα λεπτά» under «Διαθέσιμος χρόνος», recommend «Ένα έκθεμα»."
+   },
+   {
+    "id": "n7",
+    "topic": "Ηχογράφηση εκθεμάτων",
+    "symbol": "office_operations_record",
+    "text": "Name each approved audio file with the exhibit code followed by the language and the take date, separated by underscores."
+   },
+   {
+    "id": "n8",
+    "topic": "Διαδρομές ακρόασης",
+    "symbol": "office_evolution_guidance",
+    "text": "Μεσαία προτεραιότητα. Στον ηχητικό οδηγό, για «Ύφος» με τιμή «Διάλογος» και «Θέμα» είτε «Μυθολογία» είτε «Καθημερινή ζωή», προτείνουμε «Φωνές της πόλης»."
+   },
+   {
+    "id": "n9",
+    "topic": "Επιστροφή συσκευών",
+    "symbol": "office_company_assignment",
+    "text": "If a visitor leaves a personal item in the audio guide pouch, hand it to the lost property desk with the pouch number."
+   }
+  ],
+  "questions": [
+   "Πότε προτείνει ο ηχητικός οδηγός του μουσείου διαφορετική περιήγηση από την προεπιλεγμένη και ποιος κανόνας υπερισχύει όταν ταιριάζουν περισσότεροι;",
+   "When does the museum audio guide recommend a tour other than the default, and which rule takes precedence if several apply?",
+   "Pote proteinei o ichitikos odigos tou mouseiou alli periigisi apo tin proepilegmeni kai poios kanonas yperischyei an tairiazoun perissoteroi;",
+   "Πού καταγράφουμε τη φθορά στο καλώδιο όταν ο επισκέπτης φέρει πίσω τα ακουστικά;",
+   "How should we name the approved sound file for an exhibit, including the order of its parts and the separator?",
+   "Prin apo tin proti lipsi tou afigiti, ti kanoume gia ta kyria onomata kai ti ixo kratame apo ton choro;"
+  ]
+ }
+}

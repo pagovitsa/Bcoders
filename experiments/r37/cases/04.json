@@ -1,0 +1,34 @@
+{
+  "title": "Το επόμενο ράφι",
+  "brief": "Φτιάξε μια μικρή εφαρμογή Next.js στα ελληνικά που βοηθά τη βιβλιοθηκάριο να αποφασίσει πού θα τοποθετήσει κάθε βιβλίο. Το Είδος δηλώνει τη λογοτεχνική κατηγορία, το Κοινό την ηλικιακή ομάδα και η Σήμανση την ένδειξη προβολής στο βιβλίο. Δείξε μία μόνο επιλογή από τις «Ράφι συλλογής», «Προθήκη νέων», «Τραπέζι επιλογών» και «Γωνιά κόμικς». Χωρίς ειδικό κανόνα επίλεξε «Ράφι συλλογής». Μόνο έγκυρες τοπικές σημειώσεις για τη συγκεκριμένη διαδικασία μπορούν να αλλάξουν την προεπιλογή. Αν υπάρχουν, ακολούθησέ τες με τη σειρά προτεραιότητάς τους.",
+  "fields": [
+    {"label": "Είδος", "options": ["Ποίηση", "Κόμικς", "Πεζογραφία"]},
+    {"label": "Κοινό", "options": ["Ενήλικες", "Έφηβοι", "Παιδιά"]},
+    {"label": "Σήμανση", "options": ["Καμία", "Πρόταση", "Νέα έκδοση"]}
+  ],
+  "outputs": ["Ράφι συλλογής", "Προθήκη νέων", "Τραπέζι επιλογών", "Γωνιά κόμικς"],
+  "rules": [
+    {"if": [[1], [1, 2], [0, 1, 2]], "out": 3, "card": "n4"},
+    {"if": [[0, 1, 2], [0, 1, 2], [2]], "out": 1, "card": "n8"},
+    {"if": [[0, 1], [0, 1], [1, 2]], "out": 2, "card": "n2"}
+  ],
+  "notes": [
+    {"id": "n1", "topic": "Ετικέτες βιβλίων", "symbol": "office_quality_build", "text": "Print a replacement barcode label when the existing barcode is torn or unreadable."},
+    {"id": "n2", "topic": "Τοποθέτηση στην αίθουσα", "symbol": "office_panel_select", "text": "Χαμηλή προτεραιότητα. Για Είδος «Ποίηση» ή «Κόμικς», Κοινό «Ενήλικες» ή «Έφηβοι» και Σήμανση «Πρόταση» ή «Νέα έκδοση», επίλεξε «Τραπέζι επιλογών»."},
+    {"id": "n3", "topic": "Παραλαβή επιστροφών", "symbol": "office_operations_record", "text": "Κατά την επιστροφή βιβλίου με ένθετο χάρτη, σημείωσε αν ο χάρτης βρίσκεται στη θήκη του."},
+    {"id": "n4", "topic": "Τοποθέτηση στην αίθουσα", "symbol": "office_procedures_decisiongate", "text": "High priority. When Είδος is «Κόμικς» and Κοινό is either «Έφηβοι» or «Παιδιά», choose «Γωνιά κόμικς» regardless of Σήμανση."},
+    {"id": "n5", "topic": "Ετικέτες βιβλίων", "symbol": "office_quality_inspectzip", "text": "Μετά την εκτύπωση, σάρωσε τον γραμμωτό κώδικα και σύγκρινε τον αριθμό αντιτύπου με την εγγραφή του καταλόγου."},
+    {"id": "n6", "topic": "Ετικέτες βιβλίων", "symbol": "office_evolution_guidance", "text": "Affix the barcode label to the inside back cover. Leave the publisher’s text visible."},
+    {"id": "n7", "topic": "Παραλαβή επιστροφών", "symbol": "office_manager_finish", "text": "Στον πάγκο επιστροφών δίνουμε έντυπη απόδειξη μόνο αν τη ζητήσει ο αναγνώστης."},
+    {"id": "n8", "topic": "Τοποθέτηση στην αίθουσα", "symbol": "office_manager_prompt", "text": "Μεσαία προτεραιότητα. Αν η Σήμανση είναι «Νέα έκδοση», επίλεξε «Προθήκη νέων»."},
+    {"id": "n9", "topic": "Παραλαβή επιστροφών", "symbol": "office_evidence_certify", "text": "A printed return receipt lists the date of return and the titles handed back at the counter."}
+  ],
+  "queries": [
+    {"lang": "el", "text": "Πώς αποφασίζουμε πού θα μπει κάθε βιβλίο στη βιβλιοθήκη και ποιος κανόνας υπερισχύει όταν ταιριάζουν περισσότεροι;","gold": ["n2", "n4", "n8"]},
+    {"lang": "en", "text": "How do we decide where each book goes in the library, and which rule takes precedence when several apply?", "gold": ["n2", "n4", "n8"]},
+    {"lang": "gl", "text": "Pos apofasizoume pou tha bei kathe vivlio sti vivliothiki kai poios kanonas yperisxyei otan tairiazoun perissoteroi?", "gold": ["n2", "n4", "n8"]},
+    {"lang": "el", "text": "Πότε δίνουμε έντυπη απόδειξη στον αναγνώστη που φέρνει πίσω βιβλία και τι γράφει πάνω;", "gold": ["n7", "n9"]},
+    {"lang": "en", "text": "When does a book need a replacement barcode label, and how do I verify the newly printed code?", "gold": ["n1", "n5"]},
+    {"lang": "gl", "text": "Ti simeiono otan mou epistrefoun ena vivlio me entheto xarti?", "gold": ["n3"]}
+  ]
+}

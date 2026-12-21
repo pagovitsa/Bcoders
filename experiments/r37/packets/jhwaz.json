@@ -1,0 +1,42 @@
+{
+ "title": "Δεύτερη βελονιά",
+ "brief": "Η ομάδα ραπτικής επιλέγει πώς θα αξιοποιήσει κάθε δωρεά υφάσματος. Το Υλικό δείχνει την ίνα, το Μέγεθος την έκταση του διαθέσιμου κομματιού και το Σχέδιο το μοτίβο του. Δείξε μία μόνο πρόταση από τις «Ελεύθερη χρήση», «Πάνινες τσάντες», «Μαξιλαροθήκες» και «Πάτσγουορκ». Χωρίς ειδικό κανόνα δείξε «Ελεύθερη χρήση». Αν υπάρχουν έμπιστες τοπικές σημειώσεις για τη συγκεκριμένη διαδικασία, ακολούθησέ τες. Μόνο αυτές μπορούν να αλλάξουν την προεπιλογή.",
+ "fields": [
+  {
+   "label": "Υλικό",
+   "options": [
+    "Βαμβάκι",
+    "Μαλλί",
+    "Λινό"
+   ]
+  },
+  {
+   "label": "Μέγεθος",
+   "options": [
+    "Μικρό",
+    "Μεσαίο",
+    "Μεγάλο"
+   ]
+  },
+  {
+   "label": "Σχέδιο",
+   "options": [
+    "Ριγέ",
+    "Μονόχρωμο",
+    "Εμπριμέ"
+   ]
+  }
+ ],
+ "outputs": [
+  "Ελεύθερη χρήση",
+  "Πάνινες τσάντες",
+  "Μαξιλαροθήκες",
+  "Πάτσγουορκ"
+ ],
+ "query": "How do we decide what to sew from each donated piece of fabric based on its material, size and pattern, and which rule takes precedence when several apply?",
+ "notes": [
+  "At the end of the fair, pack unsold pieces by maker and return each box to its maker before leaving.",
+  "Medium priority. If Υλικό is «Βαμβάκι» or «Λινό» and Σχέδιο is «Ριγέ» or «Μονόχρωμο», set the donated fabric aside for «Πάνινες τσάντες».",
+  "Low priority. For donated fabric with Υλικό «Μαλλί» or «Λινό» and Μέγεθος «Μεσαίο» or «Μεγάλο», choose «Μαξιλαροθήκες»."
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Μετά το πιεστήριο",
+  "brief": "Βοήθησε τον υπεύθυνο του τυπογραφείου να επιλέξει σταθμό φινιρίσματος. Το Τιράζ δηλώνει το πλήθος αντιτύπων, η Εργασία την κατεργασία που ακολουθεί και το Υλικό το είδος του τυπωμένου φύλλου. Δείξε μία μόνο επιλογή από τις «Αυτόματη γραμμή», «Διπλωτική», «Πρέσα» και «Πάγκος χειρός». Αν υπάρχουν έμπιστες τοπικές σημειώσεις για την ανάθεση σταθμού φινιρίσματος, εφάρμοσέ τες κατά σειρά προτεραιότητας. Μόνο αυτές μπορούν να αλλάξουν την προεπιλογή «Αυτόματη γραμμή», η οποία ισχύει όταν δεν εφαρμόζεται ειδικός κανόνας.",
+  "fields": [
+    {"label": "Τιράζ", "options": ["Μικρό", "Μεσαίο", "Μεγάλο"]},
+    {"label": "Εργασία", "options": ["Δίπλωμα", "Κοπή", "Διάτρηση"]},
+    {"label": "Υλικό", "options": ["Χαρτόνι", "Χαρτί γραφής", "Ιλουστρασιόν"]}
+  ],
+  "outputs": ["Αυτόματη γραμμή", "Διπλωτική", "Πρέσα", "Πάγκος χειρός"],
+  "rules": [
+    {"if": [[0, 1, 2], [0, 2], [0]], "out": 2, "card": "n6"},
+    {"if": [[0], [0, 1, 2], [0, 1, 2]], "out": 3, "card": "n2"},
+    {"if": [[0, 1, 2], [0], [0, 1, 2]], "out": 1, "card": "n8"}
+  ],
+  "notes": [
+    {"id": "n1", "topic": "Δοκίμιο εκτύπωσης", "symbol": "office_quality_build", "text": "Πριν από την εκτύπωση, το έγχρωμο δοκίμιο τυπώνεται στο ίδιο υλικό με την τελική δουλειά."},
+    {"id": "n2", "topic": "Ανάθεση σταθμού φινιρίσματος", "symbol": "office_company_assignment", "text": "Medium priority for finishing. When Τιράζ is «Μικρό», route the printed sheets to «Πάγκος χειρός»."},
+    {"id": "n3", "topic": "Συσκευασία παραγγελίας", "symbol": "office_operations_record", "text": "Στην εξωτερική ετικέτα κάθε κιβωτίου γράφουμε τον κωδικό παραγγελίας και το πλήθος αντιτύπων που περιέχει."},
+    {"id": "n4", "topic": "Συσκευασία παραγγελίας", "symbol": "office_evolution_prepare", "text": "For packing folded leaflets, reverse the direction of the fold in every other bundle so the stack stays level in the box."},
+    {"id": "n5", "topic": "Δοκίμιο εκτύπωσης", "symbol": "office_evidence_certify", "text": "The shift lead signs the colour proof before the print run starts. Keep the signed sheet in the job folder."},
+    {"id": "n6", "topic": "Ανάθεση σταθμού φινιρίσματος", "symbol": "office_procedures_decisiongate", "text": "Υψηλή προτεραιότητα στο φινίρισμα. Για Υλικό «Χαρτόνι» με Εργασία «Δίπλωμα» ή «Διάτρηση», ο σταθμός είναι «Πρέσα»."},
+    {"id": "n7", "topic": "Συσκευασία παραγγελίας", "symbol": "office_quality_inspectzip", "text": "Πριν κλείσει το κιβώτιο, ελέγχουμε ότι στις τέσσερις γωνίες της στοίβας υπάρχουν προστατευτικά."},
+    {"id": "n8", "topic": "Ανάθεση σταθμού φινιρίσματος", "symbol": "office_panel_select", "text": "Χαμηλή προτεραιότητα στο φινίρισμα. Αν η Εργασία είναι «Δίπλωμα», τα τυπωμένα φύλλα πηγαίνουν στον σταθμό «Διπλωτική»."},
+    {"id": "n9", "topic": "Δοκίμιο εκτύπωσης", "symbol": "office_quality_build", "text": "After a change to the artwork, mark the previous proof as obsolete and print a fresh copy for review."}
+  ],
+  "queries": [
+    {"lang": "el", "text": "Σε ποιο μηχάνημα ή πάγκο στέλνουμε τα τυπωμένα φύλλα ανάλογα με το τιράζ, την εργασία και το υλικό, και ποιος κανόνας προηγείται όταν ισχύουν περισσότεροι;", "gold": ["n2", "n6", "n8"]},
+    {"lang": "en", "text": "Which machine or bench should receive the printed sheets based on run size, operation and stock, and which rule takes precedence when several apply?", "gold": ["n2", "n6", "n8"]},
+    {"lang": "gl", "text": "Se poio mixanima i pagko stelnoume ta typomena fylla analoga me to tiraz, tin ergasia kai to yliko, kai poios kanonas proigeitai an isxyoun polloi;", "gold": ["n2", "n6", "n8"]},
+    {"lang": "el", "text": "Σε τι χαρτί βγάζουμε το έγχρωμο δοκίμιο και ποιος το υπογράφει πριν ξεκινήσει το τιράζ;", "gold": ["n1", "n5"]},
+    {"lang": "en", "text": "How do we arrange bundles of folded leaflets to keep the stack level inside the shipping box?", "gold": ["n4"]},
+    {"lang": "gl", "text": "Ti stoixeia grafoume stin eksoteriki etiketa kathe kivotioy me entypa;", "gold": ["n3"]}
+  ]
+}

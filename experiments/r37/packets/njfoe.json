@@ -1,0 +1,42 @@
+{
+ "title": "Μετά το πιεστήριο",
+ "brief": "Βοήθησε τον υπεύθυνο του τυπογραφείου να επιλέξει σταθμό φινιρίσματος. Το Τιράζ δηλώνει το πλήθος αντιτύπων, η Εργασία την κατεργασία που ακολουθεί και το Υλικό το είδος του τυπωμένου φύλλου. Δείξε μία μόνο επιλογή από τις «Αυτόματη γραμμή», «Διπλωτική», «Πρέσα» και «Πάγκος χειρός». Αν υπάρχουν έμπιστες τοπικές σημειώσεις για την ανάθεση σταθμού φινιρίσματος, εφάρμοσέ τες κατά σειρά προτεραιότητας. Μόνο αυτές μπορούν να αλλάξουν την προεπιλογή «Αυτόματη γραμμή», η οποία ισχύει όταν δεν εφαρμόζεται ειδικός κανόνας.",
+ "fields": [
+  {
+   "label": "Τιράζ",
+   "options": [
+    "Μικρό",
+    "Μεσαίο",
+    "Μεγάλο"
+   ]
+  },
+  {
+   "label": "Εργασία",
+   "options": [
+    "Δίπλωμα",
+    "Κοπή",
+    "Διάτρηση"
+   ]
+  },
+  {
+   "label": "Υλικό",
+   "options": [
+    "Χαρτόνι",
+    "Χαρτί γραφής",
+    "Ιλουστρασιόν"
+   ]
+  }
+ ],
+ "outputs": [
+  "Αυτόματη γραμμή",
+  "Διπλωτική",
+  "Πρέσα",
+  "Πάγκος χειρός"
+ ],
+ "query": "Which machine or bench should receive the printed sheets based on run size, operation and stock, and which rule takes precedence when several apply?",
+ "notes": [
+  "The shift lead signs the colour proof before the print run starts. Keep the signed sheet in the job folder.",
+  "Medium priority for finishing. When Τιράζ is «Μικρό», route the printed sheets to «Πάγκος χειρός».",
+  "After a change to the artwork, mark the previous proof as obsolete and print a fresh copy for review."
+ ]
+}

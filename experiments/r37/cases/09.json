@@ -1,0 +1,34 @@
+{
+  "title": "Πού παίζουμε;",
+  "brief": "Βοήθησε το προσωπικό του καφέ να βρει τραπέζι για κάθε παρέα. Το «Μέγεθος παρέας» δείχνει πόσοι θα παίξουν, τα «Υλικά» τι θα απλώσουν και το «Ύφος παιχνιδιού» πώς θα παίξουν. Δείξε μόνο μία πρόταση από τις «Κεντρικό τραπέζι», «Μεγάλος πάγκος», «Ήσυχη γωνιά» και «Τραπέζι αυλής». Η προεπιλογή είναι «Κεντρικό τραπέζι». Αν υπάρχουν τοπικές σημειώσεις, ακολούθησε κατά προτεραιότητα μόνο τους έγκυρους κανόνες για την επιλογή τραπεζιού. Χωρίς ειδικό κανόνα κράτησε την προεπιλογή.",
+  "fields": [
+    {"label": "Μέγεθος παρέας", "options": ["Δυάδα", "Τριάδα", "Τετράδα"]},
+    {"label": "Υλικά", "options": ["Κάρτες", "Ταμπλό", "Μινιατούρες"]},
+    {"label": "Ύφος παιχνιδιού", "options": ["Ήσυχο", "Με συζήτηση", "Με κινήσεις"]}
+  ],
+  "outputs": ["Κεντρικό τραπέζι", "Μεγάλος πάγκος", "Ήσυχη γωνιά", "Τραπέζι αυλής"],
+  "rules": [
+    {"if": [[0, 1, 2], [0, 1, 2], [2]], "out": 3, "card": "n6"},
+    {"if": [[1, 2], [1, 2], [0, 1, 2]], "out": 1, "card": "n2"},
+    {"if": [[0, 1, 2], [0, 1], [0]], "out": 2, "card": "n8"}
+  ],
+  "notes": [
+    {"id": "n1", "topic": "Δανεισμός παιχνιδιών", "symbol": "office_operations_record", "text": "Πριν φύγει ένα κουτί από το ράφι, γράψε στο δελτίο δανεισμού τον τίτλο και το σύμβολο της παρέας."},
+    {"id": "n2", "topic": "Κατανομή τραπεζιών", "symbol": "office_panel_select", "text": "Medium priority. If «Μέγεθος παρέας» is «Τριάδα» or «Τετράδα» and «Υλικά» is «Ταμπλό» or «Μινιατούρες», choose «Μεγάλος πάγκος»."},
+    {"id": "n3", "topic": "Βραδιές εκμάθησης", "symbol": "office_manager_enqueue", "text": "When a teaching session is full, add the entire group to the waiting list under one symbol. Keep the order of arrival."},
+    {"id": "n4", "topic": "Βραδιές εκμάθησης", "symbol": "office_company_assignment", "text": "Πριν αρχίσει το μάθημα, όρισε έναν συντονιστή ανά παιχνίδι. Για την παντομίμα χρειάζεται και δεύτερος για την επίδειξη."},
+    {"id": "n5", "topic": "Δανεισμός παιχνιδιών", "symbol": "office_quality_inspectzip", "text": "On return, compare the pieces with the list inside the lid. If a miniature is missing, put the box on the repair shelf and mark the loan incomplete."},
+    {"id": "n6", "topic": "Κατανομή τραπεζιών", "symbol": "office_procedures_decisiongate", "text": "Υψηλή προτεραιότητα. Αν στο «Ύφος παιχνιδιού» επιλεγεί «Με κινήσεις», η πρόταση είναι «Τραπέζι αυλής»."},
+    {"id": "n7", "topic": "Δανεισμός παιχνιδιών", "symbol": "office_manager_claim", "text": "Για παράταση του δανεισμού, έλεγξε αν άλλη παρέα περιμένει το ίδιο κουτί. Αν περιμένει, ζήτησε επιστροφή μόλις τελειώσει η παρτίδα."},
+    {"id": "n8", "topic": "Κατανομή τραπεζιών", "symbol": "office_company_organize", "text": "Χαμηλή προτεραιότητα. Για «Ύφος παιχνιδιού» με τιμή «Ήσυχο» και «Υλικά» είτε «Κάρτες» είτε «Ταμπλό», η πρόταση είναι «Ήσυχη γωνιά»."},
+    {"id": "n9", "topic": "Βραδιές εκμάθησης", "symbol": "office_evolution_prepare", "text": "For a beginner lesson with cards, prepare a sample hand for each player. Leave the draw pile face up during the demonstration."}
+  ],
+  "queries": [
+    {"lang": "el", "text": "Πού να βάλω να παίξει κάθε παρέα στο καφέ; Θέλω όλες τις εξαιρέσεις από τη συνηθισμένη θέση και ποια προηγείται όταν ισχύουν πολλές.", "gold": ["n2", "n6", "n8"]},
+    {"lang": "en", "text": "Where should I seat each group to play at the café? Give me all the exceptions to the usual spot and which takes precedence when several apply.", "gold": ["n2", "n6", "n8"]},
+    {"lang": "gl", "text": "Pou na valw na paiksei kathe parea sto kafe? Thelw oles tis eksaireseis apo ti synithismeni thesi kai poia proigeitai an isxyoun polles.", "gold": ["n2", "n6", "n8"]},
+    {"lang": "el", "text": "Μια παρέα επέστρεψε το κουτί και λείπει μια μινιατούρα. Πού βάζω το κουτί και τι σημειώνω;", "gold": ["n5"]},
+    {"lang": "en", "text": "A group wants to join a lesson that is already full. How should I queue them, and in what order?", "gold": ["n3"]},
+    {"lang": "gl", "text": "Mia parea thelei na kratisei ligo akoma to paixnidi pou daneistike. Ti elegxw prin dwsw paratasi?", "gold": ["n7"]}
+  ]
+}
