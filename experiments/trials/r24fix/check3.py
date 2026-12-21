@@ -31,4 +31,14 @@ stream=io.StringIO()
 with redirect_stdout(stream):
     trial['main']()
 assert json.loads(stream.getvalue())==json.loads((root/'results.json').read_text())
+with TemporaryDirectory() as name:
+    folder=Path(name)
+    trial['init'](folder,'clean')
+    row=trial['a']
+    deliver=v3['deliver']
+    assert deliver(folder,row,'j1',lambda:9)=='roster_hold'
+    assert deliver(folder,row,'maker',lambda:9)=='written'
+    assert deliver(folder,row,'j1',lambda:9)=='roster_hold'
+    assert deliver(folder,row,'maker',lambda:9)=='confirmed'
+    assert trial['base']['snapshot'](folder)['archive']==[row]
 print(json.dumps({'rejected_before_schema':len(samples),'v2_matrix':'identical'},indent=2))
