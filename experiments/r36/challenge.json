@@ -1,0 +1,80 @@
+{
+  "desk": [
+    {
+      "text": "With one tick left, can a worker take a build and hand it straight to QA on that same tick?",
+      "topic": "",
+      "symbol": "office_manager_finish",
+      "gold": ["d01", "d02"]
+    },
+    {
+      "text": "Our least busy reviewer wrote a discarded draft. Who gets the vacancy if everyone else has the same workload?",
+      "topic": "review-panel",
+      "symbol": "",
+      "gold": ["d03", "d07"]
+    },
+    {
+      "text": "Should the manager shorten or drop a resolved blocker note when briefing the next writer?",
+      "topic": "",
+      "symbol": "",
+      "gold": ["d09"]
+    },
+    {
+      "text": "A blocker note starts with a tilde. Should it stay in the manager's prompt, and does it prevent handoff to QA?",
+      "topic": "qa-handoff",
+      "symbol": "office_manager_prompt",
+      "gold": ["d09", "d10"]
+    }
+  ],
+  "press": [
+    {
+      "text": "Two desktop rows share the latest attempt number. If only the second failed, can QA still preview an approved mobile shot?",
+      "topic": "",
+      "symbol": "office_quality_inspectviews",
+      "gold": ["p01", "p05"]
+    },
+    {
+      "text": "The ZIP fits our size budget only if we skip a hidden file. Can we go ahead and extract it?",
+      "topic": "archive-checks",
+      "symbol": "",
+      "gold": ["p07"]
+    },
+    {
+      "text": "Only the renderer was upgraded between builds. Can we reuse the cached result?",
+      "topic": "",
+      "symbol": "",
+      "gold": ["p11"]
+    },
+    {
+      "text": "Our first release has no images. Can a finished transcript awaiting sign-off serve as the internal preview, and what will the public gallery show as its cover?",
+      "topic": "release-gallery",
+      "symbol": "office_quality_inspectviews",
+      "gold": ["p02", "p08", "p09"]
+    }
+  ],
+  "board": [
+    {
+      "text": "Art sent the same ballot twice. If QA is the only other seat to vote and agrees with Art, can we declare a winner?",
+      "topic": "",
+      "symbol": "office_panel_ballot",
+      "gold": ["b02", "b10"]
+    },
+    {
+      "text": "Can I brief a substitute panelist by forwarding the original invitation and adding the finalists' previous scores?",
+      "topic": "panel-setup",
+      "symbol": "",
+      "gold": ["b06", "b09"]
+    },
+    {
+      "text": "Once we find a fix, what should survive in the retrospective so the next team can trace the idea that failed?",
+      "topic": "",
+      "symbol": "",
+      "gold": ["b07"]
+    },
+    {
+      "text": "Before archiving the work order, which assessment should the manager link and how do we know its author is eligible?",
+      "topic": "decision-record",
+      "symbol": "office_procedures_validreview",
+      "gold": ["b08", "b12"]
+    }
+  ]
+}
