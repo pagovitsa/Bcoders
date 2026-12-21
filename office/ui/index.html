@@ -43,7 +43,7 @@
       <details class="rules"><summary>Πόροι, όρια και αντίγραφα</summary><div id="metrics"></div></details>
       <div id="portfolio"></div>
       <p id="op-status" role="status"></p>
-      <section id="quality" aria-labelledby="quality-title">
+      <section id="quality" class="report" aria-labelledby="quality-title">
         <h2 id="quality-title">Ποιότητα παραδόσεων</h2>
         <p id="quality-status" role="status">Ανάκτηση μετρήσεων…</p>
         <div id="quality-check" hidden>
@@ -72,6 +72,31 @@
               <ul></ul>
             </details>
           </div>
+        </div>
+      </section>
+      <section id="evolution" class="report" aria-labelledby="evolution-title" hidden>
+        <h2 id="evolution-title">Εξέλιξη ρόλων και μνήμη έργων</h2>
+        <p id="evolution-window" role="status"></p>
+        <dl id="evolution-totals" hidden></dl>
+        <details class="rules" id="evolution-roles" hidden>
+          <summary>Αποτελέσματα ανά ρόλο και έκδοση</summary>
+          <p>Μετράμε πόσες από τις καταγεγραμμένες προσπάθειες πέτυχαν με την πρώτη στο αντίστοιχο στάδιο του έργου. Ο χρόνος και τα tokens αφορούν το σύνολο των καταγραφών.</p>
+          <ul></ul>
+        </details>
+        <details class="rules" id="evolution-candidates" hidden>
+          <summary>Υποψήφιες αλλαγές και αιτιολογία</summary>
+          <ul></ul>
+        </details>
+        <div id="evolution-graph" hidden>
+          <h3>Ανάκτηση τεκμηρίων από τη μνήμη</h3>
+          <p></p>
+          <p>Οι συνδέσεις αφορούν το ίδιο έργο. Μια παραπομπή του ελεγκτή για την ίδια προσπάθεια δεν μετρά ως δεύτερη δοκιμή.</p>
+        </div>
+        <div id="evolution-studies" hidden>
+          <h3>Εργαστήριο · Σύγκριση οδηγιών</h3>
+          <p>Δύο εφαρμογές Next.js σε τρία μεγέθη οθόνης. Οι δοκιμές μένουν χωριστά από τις εργασίες του γραφείου.</p>
+          <ul></ul>
+          <p>Η ανάκτηση ελέγχει αν μια καρτέλα μπορεί να αναιρέσει ξένη αλλαγή μετά από αστοχία εγγραφής. Οι υποδείξεις μετρούν μία ζητούμενη λειτουργία ανά εφαρμογή.</p>
         </div>
       </section>
       <h2>Πώς λειτουργεί η εταιρεία</h2>

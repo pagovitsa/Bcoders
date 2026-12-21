@@ -23,6 +23,10 @@ def links(items):
     return [frozenset(['office_' + start, 'office_' + end]) for start, ends in items.items() for end in ends]
 
 
+nodes = {n['id'] for n in graph['nodes']}
+assert all(link <= nodes for link in links(pairs) + links(absent))
+assert all(link in calls for link in links(pairs))
+assert all(link not in calls for link in links(absent))
 print(json.dumps(dict(nodes=len(graph['nodes']), edges=len(graph['links']),
                       communities=len({v.get('community') for v in graph['nodes']}),
                       present=sum(k in calls for k in links(pairs)), total=len(links(pairs)),

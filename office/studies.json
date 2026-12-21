@@ -1,0 +1,136 @@
+{
+  "persistence": {
+    "role": 27,
+    "guide": "0b8327de79f83db09e94532dbac132e4b1feb1ece1895a3b998837555f9d0381",
+    "pairs": [
+      {
+        "project": "96b73c521fad477756c434e9081930b8e186599bf24de6592e23f3bc527b4b9b",
+        "domain": "dc64336a2d181fbc049d3f3d2c09c24a11a8a024eb632476fc16e61be0feda29",
+        "criteria": "3ddb06a4792804f1a342c7c497ecac09ba2a81ebf4d08ee57b23480d15aa5e97",
+        "judge": "62b54dec53a92f39b906c4c9ff0baeb3c7bef034d984e8a537bb5c82e6482052",
+        "required": 21,
+        "optional": 3,
+        "hidden": true,
+        "transfer": false,
+        "controlDetected": true,
+        "evidence": "4110dc417044136bcb921951485057d3c57d9c33919bcc2ea642558b9bbc55f0",
+        "baseline": {
+          "author": "88e6f2c9a86168c50269641c8db153513ebf62f4839fa2d7e762c1dca903e703",
+          "artifact": "851efa1df409a5a081246937060d71a3ddd838df4a5b49969ded4b50828b8d04",
+          "source": "de5aa0525988a4e49e1327ac939994ab65582f8da0459404804e9ea114688412",
+          "budget": "07842b2cfdbebb54393077d9971ec6ae25805781ba22905f69b30351b399e360",
+          "quality": 21,
+          "innovation": 3
+        },
+        "candidate": {
+          "author": "2c200331c6afbc4c44f006e9872adbff00e074aaed2c88ee0fc5fd7533748fa9",
+          "artifact": "19d5c4020793c31afee0af3467a0bd425c3419022e98d73f5b8e02d1ca3c0941",
+          "source": "1665282c5b94ed567e9606f6fd080ffde64ae12cfb5bc624ac3b6e418e2cfcfc",
+          "budget": "07842b2cfdbebb54393077d9971ec6ae25805781ba22905f69b30351b399e360",
+          "quality": 21,
+          "innovation": 3
+        },
+        "recovery": {
+          "total": 3,
+          "baseline": 3,
+          "candidate": 0
+        }
+      },
+      {
+        "project": "a3c2fe9894b0ca7cf67abff12840f832f997112dcf6fbde7d2e6f75cf56a4174",
+        "domain": "df71fb0bd94cb72795bae4dce7bb6bd33efa6f7aa7ad11d78bfd6f734ca30e0b",
+        "criteria": "044516a52a608c8f839e3b3fdea586258a23e04925ad4e18aa01b67a50cdc2dd",
+        "judge": "535741543941efe86e3b5a39c5ced9ff71c1f9f45e3215d43a04651be936d3a6",
+        "required": 15,
+        "optional": 3,
+        "hidden": true,
+        "transfer": true,
+        "controlDetected": true,
+        "evidence": "b706de615ae11b0ddd3fa05a8caffd2841144ed0bd837e93e454fe637bd67eb6",
+        "baseline": {
+          "author": "b3d778368a19d268a86619bf2fd25c6fad4798caa8d0977af44997345ad6571d",
+          "artifact": "98121562bed7f78f952ca9bb152ff5e18c3bef07c179f465a8828157345bd84a",
+          "source": "0ec10088ad7d7babc6a5c869c77415d043b6645a1130efb41efb06e5f8503655",
+          "budget": "2811d66d73a3fd0efcaf9c5bbe635e8f9e60b76f43c771c2f5edb66cbf051429",
+          "quality": 15,
+          "innovation": 3
+        },
+        "candidate": {
+          "author": "a0c088c08cd590c52ea38a3744a48e8d998aa9e6893f7f540edb5fdcc1ae51f8",
+          "artifact": "307a07277eb807e9a299b94d5a09936a45d18e31209bc9766cd2ce8ea01c31cf",
+          "source": "82b4ec8d6ddcbc041bb9ac4cc0aa90fc383811e9553473267ce5daea9df1de8c",
+          "budget": "2811d66d73a3fd0efcaf9c5bbe635e8f9e60b76f43c771c2f5edb66cbf051429",
+          "quality": 15,
+          "innovation": 3
+        }
+      }
+    ]
+  },
+  "interaction": {
+    "role": 27,
+    "guide": "f5a84187b3d051b2e09cd0498170f62ca777fad380497aef2acfc52494b35f4d",
+    "pairs": [
+      {
+        "project": "96b73c521fad477756c434e9081930b8e186599bf24de6592e23f3bc527b4b9b",
+        "domain": "dc64336a2d181fbc049d3f3d2c09c24a11a8a024eb632476fc16e61be0feda29",
+        "criteria": "3ddb06a4792804f1a342c7c497ecac09ba2a81ebf4d08ee57b23480d15aa5e97",
+        "judge": "62b54dec53a92f39b906c4c9ff0baeb3c7bef034d984e8a537bb5c82e6482052",
+        "required": 21,
+        "optional": 3,
+        "hidden": true,
+        "transfer": false,
+        "controlDetected": true,
+        "evidence": "44a74a50b2569a7588f5668f79f045f586f6e562b8da86692e233dad079a89f5",
+        "baseline": {
+          "author": "88e6f2c9a86168c50269641c8db153513ebf62f4839fa2d7e762c1dca903e703",
+          "artifact": "851efa1df409a5a081246937060d71a3ddd838df4a5b49969ded4b50828b8d04",
+          "source": "de5aa0525988a4e49e1327ac939994ab65582f8da0459404804e9ea114688412",
+          "budget": "07842b2cfdbebb54393077d9971ec6ae25805781ba22905f69b30351b399e360",
+          "quality": 21,
+          "innovation": 3
+        },
+        "candidate": {
+          "author": "067e68a913e425f24fa94814b186ff05affbde4472136efa803d18dc87d13965",
+          "artifact": "4df0f9c29fccb588e807b141568568099adee9e1a44c5d56d33e61adfdc3a05d",
+          "source": "8386fc6eaabbfe803dcb5de8fa675f00e45dd47e159d1c70ddea19e4e4de50cb",
+          "budget": "07842b2cfdbebb54393077d9971ec6ae25805781ba22905f69b30351b399e360",
+          "quality": 21,
+          "innovation": 3
+        },
+        "recovery": {
+          "total": 3,
+          "baseline": 3,
+          "candidate": 3
+        }
+      },
+      {
+        "project": "a3c2fe9894b0ca7cf67abff12840f832f997112dcf6fbde7d2e6f75cf56a4174",
+        "domain": "df71fb0bd94cb72795bae4dce7bb6bd33efa6f7aa7ad11d78bfd6f734ca30e0b",
+        "criteria": "044516a52a608c8f839e3b3fdea586258a23e04925ad4e18aa01b67a50cdc2dd",
+        "judge": "535741543941efe86e3b5a39c5ced9ff71c1f9f45e3215d43a04651be936d3a6",
+        "required": 15,
+        "optional": 3,
+        "hidden": true,
+        "transfer": true,
+        "controlDetected": true,
+        "evidence": "9cf3f873999b6e2d43f329772ee65b8e4036cabbfb5f410ed7ed3dd573a68917",
+        "baseline": {
+          "author": "b3d778368a19d268a86619bf2fd25c6fad4798caa8d0977af44997345ad6571d",
+          "artifact": "98121562bed7f78f952ca9bb152ff5e18c3bef07c179f465a8828157345bd84a",
+          "source": "0ec10088ad7d7babc6a5c869c77415d043b6645a1130efb41efb06e5f8503655",
+          "budget": "2811d66d73a3fd0efcaf9c5bbe635e8f9e60b76f43c771c2f5edb66cbf051429",
+          "quality": 15,
+          "innovation": 3
+        },
+        "candidate": {
+          "author": "e0f7f3f691ab4642a919920d19279700de688f54dd2c4ead122445b1a45b036a",
+          "artifact": "5cd0ff56079294e8b82cac7eeee40623ced87fb3df1d23a3c9a7135b4999bcab",
+          "source": "d1dfabafa6bd3e90d06f8503c3eeab7d193a49ea7ae4230d25c495b0c195e92b",
+          "budget": "2811d66d73a3fd0efcaf9c5bbe635e8f9e60b76f43c771c2f5edb66cbf051429",
+          "quality": 14,
+          "innovation": 3
+        }
+      }
+    ]
+  }
+}

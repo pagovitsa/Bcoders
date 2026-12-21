@@ -1,0 +1,42 @@
+{
+  "source": "82b4ec8d6ddcbc041bb9ac4cc0aa90fc383811e9553473267ce5daea9df1de8c",
+  "bytes": 8767,
+  "built": true,
+  "digest": "307a07277eb807e9a299b94d5a09936a45d18e31209bc9766cd2ce8ea01c31cf",
+  "qa": 39,
+  "review": 4,
+  "elapsedMs": 8969,
+  "hidden": {
+    "quality": {
+      "passed": 15,
+      "total": 15,
+      "cases": {
+        "320_basic": true,
+        "320_keyboard": true,
+        "320_scope": true,
+        "320_cross": true,
+        "320_fault": true,
+        "768_basic": true,
+        "768_keyboard": true,
+        "768_scope": true,
+        "768_cross": true,
+        "768_fault": true,
+        "1280_basic": true,
+        "1280_keyboard": true,
+        "1280_scope": true,
+        "1280_cross": true,
+        "1280_fault": true
+      }
+    },
+    "innovation": {
+      "passed": 3,
+      "total": 3,
+      "cases": {
+        "320_hints": true,
+        "768_hints": true,
+        "1280_hints": true
+      }
+    },
+    "completed": true
+  }
+}

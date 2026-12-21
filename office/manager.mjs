@@ -1,3 +1,4 @@
+import {prepare,remember,maintain,guidance,evolution} from './evolution.mjs'
 import {qualified,certify,assurance,validity,release,parameters} from './evidence.mjs'
 import {insights} from './insights.mjs'
 import {needsPanel,select,sealVote,ballot,isPanel,design} from './panel.mjs'
@@ -97,7 +98,7 @@ async function state(){
  ops.bases=ops.bases.filter(b=>!excluded.includes(b.id))
  const messages=(await pool.query('SELECT id,role,body AS text,at,delivery FROM office_messages ORDER BY seq DESC LIMIT 80')).rows.reverse()
  for(const m of messages)if(excluded.includes(m.delivery))m.delivery=null
- return {messages,ops,assurance:proof,insights:await insights(pool,excluded),busy:!!job,activity:job?(stageName(job,job.stage)||stages[job.stage]):'',available:available(s)&&ops.ai?.allowed===true,office:await board(),
+ return {messages,ops,evolution:await evolution(pool),assurance:proof,insights:await insights(pool,excluded),busy:!!job,activity:job?(stageName(job,job.stage)||stages[job.stage]):'',available:available(s)&&ops.ai?.allowed===true,office:await board(),
   notes:(await pool.query('SELECT id,body AS text,created AS at FROM office_design_notes ORDER BY seq DESC LIMIT 50')).rows}
 }
 const files={'desktop.png':'desktop','mobile.png':'mobile','project.zip':'archive'}
@@ -151,6 +152,7 @@ export async function claim(){
   if(ai)await c.query('UPDATE control SET active_ai=$1',[job.lease])
   await c.query("UPDATE office_jobs SET state='running',lease=$2,deadline=clock_timestamp()+interval '10 minutes' WHERE id=$1",[job.id,job.lease])
   await c.query("INSERT INTO office_attempts(lease,job,stage) VALUES($1,$2,$3)",[job.lease,job.id,job.stage])
+  await prepare(c,job)
   return job
  })
 }
@@ -196,6 +198,7 @@ export async function prompt(job){
   data={brief:(draft.approach||draft.brief).slice(0,1800),goal:brief,checks:x.plan.checks,feedback:x.feedback,target:x.file?.target}
   data.direction=design(x.route?.find(r=>r.key===stage)?.skill)
   data.polishTarget=x.polish?.target
+  data.memory=await guidance(pool,job)
   if(x.author)previous=x.author.source
   else if(x.plan.intent==='revise'){
    const project=await one(pool,'SELECT id,digest,evidence FROM office_deliveries WHERE id=$1 AND digest=$2',[x.file?.base,x.file?.digest])
@@ -214,6 +217,7 @@ export async function prompt(job){
  const req={action:'exec',kind:'project',office,project:'office-'+job.id,attempt:job.lease,expected:8,goal:JSON.stringify(data)}
  if(previous)req.previous=previous
  contractFor(req)
+ if(stage==='author')job.hasGuidance=!!data.memory
  return req
 }
 export function buildKey({id,lease,stage,context:x}){
@@ -246,6 +250,7 @@ function rollbackPolish(x,reason){
  p.phase='reverted'
  p.reason=reason
  x.author=p.original
+ if(p.writer)x.writers.author=p.writer
  x.critique=p.critique
  x.reviewed=p.baseline.source
  x.feedback='Επαναφορά της ελεγμένης βάσης. '+reason
@@ -298,7 +303,7 @@ export async function finish(job,result){
     receipt={failure:context.hold}
    }else if(context.polish?.phase==='baseline'){
     receipt={...measured(result,context.author.source,job.lease),checks:result.qa+result.review}
-    Object.assign(context.polish,{baseline:receipt,original:context.author,critique:context.critique,phase:'recheck'})
+    Object.assign(context.polish,{baseline:receipt,original:context.author,writer:context.writers?.author,critique:context.critique,phase:'recheck'})
     context.feedback=context.polish.target
     stage='author'
    }else{
@@ -341,6 +346,7 @@ export async function finish(job,result){
    }else if(ok){
     const value=JSON.parse(result.source)
     receipt.accepted=true
+    receipt.validResponse=true
     if(stage==='manager'){
      context.plan=value
      if(['create','revise'].includes(value.intent)){
@@ -407,6 +413,7 @@ export async function finish(job,result){
    if(state==='held'||receipt.discarded)receipt.accepted=false
   }
   await c.query('UPDATE office_attempts SET ended=clock_timestamp(),result=$2 WHERE lease=$1',[job.lease,receipt])
+  if(!local||result&&(result.failure||receipt.checks||receipt.eligible))await remember(c,job,context,receipt)
   await c.query('UPDATE office_jobs SET state=$2,stage=$3,context=$4,deadline=NULL,lease=NULL WHERE id=$1',[job.id,state,stage,context])
   if(context.file)await record(c,job.id,state,{stage:job.stage,next:stage,attempt:job.lease,criteria:context.criteriaHash,edition,
    failure:receipt.failure,discarded:receipt.discarded,digest:receipt.digest})
@@ -439,8 +446,13 @@ async function main(){
  await initialize(leader)
  await roster(leader)
  await recover()
+ let nextReview=0
  createServer(http).listen({fd:3})
  while(true){
+  if(Date.now()>=nextReview){
+   await maintain(leader)
+   nextReview=Date.now()+60000
+  }
   const job=await claim()
   if(job==='refresh')await inspect('check',true).catch(()=>delay(10000))
   else if(job)await finish(job,await execute(job).catch(()=>null))

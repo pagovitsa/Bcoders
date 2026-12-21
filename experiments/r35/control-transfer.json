@@ -1,0 +1,43 @@
+{
+  "source": "546a631b23351fd2c0557fe386800e29052c265bd5c6d40d81d88cbb0376a931",
+  "bytes": 315,
+  "built": true,
+  "digest": "11af9d16503162ce82d8a30bc04a4e819628d5357e0f21908cc6f2ada9a8a67b",
+  "qa": 0,
+  "review": 0,
+  "failure": "Υπολογιστής · Αστοχία στο βήμα 1. Κινητό · Αστοχία στο βήμα 1. Tablet · Αστοχία στο βήμα 1.",
+  "elapsedMs": 15651,
+  "hidden": {
+    "quality": {
+      "passed": 0,
+      "total": 15,
+      "cases": {
+        "320_basic": false,
+        "320_keyboard": false,
+        "320_scope": false,
+        "320_cross": false,
+        "320_fault": false,
+        "768_basic": false,
+        "768_keyboard": false,
+        "768_scope": false,
+        "768_cross": false,
+        "768_fault": false,
+        "1280_basic": false,
+        "1280_keyboard": false,
+        "1280_scope": false,
+        "1280_cross": false,
+        "1280_fault": false
+      }
+    },
+    "innovation": {
+      "passed": 0,
+      "total": 3,
+      "cases": {
+        "320_hints": false,
+        "768_hints": false,
+        "1280_hints": false
+      }
+    },
+    "completed": true
+  }
+}

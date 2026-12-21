@@ -62,6 +62,49 @@ CREATE TABLE IF NOT EXISTS office_certificates(
  revoked boolean NOT NULL DEFAULT false, checks jsonb NOT NULL,
  recorded timestamptz NOT NULL DEFAULT clock_timestamp()
 );
+
+-- R35. Typed observations only. No raw owner text, model output or logs.
+CREATE TABLE IF NOT EXISTS office_observations(
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), job uuid NOT NULL REFERENCES office_jobs,
+ attempt uuid NOT NULL REFERENCES office_attempts, author_attempt uuid REFERENCES office_attempts, role integer NOT NULL CHECK(role BETWEEN 1 AND 51),
+ stage text NOT NULL, version text NOT NULL, skill text NOT NULL, issue text NOT NULL,
+ outcome text NOT NULL CHECK(outcome IN ('success','failure','repair','revoked')),
+ proof text NOT NULL CHECK(proof ~ '^[0-9a-f]{64}$'), witness boolean NOT NULL DEFAULT false,
+ at timestamptz NOT NULL DEFAULT clock_timestamp(), expires timestamptz NOT NULL DEFAULT clock_timestamp()+interval '30 days',
+ UNIQUE(attempt,role,outcome)
+);
+CREATE INDEX IF NOT EXISTS office_observed_job ON office_observations(job,version,at);
+CREATE INDEX IF NOT EXISTS office_observed_issue ON office_observations(version,role,issue,expires);
+CREATE TABLE IF NOT EXISTS office_development(
+ version text NOT NULL, issue text NOT NULL, skill text NOT NULL,
+ card jsonb NOT NULL CHECK(card->>'base' IS NOT DISTINCT FROM '27'),
+ role integer NOT NULL CHECK(role=27), status text NOT NULL CHECK(status IN ('shadow','trial','rejected','reverted','expired')),
+ reason text NOT NULL, created timestamptz NOT NULL DEFAULT clock_timestamp(),
+ expires timestamptz NOT NULL DEFAULT clock_timestamp()+interval '7 days',
+ changed timestamptz NOT NULL DEFAULT clock_timestamp(),
+ PRIMARY KEY(version,issue)
+);
+CREATE TABLE IF NOT EXISTS office_development_events(
+ seq bigserial PRIMARY KEY, version text NOT NULL, issue text NOT NULL, status text NOT NULL,
+ reason text NOT NULL, at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ FOREIGN KEY(version,issue) REFERENCES office_development(version,issue)
+);
+CREATE TABLE IF NOT EXISTS office_recall(
+ attempt uuid PRIMARY KEY REFERENCES office_attempts, version text NOT NULL, issue text NOT NULL,
+ proofs text[] NOT NULL, direct integer NOT NULL CHECK(direct>=0 AND direct<=cardinality(proofs)),
+ skill text, applied boolean NOT NULL DEFAULT false, at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE OR REPLACE FUNCTION office_development_history() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF TG_OP='UPDATE' AND OLD.status IN ('rejected','reverted','expired') THEN
+  RAISE EXCEPTION 'closed-version';
+ END IF;
+ INSERT INTO office_development_events(version,issue,status,reason)
+ VALUES(NEW.version,NEW.issue,NEW.status,NEW.reason);
+ RETURN NEW;
+END $$;
+CREATE OR REPLACE TRIGGER office_development_log AFTER INSERT OR UPDATE OF status ON office_development
+ FOR EACH ROW EXECUTE FUNCTION office_development_history();
 -- Avoid hashing every ZIP on each dashboard refresh. An edit revokes even if later undone.
 CREATE OR REPLACE FUNCTION office_revoke() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -100,3 +143,18 @@ CREATE TABLE IF NOT EXISTS office_probe_incident(
  singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), receipt jsonb NOT NULL,
  recorded timestamptz NOT NULL DEFAULT clock_timestamp()
 );
+
+-- One validity rule for training, inference, aggregate metrics and retirement.
+CREATE INDEX IF NOT EXISTS office_revocations ON office_observations(job,version,proof) WHERE outcome='revoked';
+CREATE OR REPLACE FUNCTION office_memory(ed text,rev text,fp text,ok boolean)
+RETURNS SETOF office_observations LANGUAGE sql STABLE AS $$
+ WITH approved AS (SELECT id FROM office_validity(ed,rev,fp,ok) WHERE kind='current')
+ SELECT o.* FROM office_observations o JOIN office_jobs j ON j.id=o.job
+ JOIN office_attempts a ON a.lease=o.attempt AND a.job=o.job AND a.stage=o.stage
+ WHERE ok AND o.version=ed AND a.ended IS NOT NULL AND NOT j.cancelled AND NOT j.context ? 'withdrawn'
+ AND j.context#>>'{file,edition}'=o.version AND o.at<=clock_timestamp() AND o.expires>clock_timestamp()
+ AND o.outcome<>'revoked' AND NOT EXISTS (
+   SELECT 1 FROM office_observations r WHERE r.job=o.job AND r.version=o.version
+    AND r.proof=o.proof AND r.outcome='revoked' AND r.at<=clock_timestamp())
+ AND (j.state<>'done' OR j.id IN (SELECT id FROM approved));
+$$;

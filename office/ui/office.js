@@ -166,6 +166,7 @@ function connectionError(response) {
   ticketSignature=''
   $('#metrics').replaceChildren()
   quality()
+  evolution()
   for(const id of ['local','pro','owner'])show($('#health-'+id),'Άγνωστο')
   show($('#daily'),'Αναμονή νέων δεδομένων από την HQ.')
   token = ''
@@ -225,6 +226,7 @@ async function refresh() {
     updateOffice(state.office)
     dashboard(state.ops,state.office)
     quality(state.assurance, state.insights)
+    evolution(state.evolution)
     if (uncertain && (uncertain.channel==='design'?(state.notes||[]):state.messages).some(m=>m.id===uncertain.id)) {
       acknowledge(uncertain)
     }
@@ -508,10 +510,18 @@ function tickets(ops){
 const number = new Intl.NumberFormat('el-GR').format
 const innovation = row => row.opportunities ? number(row.innovation) + ' / ' + number(row.opportunities) : 'Χωρίς δείγμα'
 
+function reportTotals(totals, rows) {
+  for (const [name, value] of rows) {
+    const cell = add(totals, 'div', '')
+    add(cell, 'dt', name)
+    add(cell, 'dd', value)
+  }
+}
+
 function qualityRows(selector, rows, empty) {
   const list = $(selector + ' ul')
   list.replaceChildren()
-  if (!rows.length) add(add(list, 'li', ''), 'span', empty)
+  if (!rows.length && empty) add(add(list, 'li', ''), 'span', empty)
   for (const [title, subtitle, ...counts] of rows) {
     const item = add(list, 'li', '')
     const label = add(item, 'div', '')
@@ -548,14 +558,10 @@ function quality(check, stats) {
     for (const list of document.querySelectorAll('#quality ul')) list.replaceChildren()
     return
   }
-  for (const [name, value] of [
+  reportTotals(totals, [
     ['Έργα', number(stats.projects)], ['Παραδόσεις', number(stats.delivered)],
     ['Διορθώσεις', number(stats.repairs)], ['Καινοτομία Ζ', innovation(stats)]
-  ]) {
-    const cell = add(totals, 'div', '')
-    add(cell, 'dt', name)
-    add(cell, 'dd', value)
-  }
+  ])
   qualityRows('#quality-modes', stats.modes.map(row => [
     row.mode === 'A' ? 'Α · Προϊόν και παραγωγή' : row.mode === 'Z' ? 'Ζ · Σύνθεση και κριτική' : row.mode,
     'Έργα ' + number(row.projects), ['Παραδόσεις', number(row.delivered)],
@@ -569,6 +575,67 @@ function quality(check, stats) {
     row.role, row.skill, ['Αποδοχές', number(row.accepted) + ' / ' + number(row.attempts)],
     ['Είσοδος / έξοδος', number(row.input) + ' / ' + number(row.output)]
   ]), 'Δεν έχουν καταγραφεί προσπάθειες.')
+}
+
+const candidateStatus = new Map([
+  ['shadow', 'Μόνο αξιολόγηση'], ['trial', 'Περιορισμένη χρήση'],
+  ['rejected', 'Απορρίφθηκε'], ['reverted', 'Επαναφορά προηγούμενης έκδοσης'], ['expired', 'Έληξε']
+])
+let evolutionSignature
+function evolution(data) {
+  const key = JSON.stringify(data)
+  if (key === evolutionSignature) return
+  evolutionSignature = key
+  $('#evolution').hidden = !data
+  const totals = $('#evolution-totals')
+  totals.replaceChildren()
+  const roles = data?.roles || []
+  const candidates = data?.candidates || []
+  const graph = data?.graph
+  const hasResults = !!(data?.total || roles.length || candidates.length)
+  const period = data ? 'Τελευταίες ' + number(data.days) + ' ημέρες' : ''
+  show($('#evolution-window'), data && !hasResults && !graph?.queries ? period + ' · Δεν υπάρχουν ακόμη καταγραφές.' : period)
+  totals.hidden = !hasResults
+  if (hasResults) reportTotals(totals, [
+    ['Βήματα', number(data.total)], ['Αστοχίες', number(data.failures)], ['Επιτυχείς διορθώσεις', number(data.repairs)],
+    ['Μόνο αξιολόγηση', number(data.open)], ['Περιορισμένη χρήση', number(data.active)], ['Επαναφορές', number(data.rollbacks)]
+  ])
+
+  $('#evolution-roles').hidden = !roles.length
+  qualityRows('#evolution-roles', roles.map(row => [
+    row.role + ' · Έκδοση ' + row.version,
+    number(row.seconds) + ' δευτ. · ' + number(row.tokens) + ' tokens' +
+      (row.missing ? ' · Ελλιπείς καταγραφές χρήσης ' + number(row.missing) : ''),
+    ['Με την πρώτη', number(row.firstPass) + ' / ' + number(row.samples)],
+    ['Αστοχίες / διορθώσεις', number(row.failures) + ' / ' + number(row.repairs)]
+  ]))
+  $('#evolution-candidates').hidden = !candidates.length
+  qualityRows('#evolution-candidates', candidates.map(row => [
+    candidateStatus.get(row.status) || 'Άγνωστη κατάσταση',
+    [row.name, row.role, row.reviewer && 'Έλεγχος από ' + row.reviewer, 'Έκδοση ' + row.version, row.reason].filter(Boolean).join(' · '),
+    ['Επιβεβαιωμένες αστοχίες', number(row.occurrences)], ['Έργα', number(row.projects)]
+  ]))
+
+  const studies = data?.studies || []
+  $('#evolution-studies').hidden = !studies.length
+  const trials = []
+  if (studies.length) {
+    const { reference, first, second, recovery } = studies[0]
+    const score = (a, b) => number(a) + '/' + number(b)
+    const trend = (stock, agenda, fault, tips, extra) => [
+      ['Απόθεμα · Ατζέντα', score(stock, first[1]) + ' · ' + score(agenda, second[1])],
+      ['Ανάκτηση · Υποδείξεις', score(fault, recovery[1]) + ' · ' + score(tips + extra, first[3] + second[3])]
+    ]
+    trials.push(['Βασική οδηγία', 'Σημείο αναφοράς', ...trend(...reference)])
+    for (const row of studies) {
+      trials.push([row.name, candidateStatus.get(row.status) + ' · ' + row.reason,
+        ...trend(row.first[0], row.second[0], row.recovery[0], row.first[2], row.second[2])])
+    }
+  }
+  qualityRows('#evolution-studies', trials)
+  $('#evolution-graph').hidden = !graph?.queries
+  show($('#evolution-graph p'), graph?.queries ? 'Αναζητήσεις ' + number(graph.queries) +
+    ' · Άμεσα τεκμήρια ' + number(graph.direct) + ' · Μέσω συνδέσεων ' + number(graph.related) : '')
 }
 
 function dashboard(ops,officeData){

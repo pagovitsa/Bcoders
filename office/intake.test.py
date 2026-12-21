@@ -33,6 +33,14 @@ async def check_quality_view(page, state):
             dict(mode='A', projects=2, delivered=1, innovation=0, opportunities=0),
             dict(mode='Z', projects=3, delivered=2, innovation=1, opportunities=2)],
         roles=[dict(role='Ελεγκτής', skill='<i>έλεγχος</i>', attempts=5, accepted=3, input=840, output=120)])
+    state['evolution'] = dict(studies=[dict(name='Δοκιμή <i>ανάκτησης</i>', reason='Αστοχία', status='rejected',
+        first=[21,21,3,3], second=[15,15,3,3], recovery=[0,3], reference=[21,15,3,3,3])], days=30, total=18, failures=6, repairs=4, open=1, active=1, rollbacks=1,
+        roles=[dict(role='Μηχανικός διεπαφών', version='v2', samples=18, firstPass=8,
+                    failures=6, repairs=4, seconds=72, tokens=980, missing=2)],
+        candidates=[dict(role='Μηχανικός διεπαφών', name='Εστίαση', version='v' + str(i),
+                         status=status, occurrences=3, projects=2, reason='<i>Δοκιμή πληκτρολογίου</i>')
+                    for i, status in enumerate(('shadow', 'trial', 'rejected', 'reverted', 'expired'), 3)],
+        graph=dict(queries=7, direct=11, related=5))
     async def sample(route):
         await route.fulfill(json=state)
 
@@ -48,8 +56,10 @@ async def check_quality_view(page, state):
     await expect(view.locator('dd')).to_have_text(['5', '3', '1', '1 / 2'])
     first = view.get_by_text('Πιστοποιήσεις και έκδοση ελέγχου')
     await first.focus()
-    for label in ('Πιστοποιήσεις και έκδοση ελέγχου', 'Αποτελέσματα ανά δομή', 'Ρόλοι, skills και χρήση Pro'):
-        summary = view.get_by_text(label, exact=True)
+    evolution = page.get_by_role('region', name='Εξέλιξη ρόλων και μνήμη έργων')
+    for label in ('Πιστοποιήσεις και έκδοση ελέγχου', 'Αποτελέσματα ανά δομή', 'Ρόλοι, skills και χρήση Pro',
+                  'Αποτελέσματα ανά ρόλο και έκδοση', 'Υποψήφιες αλλαγές και αιτιολογία'):
+        summary = page.get_by_text(label, exact=True)
         await expect(summary).to_be_focused()
         await summary.press('Enter')
         await expect(summary).to_be_focused()
@@ -60,15 +70,43 @@ async def check_quality_view(page, state):
     await expect(view.get_by_text('3 / 5')).to_be_visible()
     await expect(view.get_by_text('840 / 120')).to_be_visible()
     await expect(view.get_by_text('Προσπάθειες με ελλιπή καταγραφή 1', exact=False)).to_be_visible()
+    await expect(evolution.locator('dd')).to_have_text(['18', '6', '4', '1', '1', '1'])
+    await expect(evolution.get_by_text('Μηχανικός διεπαφών · Έκδοση v2')).to_be_visible()
+    await expect(evolution.get_by_text('8 / 18')).to_be_visible()
+    await expect(evolution.get_by_text('6 / 4')).to_be_visible()
+    await expect(evolution.get_by_text('72 δευτ. · 980 tokens · Ελλιπείς καταγραφές χρήσης 2')).to_be_visible()
+    changes = evolution.get_by_role('listitem').filter(has_text='Εστίαση')
+    await expect(changes).to_have_count(5)
+    for i, status in enumerate(('Μόνο αξιολόγηση', 'Περιορισμένη χρήση', 'Απορρίφθηκε',
+                                'Επαναφορά προηγούμενης έκδοσης', 'Έληξε')):
+        await expect(changes.nth(i).get_by_text(status, exact=True)).to_be_visible()
+    await expect(changes.first).to_contain_text('Έκδοση v3 · <i>Δοκιμή πληκτρολογίου</i>')
+    await expect(evolution.locator('i')).to_have_count(0)
+    await expect(evolution.locator('#evolution-studies li')).to_have_count(2)
+    await expect(evolution.get_by_text('0/3 · 6/6')).to_be_visible()
+    await expect(evolution.get_by_text('Αναζητήσεις 7 · Άμεσα τεκμήρια 11 · Μέσω συνδέσεων 5')).to_be_visible()
     for width in (320, 768, 1024, 1440):
         await page.set_viewport_size(dict(width=width, height=800))
-        await expect(view).to_be_visible()
-        assert await view.evaluate('el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth')
+        for section in (view, evolution):
+            await expect(section).to_be_visible()
+            assert await section.evaluate('el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth')
     # The next poll must remove the private evidence when access is lost.
-    await page.route('**/office/state', lambda route: route.fulfill(status=403))
+    await page.route('**/office/state', lambda route: route.fulfill(status=403), times=1)
     await expect(view.get_by_role('status')).to_contain_text('δεν είναι διαθέσιμος', timeout=9000)
     await expect(view).not_to_contain_text('Ελεγκτής')
     await expect(view).not_to_contain_text('ab' * 32)
+    private = page.locator('#evolution')
+    await expect(private).to_be_hidden()
+    await expect(private.locator('dd, li')).to_have_count(0)
+    await expect(private).not_to_contain_text('Άμεσα τεκμήρια 11')
+    # A lookup without matches is evidence even when no delivery has been recorded.
+    state['insights']['projects'] = 0
+    state['evolution'] = dict(days=30, total=0, failures=0, repairs=0, open=0, active=0, rollbacks=0,
+                              roles=[], candidates=[], graph=dict(queries=1, direct=0, related=0))
+    await expect(evolution.get_by_text('Αναζητήσεις 1 · Άμεσα τεκμήρια 0 · Μέσω συνδέσεων 0')).to_be_visible(timeout=9000)
+    await expect(view.get_by_text('Δεν υπάρχουν έργα προς μέτρηση.')).to_be_visible()
+    await expect(evolution.locator('summary:visible, dd, li')).to_have_count(0)
+    await expect(evolution).not_to_contain_text('Δεν υπάρχουν ακόμη καταγραφές.')
 
 async def check(base):
     async with async_playwright() as pw:
@@ -84,6 +122,9 @@ async def check(base):
         await expect(page.locator('#levels li')).to_have_count(5)
         await expect(page.locator('#platforms p')).to_have_count(4)
         await expect(page.get_by_text('Δεν υπάρχουν έργα προς μέτρηση.')).to_be_visible()
+        empty = page.get_by_role('region', name='Εξέλιξη ρόλων και μνήμη έργων')
+        await expect(empty.get_by_role('status')).to_have_text('Τελευταίες 30 ημέρες · Δεν υπάρχουν ακόμη καταγραφές.')
+        await expect(empty.locator('summary:visible, dd')).to_have_count(0)
         await page.locator('button[data-page=catalog]').click()
         await page.locator('#role-search').fill('καινοτομια')
         await expect(page.locator('#office-content details details')).to_have_count(3)
@@ -145,7 +186,7 @@ async def check(base):
         assert posts == prior_posts
         assert not errors, errors[:1]
         await browser.close()
-        print('PASS design persisted, no GM, CSRF, explicit handoff, chat and cancellation, quality view, four viewports')
+        print('PASS design persisted, no GM, CSRF, explicit handoff, chat and cancellation, quality and evolution views, access recovery, four viewports')
 
 async def main():
     db=sys.argv[1]

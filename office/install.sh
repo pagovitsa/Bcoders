@@ -22,7 +22,7 @@ install -m644 pro/{gate,turn,office,office.test}.mjs "$dst/pro/"
 install -m644 qa/worker.py "$dst/qa/"
 install -m644 ui/* "$dst/ui/"
 install -m644 gateway/* "$dst/gateway/"
-install -m644 {manager,quality,company,procedures,selection,selection.test,operations,lab,mutations,mutations.test,evidence,panel,panel.test,insights,insights.test,probe,probe.test,probe-lab}.mjs schema.sql registry.json intake.test.py "$dst/"
+install -m644 {manager,quality,company,procedures,selection,selection.test,operations,lab,mutations,mutations.test,evidence,panel,panel.test,insights,insights.test,probe,probe.test,probe-lab,development,development.test,study-fixture,evolution,evolution-lab,recall,recall.test}.mjs studies.json schema.sql registry.json intake.test.py "$dst/"
 install -m644 clock/check.py "$dst/clock/"
 install -m644 clock/clock.conf /etc/systemd/system/bc-db.service.d/clock.conf
 install -m644 bc-manager.* qa/bc-* gateway/bc-* /etc/systemd/system/

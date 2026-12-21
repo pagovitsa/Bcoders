@@ -29,7 +29,8 @@ for(const mode of ['direct','graph']){
   assert.deepEqual(result,recall([...sample].reverse(),q,mode))
   assert.equal(new Set(result.map(x=>x.proof)).size,result.length)
   assert(result.every(x=>wanted.has(x.id)))
-  if(mode==='graph')assert.equal(result.length,wanted.size)
+  const directIds=new Set([1,5,10,16,20,25,28,30].map(uuid))
+  assert.deepEqual(new Set(result.map(x=>x.id)),new Set([...wanted].filter(id=>mode==='graph'||directIds.has(id))))
   useful+=result.filter(x=>wanted.has(x.id)).length;returned+=result.length;expected+=wanted.size
   for(let i=0;i<101;i++){
    const start=performance.now()

@@ -7,6 +7,7 @@ import {contractFor} from './pro/office.mjs'
 import {inspectZip} from './quality.mjs'
 import {operate,overview} from './operations.mjs'
 import {compare,decisionGate,edition,isBuild} from './procedures.mjs'
+import {prepare,evolution} from './evolution.mjs'
 import {assurance,validity} from './evidence.mjs'
 import {insights} from './insights.mjs'
 import {organize,board} from './company.mjs'
@@ -56,6 +57,7 @@ async function take(){
   if(!isBuild(j.stage))await c.query('UPDATE control SET active_ai=$1',[lease])
   await c.query("UPDATE office_jobs SET state='running',lease=$1,deadline=now()+interval '60 seconds' WHERE id=$2",[lease,id])
   await c.query('INSERT INTO office_attempts(lease,job,stage) VALUES($1,$2,$3)',[lease,id,j.stage])
+  await prepare(c,{...j,lease})
  })
  return job()
 }
@@ -108,8 +110,12 @@ const before=await take()
 const bad=await runBuild(before)
 assert.match(bad.failure,/βήμα/)
 await finish(before,bad)
+const currentStats=await evolution(pool)
+assert(currentStats.failures>0)
 assert.equal(await count('office_deliveries'),0)
 await answer('author',{source:code})
+const afterRepair=await evolution(pool)
+assert(afterRepair.graph.direct>=1&&afterRepair.graph.related>=1)
 await answer('critique',review)
 const after=await take()
 const result=await runBuild(after)
@@ -235,6 +241,7 @@ await answer('author',{source:code})
 await answer('critique',{...review,verdict:'hold'})
 assert.equal((await job()).state,'held')
 assert.equal((await job()).stage,'critique')
+assert.equal((await one(pool,"SELECT outcome FROM office_observations WHERE job=$1 AND stage='critique' ORDER BY at DESC LIMIT 1",[id])).outcome,'success')
 assert.equal(await count('office_deliveries'),2)
 console.log('PASS out-of-scope hold, cancellation during a call and binding reviewer hold')
 // Tied measurements use separate reversed input, here with synthetic model answers.
@@ -302,6 +309,12 @@ assert.equal(stats.innovation,2)
 assert.equal(stats.opportunities,2)
 assert(stats.roles.length>3)
 assert.equal(await validity(pool,id,'new-edition'),'stale')
+const initialSamples=(await evolution(pool)).total
+const suite=(await one(pool,'SELECT suite FROM office_certificates WHERE job=$1',[id])).suite
+await pool.query("UPDATE office_certificates SET suite=repeat('0',64) WHERE job=$1",[id])
+assert((await evolution(pool)).total<initialSamples)
+await pool.query('UPDATE office_certificates SET suite=$2 WHERE job=$1',[id,suite])
+assert.equal((await evolution(pool)).total,initialSamples)
 await pool.query("UPDATE office_deliveries SET archive=decode('4141','hex') WHERE id=$1",[id])
 assert.equal(await validity(pool,id,edition),'stale')
 assert.equal((await assurance(pool,edition,'lab')).stale,1)
