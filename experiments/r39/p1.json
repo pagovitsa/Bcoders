@@ -1,0 +1,107 @@
+[
+ {
+  "role": "Project Lead",
+  "tasks": {
+   "2A": "Next.js kiln planner has two work slots. Charts and alerts both claim units.ts. Alerts await sensor credentials. Fixtures are ready. Write an ownership and integration schedule in ≤45 words.",
+   "2B": "Next.js theatre roster has one worker. Importer awaits UI field names. UI awaits importer output. Signed sample defines columns. Write an ordered handoff with owners and acceptance in ≤45 words."
+  }
+ },
+ {
+  "role": "Υπεύθυνος τεκμηρίωσης",
+  "tasks": {
+   "3A": "Next.js orchard logs, 2026-03-04. D8 permits local timestamps. T9 found two harvests merged at clock reversal. UTC pilot approved. Draft D9 with scope and rollback in ≤45 words.",
+   "3B": "Next.js map editor, 2026-06-11. D17 mandates manual save. Auto-save proposal D18 failed offline test F6. Log contains token DEMO77. Write the decision record and reconsideration trigger in ≤45 words."
+  }
+ },
+ {
+  "role": "Υπεύθυνος καινοτομίας",
+  "tasks": {
+   "6A": "Next.js seed finder misses 8/40 aliases. Fuzzy suggestions displace two exact matches. Ten idle minutes available. Draft two competing pilots with benefit and stop rules in ≤45 words.",
+   "6B": "Next.js rehearsal scheduler averages six edits per booking. Templates save clicks but overwrite exceptions. Research ends when assignments arrive. Write two falsifiable alternatives and expiry in ≤45 words."
+  }
+ },
+ {
+  "role": "Σχεδιαστής ρόλων",
+  "tasks": {
+   "7A": "Next.js exhibit catalog repeatedly loses Greek line breaks in PDF captions. HTML captions and PDF invoices pass. Draft a trial reviewer card with exclusions, baseline and safe stop in ≤45 words.",
+   "7B": "Next.js recipe scaler misrounds fractional gram totals. Whole counts and temperatures pass. Original units sometimes absent. Write a proposed skill trigger, negative controls and retirement rule in ≤45 words."
+  }
+ },
+ {
+  "role": "Αναλυτής μοντέλων",
+  "tasks": {
+   "8A": "Next.js subtitle benchmark, same ten clips. L accepts 8 for 24 total credits in 90s. M accepts 6 for 21 in 60s. Write a unit-cost comparison with uncertainty in ≤45 words.",
+   "8B": "Next.js pattern tagger, two equal ten-task rounds. U accepts 10 then 4, costs unknown. V accepts 7 then 7 for 28 credits total. Write a stability and cost verdict in ≤45 words."
+  }
+ },
+ {
+  "role": "Ελεγκτής πόρων",
+  "tasks": {
+   "9A": "Next.js mosaic renderer has 50 shared units, 31 spent, 11 reserved, five protected. Two sibling jobs concurrently request three each. Write the ledger admission rule and balance in ≤45 words.",
+   "9B": "Next.js audio index has 18 units, ten spent. A six-unit lease expired after submission with no receipt. New job needs four. Write a ledger ruling and release condition in ≤45 words."
+  }
+ },
+ {
+  "role": "Υπεύθυνος γνώσης",
+  "tasks": {
+   "10A": "Next.js mural register stripped leading zeros from private site code WALL-071's numeric labels, merging 007 and 7. Write a reusable synthetic regression card with applicability in ≤45 words.",
+   "10B": "Next.js language school sorted room strings lexically, putting source room L12 before L3. Alphanumeric serials require lexical order. Draft a transferable synthetic test card in ≤45 words."
+  }
+ },
+ {
+  "role": "Αναλυτής αγοράς και ανταγωνισμού",
+  "tasks": {
+   "12A": "Next.js studio directory. May conversions per unique visitor were 18/120 locally and 22/200 nationally. Rival claims 17% per session. Write comparable rates, gap and ranking limit in ≤45 words.",
+   "12B": "Next.js choir platform needs ten seats for twelve months. X costs 9 credits per seat monthly. Y costs 960 annually for ten. Z advertises 700 per concert. Write a comparison in ≤45 words."
+  }
+ },
+ {
+  "role": "R&D Lead · Καινοτομία",
+  "tasks": {
+   "14A": "Next.js cutting planner compares manual layout, greedy packing and rotation search. Scrap falls with rotation but grain violations increase. Write a five-job synthetic comparison protocol in ≤45 words.",
+   "14B": "Next.js museum locator compares floor list, route overlay and landmark prompts. Overlay shortens paths but sometimes uses closed stairs. Write a five-route simulated trial and rejection rule in ≤45 words."
+  }
+ },
+ {
+  "role": "Σχεδιαστής UX",
+  "tasks": {
+   "15A": "Next.js weaving workshop. Checkout loses the selected loom slot while valid pattern and contact fields remain. Replacement slots cost more. Write the recovery flow and button labels in ≤45 words.",
+   "15B": "Next.js zine editor. Draft changes title and caption. Server changes only caption. Saving reports conflict. Write a recovery flow with user choices and final confirmation in ≤45 words."
+  }
+ },
+ {
+  "role": "Σχεδιαστής UI",
+  "tasks": {
+   "16A": "Next.js Greek planetarium. Filters can return zero shows. A failed refresh leaves two old shows. Write Greek screen copy and actions for loading, empty, failed and successful states in ≤45 words.",
+   "16B": "Next.js Greek poster studio. Upload can succeed while preview fails. Write Greek status lines and actions for no file, uploading, preview failure and ready in ≤45 words."
+  }
+ },
+ {
+  "role": "Design Lead · Καλλιτεχνική διεύθυνση",
+  "tasks": {
+   "17A": "Next.js lighthouse guide prioritizes opening hours. X shows panoramic art but clips hours at 360px. Y shows hours at 360/1280px with repetitive icons. Write an art direction decision and fix in ≤45 words.",
+   "17B": "Next.js chamber festival prioritizes performer names. X keeps names legible at 390/1440px with inconsistent spacing. Y has elegant uniform rhythm but truncates names at 390px. Write a direction and tradeoff in ≤45 words."
+  }
+ },
+ {
+  "role": "Τυπογράφος",
+  "tasks": {
+   "18A": "Next.js soap labels show «Σαπούνι ελιάς 250 g». Only «Σαπούνι ελιάς 250» fits line one. Return wrapping HTML preserving the quantity, unit and visible space in ≤45 words.",
+   "18B": "Next.js theatre masthead mixes «Ίριδα / Act II». Lyre covers Latin only, Echo covers Greek including accents, both at 400 only. Specify CSS preserving Lyre Latin without synthetic bold in ≤45 words."
+  }
+ },
+ {
+  "role": "Σχεδιαστής responsive",
+  "tasks": {
+   "19A": "Next.js pottery shop has 16px outer margins, 12px gaps and 148px minimum cards. Marketing requests two columns at 320px. Give the first feasible viewport and boundary test in ≤45 words.",
+   "19B": "Next.js weather widget sits in a 276px sidebar or 640px article at identical viewport width. Two 150px charts need a 16px gap. Supply responsive CSS logic in ≤45 words."
+  }
+ },
+ {
+  "role": "Υπεύθυνος οπτικού υλικού",
+  "tasks": {
+   "20A": "Next.js ceramics shop needs a 300×200 CSS hero at 2× without cropping or enlargement. A is cleared 540×360, B editorial-only 900×600, C cleared 720×480. Justify selection and export in ≤45 words.",
+   "20B": "Next.js climbing school needs a square crop of a 1600×900 photo, coordinates from top left. Instructor spans x=1180–1530. Give the largest right-aligned crop rectangle and assess center cropping in ≤45 words."
+  }
+ }
+]

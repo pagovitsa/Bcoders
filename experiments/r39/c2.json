@@ -1,0 +1,206 @@
+[
+  {
+    "id": 18,
+    "case": "A",
+    "task": "Next.js soap labels show «Σαπούνι ελιάς 250 g». Only «Σαπούνι ελιάς 250» fits line one. Return wrapping HTML preserving the quantity, unit and visible space in ≤45 words.",
+    "checks": ["Preserves Σαπούνι ελιάς and 250 g", "Binds 250 to g across a visible space", "Allows a line break before 250"]
+  },
+  {
+    "id": 18,
+    "case": "B",
+    "task": "Next.js theatre masthead mixes «Ίριδα / Act II». Lyre covers Latin only, Echo covers Greek including accents, both at 400 only. Specify CSS preserving Lyre Latin without synthetic bold in ≤45 words.",
+    "checks": ["Puts Lyre first for Latin", "Routes Greek including Ί to Echo", "Sets weight 400 or normal and avoids synthetic bold"]
+  },
+  {
+    "id": 19,
+    "case": "A",
+    "task": "Next.js pottery shop has 16px outer margins, 12px gaps and 148px minimum cards. Marketing requests two columns at 320px. Give the first feasible viewport and boundary test in ≤45 words.",
+    "checks": ["Rejects two columns at 320px", "Places two cards at 340px", "Tests one column at 339px without horizontal overflow"]
+  },
+  {
+    "id": 19,
+    "case": "B",
+    "task": "Next.js weather widget sits in a 276px sidebar or 640px article at identical viewport width. Two 150px charts need a 16px gap. Supply responsive CSS logic in ≤45 words.",
+    "checks": ["Measures available widget width independently of viewport", "Stacks charts below 316px", "Places charts side by side from 316px inclusive"]
+  },
+  {
+    "id": 20,
+    "case": "A",
+    "task": "Next.js ceramics shop needs a 300×200 CSS hero at 2× without cropping or enlargement. A is cleared 540×360, B editorial-only 900×600, C cleared 720×480. Justify selection and export in ≤45 words.",
+    "checks": ["Selects C for a 600×400 export", "Rejects A for insufficient pixels", "Excludes B from commercial gallery use"]
+  },
+  {
+    "id": 20,
+    "case": "B",
+    "task": "Next.js climbing school needs a square crop of a 1600×900 photo, coordinates from top left. Instructor spans x=1180–1530. Give the largest right-aligned crop rectangle and assess center cropping in ≤45 words.",
+    "checks": ["Uses a 900×900 square", "Starts crop at x=700 and y=0", "Identifies centered crop cutting the instructor beyond x=1250"]
+  },
+  {
+    "id": 21,
+    "case": "A",
+    "task": "Next.js lighthouse archive needs a 16px monochrome mark. Approved beacon has 2px strokes, alternate gull has 0.6px strokes. Minimum stroke 1px. Specify favicon and dark-background variant with rationale in ≤45 words.",
+    "checks": ["Selects the beacon for 16px", "Rejects gull because 0.6px falls below 1px", "Uses a light monochrome version of the same beacon on dark"]
+  },
+  {
+    "id": 21,
+    "case": "B",
+    "task": "Next.js orchard collective must show sponsor and orchard together in print. Orchard mark is 24mm wide, sponsor demands 16mm, signed rules cap sponsor at half and require 4mm separation. Specify lockup in ≤45 words.",
+    "checks": ["Retains 24mm orchard mark", "Sets positive sponsor width at most 12mm despite request", "Leaves at least 4mm between marks"]
+  },
+  {
+    "id": 22,
+    "case": "A",
+    "task": "Next.js library uses blue-500 for links and charts. Links need 4.5 contrast. On white, blue-500 scores 3.2 and blue-700 scores 6.1. Chart colors are frozen. Supply token patch in ≤45 words.",
+    "checks": ["Assigns a semantic link token to blue-700", "Keeps charts on blue-500", "Leaves the shared blue-500 primitive unchanged"]
+  },
+  {
+    "id": 22,
+    "case": "B",
+    "task": "Next.js lab console embeds light receipts inside dark pages. Root dark aliases --surface to --ink. --paper and --ink must stay global. Give CSS for receipt and nested cards in ≤45 words.",
+    "checks": ["Scopes a --surface override to receipts", "Resolves receipt surface to var(--paper)", "Nested cards consume inherited --surface without changing global primitives"]
+  },
+  {
+    "id": 23,
+    "case": "A",
+    "task": "Next.js choir upload spins for 900ms. Server can fail at 80ms. Reduced-motion users forbid rotation. Write the animation and announcement timeline covering this failure in ≤45 words.",
+    "checks": ["Provides a nonrotating pending cue for reduced motion", "Stops pending state on failure at 80ms", "Announces failure accessibly without waiting for 900ms"]
+  },
+  {
+    "id": 23,
+    "case": "B",
+    "task": "Next.js map legend fades closed over 240ms. Reopen arrives at 100ms while a delayed unmount remains scheduled. Specify interruption and reduced-motion behavior in ≤45 words.",
+    "checks": ["Cancels or invalidates stale unmount", "Reverses from current opacity without a jump", "Reduced motion reaches requested state immediately"]
+  },
+  {
+    "id": 24,
+    "case": "A",
+    "task": "Next.js workshop checkout shows English ‘Paid’ after a draft save. No payment attempted. Write Greek headline, explanation and payment button for €12.50 using el-GR formatting in ≤45 words.",
+    "checks": ["Greek headline confirms a saved draft", "Greek explanation states no charge occurred", "Greek payment action shows 12,50 followed by a space and €"]
+  },
+  {
+    "id": 24,
+    "case": "B",
+    "task": "Next.js island museum displays ‘Open daily’ but verified hours are Tuesday–Sunday 10:00–17:00, last entry 16:30. Give Greek visitor copy including the closure and both cutoffs in ≤45 words.",
+    "checks": ["States Tuesday through Sunday and Monday closure in Greek", "Gives public opening hours 10:00–17:00", "Distinguishes 16:30 as last entry"]
+  },
+  {
+    "id": 25,
+    "case": "A",
+    "task": "Next.js seed catalogue serves /seeds?page=2&utm_source=lab. Page 2 has unique items, tracking changes nothing, page 1 canonical is /seeds. Give canonical and crawlable previous link for page 2 in ≤45 words.",
+    "checks": ["Canonical retains page=2", "Canonical strips utm_source", "Provides an anchor with href pointing to /seeds"]
+  },
+  {
+    "id": 25,
+    "case": "B",
+    "task": "Next.js textile archive has equivalent /el/yfasma and /en/cloth, both indexable. A template canonicalizes both to English. Give a two-page canonical and hreflang map in ≤45 words.",
+    "checks": ["Each locale canonicalizes to itself", "Both pages include el targeting /el/yfasma", "Both pages include en targeting /en/cloth"]
+  },
+  {
+    "id": 26,
+    "case": "A",
+    "task": "Next.js App Router seed bank requires a real HTTP 404 for absent species before any bytes stream. Existence takes 20ms, habitat takes 3s. Specify boundary placement and response flow in ≤45 words.",
+    "checks": ["Checks existence and invokes notFound before streaming", "Avoids enclosing loading or Suspense fallbacks that can flush first", "Streams slow habitat separately behind Suspense for existing species"]
+  },
+  {
+    "id": 26,
+    "case": "B",
+    "task": "Next.js App Router kiln monitor reads a private service key. Only the Celsius/Fahrenheit toggle needs browser state. Draft module boundaries and the exact prop crossing them in ≤45 words.",
+    "checks": ["Fetches readings with the key in server-only code", "Limits client state to the interactive temperature component", "Passes a serializable numeric reading without credentials or raw response"]
+  },
+  {
+    "id": 27,
+    "case": "A",
+    "task": "Next.js roster deletes row B via modal. Rows A, B, C have action buttons. On success B vanishes. Specify focus on open, Escape and success, preferring the next row in ≤45 words.",
+    "checks": ["Initially focuses a control inside the modal", "Escape restores B’s trigger without deleting", "Success focuses C’s action after B disappears"]
+  },
+  {
+    "id": 27,
+    "case": "B",
+    "task": "Next.js atlas search sends ‘bay’, then ‘bays’. Newest request returns zero matches before older request returns six. Draft a state update rule and accessible final message in ≤45 words.",
+    "checks": ["Accepts results only for the latest request", "Leaves the six stale results hidden", "Announces no matches for bays through a status or live region"]
+  },
+  {
+    "id": 28,
+    "case": "A",
+    "task": "Next.js astronomy dashboard profiles 800 memoized stars rerendering every clock tick. Each receives stable id and a fresh onPick closure. Selection must toggle from current state. Give a React patch in ≤45 words.",
+    "checks": ["Passes one stable handler reference to all stars", "Supplies the star id on invocation inside each child", "Updates selection functionally or otherwise avoids stale state"]
+  },
+  {
+    "id": 28,
+    "case": "B",
+    "task": "Next.js score editor profiles 70ms preview rendering per keystroke. Input must update immediately, preview may lag, no network requests. Sketch a React component split and scheduling patch in ≤45 words.",
+    "checks": ["Keeps controlled input bound to urgent current text", "Schedules a deferred value or separate transition for preview", "Isolates expensive preview work from urgent renders via memoization or equivalent"]
+  },
+  {
+    "id": 29,
+    "case": "A",
+    "task": "Next.js PATCH /pianos accepts omitted nickname unchanged, null clears, nonblank string replaces. Old client sends whitespace. Write a TypeScript request type and validation rule including failure status in ≤45 words.",
+    "checks": ["Uses optional nickname typed string | null", "Distinguishes omitted unchanged from null clear", "Rejects whitespace-only strings with a 4xx response"]
+  },
+  {
+    "id": 29,
+    "case": "B",
+    "task": "Next.js stargazing API promises exact decimal identifiers including 9007199254740993 and 00042. Legacy responses use JSON numbers. Give a lossless TypeScript field, both wire examples and compatibility decision in ≤45 words.",
+    "checks": ["Types identifier as string", "Quotes exact values including leading zeros without numeric conversion", "Versions or stages the change for legacy numeric consumers"]
+  },
+  {
+    "id": 30,
+    "case": "A",
+    "task": "Next.js rehearsal scheduler still displays Publish after an editor becomes a viewer. Session remains valid. Specify the server action authorization decision, HTTP equivalent and mutation outcome in ≤45 words.",
+    "checks": ["Checks current permissions server-side for this rehearsal", "Returns forbidden or HTTP equivalent 403 for authenticated viewer", "Makes no publication or associated write"]
+  },
+  {
+    "id": 30,
+    "case": "B",
+    "task": "Next.js print studio single-use invitations bind a verified email and one studio. Logged-in email differs, token remains valid, form requests another studio. Specify refusal and valid redemption rules in ≤45 words.",
+    "checks": ["Rejects mismatched verified email without consuming invitation", "Derives allowed studio from invitation and never grants another", "Consumes a valid invitation once atomically with membership grant"]
+  },
+  {
+    "id": 31,
+    "case": "A",
+    "task": "Next.js fossil feed sorts by foundAt DESC, id DESC. Cursor (09:00,7) shares time with ids 6 and 8. Give the SQL next-page predicate and boundary examples in ≤45 words.",
+    "checks": ["Includes all foundAt earlier than 09:00", "Restricts ties to id < 7", "Explicitly includes 6 and excludes 7 and 8 at 09:00"]
+  },
+  {
+    "id": 31,
+    "case": "B",
+    "task": "Next.js orchard report must include every plot. Plot A has two ripe and one unripe fruit, B only unripe, C none. Write SQL counting ripe fruit per plot in ≤45 words.",
+    "checks": ["Preserves plots B and C via outer join or equivalent", "Counts only ripe fruit and excludes null placeholder rows", "Groups or correlates by plot identity yielding A=2, B=0, C=0"]
+  },
+  {
+    "id": 32,
+    "case": "A",
+    "task": "Next.js rehearsal rooms share slug ‘main’ across studios. Session authorizes only studio Pine, URL requests Oak. Provide lookup scope, response hiding room existence and a same-slug positive control in ≤45 words.",
+    "checks": ["Requires authorized requested studio plus slug for lookup", "Returns 404 for Oak without falling back to Pine", "Pine/main succeeds with Pine data alone"]
+  },
+  {
+    "id": 32,
+    "case": "B",
+    "task": "Next.js translation exports queue project Red’s file 12. Before execution, requester loses Red but retains Blue’s file 12. Give worker release policy and expected storage outcome in ≤45 words.",
+    "checks": ["Rechecks requester entitlement to Red at execution", "Binds file lookup to Red and 12 without Blue fallback", "Creates no export object or download link after revocation"]
+  },
+  {
+    "id": 33,
+    "case": "A",
+    "task": "Next.js darkroom has one slot left. Two distinct reservations simultaneously read one. Give the database write rule, booking transaction and final counts after both attempts in ≤45 words.",
+    "checks": ["Uses conditional atomic decrement or locked capacity check", "Commits booking and decrement together only for the winner", "Ends with zero slots, one booking and one refused attempt"]
+  },
+  {
+    "id": 33,
+    "case": "B",
+    "task": "Next.js manuscript editors both submit version 4. First update commits version 5, second edits different text. Automatic merging is forbidden. Give SQL guard and lossless draft recovery in ≤45 words.",
+    "checks": ["Guards update by manuscript id and expected version 4", "Increments version in the same write and detects zero affected rows", "Reports conflict and retains second draft for manual reconciliation"]
+  },
+  {
+    "id": 34,
+    "case": "A",
+    "task": "Next.js botanic guide caches by plant id alone. Plant 7 has English and Greek variants. A correction changes both translations but leaves plant 8 untouched. Specify keys and targeted invalidation in ≤45 words.",
+    "checks": ["Keys include plant id and locale", "Invalidates both plant 7 variants after successful correction", "Keeps plant 8 cached"]
+  },
+  {
+    "id": 34,
+    "case": "B",
+    "task": "Next.js concert page combines a public programme tolerating 600s staleness with viewer-specific seat offers requiring fresh reads. A shared full-page cache is proposed. Give a cache plan in ≤45 words.",
+    "checks": ["Caches public programme separately by concert for at most 600s", "Reads offers fresh per authenticated viewer", "Prevents shared caching of the combined personalized response"]
+  }
+]

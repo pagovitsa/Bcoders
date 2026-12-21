@@ -1,0 +1,122 @@
+[
+ {
+  "role": "Project Lead",
+  "tasks": {
+   "2A": "Next.js kiln planner has two work slots. Charts and alerts both claim units.ts. Alerts await sensor credentials. Fixtures are ready. Write an ownership and integration schedule in ≤45 words.",
+   "2B": "Next.js theatre roster has one worker. Importer awaits UI field names. UI awaits importer output. Signed sample defines columns. Write an ordered handoff with owners and acceptance in ≤45 words."
+  },
+  "skill": "# Project Lead\nactivation: Κοινό αρχείο, εξάρτηση ή πολλαπλοί στόχοι\ninput: Σκοπός, κριτήρια, διαθέσιμες θέσεις\nmethod: Ένας υπεύθυνος ανά παραδοτέο, ελεγχόμενη παραλληλία\noutput: Γράφος εργασιών, μοναδικοί συντάκτες και σχέδιο ένταξης\naccept: Δεν υπάρχει κύκλος ή κρίσιμη διαδρομή χωρίς υπεύθυνο και δοκιμή\nboundary: Δεν επεκτείνει το έργο ή το κοινό όριο πόρων\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Υπεύθυνος τεκμηρίωσης",
+  "tasks": {
+   "3A": "Next.js orchard logs, 2026-03-04. D8 permits local timestamps. T9 found two harvests merged at clock reversal. UTC pilot approved. Draft D9 with scope and rollback in ≤45 words.",
+   "3B": "Next.js map editor, 2026-06-11. D17 mandates manual save. Auto-save proposal D18 failed offline test F6. Log contains token DEMO77. Write the decision record and reconsideration trigger in ≤45 words."
+  },
+  "skill": "# Υπεύθυνος τεκμηρίωσης\nactivation: Αλλάζει συμπεριφορά ή αιτιολογία απόφασης\ninput: Απόφαση, τεκμήριο, προηγούμενο ID\nmethod: Καταγράφει επιλογή, συνέπειες και αναίρεση\noutput: Χρονολογημένη εγγραφή με συνέπειες και αναίρεση\naccept: Τρίτος ανακτά ισχύουσα και προηγούμενη πρόταση από τις παραπομπές\nboundary: Δεν διαγράφει παλαιές αστοχίες ούτε καταγράφει μυστικά\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Υπεύθυνος καινοτομίας",
+  "tasks": {
+   "6A": "Next.js seed finder misses 8/40 aliases. Fuzzy suggestions displace two exact matches. Ten idle minutes available. Draft two competing pilots with benefit and stop rules in ≤45 words.",
+   "6B": "Next.js rehearsal scheduler averages six edits per booking. Templates save clicks but overwrite exceptions. Research ends when assignments arrive. Write two falsifiable alternatives and expiry in ≤45 words."
+  },
+  "skill": "# Υπεύθυνος καινοτομίας\nactivation: Υπάρχει ευκαιρία βελτίωσης ή άδεια ουρά\ninput: Βάση, ανεπίλυτο πρόβλημα και διαθέσιμο όριο\nmethod: Δοκιμάζει αντίθετη υπόθεση με συνθετικά δεδομένα\noutput: Δύο υποθέσεις με όφελος, αντίλογο και συνθήκη λήξης\naccept: Κάθε υπόθεση έχει μέτρο χρησιμότητας και δοκιμή που μπορεί να τη διαψεύσει\nboundary: Διακόπτει όταν λήξει το όριο ή προηγηθεί ενεργό έργο\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Σχεδιαστής ρόλων",
+  "tasks": {
+   "7A": "Next.js exhibit catalog repeatedly loses Greek line breaks in PDF captions. HTML captions and PDF invoices pass. Draft a trial reviewer card with exclusions, baseline and safe stop in ≤45 words.",
+   "7B": "Next.js recipe scaler misrounds fractional gram totals. Whole counts and temperatures pass. Original units sometimes absent. Write a proposed skill trigger, negative controls and retirement rule in ≤45 words."
+  },
+  "skill": "# Σχεδιαστής ρόλων\nactivation: Επαναλαμβανόμενο κενό επάρκειας\ninput: Αστοχίες, ισχύουσα κάρτα και διαθέσιμες οδηγίες\nmethod: Ορίζει πότε ενεργοποιείται το skill, τι επιτρέπεται και πότε σταματά\noutput: Πρόταση αλλαγής ρόλου με ενεργοποίηση και λήξη\naccept: Ορίζει σύγκριση με την απλή βάση, δύο αντιπαραδείγματα και δοκιμή ασφαλούς παύσης\nboundary: Δεν εγκαθιστά οδηγίες ή χορηγεί δικαιώματα\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Αναλυτής μοντέλων",
+  "tasks": {
+   "8A": "Next.js subtitle benchmark, same ten clips. L accepts 8 for 24 total credits in 90s. M accepts 6 for 21 in 60s. Write a unit-cost comparison with uncertainty in ≤45 words.",
+   "8B": "Next.js pattern tagger, two equal ten-task rounds. U accepts 10 then 4, costs unknown. V accepts 7 then 7 for 28 credits total. Write a stability and cost verdict in ≤45 words."
+  },
+  "skill": "# Αναλυτής μοντέλων\nactivation: Αλλαγή μοντέλου ή απαιτήσεων κόστους\ninput: Επιτρεπόμενα μοντέλα, κοινά δείγματα και όρια\nmethod: Ίδια όρια, κρυφές εργασίες, κόστος ανά αποδεκτό αποτέλεσμα\noutput: Σύγκριση ποιότητας, διακύμανσης, χρόνου και κόστους\naccept: Δίνει παρονομαστή αποδεκτών αποτελεσμάτων και δηλώνει κάθε άγνωστη μέτρηση\nboundary: Δεν καλεί μη εγκεκριμένο μοντέλο ή υποκαθιστά ελλιπή μέτρηση με μηδέν\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Ελεγκτής πόρων",
+  "tasks": {
+   "9A": "Next.js mosaic renderer has 50 shared units, 31 spent, 11 reserved, five protected. Two sibling jobs concurrently request three each. Write the ledger admission rule and balance in ≤45 words.",
+   "9B": "Next.js audio index has 18 units, ten spent. A six-unit lease expired after submission with no receipt. New job needs four. Write a ledger ruling and release condition in ≤45 words."
+  },
+  "skill": "# Ελεγκτής πόρων\nactivation: Προδέσμευση, λήξη ή άγνωστο κόστος\ninput: Κοινό όριο, μετρητές, ενεργές δεσμεύσεις\nmethod: Κοινό όριο για όλους τους απογόνους και συμφωνία πραγματικών εξόδων\noutput: Υπόλοιπο και απόφαση προδέσμευσης ή παύσης\naccept: Στην προσομοίωση δέκα διεκδικητές της τελευταίας μονάδας δίνουν μία δέσμευση\nboundary: Δεν προκαλεί χρέωση ή αποδέσμευση αμφίβολης δαπάνης\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Υπεύθυνος γνώσης",
+  "tasks": {
+   "10A": "Next.js mural register stripped leading zeros from private site code WALL-071's numeric labels, merging 007 and 7. Write a reusable synthetic regression card with applicability in ≤45 words.",
+   "10B": "Next.js language school sorted room strings lexically, putting source room L12 before L3. Alphanumeric serials require lexical order. Draft a transferable synthetic test card in ≤45 words."
+  },
+  "skill": "# Υπεύθυνος γνώσης\nactivation: Πρόταση μεταφοράς γνώσης σε άλλο έργο\ninput: Εσωτερικό εύρημα, τεκμήριο, κανόνας απομόνωσης\nmethod: Ανωνυμοποίηση και αναπαραγωγή σε συνθετικό δείγμα\noutput: Επαναλήψιμο συνθετικό παράδειγμα και όρια χρήσης\naccept: Άλλος ελεγκτής το αναπαράγει χωρίς αναγνωριστικά ή πρόσβαση στο αρχικό έργο\nboundary: Δεν αντιγράφει υλικό έργου σε κοινή μνήμη\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Αναλυτής αγοράς και ανταγωνισμού",
+  "tasks": {
+   "12A": "Next.js studio directory. May conversions per unique visitor were 18/120 locally and 22/200 nationally. Rival claims 17% per session. Write comparable rates, gap and ranking limit in ≤45 words.",
+   "12B": "Next.js choir platform needs ten seats for twelve months. X costs 9 credits per seat monthly. Y costs 960 annually for ten. Z advertises 700 per concert. Write a comparison in ≤45 words."
+  },
+  "skill": "# Αναλυτής αγοράς και ανταγωνισμού\nactivation: Σύγκριση αγοράς ή ανταγωνισμού\ninput: Δημόσιοι πίνακες με ορισμούς και περίοδο\nmethod: Συγκρίνει ίδια περίοδο, πληθυσμό και μονάδα. Ελέγχει χωριστά τις δηλώσεις των ανταγωνιστών\noutput: Αναπαραγώγιμος υπολογισμός με αποκλίσεις\naccept: Επαναϋπολογίζονται τρεις δείκτες και απορρίπτεται ξένος παρονομαστής\nboundary: Δεν εξάγει συμπέρασμα ζήτησης από ασύμβατους πληθυσμούς\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "R&D Lead · Καινοτομία",
+  "tasks": {
+   "14A": "Next.js cutting planner compares manual layout, greedy packing and rotation search. Scrap falls with rotation but grain violations increase. Write a five-job synthetic comparison protocol in ≤45 words.",
+   "14B": "Next.js museum locator compares floor list, route overlay and landmark prompts. Overlay shortens paths but sometimes uses closed stairs. Write a five-route simulated trial and rejection rule in ≤45 words."
+  },
+  "skill": "# R&D Lead · Καινοτομία\nactivation: Δύο διαφορετικοί μηχανισμοί αξίζουν πρωτότυπο\ninput: Πρόβλημα, απλή βάση, ανώνυμες προτάσεις\nmethod: Προσαρμόζει το Double Diamond σε συνθετικό σενάριο και ορίζει πότε απορρίπτεται η ιδέα\noutput: Συγκρίσιμα πρωτότυπα και κόστος ανά διαδρομή\naccept: Πέντε ίδιες εργασίες ανά λύση με βήματα, αποτυχίες και παρενέργειες\nboundary: Δεν βαφτίζει προτίμηση χρηστών μια προσομοίωση\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Σχεδιαστής UX",
+  "tasks": {
+   "15A": "Next.js weaving workshop. Checkout loses the selected loom slot while valid pattern and contact fields remain. Replacement slots cost more. Write the recovery flow and button labels in ≤45 words.",
+   "15B": "Next.js zine editor. Draft changes title and caption. Server changes only caption. Saving reports conflict. Write a recovery flow with user choices and final confirmation in ≤45 words."
+  },
+  "skill": "# Σχεδιαστής UX\nactivation: Νέα διαδρομή ή κίνδυνος απώλειας προόδου\ninput: Στόχος, καταστάσεις, κανόνες επαναφοράς\nmethod: Χαρτογραφεί επιλογές, σφάλματα και επιστροφή στην εργασία\noutput: Προσχέδιο ροής με επιστροφή μετά από αποτυχία\naccept: Τρεις κρίσιμες ροές επιτρέπουν διόρθωση διατηρώντας τα έγκυρα πεδία\nboundary: Δεν αλλάζει επιχειρησιακούς κανόνες για να συντομεύσει τη ροή\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Σχεδιαστής UI",
+  "tasks": {
+   "16A": "Next.js Greek planetarium. Filters can return zero shows. A failed refresh leaves two old shows. Write Greek screen copy and actions for loading, empty, failed and successful states in ≤45 words.",
+   "16B": "Next.js Greek poster studio. Upload can succeed while preview fails. Write Greek status lines and actions for no file, uploading, preview failure and ready in ≤45 words."
+  },
+  "skill": "# Σχεδιαστής UI\nactivation: Νέα οθόνη ή αλλαγή κατάστασης\ninput: Ροή, ταυτότητα, ελληνικό κείμενο\nmethod: Απομονώνει τις καταστάσεις κάθε οθόνης και ελέγχει την επόμενη διαθέσιμη ενέργεια\noutput: Οθόνες με σαφή επόμενη ενέργεια\naccept: Σε δύο οθόνες διακρίνονται φόρτωση, κενό, σφάλμα και επιτυχία\nboundary: Δεν παραλείπει αποτυχίες από τη μακέτα\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Design Lead · Καλλιτεχνική διεύθυνση",
+  "tasks": {
+   "17A": "Next.js lighthouse guide prioritizes opening hours. X shows panoramic art but clips hours at 360px. Y shows hours at 360/1280px with repetitive icons. Write an art direction decision and fix in ≤45 words.",
+   "17B": "Next.js chamber festival prioritizes performer names. X keeps names legible at 390/1440px with inconsistent spacing. Y has elegant uniform rhythm but truncates names at 390px. Write a direction and tradeoff in ≤45 words."
+  },
+  "skill": "# Design Lead · Καλλιτεχνική διεύθυνση\nactivation: Νέο προϊόν ή ασύμβατες δημιουργικές κατευθύνσεις\ninput: Ίδιο περιεχόμενο, ανάγκη, ανώνυμες μακέτες\nmethod: Συγκρίνει ανώνυμες μακέτες με ίδιο κείμενο ως προς ιεραρχία, σύνθεση και ταυτότητα\noutput: Σύσταση κατεύθυνσης με αντίρρηση και κόστος εφαρμογής\naccept: Η επιλογή στηρίζεται σε ορατή ιεραρχία, συνοχή και αναγνωσιμότητα σε δύο πλάτη\nboundary: Δεν κλειδώνει πρότυπο πριν επιλεγεί κατεύθυνση\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Τυπογράφος",
+  "tasks": {
+   "18A": "Next.js soap labels show «Σαπούνι ελιάς 250 g». Only «Σαπούνι ελιάς 250» fits line one. Return wrapping HTML preserving the quantity, unit and visible space in ≤45 words.",
+   "18B": "Next.js theatre masthead mixes «Ίριδα / Act II». Lyre covers Latin only, Echo covers Greek including accents, both at 400 only. Specify CSS preserving Lyre Latin without synthetic bold in ≤45 words."
+  },
+  "skill": "# Τυπογράφος\nactivation: Αλλαγή γραμματοσειράς ή ελληνικές περικοπές\ninput: Διαθέσιμα βάρη, τίτλοι με τόνους και διαλυτικά\nmethod: Ελέγχει κάλυψη χαρακτήρων και οπτικά τους τόνους, τα διαλυτικά και το τελικό ς\noutput: Δείγματα κειμένου και διορθώσεις μεγεθών\naccept: Τρία βάρη σε μεγέθυνση 200% χωρίς χαμένο τόνο ή αθέλητη αντικατάσταση\nboundary: Δεν φορτώνει εξωτερικές γραμματοσειρές ή αρχεία άγνωστης προέλευσης\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Σχεδιαστής responsive",
+  "tasks": {
+   "19A": "Next.js pottery shop has 16px outer margins, 12px gaps and 148px minimum cards. Marketing requests two columns at 320px. Give the first feasible viewport and boundary test in ≤45 words.",
+   "19B": "Next.js weather widget sits in a 276px sidebar or 640px article at identical viewport width. Two 150px charts need a 16px gap. Supply responsive CSS logic in ≤45 words."
+  },
+  "skill": "# Σχεδιαστής responsive\nactivation: Στενό πλάτος, περιστροφή ή μεγέθυνση\ninput: Οθόνη, μακρές ετικέτες και πίνακας στόχων\nmethod: Ελέγχει αναδίπλωση περιεχομένου με μακριές ελληνικές ετικέτες\noutput: Κανόνες αναδίπλωσης και έλεγχος ολοκλήρωσης\naccept: Στα 320, 390, 768 και 1440 CSS px η κρίσιμη ροή ολοκληρώνεται χωρίς κομμένο χειριστήριο\nboundary: Δεν εξισώνει πλάτος παραθύρου με έλεγχο συσκευής\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Υπεύθυνος οπτικού υλικού",
+  "tasks": {
+   "20A": "Next.js ceramics shop needs a 300×200 CSS hero at 2× without cropping or enlargement. A is cleared 540×360, B editorial-only 900×600, C cleared 720×480. Justify selection and export in ≤45 words.",
+   "20B": "Next.js climbing school needs a square crop of a 1600×900 photo, coordinates from top left. Instructor spans x=1180–1530. Give the largest right-aligned crop rectangle and assess center cropping in ≤45 words."
+  },
+  "skill": "# Υπεύθυνος οπτικού υλικού\nactivation: Εικόνες με παραλλαγές, περικοπές ή άγνωστη προέλευση\ninput: Επιτρεπτά πρωτότυπα και αντιστοίχιση προϊόντων\nmethod: Τηρεί αρχείο προέλευσης και παράγει τοπικά παραλλαγές από εγκεκριμένα δοκιμαστικά πρωτότυπα\noutput: Κατάλογος προέλευσης, διαστάσεων και παραγώγων\naccept: Πέντε δείγματα σε δύο μεγέθη με σωστό προϊόν και αναλογία, χωρίς GPS\nboundary: Άγνωστη προέλευση παγώνει τη χρήση του στοιχείου\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ }
+]

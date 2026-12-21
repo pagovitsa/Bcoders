@@ -1,0 +1,107 @@
+[
+ {
+  "role": "Σχεδιαστής ταυτότητας",
+  "tasks": {
+   "21A": "Next.js lighthouse archive needs a 16px monochrome mark. Approved beacon has 2px strokes, alternate gull has 0.6px strokes. Minimum stroke 1px. Specify favicon and dark-background variant with rationale in ≤45 words.",
+   "21B": "Next.js orchard collective must show sponsor and orchard together in print. Orchard mark is 24mm wide, sponsor demands 16mm, signed rules cap sponsor at half and require 4mm separation. Specify lockup in ≤45 words."
+  }
+ },
+ {
+  "role": "Υπεύθυνος συστήματος σχεδιασμού",
+  "tasks": {
+   "22A": "Next.js library uses blue-500 for links and charts. Links need 4.5 contrast. On white, blue-500 scores 3.2 and blue-700 scores 6.1. Chart colors are frozen. Supply token patch in ≤45 words.",
+   "22B": "Next.js lab console embeds light receipts inside dark pages. Root dark aliases --surface to --ink. --paper and --ink must stay global. Give CSS for receipt and nested cards in ≤45 words."
+  }
+ },
+ {
+  "role": "Σχεδιαστής κίνησης",
+  "tasks": {
+   "23A": "Next.js choir upload spins for 900ms. Server can fail at 80ms. Reduced-motion users forbid rotation. Write the animation and announcement timeline covering this failure in ≤45 words.",
+   "23B": "Next.js map legend fades closed over 240ms. Reopen arrives at 100ms while a delayed unmount remains scheduled. Specify interruption and reduced-motion behavior in ≤45 words."
+  }
+ },
+ {
+  "role": "Content Lead · Ελληνικό κείμενο και τοπικοποίηση",
+  "tasks": {
+   "24A": "Next.js workshop checkout shows English ‘Paid’ after a draft save. No payment attempted. Write Greek headline, explanation and payment button for €12.50 using el-GR formatting in ≤45 words.",
+   "24B": "Next.js island museum displays ‘Open daily’ but verified hours are Tuesday–Sunday 10:00–17:00, last entry 16:30. Give Greek visitor copy including the closure and both cutoffs in ≤45 words."
+  }
+ },
+ {
+  "role": "Ειδικός τεχνικού SEO",
+  "tasks": {
+   "25A": "Next.js seed catalogue serves /seeds?page=2&utm_source=lab. Page 2 has unique items, tracking changes nothing, page 1 canonical is /seeds. Give canonical and crawlable previous link for page 2 in ≤45 words.",
+   "25B": "Next.js textile archive has equivalent /el/yfasma and /en/cloth, both indexable. A template canonicalizes both to English. Give a two-page canonical and hreflang map in ≤45 words."
+  }
+ },
+ {
+  "role": "Επικεφαλής Next.js",
+  "tasks": {
+   "26A": "Next.js App Router seed bank requires a real HTTP 404 for absent species before any bytes stream. Existence takes 20ms, habitat takes 3s. Specify boundary placement and response flow in ≤45 words.",
+   "26B": "Next.js App Router kiln monitor reads a private service key. Only the Celsius/Fahrenheit toggle needs browser state. Draft module boundaries and the exact prop crossing them in ≤45 words."
+  }
+ },
+ {
+  "role": "Μηχανικός διεπαφών",
+  "tasks": {
+   "27A": "Next.js roster deletes row B via modal. Rows A, B, C have action buttons. On success B vanishes. Specify focus on open, Escape and success, preferring the next row in ≤45 words.",
+   "27B": "Next.js atlas search sends ‘bay’, then ‘bays’. Newest request returns zero matches before older request returns six. Draft a state update rule and accessible final message in ≤45 words."
+  }
+ },
+ {
+  "role": "Μηχανικός επιδόσεων React",
+  "tasks": {
+   "28A": "Next.js astronomy dashboard profiles 800 memoized stars rerendering every clock tick. Each receives stable id and a fresh onPick closure. Selection must toggle from current state. Give a React patch in ≤45 words.",
+   "28B": "Next.js score editor profiles 70ms preview rendering per keystroke. Input must update immediately, preview may lag, no network requests. Sketch a React component split and scheduling patch in ≤45 words."
+  }
+ },
+ {
+  "role": "Μηχανικός TypeScript και API",
+  "tasks": {
+   "29A": "Next.js PATCH /pianos accepts omitted nickname unchanged, null clears, nonblank string replaces. Old client sends whitespace. Write a TypeScript request type and validation rule including failure status in ≤45 words.",
+   "29B": "Next.js stargazing API promises exact decimal identifiers including 9007199254740993 and 00042. Legacy responses use JSON numbers. Give a lossless TypeScript field, both wire examples and compatibility decision in ≤45 words."
+  }
+ },
+ {
+  "role": "Μηχανικός ταυτοποίησης και πρόσβασης",
+  "tasks": {
+   "30A": "Next.js rehearsal scheduler still displays Publish after an editor becomes a viewer. Session remains valid. Specify the server action authorization decision, HTTP equivalent and mutation outcome in ≤45 words.",
+   "30B": "Next.js print studio single-use invitations bind a verified email and one studio. Logged-in email differs, token remains valid, form requests another studio. Specify refusal and valid redemption rules in ≤45 words."
+  }
+ },
+ {
+  "role": "Μηχανικός βάσεων δεδομένων",
+  "tasks": {
+   "31A": "Next.js fossil feed sorts by foundAt DESC, id DESC. Cursor (09:00,7) shares time with ids 6 and 8. Give the SQL next-page predicate and boundary examples in ≤45 words.",
+   "31B": "Next.js orchard report must include every plot. Plot A has two ripe and one unripe fruit, B only unripe, C none. Write SQL counting ripe fruit per plot in ≤45 words."
+  }
+ },
+ {
+  "role": "Υπεύθυνος απομόνωσης έργων",
+  "tasks": {
+   "32A": "Next.js rehearsal rooms share slug ‘main’ across studios. Session authorizes only studio Pine, URL requests Oak. Provide lookup scope, response hiding room existence and a same-slug positive control in ≤45 words.",
+   "32B": "Next.js translation exports queue project Red’s file 12. Before execution, requester loses Red but retains Blue’s file 12. Give worker release policy and expected storage outcome in ≤45 words."
+  }
+ },
+ {
+  "role": "Μηχανικός ταυτόχρονων εγγραφών",
+  "tasks": {
+   "33A": "Next.js darkroom has one slot left. Two distinct reservations simultaneously read one. Give the database write rule, booking transaction and final counts after both attempts in ≤45 words.",
+   "33B": "Next.js manuscript editors both submit version 4. First update commits version 5, second edits different text. Automatic merging is forbidden. Give SQL guard and lossless draft recovery in ≤45 words."
+  }
+ },
+ {
+  "role": "Μηχανικός προσωρινής αποθήκευσης",
+  "tasks": {
+   "34A": "Next.js botanic guide caches by plant id alone. Plant 7 has English and Greek variants. A correction changes both translations but leaves plant 8 untouched. Specify keys and targeted invalidation in ≤45 words.",
+   "34B": "Next.js concert page combines a public programme tolerating 600s staleness with viewer-specific seat offers requiring fresh reads. A shared full-page cache is proposed. Give a cache plan in ≤45 words."
+  }
+ },
+ {
+  "role": "Μηχανικός ηλεκτρονικού εμπορίου",
+  "tasks": {
+   "35A": "Next.js florist shows €12 for the final bouquet. Current price €15 requires reconfirmation. Two buyers submit €12 concurrently. Specify checkout transitions through both reconfirmations (≤45 words).",
+   "35B": "Next.js pottery shop refunds net line prices. A €10 order coupon splits proportionally over €30 and €70 items. Both tabs return the €30 line. Write settlement rules (≤45 words)."
+  }
+ }
+]

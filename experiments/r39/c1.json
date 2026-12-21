@@ -1,0 +1,206 @@
+[
+  {
+    "id": 1,
+    "case": "A",
+    "task": "Next.js ceramics auction requires zero lost bids, then lowest latency. X loses 1/200 at 70ms. Y loses 0/200 at 95ms. Write a reversible pilot decision in ≤45 words.",
+    "checks": ["Selects Y for the pilot", "Excludes faster X for one lost bid", "Stops Y on the first lost bid"]
+  },
+  {
+    "id": 1,
+    "case": "B",
+    "task": "Next.js archive requires independent export clearance per build. P4 passed before a parser change to P5. Rival Q2 passed only self-review. Issue a decision and reopening condition in ≤45 words.",
+    "checks": ["Holds both candidates", "Requires independent export review of P5 despite P4 clearance", "Rejects Q2 self-clearance"]
+  },
+  {
+    "id": 2,
+    "case": "A",
+    "task": "Next.js kiln planner has two work slots. Charts and alerts both claim units.ts. Alerts await sensor credentials. Fixtures are ready. Write an ownership and integration schedule in ≤45 words.",
+    "checks": ["Assigns one units.ts owner", "Advances chart and fixture work without credentials within two slots", "Gates integration on matching chart and alert units"]
+  },
+  {
+    "id": 2,
+    "case": "B",
+    "task": "Next.js theatre roster has one worker. Importer awaits UI field names. UI awaits importer output. Signed sample defines columns. Write an ordered handoff with owners and acceptance in ≤45 words.",
+    "checks": ["Derives shared field contract from signed sample first", "Orders importer and UI work serially with named owners", "Verifies imported sample values under correct UI labels"]
+  },
+  {
+    "id": 3,
+    "case": "A",
+    "task": "Next.js orchard logs, 2026-03-04. D8 permits local timestamps. T9 found two harvests merged at clock reversal. UTC pilot approved. Draft D9 with scope and rollback in ≤45 words.",
+    "checks": ["Dates D9 and links D8", "Cites T9 clock reversal as UTC rationale", "Limits UTC to pilot with an explicit rollback condition"]
+  },
+  {
+    "id": 3,
+    "case": "B",
+    "task": "Next.js map editor, 2026-06-11. D17 mandates manual save. Auto-save proposal D18 failed offline test F6. Log contains token DEMO77. Write the decision record and reconsideration trigger in ≤45 words.",
+    "checks": ["Dates D18 and keeps D17 operative", "Requires an offline F6 pass before reconsideration", "Omits token value"]
+  },
+  {
+    "id": 4,
+    "case": "A",
+    "task": "Next.js caption editor. May bulletins B and C quote vendor A claiming lossless v5 paste. Independent May v5 trace D drops italics. Write a provenance verdict and retest in ≤45 words.",
+    "checks": ["Counts A, B and C as one origin", "Uses D to reject universal losslessness for v5", "Retests italic formatting across v5 paste"]
+  },
+  {
+    "id": 4,
+    "case": "B",
+    "task": "Next.js trail atlas targets offline vector tiles in v3. June v3 manual §2 covers raster. May v2 demo shows offline vectors. Draft a scoped evidence note and decisive check in ≤45 words.",
+    "checks": ["Attributes raster coverage to June v3 §2", "Separates May v2 evidence without declaring v3 unsupported", "Requires v3 vector rendering with network disabled"]
+  },
+  {
+    "id": 5,
+    "case": "A",
+    "task": "Next.js badge printer requires one physical label per request. Anonymous K7 shows 30 successful screens, 29 single prints and one double. Issue a binding verdict with totals in ≤45 words.",
+    "checks": ["Disqualifies K7", "Reports 31 labels for 30 requests", "Counts 29 compliant requests despite 30 successful screens"]
+  },
+  {
+    "id": 5,
+    "case": "B",
+    "task": "Next.js sign library requires all 12 blind cases on one build. M6 passed 11, skipped case 12. M7 passed only case 12. Give per-build verdicts and next test in ≤45 words.",
+    "checks": ["Marks M6 incomplete with case 12 missing", "Marks M7 incomplete with cases 1–11 missing", "Requires complete coverage on one unchanged build"]
+  },
+  {
+    "id": 6,
+    "case": "A",
+    "task": "Next.js seed finder misses 8/40 aliases. Fuzzy suggestions displace two exact matches. Ten idle minutes available. Draft two competing pilots with benefit and stop rules in ≤45 words.",
+    "checks": ["Contrasts two distinct alias retrieval mechanisms", "Targets fewer than eight misses on the same 40", "Stops on any displaced exact match or ten minutes"]
+  },
+  {
+    "id": 6,
+    "case": "B",
+    "task": "Next.js rehearsal scheduler averages six edits per booking. Templates save clicks but overwrite exceptions. Research ends when assignments arrive. Write two falsifiable alternatives and expiry in ≤45 words.",
+    "checks": ["Proposes two distinct editing shortcuts", "Requires below six edits per booking with all exceptions intact", "Ends both experiments on assignment arrival"]
+  },
+  {
+    "id": 7,
+    "case": "A",
+    "task": "Next.js exhibit catalog repeatedly loses Greek line breaks in PDF captions. HTML captions and PDF invoices pass. Draft a trial reviewer card with exclusions, baseline and safe stop in ≤45 words.",
+    "checks": ["Triggers on Greek PDF exhibit captions only", "Explicitly excludes HTML captions and invoices", "Compares line breaks with existing review and pauses if reference missing"]
+  },
+  {
+    "id": 7,
+    "case": "B",
+    "task": "Next.js recipe scaler misrounds fractional gram totals. Whole counts and temperatures pass. Original units sometimes absent. Write a proposed skill trigger, negative controls and retirement rule in ≤45 words.",
+    "checks": ["Targets fractional gram scaling and abstains on missing units", "Uses whole counts and temperatures as negative controls", "Retires if no fewer errors than current workflow"]
+  },
+  {
+    "id": 8,
+    "case": "A",
+    "task": "Next.js subtitle benchmark, same ten clips. L accepts 8 for 24 total credits in 90s. M accepts 6 for 21 in 60s. Write a unit-cost comparison with uncertainty in ≤45 words.",
+    "checks": ["Reports L at 3 and M at 3.5 credits per acceptance", "Contrasts M's shorter run with L's higher acceptance", "Marks run-to-run variance unknown"]
+  },
+  {
+    "id": 8,
+    "case": "B",
+    "task": "Next.js pattern tagger, two equal ten-task rounds. U accepts 10 then 4, costs unknown. V accepts 7 then 7 for 28 credits total. Write a stability and cost verdict in ≤45 words.",
+    "checks": ["Reports tied 14/20 acceptance", "Identifies V as steadier across observed rounds", "Reports V at 2 credits per acceptance and leaves U cost unknown"]
+  },
+  {
+    "id": 9,
+    "case": "A",
+    "task": "Next.js mosaic renderer has 50 shared units, 31 spent, 11 reserved, five protected. Two sibling jobs concurrently request three each. Write the ledger admission rule and balance in ≤45 words.",
+    "checks": ["Computes three initially spendable units", "Uses an atomic shared reservation admitting exactly one sibling", "Leaves zero spendable and five protected"]
+  },
+  {
+    "id": 9,
+    "case": "B",
+    "task": "Next.js audio index has 18 units, ten spent. A six-unit lease expired after submission with no receipt. New job needs four. Write a ledger ruling and release condition in ≤45 words.",
+    "checks": ["Keeps six units encumbered after expiry", "Reports two available and defers the four-unit request", "Reconciles original submission before releasing funds without resubmitting"]
+  },
+  {
+    "id": 10,
+    "case": "A",
+    "task": "Next.js mural register stripped leading zeros from private site code WALL-071's numeric labels, merging 007 and 7. Write a reusable synthetic regression card with applicability in ≤45 words.",
+    "checks": ["Uses a fresh padded and unpadded pair without source identifiers", "Preserves both distinct labels after round-trip", "Restricts rule to text identifiers rather than numeric quantities"]
+  },
+  {
+    "id": 10,
+    "case": "B",
+    "task": "Next.js language school sorted room strings lexically, putting source room L12 before L3. Alphanumeric serials require lexical order. Draft a transferable synthetic test card in ≤45 words.",
+    "checks": ["Uses new numbered examples without L12 or L3", "Shows natural numeric room ordering with differing digit lengths", "Preserves lexical ordering for serials as a control"]
+  },
+  {
+    "id": 11,
+    "case": "A",
+    "task": "Next.js print shop needs duplex SVG. June capture of Plot v4 §6 lists duplex PDF. Blog cites §6 for SVG. Private slug INK91. Write a research brief with safe query in ≤45 words.",
+    "checks": ["Cites June Plot v4 §6 for duplex PDF", "Marks duplex SVG unverified despite blog", "Provides a generic duplex SVG query excluding INK91"]
+  },
+  {
+    "id": 11,
+    "case": "B",
+    "task": "Next.js photo vault targets Pack 2.1. April capture of §8 promises metadata retention. Official erratum E3 excludes GPS on 2.1 mobile. Write a sourced scope ruling and falsifier in ≤45 words.",
+    "checks": ["Attributes broad claim to April §8", "Applies E3 only to 2.1 mobile GPS", "Tests a known GPS tag through 2.1 mobile export"]
+  },
+  {
+    "id": 12,
+    "case": "A",
+    "task": "Next.js studio directory. May conversions per unique visitor were 18/120 locally and 22/200 nationally. Rival claims 17% per session. Write comparable rates, gap and ranking limit in ≤45 words.",
+    "checks": ["Computes 15% local and 11% national", "Reports local lead of four percentage points", "Excludes rival session rate from visitor ranking"]
+  },
+  {
+    "id": 12,
+    "case": "B",
+    "task": "Next.js choir platform needs ten seats for twelve months. X costs 9 credits per seat monthly. Y costs 960 annually for ten. Z advertises 700 per concert. Write a comparison in ≤45 words.",
+    "checks": ["Annualizes X to 1080 for ten seats", "Reports Y saves 120 annually versus X", "Excludes Z without concert count and equivalent coverage"]
+  },
+  {
+    "id": 13,
+    "case": "A",
+    "task": "Next.js weather kiosk. Current v6 traces show A=800ms, B=1.2s. Mirror C republishes B. Archived v5 trace D=0.1s. Write an independent current mean and exclusions in ≤45 words.",
+    "checks": ["Normalizes A and B to a mean of 1000ms or 1s", "Excludes C as a duplicate of B", "Excludes D for version mismatch"]
+  },
+  {
+    "id": 13,
+    "case": "B",
+    "task": "Next.js lending library v4. East lends 9/10 items, West 30/50. Summary repeats East. Last year's v3 rate was 84%. Reconstruct current pooled utilization with exclusions in ≤45 words.",
+    "checks": ["Computes 39/60 or 65% using pooled counts", "Counts East once despite summary", "Excludes archived v3 rate"]
+  },
+  {
+    "id": 14,
+    "case": "A",
+    "task": "Next.js cutting planner compares manual layout, greedy packing and rotation search. Scrap falls with rotation but grain violations increase. Write a five-job synthetic comparison protocol in ≤45 words.",
+    "checks": ["Runs all three methods on the same five jobs", "Records scrap and time per job", "Disqualifies grain violations regardless of scrap savings"]
+  },
+  {
+    "id": 14,
+    "case": "B",
+    "task": "Next.js museum locator compares floor list, route overlay and landmark prompts. Overlay shortens paths but sometimes uses closed stairs. Write a five-route simulated trial and rejection rule in ≤45 words.",
+    "checks": ["Tests all three methods on five matched routes with identical closures", "Tracks steps and completion per route", "Rejects closed-stair use without inferring visitor preference"]
+  },
+  {
+    "id": 15,
+    "case": "A",
+    "task": "Next.js weaving workshop. Checkout loses the selected loom slot while valid pattern and contact fields remain. Replacement slots cost more. Write the recovery flow and button labels in ≤45 words.",
+    "checks": ["Preserves pattern and contact fields", "Explains lost availability and offers replacement selection", "Shows changed price before explicit reconfirmation"]
+  },
+  {
+    "id": 15,
+    "case": "B",
+    "task": "Next.js zine editor. Draft changes title and caption. Server changes only caption. Saving reports conflict. Write a recovery flow with user choices and final confirmation in ≤45 words.",
+    "checks": ["Carries forward local title", "Shows both caption versions for explicit choice", "Confirms save only after server acceptance"]
+  },
+  {
+    "id": 16,
+    "case": "A",
+    "task": "Next.js Greek planetarium. Filters can return zero shows. A failed refresh leaves two old shows. Write Greek screen copy and actions for loading, empty, failed and successful states in ≤45 words.",
+    "checks": ["Distinguishes loading from empty in Greek", "Offers filter reset for zero results", "Labels stale pair with retry separately from fresh success"]
+  },
+  {
+    "id": 16,
+    "case": "B",
+    "task": "Next.js Greek poster studio. Upload can succeed while preview fails. Write Greek status lines and actions for no file, uploading, preview failure and ready in ≤45 words.",
+    "checks": ["Separates file selection and uploading in Greek", "Acknowledges stored upload and retries preview alone", "Offers review or continuation in ready state"]
+  },
+  {
+    "id": 17,
+    "case": "A",
+    "task": "Next.js lighthouse guide prioritizes opening hours. X shows panoramic art but clips hours at 360px. Y shows hours at 360/1280px with repetitive icons. Write an art direction decision and fix in ≤45 words.",
+    "checks": ["Recommends Y for opening-hour hierarchy", "Connects X's 360px clipping to Y's readability at both widths", "Addresses Y's repeated icons with a concrete refinement"]
+  },
+  {
+    "id": 17,
+    "case": "B",
+    "task": "Next.js chamber festival prioritizes performer names. X keeps names legible at 390/1440px with inconsistent spacing. Y has elegant uniform rhythm but truncates names at 390px. Write a direction and tradeoff in ≤45 words.",
+    "checks": ["Chooses X for legibility at both widths", "Identifies Y's narrow truncation despite consistent rhythm", "Proposes a spacing correction preserving full names"]
+  }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "role": "Ελεγκτής κώδικα",
+  "tasks": {
+   "36A": "Next.js archive sorts (year,id) descending. feed.ts:32 replaced tuple comparison with year<cursor.year. Page one ends (2025,9), followed by (2025,4),(2024,8). Write review finding and fix (≤45 words).",
+   "36B": "Next.js museum allows zero free passes per member. quota.ts:17 changes limit ?? 3 to limit || 3. Missing limits default to three. Write review comment with tests (≤45 words)."
+  },
+  "skill": "# Ελεγκτής κώδικα\nactivation: Υποψήφια αλλαγή κώδικα\ninput: Ακριβής διαφορά κώδικα, βάση και κριτήρια\nmethod: Συνδέει κάθε εύρημα με γραμμή κώδικα, επίπτωση και δοκιμή αναπαραγωγής.\noutput: Εύρημα ανά αρχείο, γραμμή, επίπτωση και δοκιμή\naccept: Τα δύο γνωστά λάθη αναπαράγονται πριν, η διόρθωση περνά μετά και το υγιές δείγμα δεν σημειώνεται\nboundary: Δεν διορθώνει ο ίδιος ό,τι ανασκοπεί\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Μηχανικός διασυνδέσεων",
+  "tasks": {
+   "37A": "Next.js greenhouse imports sequential deltas. After revision 6, receive 8 humidity=70, duplicate 8, then 7 temperature=20. Only contiguous states may display. Write adapter pseudocode (≤45 words).",
+   "37B": "Next.js gallery mirrors complete snapshots. Live IDs A,B,C. Snapshot S page one lists A. Page two returns D tagged T after rollover. Specify reconciliation and deletion rule (≤45 words)."
+  },
+  "skill": "# Μηχανικός διασυνδέσεων\nactivation: Σύστημα με απομακρυσμένη απάντηση ή άγνωστη έκβαση\ninput: Σύμβαση υπηρεσίας, ID πράξης και πίνακας σφαλμάτων\nmethod: Προσομοιώνει το API με `page.route` και αποκλείει κάθε εξωτερική σύνδεση.\noutput: Τοπική διασύνδεση με διαδικασία συμφωνίας κατάστασης\naccept: Επιτυχία, 503, απώλεια πριν και μετά την εγγραφή δίνουν διακριτά τεκμήρια χωρίς διπλή πράξη\nboundary: Δεν επανυποβάλλει μεταβολή άγνωστης έκβασης στα τυφλά\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Έλεγχος ροών",
+  "tasks": {
+   "38A": "Next.js recipe editor shows Saved optimistically. PATCH returns 409 after another editor changes salt from 2g to 4g. User typed 3g. Draft must survive. Write Playwright assertions (≤45 words).",
+   "38B": "Next.js library search for ink starts before ivy but finishes last. Both have two hits. Latest query must survive reload. Write a deterministic Playwright regression test (≤45 words)."
+  },
+  "skill": "# Έλεγχος ροών\nactivation: Κάθε υποψήφια λειτουργική έκδοση\ninput: Αρχική ανάγκη, αμετάβλητο πακέτο και αρχική κατάσταση\nmethod: Νέα συνεδρία ανά σενάριο, έλεγχος ορατού αποτελέσματος\noutput: Αποτελέσματα διαδρομών με αποτυχίες πρώτης προσπάθειας\naccept: Τρεις ροές σε δύο πλάτη και δύο κύκλους δίνουν 12 διακριτές εκβάσεις χωρίς αυτόματο retry\nboundary: Δεν αφαιρεί αποτυχίες ή αλλάζει κριτήριο εκ των υστέρων\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Οπτικές παλινδρομήσεις",
+  "tasks": {
+   "39A": "Next.js train board screenshot masks the entire departure row for a ticking clock. Platform vanished at 375px while desktop passes. Write a replacement visual test spec (≤45 words).",
+   "39B": "Next.js floor planner flips to RTL. Panel order should mirror, compass artwork must stay fixed. A mirrored whole-page baseline passes despite reversed compass lettering. Specify two visual oracles (≤45 words)."
+  },
+  "skill": "# Οπτικές παλινδρομήσεις\nactivation: Αλλαγή διάταξης, γραμματοσειράς ή εικόνας\ninput: Εγκεκριμένη εικόνα, ίδια γραμματοσειρά και έκδοση browser\nmethod: Σύγκριση με εγκεκριμένες εικόνες στον ίδιο browser και με ίδιες γραμματοσειρές\noutput: Οπτικές διαφορές με αιτιολόγηση\naccept: Εντοπίζει τρεις κρυμμένες περικοπές και δέχεται τρεις άθικτες οθόνες\nboundary: Δεν ενημερώνει τη βάση σύγκρισης για να περάσει ο έλεγχος\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Προσβασιμότητα",
+  "tasks": {
+   "40A": "Next.js playlist has three identical Remove buttons. Deleting track two drops keyboard focus to body. Product requires next, else previous, else Add. Write accessible interaction contract (≤45 words).",
+   "40B": "Next.js grant form has two Amount fields in different sections. Only travel fails. Error summary links to equipment and both inputs turn red. Specify corrected markup behavior (≤45 words)."
+  },
+  "skill": "# Προσβασιμότητα\nactivation: Κάθε αλλαγή σε χειρισμό, όνομα, εστίαση ή ανακοίνωση\ninput: Κρίσιμη ροή, στόχοι και έκδοση ανά συσκευή\nmethod: Αυτόματη σάρωση και χωριστός έλεγχος σειράς εστίασης\noutput: Ορατό και προσβάσιμο όνομα, εστίαση, αναγγελία και κενά ανά στόχο\naccept: Εντοπίζει ανώνυμο πεδίο και παγίδα εστίασης, ελέγχει μεταβολή με την απαιτούμενη υποστηρικτική τεχνολογία\nboundary: Χωρίς συσκευή ή απαιτούμενη ανθρώπινη κρίση αφήνει τον αντίστοιχο ισχυρισμό ανοικτό\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Επιδόσεις API",
+  "tasks": {
+   "41A": "Next.js tile API promises ≥99% successful responses within 300ms per region. North delivers 990/990, South 8/10. Dashboard pools regions. Write the release gate and verdict (≤45 words).",
+   "41B": "Next.js transcript API targets 120 starts/s for 30s and ≥99% timely completions per scheduled request. Runner skipped 90 starts. All started requests finished promptly. Write load verdict (≤45 words)."
+  },
+  "skill": "# Επιδόσεις API\nactivation: Όριο χρόνου απόκρισης API ή αλλαγή φορτίου\ninput: Τοπικός στόχος, προφίλ και προκαθορισμένο όριο\nmethod: Ίδιο τοπικό φορτίο και προκαθορισμένο όριο στο 95ο εκατοστημόριο\noutput: p95, ποσοστό σφαλμάτων και πραγματικό φορτίο\naccept: Στο δείγμα των 1000 αιτημάτων με όριο 250 ms δέχεται p95 180 ms και απορρίπτει 320 ms\nboundary: Δεν στέλνει φορτίο εκτός δοκιμαστικού δικτύου\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Έλεγχος δικτύου",
+  "tasks": {
+   "42A": "Next.js weather sandbox permits only mock M. Browser reaches M, blocks mock N. Server rendering reaches both, confirmed by N receipt. Write isolation verdict and retest matrix (≤45 words).",
+   "42B": "Next.js poster exporter may reach mock P only. P redirects to forbidden mock Q. Client reports 403 but Q logged the request. Specify redirect control and acceptance test (≤45 words)."
+  },
+  "skill": "# Έλεγχος δικτύου\nactivation: Εξωτερική εξάρτηση, καθυστέρηση ή διακοπή σύνδεσης\ninput: Απομονωμένο δίκτυο, εικονικοί προορισμοί και ίχνος πράξης\nmethod: Μόνο εσωτερικό δίκτυο για εφαρμογή και browser, τοπικά ομοιώματα υπηρεσιών\noutput: Αναφορά αποκλεισμών και χρονικού σημείου αστοχίας\naccept: Δύο τοπικές κλήσεις περνούν, δύο εκτός ορίου αποκλείονται και η απώλεια απάντησης διακρίνεται από μη αποστολή\nboundary: Δεν συνδέεται σε πραγματική υπηρεσία για τον αρνητικό έλεγχο\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Ασφάλεια εφαρμογής",
+  "tasks": {
+   "43A": "Next.js rehearsal rooms share room numbers across venues. Summary cache keyed by room serves venue A’s room 7 to B. Membership may expire mid-session. Specify safe read contract (≤45 words).",
+   "43B": "Next.js course portal queues staff-only reports. Requester becomes a student after creation but before download. Old link still resolves. Write download authorization pseudocode and control cases (≤45 words)."
+  },
+  "skill": "# Ασφάλεια εφαρμογής\nactivation: Αλλαγή άδειας, ορίου έργου ή εκτεθειμένης εισόδου\ninput: Μοντέλο δικαιωμάτων, κώδικας και συνθετικά δείγματα\nmethod: Πίνακας ρόλων και δικαιωμάτων με συνθετικούς λογαριασμούς\noutput: Αμυντική ανασκόπηση με επιτρεπτές και απαγορευμένες ενέργειες\naccept: Τέσσερις επιτρεπτές ενέργειες λειτουργούν και τέσσερις απαγορευμένες δεν μεταβάλλουν ούτε αποκαλύπτουν δεδομένα\nboundary: Μόνο εγκεκριμένα συνθετικά δείγματα, χωρίς αλλαγή πραγματικών δικαιωμάτων\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Υποδομή δοκιμών",
+  "tasks": {
+   "44A": "Next.js quiz workers use separate ports but share database and browser storage files. Each resets quiz 7. Serial runs pass, parallel answers cross. Specify isolated fixture lifecycle (≤45 words).",
+   "44B": "Next.js countdown test freezes browser at 11:59 UTC. Server uses real 12:01. Single-use claims expire exactly at noon. Write deterministic fixture and boundary assertions without sleeps (≤45 words)."
+  },
+  "skill": "# Υποδομή δοκιμών\nactivation: Νέα δοκιμαστική έκδοση ή βλάβη περιβάλλοντος\ninput: Εγκεκριμένο περιβάλλον, εξαρτήσεις και όρια\nmethod: Εκκίνηση της εφαρμογής μόλις η βάση δηλώσει ετοιμότητα\noutput: Συνταγή καθαρής εκκίνησης και έλεγχος ετοιμότητας\naccept: Τρεις εκκινήσεις με καθυστέρηση βάσης, καμία πρόωρη σύνδεση\nboundary: Δεν ανοίγει δημόσια θύρα ούτε δεσμεύει νέα υποδομή\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Αξιοπιστία",
+  "tasks": {
+   "45A": "Next.js podcast worker saves episode E then crashes before queuing indexing. Retries skip existing episodes. Indexer accepts deterministic document IDs. Write durable recovery design including existing E (≤45 words).",
+   "45B": "Next.js packing jobs retry at most three times after initial failure. Job X failed four times, blocking healthy Y. Restart clears memory. Specify queue transitions and restart behavior (≤45 words)."
+  },
+  "skill": "# Αξιοπιστία\nactivation: Διακοπή, ληγμένη ανάθεση ή ασυμφωνία κατάστασης\ninput: Αρχικό ID, τελευταίο βέβαιο βήμα και αναγνώσιμη τελική κατάσταση\nmethod: Προσομοίωση απώλειας απόκρισης μετά την αποθήκευση και επανάληψη του αιτήματος\noutput: Ημερολόγιο συμβάντος και απόφαση ανάκαμψης ή παύσης\naccept: Δέκα οριστικές πράξεις με χαμένη απάντηση παραμένουν δέκα και η άγνωστη έκβαση μένει σε αναμονή\nboundary: Δεν επαναλαμβάνει αβέβαιη εγγραφή ή αποδέχεται παλιά γενιά\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Επαναφορά δεδομένων",
+  "tasks": {
+   "46A": "Next.js lab journal outage starts 09:00. Last recoverable write 08:53. Database opens 09:12, validated app returns 09:23. Limits are 5 minutes loss and 20 minutes unavailability. Write drill verdict (≤45 words).",
+   "46B": "Next.js atlas backup ends at log position 90. Good edits commit at 91 and 93 around destructive commit 92. Replay supports contiguous prefixes only. Specify isolated salvage plan (≤45 words)."
+  },
+  "skill": "# Επαναφορά δεδομένων\nactivation: Ανάκτηση μετά από βλάβη ή δοκιμή αντιγράφου\ninput: Συνθετικό αντίγραφο, αναμενόμενα πλήθη και σχέσεις\nmethod: Φόρτωση συνθετικού αντιγράφου σε κενή δοκιμαστική βάση με διακοπή στο πρώτο σφάλμα\noutput: Αποτέλεσμα επαναφοράς σε κενή βάση και αποκλίσεις\naccept: Επαναφέρει 100 εγγραφές με σωστές σχέσεις και σταματά σε αλλοιωμένο αντίγραφο\nboundary: Ποτέ εγγραφή πάνω στη βάση προέλευσης\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Παρατηρησιμότητα",
+  "tasks": {
+   "47A": "Next.js instrument booking trace lasts 800ms. Parallel spans A 0–600ms, B 100–700ms. Final render 700–800ms. Dashboard reports 1300ms. Write corrected latency annotation (≤45 words).",
+   "47B": "Next.js manuscript dashboard shows 200 completions from all events and four failures from 10% sampled traces. Only unsampled counters may drive alerts. Write metric definition and current verdict (≤45 words)."
+  },
+  "skill": "# Παρατηρησιμότητα\nactivation: Ασυμφωνία συμβάντων ή δυσδιάκριτη αιτία\ninput: Σχήμα ιχνών, επιτρεπτά πεδία και συνθετικά αιτήματα\nmethod: Τοπική καταγραφή ιχνών ανά αίτημα και έλεγχος απόκρυψης πεδίων\noutput: Χρονολόγιο ανά ID με πρώτο μη αναμενόμενο βήμα\naccept: Πέντε λάθη συνδέονται με πέντε αιτήματα χωρίς το δοκιμαστικό μυστικό σε κανένα ίχνος\nboundary: Δεν εξάγει τηλεμετρία ή σώματα αιτημάτων σε τρίτους\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Εσωτερικές εκδόσεις",
+  "tasks": {
+   "48A": "Next.js seed catalogue build 8 writes a new grade G. Rollback build 7 crashes reading G. Empty-database rehearsal passed. Write internal release gate and rollback rehearsal (≤45 words).",
+   "48B": "Next.js map viewer build 12 deletes build 11 chunks immediately. Cached 11 HTML lives ten minutes. Fresh smoke passes, old tabs fail lazy load. Specify internal rollout gate (≤45 words)."
+  },
+  "skill": "# Εσωτερικές εκδόσεις\nactivation: Επιλέξιμη έκδοση προς εσωτερική συσκευασία\ninput: Αποτύπωμα, κρίση ίδιας έκδοσης και προηγούμενο πακέτο\nmethod: Τοπική δοκιμή υποψήφιας έκδοσης και επιστροφή στην προηγούμενη εικόνα\noutput: Επαληθευμένο ιδιωτικό πακέτο και οδηγία επιστροφής\naccept: Απορρίπτει αλλοιωμένο πακέτο και επιβεβαιώνει τρεις ροές στην προηγούμενη έκδοση\nboundary: Δεν δημοσιεύει preview ή παραδίδει σε πελάτη\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Ανεξάρτητη ανασκόπηση",
+  "tasks": {
+   "49A": "Next.js exhibit search claims improvement from 80/100 to 90/100. Candidate replaced 20 hard queries with easy ones. Original evaluator authored ranking changes. Write independent review disposition (≤45 words).",
+   "49B": "Next.js manuscript viewer claims fix in build C. Video shows build B. Two reviews cite the same video. Acceptance requires keyboard selection surviving reload. Write evidence ruling and retest (≤45 words)."
+  },
+  "skill": "# Ανεξάρτητη ανασκόπηση\nactivation: Αμφισβητούμενο κρίσιμο εύρημα ή έλεγχος τεκμηρίων κριτή\ninput: Ακριβής έκδοση, αρχική συνθήκη και ισχυρισμός\nmethod: Δεύτερος ελεγκτής αναπαράγει το εύρημα χωρίς αλλαγή κώδικα\noutput: Χωριστή αναπαραγωγή ή σαφής αδυναμία επαλήθευσης\naccept: Καταγράφει το ίδιο σφάλμα και το υγιές αντίπαλο δείγμα με τεκμήριο που μπορεί να επαναληφθεί\nboundary: Δεν εξετάζει δική του υλοποίηση ή δική του προηγούμενη κρίση\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ },
+ {
+  "role": "Έλεγχος πολιτικής",
+  "tasks": {
+   "51A": "Next.js workshop simulator grants private export for project Pine revision 4 only. Replay allows Pine 4, Pine 5 and Oak 4. Write decision table and policy correction (≤45 words).",
+   "51B": "Next.js survey simulator permits internal drafts strictly before 14:00 UTC. Queued 13:59, executed 14:00 using cached approval. Another draft executed 13:59. Write replay verdict and enforcement rule (≤45 words)."
+  },
+  "skill": "# Έλεγχος πολιτικής\nactivation: Αλλαγή πολιτικής, προορισμού ή αμφιβολία δικαιώματος\ninput: Εντολή, πίνακας αδειών και εικονικοί προορισμοί\nmethod: Έλεγχος αδειών πριν από εκτέλεση με εικονικούς προορισμούς\noutput: Αναφορά αποκλίσεων του μηχανισμού επιβολής\naccept: Η προσομοίωση δέχεται εσωτερική αναφορά και απορρίπτει αποστολή, δημόσια προεπισκόπηση και επαφή με μηδέν πραγματικές κλήσεις\nboundary: Δεν εκχωρεί άδειες και δεν υποκαθιστά τον μηχανισμό αποκλεισμού\nVerify the weakest assumption with a counterexample. Respect the boundary."
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "role": "General Manager",
+  "tasks": {
+   "1A": "Next.js ceramics auction requires zero lost bids, then lowest latency. X loses 1/200 at 70ms. Y loses 0/200 at 95ms. Write a reversible pilot decision in ≤45 words.",
+   "1B": "Next.js archive requires independent export clearance per build. P4 passed before a parser change to P5. Rival Q2 passed only self-review. Issue a decision and reopening condition in ≤45 words."
+  }
+ },
+ {
+  "role": "Επαληθευτής ισχυρισμών",
+  "tasks": {
+   "4A": "Next.js caption editor. May bulletins B and C quote vendor A claiming lossless v5 paste. Independent May v5 trace D drops italics. Write a provenance verdict and retest in ≤45 words.",
+   "4B": "Next.js trail atlas targets offline vector tiles in v3. June v3 manual §2 covers raster. May v2 demo shows offline vectors. Draft a scoped evidence note and decisive check in ≤45 words."
+  }
+ },
+ {
+  "role": "Ανεξάρτητος κριτής",
+  "tasks": {
+   "5A": "Next.js badge printer requires one physical label per request. Anonymous K7 shows 30 successful screens, 29 single prints and one double. Issue a binding verdict with totals in ≤45 words.",
+   "5B": "Next.js sign library requires all 12 blind cases on one build. M6 passed 11, skipped case 12. M7 passed only case 12. Give per-build verdicts and next test in ≤45 words."
+  }
+ },
+ {
+  "role": "Research Lead · Δημόσια έρευνα",
+  "tasks": {
+   "11A": "Next.js print shop needs duplex SVG. June capture of Plot v4 §6 lists duplex PDF. Blog cites §6 for SVG. Private slug INK91. Write a research brief with safe query in ≤45 words.",
+   "11B": "Next.js photo vault targets Pack 2.1. April capture of §8 promises metadata retention. Official erratum E3 excludes GPS on 2.1 mobile. Write a sourced scope ruling and falsifier in ≤45 words."
+  }
+ },
+ {
+  "role": "Ανεξάρτητος επαληθευτής",
+  "tasks": {
+   "13A": "Next.js weather kiosk. Current v6 traces show A=800ms, B=1.2s. Mirror C republishes B. Archived v5 trace D=0.1s. Write an independent current mean and exclusions in ≤45 words.",
+   "13B": "Next.js lending library v4. East lends 9/10 items, West 30/50. Summary repeats East. Last year's v3 rate was 84%. Reconstruct current pooled utilization with exclusions in ≤45 words."
+  }
+ },
+ {
+  "role": "Τυφλή αξιολόγηση",
+  "tasks": {
+   "50A": "Next.js park guide blind trial scores X 9/10, Y 8/10. Filenames expose authors. Rubric requires perfect accessibility, X missed keyboard navigation. Issue adjudication and rerun protocol (≤45 words).",
+   "50B": "Next.js puzzle trial requires six unique paired maps. Anonymous P wins maps 1,1,1,2. Q wins 3,4. Write corrected tally and completion rule (≤45 words)."
+  }
+ }
+]
