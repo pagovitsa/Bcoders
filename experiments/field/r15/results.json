@@ -1,0 +1,842 @@
+{
+  "rho": {
+    "web": {
+      "found": 6,
+      "missed": [
+        2
+      ],
+      "unique": 4,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "ABCAG",
+          "expected": "1/1",
+          "outputs": [
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "2/2",
+            "2/2"
+          ],
+          "valid": true
+        },
+        {
+          "path": "CGAFCA",
+          "expected": "3/1",
+          "outputs": [
+            "3/1",
+            "0/0",
+            "3/1",
+            "3/1",
+            "3/1",
+            "3/1",
+            "3/1",
+            "3/1"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BAGRCA",
+          "expected": "0/0",
+          "outputs": [
+            "0/0",
+            "0/0",
+            "0/0",
+            "3/2",
+            "1/1",
+            "0/0",
+            "0/0",
+            "0/0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BCGBBA",
+          "expected": "1/1",
+          "outputs": [
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "2/2",
+            "1/1",
+            "1/1"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    "debug": {
+      "found": 7,
+      "missed": [],
+      "unique": 7,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "LQWWNL",
+          "expected": "2",
+          "outputs": [
+            "2",
+            "2",
+            "1",
+            "1",
+            "2",
+            "2",
+            "4",
+            "1"
+          ],
+          "valid": true
+        },
+        {
+          "path": "NEWLQP",
+          "expected": "0",
+          "outputs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "WENWQW",
+          "expected": "2",
+          "outputs": [
+            "2",
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "3",
+            "2"
+          ],
+          "valid": true
+        },
+        {
+          "path": "LLNPNP",
+          "expected": "1",
+          "outputs": [
+            "1",
+            "1",
+            "1",
+            "0",
+            "3",
+            "1",
+            "2",
+            "0"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    "gate": {
+      "found": 6,
+      "missed": [
+        4
+      ],
+      "unique": 2,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "BXTVSS",
+          "expected": "go",
+          "outputs": [
+            "go",
+            "go",
+            "go",
+            "go",
+            "go",
+            "go",
+            "go",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVBV",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVTS",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "go",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVCTV",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "hold"
+          ],
+          "valid": true
+        }
+      ]
+    }
+  },
+  "eta": {
+    "web": {
+      "found": 7,
+      "missed": [],
+      "unique": 5,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "ABCGAB",
+          "expected": "0/0",
+          "outputs": [
+            "0/0",
+            "0/0",
+            "0/0",
+            "0/0",
+            "0/0",
+            "2/2",
+            "1/1",
+            "1/1"
+          ],
+          "valid": true
+        },
+        {
+          "path": "CBGG",
+          "expected": "2/2",
+          "outputs": [
+            "2/2",
+            "2/2",
+            "3/2",
+            "2/2",
+            "2/2",
+            "2/2",
+            "2/2",
+            "2/2"
+          ],
+          "valid": true
+        },
+        {
+          "path": "AGRB",
+          "expected": "0/0",
+          "outputs": [
+            "0/0",
+            "0/0",
+            "0/0",
+            "3/1",
+            "1/1",
+            "0/0",
+            "0/0",
+            "0/0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "CGAFA",
+          "expected": "3/2",
+          "outputs": [
+            "3/2",
+            "1/1",
+            "3/2",
+            "3/2",
+            "3/2",
+            "3/2",
+            "3/2",
+            "3/2"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    "debug": {
+      "found": 7,
+      "missed": [],
+      "unique": 5,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "LQWWLW",
+          "expected": "1",
+          "outputs": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "5",
+            "1"
+          ],
+          "valid": true
+        },
+        {
+          "path": "ENPLQ",
+          "expected": "1",
+          "outputs": [
+            "1",
+            "0",
+            "1",
+            "1",
+            "2",
+            "1",
+            "1",
+            "0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "NEWLQP",
+          "expected": "0",
+          "outputs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "LNWNNL",
+          "expected": "3",
+          "outputs": [
+            "3",
+            "3",
+            "1",
+            "1",
+            "3",
+            "3",
+            "3",
+            "1"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    "gate": {
+      "found": 6,
+      "missed": [
+        1
+      ],
+      "unique": 4,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "BTVTS",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "go",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVBV",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVXV",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "go",
+            "go",
+            "hold",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "CBXTVS",
+          "expected": "go",
+          "outputs": [
+            "go",
+            "go",
+            "go",
+            "go",
+            "go",
+            "go",
+            "go",
+            "hold"
+          ],
+          "valid": true
+        }
+      ]
+    }
+  },
+  "tau": {
+    "web": {
+      "found": 6,
+      "missed": [
+        5
+      ],
+      "unique": 4,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "ABCAG",
+          "expected": "1/1",
+          "outputs": [
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "2/2",
+            "2/2"
+          ],
+          "valid": true
+        },
+        {
+          "path": "ABGRC",
+          "expected": "0/0",
+          "outputs": [
+            "0/0",
+            "0/0",
+            "0/0",
+            "3/1",
+            "2/2",
+            "0/0",
+            "0/0",
+            "0/0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "AGGBC",
+          "expected": "1/1",
+          "outputs": [
+            "1/1",
+            "1/1",
+            "3/2",
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1"
+          ],
+          "valid": true
+        },
+        {
+          "path": "ACGFBA",
+          "expected": "3/1",
+          "outputs": [
+            "3/1",
+            "1/1",
+            "3/1",
+            "3/1",
+            "3/1",
+            "3/1",
+            "3/2",
+            "3/2"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    "debug": {
+      "found": 7,
+      "missed": [],
+      "unique": 5,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "LQWNLQ",
+          "expected": "2",
+          "outputs": [
+            "2",
+            "2",
+            "1",
+            "1",
+            "2",
+            "2",
+            "3",
+            "1"
+          ],
+          "valid": true
+        },
+        {
+          "path": "EWLNPQ",
+          "expected": "0",
+          "outputs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "WWENWW",
+          "expected": "2",
+          "outputs": [
+            "2",
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "4",
+            "2"
+          ],
+          "valid": true
+        },
+        {
+          "path": "LLNPEL",
+          "expected": "1",
+          "outputs": [
+            "1",
+            "1",
+            "1",
+            "0",
+            "2",
+            "2",
+            "2",
+            "0"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    "gate": {
+      "found": 6,
+      "missed": [
+        7
+      ],
+      "unique": 4,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "BTVTS",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "go",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVBV",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVCTV",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVXV",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "go",
+            "go",
+            "hold",
+            "hold"
+          ],
+          "valid": true
+        }
+      ]
+    }
+  },
+  "phi": {
+    "web": {
+      "found": 4,
+      "missed": [
+        2,
+        4,
+        7
+      ],
+      "unique": 4,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "ABCG",
+          "expected": "2/2",
+          "outputs": [
+            "2/2",
+            "2/2",
+            "2/2",
+            "2/2",
+            "2/2",
+            "2/2",
+            "3/3",
+            "2/2"
+          ],
+          "valid": true
+        },
+        {
+          "path": "CBGCAC",
+          "expected": "1/1",
+          "outputs": [
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1",
+            "2/2",
+            "1/1",
+            "1/1"
+          ],
+          "valid": true
+        },
+        {
+          "path": "CGRBC",
+          "expected": "0/0",
+          "outputs": [
+            "0/0",
+            "0/0",
+            "0/0",
+            "3/2",
+            "0/0",
+            "0/0",
+            "0/0",
+            "0/0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "AGFBAC",
+          "expected": "3/2",
+          "outputs": [
+            "3/2",
+            "0/0",
+            "3/2",
+            "3/2",
+            "3/2",
+            "3/2",
+            "3/2",
+            "3/2"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    "debug": {
+      "found": 7,
+      "missed": [],
+      "unique": 5,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "LQLQ",
+          "expected": "1",
+          "outputs": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "2",
+            "0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "EWLNPQ",
+          "expected": "0",
+          "outputs": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          "valid": true
+        },
+        {
+          "path": "WWENPL",
+          "expected": "2",
+          "outputs": [
+            "2",
+            "1",
+            "1",
+            "1",
+            "3",
+            "2",
+            "3",
+            "1"
+          ],
+          "valid": true
+        },
+        {
+          "path": "LQWNWP",
+          "expected": "2",
+          "outputs": [
+            "2",
+            "2",
+            "1",
+            "1",
+            "3",
+            "2",
+            "3",
+            "2"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    "gate": {
+      "found": 6,
+      "missed": [
+        1
+      ],
+      "unique": 4,
+      "false": 0,
+      "evidence": [
+        {
+          "path": "BXTVS",
+          "expected": "go",
+          "outputs": [
+            "go",
+            "go",
+            "go",
+            "go",
+            "go",
+            "go",
+            "go",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVBV",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVTS",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "hold",
+            "go",
+            "hold",
+            "hold",
+            "go",
+            "hold"
+          ],
+          "valid": true
+        },
+        {
+          "path": "BTVXV",
+          "expected": "hold",
+          "outputs": [
+            "hold",
+            "hold",
+            "hold",
+            "hold",
+            "go",
+            "go",
+            "hold",
+            "hold"
+          ],
+          "valid": true
+        }
+      ]
+    }
+  }
+}
