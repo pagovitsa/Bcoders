@@ -145,6 +145,10 @@ def run(browser, root, kind, output):
         page.set_default_timeout(2000)
         try:
             page.goto(url, timeout=8000)
+            # Both React builds must finish hydration before the first interaction.
+            if page.locator('script[src*="_next"]').count():
+                page.wait_for_function("""() => Object.keys(document.querySelector('[data-testid="x"]') || {})
+                    .some(k => k.startsWith('__reactProps'))""", timeout=8000)
             measure(page, kind, output, report)
         except Error as error:
             report["errors"].append(str(error)[:250])
