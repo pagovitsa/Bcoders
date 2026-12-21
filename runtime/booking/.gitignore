@@ -1,0 +1,6 @@
+*.sqlite
+*.sqlite-*
+*.key
+out/
+snapshots/
+__pycache__/
