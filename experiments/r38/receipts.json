@@ -1,0 +1,86 @@
+[
+  {
+    "enabled": false,
+    "name": null,
+    "packet_sha256": "7dbe63fd64e17fc4aa8910630e6dff928230d8a4ae49fc8c19e22dfa50056b55",
+    "role": 1,
+    "sha256": null
+  },
+  {
+    "enabled": true,
+    "name": "studio-gm-decision",
+    "packet_sha256": "b374fab084f244b938935ec92b45f4b4f730f48c3919164026978c0a7f7d51d3",
+    "role": 1,
+    "sha256": "ec065da7ace29fa774259f32f99b7291f7c1844875fefd3c3594f6943cf8c505"
+  },
+  {
+    "enabled": false,
+    "name": null,
+    "packet_sha256": "3d5c33b0fec929e64ff12f2b5287b5f6c3ffd59f163165cbae839ee45b48bbbe",
+    "role": 4,
+    "sha256": null
+  },
+  {
+    "enabled": true,
+    "name": "studio-evidence-check",
+    "packet_sha256": "48caf2a222e80199ebff1790d2e5a26d634c371abec4d843cfed8edec9b58da2",
+    "role": 4,
+    "sha256": "4b7d301e07a315fc6e970b4e3a84fe3db4133ef07bb233e305faf712e15b483a"
+  },
+  {
+    "enabled": false,
+    "name": null,
+    "packet_sha256": "20ec3515ff3702e972fcf66f10ee1f200a7dcb91a21a151841deb5d28cc4914b",
+    "role": 5,
+    "sha256": null
+  },
+  {
+    "enabled": true,
+    "name": "studio-independent-eval",
+    "packet_sha256": "59edc978ffe021389e0b94d0e789f88cdffa2d655680c8ffda2742955c8a1c35",
+    "role": 5,
+    "sha256": "69d7bb1e9b5974f13a63908121b1b77d5cf45e1fed981789c27afe5c7468d4e8"
+  },
+  {
+    "enabled": false,
+    "name": null,
+    "packet_sha256": "abb203c1429322eccb1541b20a992aebf38d590d4f7aa6a01ea1fc774b22801d",
+    "role": 11,
+    "sha256": null
+  },
+  {
+    "enabled": true,
+    "name": "studio-evidence-check",
+    "packet_sha256": "80e5441655962c04be7d7d16ef505daf6ce698c8159487c35bca5407bd595903",
+    "role": 11,
+    "sha256": "4b7d301e07a315fc6e970b4e3a84fe3db4133ef07bb233e305faf712e15b483a"
+  },
+  {
+    "enabled": false,
+    "name": null,
+    "packet_sha256": "9d0924b60f4d4f8abc1d79c5bb2bdce261ad7d86558647125a2b8fa6a1ce5397",
+    "role": 13,
+    "sha256": null
+  },
+  {
+    "enabled": true,
+    "name": "studio-evidence-check",
+    "packet_sha256": "348af9bc0bde4d23345efae7ba4dfda885a23ad86e2da975812e03d92af578dd",
+    "role": 13,
+    "sha256": "4b7d301e07a315fc6e970b4e3a84fe3db4133ef07bb233e305faf712e15b483a"
+  },
+  {
+    "enabled": false,
+    "name": null,
+    "packet_sha256": "acd85f9501ba123c23bd532e9333958e0a23a13527bf85f8e56cc78d8add1c33",
+    "role": 50,
+    "sha256": null
+  },
+  {
+    "enabled": true,
+    "name": "studio-independent-eval",
+    "packet_sha256": "5269d82e228a6eeadad5f008cf0a7d1b71ab7fa8b29a60efa4f15735c84ed3ec",
+    "role": 50,
+    "sha256": "69d7bb1e9b5974f13a63908121b1b77d5cf45e1fed981789c27afe5c7468d4e8"
+  }
+]
