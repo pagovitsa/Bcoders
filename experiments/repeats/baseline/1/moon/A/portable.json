@@ -1,0 +1,12 @@
+{
+  "tests": {
+    "read": "preserved=True notice=False",
+    "corrupt": "ok",
+    "conflict": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" get_by_test_id(\"notice\") with timeout 650ms\n  - waiting for get_by_test_id(\"notice\")\n\nAria snapshot:\n- main:\n  - strong: ΚΕΝΤΡΟ ΑΠΟΣΤΟ",
+    "quota": "ok",
+    "ack": "ok",
+    "legacy": "ok"
+  },
+  "errors": [],
+  "external": []
+}

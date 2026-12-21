@@ -1,0 +1,50 @@
+[
+  {
+    "queued": 2,
+    "first": "mute-0",
+    "second": "minus-1",
+    "saved": {
+      "v": 1,
+      "doc": {
+        "levels": [
+          7,
+          5,
+          4,
+          3
+        ],
+        "muted": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "warning": "second",
+    "ok": true
+  },
+  {
+    "queued": 2,
+    "first": "minus-1",
+    "second": "mute-0",
+    "saved": {
+      "v": 1,
+      "doc": {
+        "levels": [
+          7,
+          4,
+          4,
+          3
+        ],
+        "muted": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "warning": "second",
+    "ok": true
+  }
+]

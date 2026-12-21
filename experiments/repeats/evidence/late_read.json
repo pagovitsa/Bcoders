@@ -1,0 +1,28 @@
+[
+  {
+    "mode": "initial",
+    "notice": true,
+    "stored": {
+      "v": 1,
+      "doc": {
+        "levels": [
+          8,
+          6,
+          4,
+          3
+        ],
+        "muted": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  },
+  {
+    "mode": "score",
+    "notice": true,
+    "stored": null
+  }
+]

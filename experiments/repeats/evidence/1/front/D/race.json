@@ -1,0 +1,34 @@
+[
+  {
+    "queued": 2,
+    "first": "toggle-3",
+    "second": "toggle-0",
+    "saved": {
+      "v": 1,
+      "doc": {
+        "ids": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    "warning": "second",
+    "ok": true
+  },
+  {
+    "queued": 2,
+    "first": "toggle-0",
+    "second": "toggle-3",
+    "saved": {
+      "v": 1,
+      "doc": {
+        "ids": [
+          2
+        ]
+      }
+    },
+    "warning": "second",
+    "ok": true
+  }
+]

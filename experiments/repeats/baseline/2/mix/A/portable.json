@@ -1,0 +1,12 @@
+{
+  "tests": {
+    "read": "ok",
+    "corrupt": "preserved=False notice=True",
+    "conflict": "ok",
+    "quota": "ok",
+    "ack": "false failure or duplicate",
+    "legacy": "ok"
+  },
+  "errors": [],
+  "external": []
+}

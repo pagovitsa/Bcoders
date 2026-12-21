@@ -1,0 +1,34 @@
+[
+  {
+    "queued": 2,
+    "first": "cell-4",
+    "second": "cell-1",
+    "saved": {
+      "v": 1,
+      "doc": {
+        "path": [
+          0,
+          4
+        ]
+      }
+    },
+    "warning": "second",
+    "ok": true
+  },
+  {
+    "queued": 2,
+    "first": "cell-1",
+    "second": "cell-4",
+    "saved": {
+      "v": 1,
+      "doc": {
+        "path": [
+          0,
+          1
+        ]
+      }
+    },
+    "warning": "second",
+    "ok": true
+  }
+]

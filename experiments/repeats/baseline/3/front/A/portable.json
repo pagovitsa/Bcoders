@@ -1,0 +1,12 @@
+{
+  "tests": {
+    "read": "ok",
+    "corrupt": "ok",
+    "conflict": "ok",
+    "quota": "retried after quota or silent",
+    "ack": "ok",
+    "legacy": "Locator expected to have attribute '10'\nActual value: 8 \nCall log:\n  - Expect \"to_have_attribute\" get_by_test_id(\"sum\") with timeout 1200ms\n  - waiting for get_by_test_id(\"sum\")\n    14 × locator resolved to <strong data-value=\"8\" data-testid=\"sum\">8<"
+  },
+  "errors": [],
+  "external": []
+}
