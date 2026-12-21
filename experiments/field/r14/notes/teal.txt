@@ -1,0 +1,16 @@
+.crossing .controls{min-width:0}
+.crossing .controls input[type=number]:not([aria-invalid=true]){border-color:#647f80}
+.crossing .boat:has(:checked){background:#e2ede6;box-shadow:8px 0 #e2ede6,-8px 0 #e2ede6}
+.crossing .counts{align-items:baseline;text-wrap:balance}
+.crossing .counts div+div strong{font-size:clamp(38px,5vw,60px)}
+.crossing .board b{white-space:nowrap}
+.crossing .announcement{border-top:3px double var(--sea);margin-top:20px;padding-top:12px}
+.crossing .announcement p{text-wrap:pretty}
+@media(max-width:480px){
+  .crossing header{gap:8px;padding-bottom:12px}
+  .crossing button{padding:8px 12px;min-height:44px;font-size:15px}
+  .crossing .board{padding:16px}
+  .crossing .counts{gap:8px}
+  .crossing .counts div+div{padding-left:8px}
+  .crossing .board svg{margin-top:8px}
+}

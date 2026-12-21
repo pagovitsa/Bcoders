@@ -1,0 +1,19 @@
+.studio h1 {text-wrap:balance}
+.studio input[type=number] {min-width:0;font-variant-numeric:tabular-nums}
+.studio input[aria-invalid=false] {border-color:#71766e}
+.studio .entry b {color:var(--ink);font-weight:600}
+.studio input[aria-invalid=true]+b {color:#963015}
+.studio .exposure strong {margin-block:4px;line-height:1.1}
+.studio .exposure h2 {color:#d8dbd5;font-size:16px}
+.studio .exposure svg {min-width:0}
+.studio .shots div {gap:4px 12px}
+.studio .shots div:last-child {padding-bottom:0;border-color:#92998f;color:var(--sun)}
+.studio .limit p {text-wrap:pretty}
+.studio .limit[data-testid=error] {background:#ffe5d4;color:#752911}
+@media(max-width:400px) {
+  .studio header {padding-bottom:12px}
+  .studio .exposure {flex-wrap:wrap}
+  .studio .exposure svg {width:40%}
+  .studio .limit {padding-block:16px}
+  .studio .shots div {padding-block:8px}
+}

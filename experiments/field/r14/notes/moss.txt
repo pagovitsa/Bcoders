@@ -1,0 +1,19 @@
+.port h1,.port .numbers {text-wrap:balance}
+.port .row {flex-wrap:wrap;row-gap:4px}
+.port label {padding-block:8px}
+.port label:focus-within {border-color:var(--sea)}
+.port input {flex:none}
+.port input[type=number] {font-variant-numeric:tabular-nums}
+.port .numbers {align-items:baseline}
+.port .numbers div+div {align-self:baseline}
+.port .numbers div:first-child strong {color:var(--foam)}
+.port .deck b {font-size:1.05rem}
+.port .places i:not(.full) {border-color:#c3d6df}
+.port footer p {max-width:72ch;text-wrap:pretty}
+.port [data-testid=error] {padding-left:16px;border-left:3px solid #ff834b}
+@media(max-width:400px) {
+  .port header {padding-block:16px}
+  .port h2,.port header p {letter-spacing:.08em}
+  .port .numbers {gap:12px;overflow-wrap:anywhere}
+  .port footer p {font-size:1.06rem}
+}

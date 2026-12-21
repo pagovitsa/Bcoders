@@ -1,0 +1,16 @@
+.press .line small,.press figcaption span{white-space:nowrap}
+.press button{border-color:#737d78}
+.press .size input{flex:none}
+.press .size:has(:checked) b{color:var(--accent)}
+.press .numbers div+div{border-left:1px solid #647470;padding-left:12px}
+.press .plate figcaption span{color:#ffad84;font-weight:bold}
+.press .advice p{line-height:1.55;text-wrap:pretty}
+.press .advice p+p{border-top:1px solid var(--rule);padding-top:12px}
+@media(min-width:920px),(min-width:560px) and (max-width:740px){
+  .press .strip:has(.leaf:nth-child(8)){grid-template-columns:repeat(8,1fr)}
+}
+@media(max-width:420px){
+  .press .numbers{font-size:14px}
+  .press .leaf{height:52px;padding:6px}
+  .press .advice{padding-top:16px}
+}

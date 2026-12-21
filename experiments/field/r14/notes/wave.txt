@@ -1,0 +1,14 @@
+.lab .toggle:has(:checked){color:#854904}
+.lab .readout{gap:8px;flex-wrap:wrap}
+.lab .readout strong{white-space:nowrap;margin-block:4px}
+.lab .track{border:0;padding:0;display:grid;gap:4px}
+.lab .track div{border-left:3px solid var(--gold);padding:4px 12px;background:#303431}
+.lab .track div:nth-child(2){border-left:3px dotted #b7bbb4;background:none;color:#dddcd5}
+.lab aside p{line-height:1.55;text-wrap:pretty}
+.lab .monitor>p{margin:0;border-left:3px solid var(--gold);padding-left:16px}
+@media(max-width:480px){
+  .lab h1{margin:12px 0 16px}
+  .lab input[type=number]{margin:4px 0 12px;padding:8px 12px}
+  .lab .track{margin:16px 0}
+  .lab aside button{width:100%}
+}

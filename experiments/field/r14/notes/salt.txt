@@ -1,0 +1,16 @@
+.press h1,.press h2 {text-wrap:balance}
+.press .controls>label:not(.check) {display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:end}
+.press .controls input[type=number] {grid-column:1/-1}
+.press .check input {flex:none}
+.press .blanks strong {font-size:clamp(39px,6vw,69px);padding-top:clamp(13px,2vw,23px)}
+.press .strip span:nth-child(even):not(:last-child) {margin-right:4px}
+.press .strip span:not(.empty):before {height:20px;background:repeating-linear-gradient(#ffffffce 0 2px,transparent 2px 6px)}
+.press aside p {text-wrap:pretty;line-height:1.55}
+.press aside b {color:var(--red)}
+.press .error {border-top:3px solid;padding:16px;background:#f6e8d9}
+@media(max-width:480px){
+  .press .totals {font-size:15px}
+  .press .blanks {padding-left:12px}
+  .press figure {margin:16px 0}
+  .press .strip span {padding-inline:3px}
+}

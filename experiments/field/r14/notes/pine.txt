@@ -1,0 +1,20 @@
+.studio header {flex-wrap:wrap}
+.studio header button {margin-left:auto;min-height:44px}
+.studio h1 {text-wrap:balance}
+.studio label[for=start] span {font:700 19px/1.2 monospace}
+.studio .face strong {font-variant-numeric:tabular-nums;margin:4px 0}
+.studio .face svg {min-width:0}
+.studio .line {gap:4px 16px}
+.studio .line b {color:var(--sun);font-size:18px}
+.studio .advice p {text-wrap:pretty;line-height:1.5}
+.studio .reason {border-top:1px solid #1e1e1b66;padding-top:12px}
+@media(max-width:480px){
+  .studio {padding-top:16px}
+  .studio header,.studio header span {gap:8px}
+  .studio header span {font-size:14px;flex:1}
+  .studio header button {padding-inline:8px}
+  .studio h1 {margin:20px 0}
+  .studio small {margin-bottom:8px}
+  .studio input[type=number] {margin-bottom:16px}
+  .studio .layout {gap:16px}
+}

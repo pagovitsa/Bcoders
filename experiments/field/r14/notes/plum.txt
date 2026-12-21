@@ -1,0 +1,19 @@
+.press h1 {text-wrap:balance}
+.press input {flex:none}
+.press label:focus-within {border-color:var(--ink)}
+.press .figures {align-items:baseline;margin-block:16px}
+.press .figures strong {font-variant-numeric:lining-nums tabular-nums;margin-bottom:4px}
+.press .figures p+p {border-left:1px solid var(--rule);padding-left:12px}
+.press .figures p+p strong {font-size:clamp(36px,8vw,60px)}
+.press .proof span {font-variant-numeric:lining-nums}
+.press .proof span:nth-child(even):not(:last-child) {margin-right:4px}
+.press .error {margin-top:16px}
+.press aside div {text-wrap:pretty;line-height:1.55}
+@media(max-width:480px) {
+  .press header,.press header b,.press button {gap:4px}
+  .press header b,.press button {font-size:14px}
+  .press h1 {margin-block:20px}
+  .press section {padding-block:16px}
+  .press .proof span {height:56px}
+  .press aside {padding:20px}
+}
