@@ -1,0 +1,127 @@
+:root {
+  --paper: #faf8f0;
+  --ink: #143f33;
+  --accent: #913918;
+  --line: #c9cfc1;
+  --muted: #465e53;
+  --sage: #e4ecdf;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.45 Arial, sans-serif }
+main { max-width: 80rem; padding: 0 clamp(1rem, 3vw, 2.5rem) 3rem; margin: auto }
+h1, h2, p { margin: 0 }
+h1, h2, .name, .sum strong { font: bold 1.5rem/1.15 var(--serif); letter-spacing: -.025em }
+button { font: inherit; color: inherit; background: none; padding: 0; border: 0; cursor: pointer; touch-action: manipulation }
+button:focus-visible { outline: 3px solid #095cc6; outline-offset: 3px }
+button:disabled { cursor: not-allowed }
+header, .reset, legend, .care span, .sum, .collection h2, .collection li, .name { display: flex; align-items: center }
+header { border-bottom: 1px solid var(--line); padding: 1rem 0; margin-bottom: 1.25rem; gap: .5rem }
+.mark { width: 2rem; color: var(--accent) }
+h1 { font-size: 2.25rem }
+header p { display: none; padding-left: 1.25rem; margin-left: .75rem; border-left: 1px solid var(--line); color: var(--muted) }
+.reset { gap: .5rem; min-height: 2.75rem; margin-left: auto; font-size: .875rem }
+.reset:hover { text-decoration: underline }
+[role="alert"] { padding: .75rem; margin-bottom: 1rem; background: #fae3cc; color: var(--accent) }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1rem }
+fieldset { margin: 0; padding: 0; min-width: 0; border: 0 }
+legend { padding: 0; gap: .375rem; font-size: .875rem; font-weight: bold; margin-bottom: .375rem }
+legend svg { color: var(--accent) }
+fieldset div { display: flex; border: 1px solid var(--line); border-radius: .75rem; padding: 3px }
+fieldset button { flex: 1; border-radius: .5rem; min-height: 2.375rem; font-size: .9375rem }
+fieldset button:hover { background: var(--sage) }
+fieldset [aria-pressed="true"], fieldset [aria-pressed="true"]:hover { background: var(--ink); color: white; font-weight: bold }
+aside { margin-bottom: 1.25rem; min-width: 0 }
+.collection { background: var(--ink); color: var(--paper); border-radius: 1rem 1rem 0 0; padding: 1rem }
+.collection h2, .collection li, .sum, .name { justify-content: space-between }
+.collection h2 { font-size: 1.375rem }
+.collection h2 span { color: #f3cb93; font: bold 1rem Arial, sans-serif; letter-spacing: 0 }
+.collection p { margin: .75rem 0; text-wrap: pretty; color: #e6eddf; font-size: .875rem }
+.sill { display: none; width: 100%; color: #f5e1b5; margin: 1.5rem auto 1rem }
+.collection ul { padding: 0; list-style: none; margin: .5rem 0 }
+.collection li { gap: .75rem; min-height: 3rem }
+.collection li b { margin-left: auto; font-weight: normal }
+.collection li small { display: block; color: #f3cb93 }
+.collection li button { width: 2.5rem; height: 2.5rem; font-size: 1.5rem; border-radius: 50%; color: #e6eddf }
+.collection li button:hover { background: #356150 }
+.collection li button:focus-visible { outline-color: white }
+.sum { border-top: 1px solid #719182; padding-top: .75rem }
+.insight { background: var(--sage); border-radius: 0 0 1rem 1rem; overflow-wrap: anywhere }
+.insight > button { display: flex; align-items: center; justify-content: space-between; gap: .75rem; text-align: left; width: 100%; padding: 1rem; font-weight: bold }
+.insight > button::after { content: ''; width: .5rem; height: .5rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); flex: none }
+.insight > [aria-expanded="true"]::after { transform: rotate(225deg) }
+.insight > button:hover { color: var(--accent) }
+[data-testid="answer"] { padding: 0 1rem 1rem; font-size: .9375rem; line-height: 1.55 }
+[data-testid="answer"] p + p { margin-top: .75rem }
+section h2 { display: flex; align-items: baseline; gap: .375rem; margin-bottom: .875rem }
+section h2::after { content: ''; flex: 1; height: 1px; background: var(--line); align-self: center; margin-left: .5rem }
+[data-testid="empty"] { padding: 2rem 1rem; background: var(--sage); text-align: center; border-radius: .75rem; text-wrap: balance }
+[data-testid="empty"] button { color: var(--accent); min-height: 2.75rem; text-decoration: underline; font-weight: bold }
+.plants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem }
+.plant { display: flex; flex-direction: column; position: relative; border: 1px solid var(--line); border-radius: .875rem; background: #fffef9; text-align: left }
+.shade, .sun { display: grid; place-items: center; width: 100%; background: var(--sage); border-radius: .875rem .875rem 0 0 }
+.sun { background: #f6e8d2 }
+.plant > span > svg { width: 88%; height: auto; aspect-ratio: 4/3; display: block }
+.heart { position: absolute; top: .375rem; right: .375rem; width: 1.875rem; padding: .375rem; border-radius: 50%; background: #fffef9; fill: none; stroke: var(--ink); stroke-width: 1.8 }
+.plant:enabled:hover { border-color: var(--ink) }
+.plant:enabled:hover .heart { stroke: var(--accent) }
+.plant[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) }
+.plant[aria-pressed="true"] .heart { fill: var(--accent); stroke: var(--accent) }
+.plant:disabled .heart { opacity: .4 }
+.name { width: 100%; padding: .75rem .5rem .375rem; font-size: 1.125rem; gap: .25rem; flex-wrap: wrap }
+.name b { font: bold .875rem Arial, sans-serif; letter-spacing: 0; color: var(--accent) }
+.care { display: flex; gap: .25rem .75rem; flex-wrap: wrap; padding: 0 .5rem .75rem; font-size: .8125rem; color: var(--muted) }
+.care span { gap: .25rem }
+.care svg { width: 1rem }
+@media (min-width: 34rem) {
+  header p { display: block }
+  header { padding: 1.25rem 0; margin-bottom: 1.5rem }
+  h1 { font-size: 2.875rem }
+  .mark { width: 2.5rem }
+  .filters { gap: 1rem; margin-bottom: 1.5rem }
+  .plants { gap: 1rem }
+  .name { font-size: 1.375rem; padding: 1rem 1rem .5rem }
+  .name b { font-size: 1rem }
+  .care { padding: 0 1rem 1rem }
+  .heart { width: 2.25rem; top: .625rem; right: .625rem; padding: .5rem }
+}
+@media (min-width: 46rem) {
+  .plants { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+@media (width < 56rem) {
+  .collection { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: .75rem; gap: .5rem }
+  .collection h2 { justify-content: start; gap: .5rem; font-size: clamp(1.0625rem, 5vw, 1.375rem) }
+  .collection h2 span { font-size: .875rem }
+  .sum { grid-area: 1/2; gap: .375rem; border: 0; padding: 0; font-size: .8125rem }
+  .sum strong { font-size: 1.25rem }
+  .collection p, .collection ul { grid-column: 1/-1; margin: 0 }
+  .collection ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .25rem }
+  .collection li { display: grid; grid-template-columns: 1fr auto; gap: 0; background: #275244; padding-left: .25rem; border-radius: .5rem; font-size: clamp(.75rem, 3.5vw, 1rem) }
+  .collection li b { margin: 0; color: #e6eddf }
+  .collection li button { grid-area: 1/2/3; width: clamp(1.5rem, 7vw, 2.5rem) }
+  .insight > button { padding: .75rem }
+}
+@media (width < 23rem) {
+  fieldset button, legend { font-size: .8125rem }
+  .collection li { overflow-wrap: anywhere }
+}
+@media (min-width: 56rem) {
+  main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(19rem, 27vw, 22rem); column-gap: 2rem; grid-template-rows: auto auto max-content 1fr }
+  header, [role="alert"] { grid-column: 1/-1 }
+  .filters { grid-area: 3/1 }
+  aside { grid-area: 3/2/5; align-self: start }
+  aside:not(:has([aria-expanded="true"])) { position: sticky; top: 1rem }
+  section { grid-area: 4/1 }
+  .collection { padding: 1.5rem }
+  .collection h2 { font-size: 1.625rem }
+  .sill { display: block }
+  .collection p { text-align: center; font-size: .9375rem; margin: 1rem 0 1.5rem; text-wrap: balance }
+  .collection li { min-height: 3.75rem }
+  .sum { padding-top: 1rem }
+  .sum strong { font-size: 2rem }
+  .insight > button { padding: 1.25rem }
+  [data-testid="answer"] { padding: 0 1.25rem 1.25rem }
+}
+@media (min-width: 56rem) and (max-width: 65rem) {
+  .plants { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}

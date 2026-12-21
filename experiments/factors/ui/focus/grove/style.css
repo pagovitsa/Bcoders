@@ -1,0 +1,125 @@
+:root {
+  --paper: #fffef9;
+  --accent: #134c38;
+  --ink: #14392d;
+  --muted: #4b6257;
+  --line: #dce1d7;
+  --serif: Georgia, "Times New Roman", serif;
+  --gap: clamp(12px, 1.4vw, 22px);
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: #f9f8f2; font: 16px/1.45 system-ui, sans-serif }
+main { width: min(94%, 1336px); margin: auto; padding-bottom: 48px }
+h1, h2, p, ul { margin: 0 }
+h1, h2 { font: 500 26px/1.18 var(--serif); letter-spacing: -.025em }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; min-height: 40px }
+button:focus-visible { outline: 3px solid #a34a15; outline-offset: 3px }
+button:disabled { cursor: not-allowed }
+.icon { width: 1.2em; height: 1.2em; flex: none; vertical-align: middle }
+header, h1, header button, h2, .sum, li, .care, .care span, .insight > button { display: flex; align-items: center }
+header { gap: 24px; padding: 20px 0; margin-bottom: 28px; border-bottom: 1px solid var(--line) }
+h1 { font-size: 44px; font-weight: 700; gap: 8px; color: var(--accent) }
+h1 .icon { width: .9em; height: 1em; fill: currentColor; stroke-width: 1.5 }
+header span { border-left: 1px solid #c5cfc4; padding-left: 24px; color: var(--muted) }
+header button { gap: 8px; margin-left: auto; font-size: 14px; font-weight: 600 }
+header button:hover { text-decoration: underline }
+[role="alert"] { padding: 12px; margin-bottom: 16px; background: #ffe4b9; color: #692e11 }
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) 28%; gap: 24px clamp(20px, 2.5vw, 40px) }
+.filters { display: flex; align-items: end; gap: var(--gap); flex-wrap: wrap }
+fieldset { margin: 0; border: none; padding: 0; min-width: 0 }
+legend { padding: 0 0 8px; font-weight: 600; font-size: 14px }
+legend .icon { margin: 0 6px 3px 0 }
+fieldset div { display: flex; background: #e9ede4; padding: 4px; border-radius: 32px }
+fieldset button { font-size: 14px; padding: 0 clamp(12px, 1.25vw, 20px); border-radius: 24px; font-weight: 550 }
+fieldset button:hover { background: #d6dfd1 }
+fieldset button[aria-pressed=true], [data-testid=empty] button { background: var(--accent); color: white }
+[data-testid=count] { margin-left: auto; line-height: 48px; color: var(--muted); font-size: 15px; font-weight: 600 }
+.plants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-content: start }
+article { position: relative; border-radius: 20px; box-shadow: 0 0 0 1px var(--line); background: var(--paper) }
+article.picked { box-shadow: 0 0 0 2px var(--accent) }
+.art { background: #e5ecdd; padding: 6px 5% 0; border-radius: 20px 20px 0 0 }
+.tone-1, .tone-5 { background: #f4e3d4 }
+.tone-2, .tone-3 { background: #f2ecd3 }
+.art svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3 }
+.caption { padding: 14px 6% 18px }
+h2, .sum, .insight > button { justify-content: space-between; gap: 8px }
+.caption h2 span { font: 600 16px system-ui, sans-serif }
+.care { gap: 5%; margin-top: 8px; font-size: clamp(12px, 1vw, 14px); color: var(--muted) }
+.care span { gap: 4px }
+.favorite { position: absolute; inset: 0; width: 100%; border-radius: inherit; touch-action: manipulation }
+.favorite .icon {
+  position: absolute; top: 10px; right: 10px; width: 40px; height: 40px;
+  color: var(--accent); padding: 9px; border-radius: 50%; background: var(--paper);
+}
+.favorite:hover:enabled .icon { box-shadow: 0 0 0 1px var(--accent) }
+.favorite:disabled .icon { opacity: .48 }
+.picked .favorite .icon { color: white; fill: currentColor; background: var(--accent) }
+[data-testid=empty] { grid-column: 1/-1; background: #eef0e4; border-radius: 20px; padding: 32px }
+[data-testid=empty] p { margin: 12px 0 24px }
+[data-testid=empty] button { border-radius: 24px; padding: 0 20px }
+aside { grid-area: 1 / 2 / 3; min-width: 0; overflow-wrap: anywhere }
+.collection { position: relative; isolation: isolate; overflow: hidden; border-radius: 20px; background: #123f32; color: var(--paper); padding: 24px }
+.collection > .icon { position: absolute; z-index: -1; color: #cae9c2; opacity: .12; width: 72%; height: auto; right: -12%; top: -8%; stroke-width: .5 }
+.collection small { font: 600 14px system-ui, sans-serif; color: #d5efaa; white-space: nowrap }
+.collection p { font-size: 14px; color: #e2ecde; margin: 12px 0 20px; max-width: 27ch }
+ul { padding: 0 }
+li { gap: 12px; min-height: 48px; font-weight: 500 }
+li span { margin-left: auto }
+li button { width: 40px; margin-right: -8px; border-radius: 50% }
+li button:hover { background: #30604f }
+li button:focus-visible { outline-color: #fae7ad }
+.sum { border-top: 1px solid #ffffff45; padding-top: 16px }
+ul:not(:empty) + .sum { margin-top: 12px }
+.sum strong { font: 500 30px var(--serif); color: #d5efaa }
+.insight { margin-top: var(--gap); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; color: var(--accent) }
+.insight > button { width: 100%; padding: 18px 20px; font-weight: 650; text-align: left; border-radius: inherit }
+.insight > button::after { content: '+'; font-size: 24px; font-weight: 400; line-height: 1 }
+.insight > button[aria-expanded=true]::after { content: '−' }
+.insight > button:hover { background: #e5ecdd }
+[data-testid=answer] { padding: 16px 20px 20px; font-size: 15px; border-top: 1px solid var(--line); color: var(--ink) }
+[data-testid=answer] p + p { margin-top: 10px }
+[data-testid=answer] svg { max-width: 100% }
+@media (max-width: 1090px) {
+  .studio { grid-template-columns: minmax(0, 1fr) 31% }
+  .plants { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .collection { padding: 20px }
+  .collection h2 { font-size: 23px }
+}
+@media (max-width: 925px) {
+  .studio { grid-template-columns: minmax(0, 1fr); gap: 16px }
+  .plants { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  aside { grid-area: auto }
+  .collection { padding: 16px 20px; display: grid; grid-template-columns: 1fr auto; column-gap: 24px }
+  .collection > .icon { display: none }
+  .collection h2 { justify-content: start; gap: 16px }
+  .collection p { margin: 6px 0 0; max-width: none }
+  .collection ul { grid-column: 1/-1 }
+  .sum { grid-area: 1/2/3; border-top: none; padding: 0; flex-direction: column; justify-content: center; gap: 0; font-size: 14px }
+  ul:not(:empty) + .sum { margin-top: 0 }
+  .insight > button { padding: 12px 18px }
+}
+@media (max-width: 720px) {
+  .plants { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  header { gap: 12px; padding: 12px 0; margin-bottom: 16px }
+  header span { display: none }
+  h1 { font-size: 36px }
+  .filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 0 }
+  fieldset { display: grid; grid-template-columns: 30% 70%; grid-column: 1/-1 }
+  legend { float: left; align-self: center; padding: 0; font-size: 13px }
+  fieldset button { flex: 1; padding: 0; font-size: 13px }
+  [data-testid=count] { font-size: 14px; line-height: 1.4; grid-column: 2 }
+  .caption h2 { font-size: 22px }
+  .favorite .icon { top: 6px; right: 6px; width: 34px; height: 34px; padding: 7px }
+}
+@media (max-width: 470px) {
+  legend .icon { display: none }
+  fieldset button { font-size: 12px }
+  .collection { padding: 14px; column-gap: 12px }
+  .collection h2 { font-size: 20px; gap: 8px }
+  .collection p, .collection small { font-size: 12px }
+  .sum strong { font-size: 24px }
+  .caption { padding: 10px }
+  .caption h2 { font-size: 18px; gap: 4px }
+  .caption h2 span { font-size: 13px }
+  .care { flex-direction: column; align-items: start; gap: 3px }
+}
