@@ -1,0 +1,17 @@
+.brand { flex-wrap: wrap; }
+.display > span, .display > b { white-space: nowrap; }
+.display strong { display: inline-block; min-width: 2ch; }
+.scale::after { transform: translateX(-50%); }
+.strip { border-top: 4px solid var(--tone); }
+.strip[data-muted=true] { border-top-style: dashed; }
+.keys button:disabled { box-shadow: none; }
+.keys button:focus-visible { outline-offset: 1px; }
+.idea > button { max-width: 100%; overflow-wrap: anywhere; }
+@media (min-width: 701px) and (max-width: 760px) {
+  .strip { padding-inline: 10px; }
+  .keys { font-size: 26px; }
+}
+@media (max-width: 380px) {
+  .display > span { display: block; }
+  .strip h2 { gap: 4px; }
+}

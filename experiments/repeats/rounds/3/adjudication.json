@@ -1,0 +1,14 @@
+{
+  "make": {
+    "confirmed": [
+      "quota",
+      "legacy"
+    ]
+  },
+  "check": {
+    "confirmed": [
+      "quota",
+      "legacy"
+    ]
+  }
+}

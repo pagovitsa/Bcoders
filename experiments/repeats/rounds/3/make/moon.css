@@ -1,0 +1,17 @@
+.meters, .terrain { font-variant-numeric: tabular-nums; }
+.terrain button:focus-visible { outline-offset: -6px; }
+.terrain button:enabled:active { background-color: var(--accent); color: var(--panel); }
+.terrain button[aria-current] { border-style: double; border-width: 4px; }
+.flight p { text-wrap: pretty; }
+.actions { flex-wrap: wrap; }
+.actions button { flex-basis: 8rem; }
+.actions button:enabled:active { border-color: var(--gold); color: var(--gold); }
+.idea > button { overflow-wrap: anywhere; }
+@container (max-width: 440px) {
+  .terrain .landmark { width: 62%; }
+  .terrain button:has(em) .landmark { bottom: 24%; }
+  .terrain em { bottom: 1%; right: 2%; padding: 1px 3px; }
+}
+@media (min-width: 600px) and (max-width: 759px) {
+  .terrain { max-width: 560px; justify-self: center; }
+}

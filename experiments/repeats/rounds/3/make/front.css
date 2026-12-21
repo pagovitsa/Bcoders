@@ -1,0 +1,16 @@
+.mast, .byline { gap: 8px; flex-wrap: wrap; }
+.mast button, .byline button { min-height: 44px; }
+.usage, .catalog h2 small { font-variant-numeric: tabular-nums; }
+.pick[aria-pressed=true] { background: #fffaf080; }
+.pick:enabled:active { background: var(--page); }
+.pick:focus-visible { outline-offset: -3px; background: var(--page); }
+.pick em { display: inline-block; }
+.paper h3, .paper > p { text-wrap: balance; }
+.paper > p { text-align: center; color: var(--muted); }
+.byline button:enabled:focus-visible { background: var(--ink); color: var(--page); }
+@media (max-width: 450px) {
+  .mast { padding-block: 8px; margin-bottom: 16px; }
+  .usage { margin-bottom: 12px; }
+  .pick { padding-block: 8px; gap: 8px; }
+  .byline button { padding-inline: 8px; }
+}
