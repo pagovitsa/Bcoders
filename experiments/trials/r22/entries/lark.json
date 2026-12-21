@@ -1,0 +1,6 @@
+[
+  {"steps":["a","clean","post","a","post"],"expect":"a|-|TEA"},
+  {"steps":["b","clean","post","clear","clean"],"expect":"-|-|TEA"},
+  {"steps":["c","clean","post","a","clean"],"expect":"a|TEA|LIME"},
+  {"steps":["c","clean","post","b","clean","revoke"],"expect":"b|TEA|-"}
+]

@@ -1,0 +1,6 @@
+[
+  {"steps":["B","add","add","save","add","A"],"expect":"A|0-|2+"},
+  {"steps":["add","save","B","add","save","reset"],"expect":"A|0-|0-"},
+  {"steps":["add","save","add","B","sub","save"],"expect":"B|2-|0-"},
+  {"steps":["add","save","B","add","save","sub"],"expect":"B|1+|0-"}
+]
