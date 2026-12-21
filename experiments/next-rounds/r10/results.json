@@ -1,0 +1,37 @@
+{
+  "sha256": "82f73cf8c4f17a9e5e1a21c8dca03acb9ed1d6ee0c6d1aaadf29504d2e87df10",
+  "os": "Ubuntu 24.04.5 LTS",
+  "python": "3.12.3",
+  "playwright": "1.66.1",
+  "chromium": {
+    "version": "161.0.8219.4",
+    "rows": [
+      {
+        "size": "320x640",
+        "states": 18,
+        "failures": [],
+        "clipped_heading_detected": true
+      },
+      {
+        "size": "390x844",
+        "states": 18,
+        "failures": [],
+        "clipped_heading_detected": true
+      },
+      {
+        "size": "721x800",
+        "states": 18,
+        "failures": [],
+        "clipped_heading_detected": true
+      },
+      {
+        "size": "1366x768",
+        "states": 18,
+        "failures": [],
+        "clipped_heading_detected": true
+      }
+    ]
+  },
+  "firefox": "unavailable",
+  "webkit": "unavailable"
+}

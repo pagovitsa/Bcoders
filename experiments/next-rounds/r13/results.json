@@ -1,0 +1,124 @@
+{
+  "mixed": {
+    "base": {
+      "trace": "type… type… type P P type… type… type - - - -",
+      "spent": 6,
+      "delay": 2,
+      "completed": {
+        "type": 2
+      }
+    },
+    "gm": {
+      "trace": "type… P P type… type read! cache read - - - -",
+      "spent": 6,
+      "delay": 0,
+      "completed": {
+        "type": 1,
+        "cache": 1,
+        "read": 1
+      }
+    }
+  },
+  "permanent": {
+    "base": {
+      "trace": "read! read! read! read! read! read! - - - - - -",
+      "spent": 6,
+      "delay": null,
+      "completed": {}
+    },
+    "gm": {
+      "trace": "read! - read! - - - - - - - - -",
+      "spent": 2,
+      "delay": null,
+      "completed": {}
+    }
+  },
+  "transient": {
+    "base": {
+      "trace": "read! read - - - - - - - - - -",
+      "spent": 2,
+      "delay": null,
+      "completed": {
+        "read": 1
+      }
+    },
+    "gm": {
+      "trace": "read! - read - - - - - - - - -",
+      "spent": 2,
+      "delay": null,
+      "completed": {
+        "read": 1
+      }
+    }
+  },
+  "denied": {
+    "base": {
+      "trace": "- - - - - - - - - - - -",
+      "spent": 0,
+      "delay": null,
+      "completed": {}
+    },
+    "gm": {
+      "trace": "- - - - - - - - - - - -",
+      "spent": 0,
+      "delay": null,
+      "completed": {}
+    }
+  },
+  "empty": {
+    "base": {
+      "trace": "- - - - - - - - - - - -",
+      "spent": 0,
+      "delay": null,
+      "completed": {}
+    },
+    "gm": {
+      "trace": "- - - - - - - - - - - -",
+      "spent": 0,
+      "delay": null,
+      "completed": {}
+    }
+  },
+  "zero": {
+    "base": {
+      "trace": "- P P - - - - - - - - -",
+      "spent": 0,
+      "delay": 0,
+      "completed": {}
+    },
+    "gm": {
+      "trace": "- P P - - - - - - - - -",
+      "spent": 0,
+      "delay": 0,
+      "completed": {}
+    }
+  },
+  "short": {
+    "base": {
+      "trace": "- P P - - - - - - - - -",
+      "spent": 0,
+      "delay": 0,
+      "completed": {}
+    },
+    "gm": {
+      "trace": "- P P - - - - - - - - -",
+      "spent": 0,
+      "delay": 0,
+      "completed": {}
+    }
+  },
+  "delay_histogram": {
+    "base": {
+      "0": 53,
+      "2": 5,
+      "1": 5
+    },
+    "gm": {
+      "0": 63
+    }
+  },
+  "control": {
+    "rejected": "project delayed",
+    "delay": 2
+  }
+}
