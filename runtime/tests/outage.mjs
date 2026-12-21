@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict'
+import {randomUUID} from 'node:crypto'
+import {one,pool,startQueue,close,lab} from '../db.mjs'
+import {command,claim,work,finish,recover} from '../queue.mjs'
+import {watch} from '../watch.mjs'
+import {retryIn,inspect} from '../account.mjs'
+import {status} from '../pro/policy.mjs'
+assert.ok(lab&&process.argv[2]==='--lab='+lab)
+assert.equal((await one(pool,'select current_database() as n')).n,lab)
+const ctrl=()=>one(pool,'SELECT * FROM control')
+async function issue(action){
+ return command({requestId:randomUUID(),version:(await ctrl()).version,project:'all',action,fixture:'hotel'})
+}
+try{
+ await startQueue()
+ assert.equal((await ctrl()).version,0)
+ const offline=await issue('submit')
+ await pool.query("update control set profile='local-pro',measured_at=now(),ai=$1",[{allowed:true,expiresAt:'2035-01-01T00:00:00Z'}])
+ const online=await issue('submit')
+ await assert.rejects(inspect('check'),/INSTALLER_ACTIVE/)
+ const local=await claim('produce')
+ assert.equal(local.project,offline)
+ await work(local)
+ const pro=await claim('produce')
+ assert.equal(pro.project,online)
+ const outage=status(['NETWORK_HOLD','QUOTA_UNKNOWN'],{started:false})
+ await finish(pro,outage)
+ await work(await claim('build'))
+ const next=(await ctrl()).next_check
+ assert.ok(next>Date.now())
+ for(let i=0;i<12;i++){
+   await pool.query("update control set next_check=now()-interval '1 second'")
+   await recover()
+   assert.equal(await claim('produce'),undefined)
+   assert.equal(retryIn(outage,+next+i*300000),300)
+ }
+ await issue('pause')
+ const before=await one(pool,'select count(*) as n from cycles')
+ assert.equal(await watch(),'paused')
+ assert.deepEqual(await one(pool,'select count(*) as n from cycles'),before)
+ await issue('resume')
+ await pool.query("update control set measured_at=now(),ai=$1,next_check=null",[{allowed:true,expiresAt:'2035-01-01T00:00:00Z'}])
+ await recover()
+ const newLease=await claim('produce')
+ assert.equal(newLease.project,online)
+ assert.notEqual(newLease.lease,pro.lease)
+ assert.equal((await ctrl()).active_ai,newLease.lease)
+ await finish(newLease,status(['CONTEXT_HOLD'],{started:true}))
+ assert.equal((await one(pool,'SELECT state FROM tasks WHERE id=$1',[newLease.id])).state,'reconcile')
+ console.log(JSON.stringify({T06:{pass:true,observed:'12 × 5 min virtual offline checks, durable pause, local production and build, fresh synthetic measurement then uncertain context kept for reconciliation. Watch read only while paused.'}}))
+}finally{await close()}
