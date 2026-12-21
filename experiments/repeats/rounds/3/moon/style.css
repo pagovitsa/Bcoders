@@ -1,0 +1,48 @@
+body { margin: 0; background: #081622; }
+main { --accent: #76f1c1; --panel: #132d3d; --ink: #edf8fa; --gold: #ffc16b; --line: #395666;
+  width: min(960px, 94%); margin: clamp(12px, 3vw, 36px) auto; color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+.mission { display: flex; align-items: center; position: relative; overflow: hidden; border-radius: 16px;
+  background: radial-gradient(circle, #537280 1px, transparent 1px) 0 0/103px 77px, #102637; }
+.mission div { position: relative; padding: clamp(14px, 3vw, 32px); width: 41%; }
+.mission h1, .mission p, .flight p, .flight h2 { margin: 0; }
+.mission h1 { font-size: clamp(32px, 6vw, 60px); line-height: 1.15; letter-spacing: -.05em; }
+.mission p { margin-top: 6px; color: #c9dde4; font-size: clamp(13px, 2.2vw, 18px); text-wrap: balance; }
+.horizon { position: absolute; width: min(72%, 540px); right: 0; bottom: 0; }
+[data-testid="notice"] { border-left: 4px solid var(--gold); padding-left: 12px; }
+.console { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(12px, 2vw, 24px); margin-top: 16px; }
+.meters { display: grid; grid-template-columns: repeat(3, 1fr); padding: 12px 0; background: var(--panel); border-radius: 12px; }
+.meters div { text-align: center; font-size: 14px; color: #d1e4eb; }
+.meters div + div { border-left: 1px solid var(--line); }
+.meters strong { display: block; font-size: clamp(24px, 4vw, 36px); line-height: 1.2; color: var(--ink); }
+.meters div:first-child strong { color: var(--gold); }
+.terrain { position: relative; display: grid; width: 100%; grid-template: repeat(3, 1fr) / repeat(4, 1fr); aspect-ratio: 4/3; container-type: inline-size; }
+.terrain button { display: grid; place-items: center; position: relative; border: 2px solid #264555; padding: 0; margin: .65cqw;
+  border-radius: 2cqw; font: 600 clamp(12px, 3.6cqw, 17px)/1 system-ui; color: #c4dae3; opacity: 1;
+  background: radial-gradient(circle at 76% 18%, #375362 1%, transparent 2%), radial-gradient(circle at 19% 73%, #375362 1%, transparent 3%), var(--panel); }
+.terrain button:enabled { color: var(--accent); border-color: var(--accent); background-color: #173d41; cursor: pointer; }
+.terrain button:enabled:hover { background-color: #245c55; }
+.terrain button[aria-current] { border-color: var(--gold); color: var(--gold); background-color: #403632; }
+.terrain b, .terrain em, .landmark, .trail { position: absolute; pointer-events: none; }
+.trail { z-index: 1; width: 100%; }
+.landmark { width: 72%; z-index: 2; }
+.terrain b { top: 6%; left: 7%; z-index: 3; }
+.terrain button > span { position: absolute; top: 3%; right: 6%; font-size: 1.3em; z-index: 3; }
+.terrain em { bottom: 3%; right: 4%; padding: 2px 4px; background: #0a1a25; color: #b7f4ff; border-radius: 4px; font-style: normal; z-index: 3; }
+.terrain button:focus-visible, .actions button:focus-visible, .idea > button:focus-visible { outline: 3px solid white; outline-offset: 1px; }
+.flight { color: #d1e4eb; font-size: clamp(14px, 2vw, 16px); }
+.actions { display: flex; gap: 8px; margin: 16px 0; }
+.actions button, .idea > button { padding: 10px 6px; min-height: 46px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink); cursor: pointer; font: 650 15px/1.35 system-ui; }
+.actions button { flex: 1; }
+.actions button:disabled { opacity: .65; cursor: default; }
+.actions button:enabled:hover { border-color: var(--accent); }
+.flight h2 { font-size: 14px; color: #bdd3df; }
+.route { color: var(--gold); font-variant-numeric: tabular-nums; font-weight: 650; }
+.idea { min-width: 0; overflow-wrap: anywhere; }
+.idea > button { width: 100%; background: var(--accent); color: #08251d; }
+.idea > button:hover { background: #a3fdd9; }
+.idea > section { margin-top: 12px; padding: 16px; border-radius: 12px; background: var(--panel); }
+@media (min-width: 760px) {
+  .console { grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto 1fr; }
+  .terrain { grid-area: 1 / 1 / 4 / 2; }
+}
