@@ -1,0 +1,25 @@
+[Unit]
+Description=Bcoders private PostgreSQL
+After=local-fs.target
+[Service]
+User=bc-pg
+Group=bc-pg
+RuntimeDirectory=bc-db
+RuntimeDirectoryMode=0755
+WorkingDirectory=/var/lib/bc-pg
+Environment=LD_LIBRARY_PATH=/opt/bcoders/pg/usr/lib/x86_64-linux-gnu
+ExecStart=/opt/bcoders/pg/usr/lib/postgresql/16/bin/postgres -D /var/lib/bc-pg/db -k /run/bc-db -p 55427 -c listen_addresses= -c jit=off -c shared_buffers=64MB -c max_connections=48
+Restart=on-failure
+RestartSec=4
+KillSignal=SIGINT
+KillMode=mixed
+ProtectSystem=strict
+ProtectHome=true
+PrivateNetwork=yes
+PrivateTmp=yes
+NoNewPrivileges=true
+ReadWritePaths=/var/lib/bc-pg /run/bc-db
+MemoryMax=800M
+CPUQuota=100%
+[Install]
+WantedBy=multi-user.target
