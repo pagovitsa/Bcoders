@@ -58,7 +58,7 @@ test('T18 · private stdio only reads effective settings, account and usage', as
 })
 
 test('T17 · initial routing ready for the same Pro owner is not a change of identity', async () => {
-  const route = { method:'account/updated', params:{ reason:'workspaceRoutingReady', authMode:'chatgpt', planType:'pro' } }
+  const route = { method:'account/updated', emittedAtMs:1797833138626, params:{ reason:'workspaceRoutingReady', authMode:'chatgpt', planType:'pro' } }
   const usage = {id:4,result:limits}
   const ok = rpcFixture(init,config,route,auth,usage)
   assert.deepEqual((await inspectServer(ok.io, '/synthetic')).session,session)
@@ -68,7 +68,8 @@ test('T17 · initial routing ready for the same Pro owner is not a change of ide
     await assert.rejects(inspectServer(bad.io,'/synthetic'),/CONFIG_HOLD/)
     assert.ok(!bad.calls.some(call=>call?.method==='account/rateLimits/read'))
   }
-  for(const rows of [[route,route,auth,usage],[auth,route,usage],[{...route,id:3},auth,usage]]) {
+  for(const rows of [[route,route,auth,usage],[auth,route,usage],[{...route,id:3},auth,usage],
+    [{...route,emittedAtMs:'invalid'},auth,usage],[{...route,unexpected:true},auth,usage]]) {
     await assert.rejects(inspectServer(rpcFixture(init,config,...rows).io,'/synthetic'),/CONFIG_HOLD/)
   }
   await assert.rejects(inspectServer(rpcFixture(init,config,route,{id:3,result:{account:null}}).io,'/synthetic'),/AUTH_REQUIRED/)

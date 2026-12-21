@@ -57,7 +57,8 @@ export async function inspectServer({ send, next, end }, cwd) {
       // CLI 0.179 signals initial workspace routing for the same owner. Still require account/read.
       if (!routingReady && ['config/read', 'account/read'].includes(method)
           && msg.id === undefined && msg.method === 'account/updated'
-          && Object.keys(msg).every(k => ['method', 'params'].includes(k))
+          && Object.keys(msg).every(k => ['method', 'params', 'emittedAtMs'].includes(k))
+          && (msg.emittedAtMs === undefined || (Number.isSafeInteger(msg.emittedAtMs) && msg.emittedAtMs > 0))
           && msg.params?.reason === 'workspaceRoutingReady' && msg.params.authMode === 'chatgpt'
           && msg.params.planType === 'pro' && Object.keys(msg.params).length === 3) {
         routingReady = true
