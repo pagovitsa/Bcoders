@@ -5,7 +5,7 @@ m="$(cd "$(dirname "$0")" && pwd)"
 base="$(realpath "$m/../../offices/base")"
 deps=$(realpath "$1")
 tooling=$(realpath "$2")
-browser=$(realpath "$3")
+browser=$(realpath -s "$3")
 shift 3
 export CI=1 NEXT_TELEMETRY_DISABLED=1
 mkdir -p scripts apps evidence
