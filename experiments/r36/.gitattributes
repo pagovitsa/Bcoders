@@ -1,0 +1,3 @@
+# Preserve byte-exact LF fixtures, including an empty evidence line in the no-memory packets.
+* text eol=lf
+packets/*.txt text eol=lf whitespace=-blank-at-eof
