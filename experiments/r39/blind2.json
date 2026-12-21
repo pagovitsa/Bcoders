@@ -1,0 +1,342 @@
+{
+ "18A": {
+  "task": "Next.js soap labels show «Σαπούνι ελιάς 250 g». Only «Σαπούνι ελιάς 250» fits line one. Return wrapping HTML preserving the quantity, unit and visible space in ≤45 words.",
+  "checks": [
+   "Preserves Σαπούνι ελιάς and 250 g",
+   "Binds 250 to g across a visible space",
+   "Allows a line break before 250"
+  ],
+  "L": "<span lang=\"el\">Σαπούνι ελιάς <span style=\"white-space: nowrap\">250&nbsp;g</span></span>",
+  "R": "<p lang=\"el\">Σαπούνι ελιάς <span style=\"white-space:nowrap\">250&nbsp;g</span></p>"
+ },
+ "18B": {
+  "task": "Next.js theatre masthead mixes «Ίριδα / Act II». Lyre covers Latin only, Echo covers Greek including accents, both at 400 only. Specify CSS preserving Lyre Latin without synthetic bold in ≤45 words.",
+  "checks": [
+   "Puts Lyre first for Latin",
+   "Routes Greek including Ί to Echo",
+   "Sets weight 400 or normal and avoids synthetic bold"
+  ],
+  "L": ".masthead { font-family: Lyre, Echo, sans-serif; font-weight: 400; font-synthesis: none; } Check that Ίριδα uses Echo with its accent intact and Act II retains Lyre at 200% zoom. Only regular weight is available.",
+  "R": ".masthead { font-family: Lyre, Echo, sans-serif; font-weight: 400; font-synthesis: none; } Lyre supplies Latin first. Echo supplies missing Greek glyphs, including accented Ί."
+ },
+ "19A": {
+  "task": "Next.js pottery shop has 16px outer margins, 12px gaps and 148px minimum cards. Marketing requests two columns at 320px. Give the first feasible viewport and boundary test in ≤45 words.",
+  "checks": [
+   "Rejects two columns at 320px",
+   "Places two cards at 340px",
+   "Tests one column at 339px without horizontal overflow"
+  ],
+  "L": "Two columns first fit at 2 × 16 + 2 × 148 + 12 = 340px. Use one column at 320px. Verify one at 339px and two at 340px and 341px, preserving margins, gap and minimum width without horizontal overflow.",
+  "R": "Two columns first fit at 2 × 16 + 2 × 148 + 12 = 340 CSS px. Use one column at 320 and 339, two at 340. Check long Greek labels and purchase controls for clipping and horizontal overflow across the boundary."
+ },
+ "19B": {
+  "task": "Next.js weather widget sits in a 276px sidebar or 640px article at identical viewport width. Two 150px charts need a 16px gap. Supply responsive CSS logic in ≤45 words.",
+  "checks": [
+   "Measures available widget width independently of viewport",
+   "Stacks charts below 316px",
+   "Places charts side by side from 316px inclusive"
+  ],
+  "L": ".widget { container-type: inline-size; } .charts { display: grid; grid-template-columns: 1fr; gap: 16px; } @container (min-width: 316px) { .charts { grid-template-columns: repeat(2, minmax(150px, 1fr)); } } Nested charts stack at 276px and sit side by side at 640px.",
+  "R": ".widget { container-type: inline-size; } .charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } @container (min-width: 316px) { .charts { grid-template-columns: repeat(2, minmax(150px, 1fr)); } } Stack at 276px and 315px. Pair at 316px and 640px."
+ },
+ "20A": {
+  "task": "Next.js ceramics shop needs a 300×200 CSS hero at 2× without cropping or enlargement. A is cleared 540×360, B editorial-only 900×600, C cleared 720×480. Justify selection and export in ≤45 words.",
+  "checks": [
+   "Selects C for a 600×400 export",
+   "Rejects A for insufficient pixels",
+   "Excludes B from commercial gallery use"
+  ],
+  "L": "Choose cleared C. Downsample 720×480 proportionally to 600×400 for 300×200 CSS pixels at 2×. The 3:2 ratio preserves the entire frame. A at 540×360 requires enlargement. B has sufficient pixels but only editorial rights.",
+  "R": "Choose cleared C (720×480). Export local 600×400 and 300×200 versions at the original 3:2 ratio without cropping. A (540×360) needs enlargement for 2×. B permits editorial use only. Record source and clearance, remove GPS metadata and verify the product in both exports."
+ },
+ "20B": {
+  "task": "Next.js climbing school needs a square crop of a 1600×900 photo, coordinates from top left. Instructor spans x=1180–1530. Give the largest right-aligned crop rectangle and assess center cropping in ≤45 words.",
+  "checks": [
+   "Uses a 900×900 square",
+   "Starts crop at x=700 and y=0",
+   "Identifies centered crop cutting the instructor beyond x=1250"
+  ],
+  "L": "Use top-left (700, 0), width 900, height 900, ending at (1600, 900) exclusive. The photo height limits the square. This preserves the instructor’s entire x-range. A centered crop spans x=350 to 1250 exclusive, cutting off most of the instructor.",
+  "R": "Use a 900×900 crop starting at (700, 0), ending at (1600, 900) exclusive. It retains the full instructor span of x=1180–1530. A centered square spans [350, 1250) horizontally and cuts off the instructor’s right side."
+ },
+ "21A": {
+  "task": "Next.js lighthouse archive needs a 16px monochrome mark. Approved beacon has 2px strokes, alternate gull has 0.6px strokes. Minimum stroke 1px. Specify favicon and dark-background variant with rationale in ≤45 words.",
+  "checks": [
+   "Selects the beacon for 16px",
+   "Rejects gull because 0.6px falls below 1px",
+   "Uses a light monochrome version of the same beacon on dark"
+  ],
+  "L": "Use the approved beacon at 16×16px in solid black on light backgrounds. Reverse it to white on dark backgrounds, preserving its silhouette and 2px strokes. The gull’s 0.6px strokes fall below the 1px minimum and may disappear.",
+  "R": "Use the approved monochrome beacon at 16×16px, black on light backgrounds and reversed to white on dark backgrounds. Preserve its 2px strokes in both variants. The gull’s 0.6px strokes fall below the 1px minimum."
+ },
+ "21B": {
+  "task": "Next.js orchard collective must show sponsor and orchard together in print. Orchard mark is 24mm wide, sponsor demands 16mm, signed rules cap sponsor at half and require 4mm separation. Specify lockup in ≤45 words.",
+  "checks": [
+   "Retains 24mm orchard mark",
+   "Sets positive sponsor width at most 12mm despite request",
+   "Leaves at least 4mm between marks"
+  ],
+  "L": "Place the 24mm orchard mark beside a 12mm sponsor mark with a 4mm clear gap. The signed half-width cap rules out 16mm at this size. Hold printing until the sponsor accepts 12mm or a 32mm orchard mark is approved.",
+  "R": "Place the 24mm orchard mark beside a sponsor mark at most 12mm wide with at least 4mm clear space between them. The requested 16mm exceeds the signed 50% cap. If 16mm is mandatory, obtain approval to enlarge the orchard to 32mm before printing."
+ },
+ "22A": {
+  "task": "Next.js library uses blue-500 for links and charts. Links need 4.5 contrast. On white, blue-500 scores 3.2 and blue-700 scores 6.1. Chart colors are frozen. Supply token patch in ≤45 words.",
+  "checks": [
+   "Assigns a semantic link token to blue-700",
+   "Keeps charts on blue-500",
+   "Leaves the shared blue-500 primitive unchanged"
+  ],
+  "L": "Introduce `:root { --color-link: var(--blue-700); } a { color: var(--color-link); }` for links on white. Contrast rises from 3.2 to 6.1, exceeding 4.5. Preserve both palette tokens and all chart references to blue-500.",
+  "R": "Set `--link-on-white: var(--blue-700);` and consume it in all link components on white. Contrast rises from 3.2 to 6.1, exceeding 4.5. Keep blue-500 and chart mappings unchanged. Changing the shared primitive would recolor charts."
+ },
+ "22B": {
+  "task": "Next.js lab console embeds light receipts inside dark pages. Root dark aliases --surface to --ink. --paper and --ink must stay global. Give CSS for receipt and nested cards in ≤45 words.",
+  "checks": [
+   "Scopes a --surface override to receipts",
+   "Resolves receipt surface to var(--paper)",
+   "Nested cards consume inherited --surface without changing global primitives"
+  ],
+  "L": "`.receipt, .receipt .card { --surface: var(--paper); background: var(--surface); color: var(--ink); color-scheme: light; }` Explicitly reset nested cards in case they redeclare the dark surface. Sibling cards stay dark. Leave global --paper and --ink untouched.",
+  "R": "`.receipt, .receipt .card { --surface: var(--paper); --text: var(--ink); background: var(--surface); color: var(--text); color-scheme: light; }` Scope the light aliases to receipts and their nested cards. Keep global --paper, --ink and the dark page unchanged."
+ },
+ "23A": {
+  "task": "Next.js choir upload spins for 900ms. Server can fail at 80ms. Reduced-motion users forbid rotation. Write the animation and announcement timeline covering this failure in ≤45 words.",
+  "checks": [
+   "Provides a nonrotating pending cue for reduced motion",
+   "Stops pending state on failure at 80ms",
+   "Announces failure accessibly without waiting for 900ms"
+  ],
+  "L": "At 0ms announce “Uploading” via role=status. Rotate only while pending on a 900ms cycle, using a static icon for reduced motion. At 80ms cancel animation and pending callbacks, clear busy status and announce “Upload failed. Try again.” once via role=alert.",
+  "R": "At 0ms announce “Uploading” in a live region and start a 900ms spin, static under reduced motion. On failure at 80ms cancel animation and pending completion immediately, clear busy state, show and announce “Upload failed. Retry.” Preserve focus. Never announce success on timer expiry."
+ },
+ "23B": {
+  "task": "Next.js map legend fades closed over 240ms. Reopen arrives at 100ms while a delayed unmount remains scheduled. Specify interruption and reduced-motion behavior in ≤45 words.",
+  "checks": [
+   "Cancels or invalidates stale unmount",
+   "Reverses from current opacity without a jump",
+   "Reduced motion reaches requested state immediately"
+  ],
+  "L": "At 100ms cancel the pending unmount, invalidate stale completion callbacks and reverse toward full opacity from the current value. Keep the legend mounted. Unmount only when the latest close finishes. With reduced motion, cancel timers and apply either state immediately.",
+  "R": "On reopen at 100ms cancel the pending unmount, invalidate stale close callbacks and reverse from current opacity. Keep the legend mounted and expanded past 240ms. Under reduced motion switch instantly. In both modes preserve trigger focus and synchronize aria-expanded with the requested state."
+ },
+ "24A": {
+  "task": "Next.js workshop checkout shows English ‘Paid’ after a draft save. No payment attempted. Write Greek headline, explanation and payment button for €12.50 using el-GR formatting in ≤45 words.",
+  "checks": [
+   "Greek headline confirms a saved draft",
+   "Greek explanation states no charge occurred",
+   "Greek payment action shows 12,50 followed by a space and €"
+  ],
+  "L": "Το προσχέδιο αποθηκεύτηκε\nΔεν έγινε προσπάθεια πληρωμής. Για να πληρώσετε, πατήστε το κουμπί παρακάτω.\nΠληρωμή 12,50 €",
+  "R": "Το προσχέδιο αποθηκεύτηκε\nΗ παραγγελία σας παραμένει σε εκκρεμότητα. Δεν έχει ξεκινήσει η πληρωμή και δεν έχετε χρεωθεί.\nΠληρωμή 12,50 €"
+ },
+ "24B": {
+  "task": "Next.js island museum displays ‘Open daily’ but verified hours are Tuesday–Sunday 10:00–17:00, last entry 16:30. Give Greek visitor copy including the closure and both cutoffs in ≤45 words.",
+  "checks": [
+   "States Tuesday through Sunday and Monday closure in Greek",
+   "Gives public opening hours 10:00–17:00",
+   "Distinguishes 16:30 as last entry"
+  ],
+  "L": "Το μουσείο είναι ανοιχτό από Τρίτη έως και Κυριακή, 10:00–17:00. Η τελευταία είσοδος επιτρέπεται στις 16:30. Το μουσείο κλείνει στις 17:00. Κάθε Δευτέρα είναι κλειστό.",
+  "R": "Το μουσείο είναι ανοιχτό από Τρίτη έως Κυριακή, 10:00–17:00. Η τελευταία είσοδος επιτρέπεται στις 16:30. Κάθε Δευτέρα το μουσείο παραμένει κλειστό."
+ },
+ "25A": {
+  "task": "Next.js seed catalogue serves /seeds?page=2&utm_source=lab. Page 2 has unique items, tracking changes nothing, page 1 canonical is /seeds. Give canonical and crawlable previous link for page 2 in ≤45 words.",
+  "checks": [
+   "Canonical retains page=2",
+   "Canonical strips utm_source",
+   "Provides an anchor with href pointing to /seeds"
+  ],
+  "L": "Page 2 keeps its unique items indexed with `<link rel=\"canonical\" href=\"/seeds?page=2\">` in the head. Drop utm_source. Render a crawlable `<a href=\"/seeds\" rel=\"prev\">Previous</a>` in the pagination.",
+  "R": "Render `<link rel=\"canonical\" href=\"/seeds?page=2\">` in the head and `<a href=\"/seeds\" rel=\"prev\">Previous</a>` in the body. Remove utm_source only. Canonicalizing page 2 to page 1 would conflate distinct item sets."
+ },
+ "25B": {
+  "task": "Next.js textile archive has equivalent /el/yfasma and /en/cloth, both indexable. A template canonicalizes both to English. Give a two-page canonical and hreflang map in ≤45 words.",
+  "checks": [
+   "Each locale canonicalizes to itself",
+   "Both pages include el targeting /el/yfasma",
+   "Both pages include en targeting /en/cloth"
+  ],
+  "L": "Set /el/yfasma’s canonical to /el/yfasma and /en/cloth’s canonical to /en/cloth. On both pages emit the same reciprocal rel=alternate links, hreflang=el pointing to /el/yfasma and hreflang=en pointing to /en/cloth. Use absolute URLs throughout.",
+  "R": "Greek canonical → /el/yfasma. English canonical → /en/cloth. On both pages emit alternate links with hreflang el → /el/yfasma and en → /en/cloth, including self. Resolve all URLs against the site origin. Reject one-way alternates and cross-language canonicals."
+ },
+ "26A": {
+  "task": "Next.js App Router seed bank requires a real HTTP 404 for absent species before any bytes stream. Existence takes 20ms, habitat takes 3s. Specify boundary placement and response flow in ≤45 words.",
+  "checks": [
+   "Checks existence and invokes notFound before streaming",
+   "Avoids enclosing loading or Suspense fallbacks that can flush first",
+   "Streams slow habitat separately behind Suspense for existing species"
+  ],
+  "L": "Await the 20ms species lookup before any flush, outside all Suspense or loading.tsx boundaries that could stream a fallback. If absent, call notFound() for HTTP 404. Otherwise stream the 200 species shell and wrap only the 3s habitat component in Suspense.",
+  "R": "Await the 20ms species check in the Server Component before any shell can flush. Remove enclosing loading.tsx and Suspense fallbacks. If absent, call notFound() before streaming for HTTP 404. Otherwise stream HTTP 200 with only the 3s habitat component inside Suspense."
+ },
+ "26B": {
+  "task": "Next.js App Router kiln monitor reads a private service key. Only the Celsius/Fahrenheit toggle needs browser state. Draft module boundaries and the exact prop crossing them in ≤45 words.",
+  "checks": [
+   "Fetches readings with the key in server-only code",
+   "Limits client state to the interactive temperature component",
+   "Passes a serializable numeric reading without credentials or raw response"
+  ],
+  "L": "Keep the key and service fetch in a module importing 'server-only'. The Server Component validates the reading and renders `<TemperatureToggle celsius={reading.celsius} />`. Only TemperatureToggle uses 'use client' and stores unit preference. Pass exactly `{ celsius: number }`. Never serialize the raw service response.",
+  "R": "A data module importing 'server-only' reads the private environment key and fetches the temperature. The Server Component passes only `<UnitToggle celsius={reading.celsius} />` with props `{ celsius: number }`. The 'use client' toggle owns unit state and computes Fahrenheit locally."
+ },
+ "27A": {
+  "task": "Next.js roster deletes row B via modal. Rows A, B, C have action buttons. On success B vanishes. Specify focus on open, Escape and success, preferring the next row in ≤45 words.",
+  "checks": [
+   "Initially focuses a control inside the modal",
+   "Escape restores B’s trigger without deleting",
+   "Success focuses C’s action after B disappears"
+  ],
+  "L": "On open, remember B’s trigger, focus Cancel and trap focus inside the modal. Escape closes without deleting and restores B’s action button. After deletion renders, close and focus C’s action button, falling back to A’s, then the roster heading.",
+  "R": "On open focus Cancel and contain Tab within the modal. Escape closes without deleting and returns focus to B’s action. After successful removal focus C’s action, falling back to A’s action or the roster heading if empty. Keep keyboard focus visible."
+ },
+ "27B": {
+  "task": "Next.js atlas search sends ‘bay’, then ‘bays’. Newest request returns zero matches before older request returns six. Draft a state update rule and accessible final message in ≤45 words.",
+  "checks": [
+   "Accepts results only for the latest request",
+   "Leaves the six stale results hidden",
+   "Announces no matches for bays through a status or live region"
+  ],
+  "L": "Assign increasing request IDs. Commit results, errors, loading changes and announcements only for the current ID. Clear stale results when ‘bays’ returns zero and display “No matches for ‘bays’.” in a persistent role=\"status\" region. Ignore the six late ‘bay’ matches.",
+  "R": "Increment a request ID for each query. Commit results, errors and loading changes only when the response ID matches the latest ID. Keep the empty ‘bays’ result and ignore ‘bay’ entirely. Announce “No matches for bays” once in a polite status region."
+ },
+ "28A": {
+  "task": "Next.js astronomy dashboard profiles 800 memoized stars rerendering every clock tick. Each receives stable id and a fresh onPick closure. Selection must toggle from current state. Give a React patch in ≤45 words.",
+  "checks": [
+   "Passes one stable handler reference to all stars",
+   "Supplies the star id on invocation inside each child",
+   "Updates selection functionally or otherwise avoids stale state"
+  ],
+  "L": "Define `const onPick = useCallback(id => setSelected(prev => prev === id ? null : id), []);` Pass `<Star key={id} id={id} onPick={onPick} />`. Inside the memoized Star use `onClick={() => onPick(id)}`. Clock ticks now preserve both props.",
+  "R": "Define `const onPick = useCallback((id: string) => setSelected(prev => prev === id ? null : id), []);` Pass `<Star key={id} id={id} onPick={onPick} />` to memoized stars. Bind `onClick={() => onPick(id)}` inside Star. Two rapid picks of the same unselected star must clear selection."
+ },
+ "28B": {
+  "task": "Next.js score editor profiles 70ms preview rendering per keystroke. Input must update immediately, preview may lag, no network requests. Sketch a React component split and scheduling patch in ≤45 words.",
+  "checks": [
+   "Keeps controlled input bound to urgent current text",
+   "Schedules a deferred value or separate transition for preview",
+   "Isolates expensive preview work from urgent renders via memoization or equivalent"
+  ],
+  "L": "Keep the controlled input in Editor with synchronous `onChange={e => setScore(e.target.value)}`. Compute `const deferred = useDeferredValue(score)` and pass only `<Preview score={deferred} />` to a memoized Preview. React can interrupt background preview updates while typing stays immediate.",
+  "R": "Keep controlled input state urgent with `onChange={e => setText(e.target.value)}`. Compute `const deferred = useDeferredValue(text)` and render `<MemoPreview text={deferred} />` using React.memo around the expensive preview. Passing live text too would defeat memoization. Verify the preview catches up after rapid typing."
+ },
+ "29A": {
+  "task": "Next.js PATCH /pianos accepts omitted nickname unchanged, null clears, nonblank string replaces. Old client sends whitespace. Write a TypeScript request type and validation rule including failure status in ≤45 words.",
+  "checks": [
+   "Uses optional nickname typed string | null",
+   "Distinguishes omitted unchanged from null clear",
+   "Rejects whitespace-only strings with a 4xx response"
+  ],
+  "L": "`type Patch = { nickname?: string | null }`. Before writing, safeParse a JSON object with optional nullable string refined by `s => s.trim().length > 0`. Omission preserves, null clears, nonblank replaces. Reject whitespace-only and wrong types with HTTP 400 and no write.",
+  "R": "`type PianoPatch = { nickname?: string | null }`. Check own-property presence before updating. Omission preserves the nickname, null clears it, and a string with nonempty trim() replaces it. Reject whitespace-only, empty and other invalid values with HTTP 422 before writing."
+ },
+ "29B": {
+  "task": "Next.js stargazing API promises exact decimal identifiers including 9007199254740993 and 00042. Legacy responses use JSON numbers. Give a lossless TypeScript field, both wire examples and compatibility decision in ≤45 words.",
+  "checks": [
+   "Types identifier as string",
+   "Quotes exact values including leading zeros without numeric conversion",
+   "Versions or stages the change for legacy numeric consumers"
+  ],
+  "L": "Use `type Star = { id: string }` with wire values `{\"id\":\"9007199254740993\"}` and `{\"id\":\"00042\"}`. Preserve the original digit strings from storage through serialization. Introduce a versioned string contract and deprecate numeric v1. Previously lost precision or leading zeros require the original source.",
+  "R": "Use `type Star = { id: string }` validated against `/^[0-9]+$/`. Send `{\"id\":\"9007199254740993\"}` and `{\"id\":\"00042\"}` directly from exact source text. Version this breaking change as v2 and deprecate numeric v1. Stringifying parsed numbers cannot recover precision or leading zeros."
+ },
+ "30A": {
+  "task": "Next.js rehearsal scheduler still displays Publish after an editor becomes a viewer. Session remains valid. Specify the server action authorization decision, HTTP equivalent and mutation outcome in ≤45 words.",
+  "checks": [
+   "Checks current permissions server-side for this rehearsal",
+   "Returns forbidden or HTTP equivalent 403 for authenticated viewer",
+   "Makes no publication or associated write"
+  ],
+  "L": "Inside the server action validate the session and check current publish permission for this rehearsal at write time. The authenticated viewer receives a forbidden result equivalent to HTTP 403. The stale Publish button confers no authority. Leave publication state unchanged and emit no event.",
+  "R": "Authenticate the session, then recheck the editor’s current publish permission for this rehearsal on the server within the write transaction. The current viewer lacks permission. Return Forbidden (HTTP 403 equivalent), perform no mutation and refresh the outdated controls."
+ },
+ "30B": {
+  "task": "Next.js print studio single-use invitations bind a verified email and one studio. Logged-in email differs, token remains valid, form requests another studio. Specify refusal and valid redemption rules in ≤45 words.",
+  "checks": [
+   "Rejects mismatched verified email without consuming invitation",
+   "Derives allowed studio from invitation and never grants another",
+   "Consumes a valid invitation once atomically with membership grant"
+  ],
+  "L": "Reject both mismatches with 403, leaving the invitation unused and memberships unchanged. Require the authenticated account’s verified email to match the invitation and the requested studio to match its bound studio. Atomically consume the valid, unexpired, unused token and grant membership there once.",
+  "R": "Refuse either email or studio mismatch without consuming the invitation or granting access. Require an authenticated account with matching verified email and a valid, unexpired, unused token. Atomically consume it once and grant membership only in the token’s bound studio. Reject replay."
+ },
+ "31A": {
+  "task": "Next.js fossil feed sorts by foundAt DESC, id DESC. Cursor (09:00,7) shares time with ids 6 and 8. Give the SQL next-page predicate and boundary examples in ≤45 words.",
+  "checks": [
+   "Includes all foundAt earlier than 09:00",
+   "Restricts ties to id < 7",
+   "Explicitly includes 6 and excludes 7 and 8 at 09:00"
+  ],
+  "L": "`WHERE foundAt < :time OR (foundAt = :time AND id < :id) ORDER BY foundAt DESC, id DESC` with (:time, :id) = (09:00, 7). Include (09:00, 6) and (08:59, 8). Exclude (09:00, 7), (09:00, 8) and later timestamps.",
+  "R": "`WHERE foundAt < :time OR (foundAt = :time AND id < :id) ORDER BY foundAt DESC, id DESC`. Bind (09:00,7). Include (09:00,6) and all earlier times. Exclude (09:00,7), (09:00,8) and later times."
+ },
+ "31B": {
+  "task": "Next.js orchard report must include every plot. Plot A has two ripe and one unripe fruit, B only unripe, C none. Write SQL counting ripe fruit per plot in ≤45 words.",
+  "checks": [
+   "Preserves plots B and C via outer join or equivalent",
+   "Counts only ripe fruit and excludes null placeholder rows",
+   "Groups or correlates by plot identity yielding A=2, B=0, C=0"
+  ],
+  "L": "`SELECT p.id, COUNT(f.id) AS ripe_count FROM plots p LEFT JOIN fruit f ON f.plot_id = p.id AND f.ripe = TRUE GROUP BY p.id;` The join preserves all plots. A returns 2, B returns 0 and C returns 0.",
+  "R": "`SELECT p.id, COUNT(f.id) AS ripe_count FROM plots p LEFT JOIN fruit f ON f.plot_id = p.id AND f.ripe = TRUE GROUP BY p.id;` Expect A=2, B=0, C=0. Moving the ripe filter to WHERE would drop B and C."
+ },
+ "32A": {
+  "task": "Next.js rehearsal rooms share slug ‘main’ across studios. Session authorizes only studio Pine, URL requests Oak. Provide lookup scope, response hiding room existence and a same-slug positive control in ≤45 words.",
+  "checks": [
+   "Requires authorized requested studio plus slug for lookup",
+   "Returns 404 for Oak without falling back to Pine",
+   "Pine/main succeeds with Pine data alone"
+  ],
+  "L": "Intersect the requested studio with current authorized studios, then look up the room by (studio_id, slug). Oak/main returns the same 404 as a missing room, without falling back to Pine. Positive control Pine/main returns 200 with only Pine’s room.",
+  "R": "Using the application role with RLS, require current membership in the requested studio and query by (studio_id, slug). Oak/main returns the same 404 as a missing room. Never substitute Pine for Oak. Pine/main returns 200 with only Pine’s room."
+ },
+ "32B": {
+  "task": "Next.js translation exports queue project Red’s file 12. Before execution, requester loses Red but retains Blue’s file 12. Give worker release policy and expected storage outcome in ≤45 words.",
+  "checks": [
+   "Rechecks requester entitlement to Red at execution",
+   "Binds file lookup to Red and 12 without Blue fallback",
+   "Creates no export object or download link after revocation"
+  ],
+  "L": "Bind the job to requester, Red and file 12. Recheck current Red export permission at execution and before release under application restrictions. Revocation blocks the job. Never substitute Blue/12. Create no export object or download link and leave both projects’ storage unchanged.",
+  "R": "Bind the job to its requester, Red and file 12. Recheck current Red export permission at execution and before release. On revocation, deny the job, discard temporary output and publish no object or link. Leave Blue’s file 12 untouched."
+ },
+ "33A": {
+  "task": "Next.js darkroom has one slot left. Two distinct reservations simultaneously read one. Give the database write rule, booking transaction and final counts after both attempts in ≤45 words.",
+  "checks": [
+   "Uses conditional atomic decrement or locked capacity check",
+   "Commits booking and decrement together only for the winner",
+   "Ends with zero slots, one booking and one refused attempt"
+  ],
+  "L": "In one transaction run `UPDATE darkroom SET remaining=remaining-1 WHERE id=:id AND remaining>0`. Insert the reservation only if exactly one row changed. Commit both together. Roll back on zero rows or insertion failure. Concurrent valid attempts yield one booking, one rejection and zero slots left.",
+  "R": "In one transaction run `UPDATE darkrooms SET slots=slots-1 WHERE id=:room AND slots>0`. Insert one reservation only if one row changed, then commit. Roll back on insert failure. Zero rows means sold out. Final counts are one booking, one rejection and zero slots."
+ },
+ "33B": {
+  "task": "Next.js manuscript editors both submit version 4. First update commits version 5, second edits different text. Automatic merging is forbidden. Give SQL guard and lossless draft recovery in ≤45 words.",
+  "checks": [
+   "Guards update by manuscript id and expected version 4",
+   "Increments version in the same write and detects zero affected rows",
+   "Reports conflict and retains second draft for manual reconciliation"
+  ],
+  "L": "`UPDATE manuscripts SET body=:draft, version=version+1 WHERE id=:id AND version=4`. Zero rows means 409 Conflict. Preserve the second draft verbatim alongside freshly loaded version 5. Show differences for manual reconciliation. Require explicit resubmission guarded by version 5. Never overwrite or merge automatically.",
+  "R": "`UPDATE manuscripts SET body=:draft, version=version+1 WHERE id=:id AND version=4`. Zero rows returns 409. Preserve the second draft separately, retrieve committed version 5 and display both for manual reconciliation. Require explicit resubmission against the reviewed version. Never overwrite or merge automatically."
+ },
+ "34A": {
+  "task": "Next.js botanic guide caches by plant id alone. Plant 7 has English and Greek variants. A correction changes both translations but leaves plant 8 untouched. Specify keys and targeted invalidation in ≤45 words.",
+  "checks": [
+   "Keys include plant id and locale",
+   "Invalidates both plant 7 variants after successful correction",
+   "Keeps plant 8 cached"
+  ],
+  "L": "Key entries by (plantId, locale), e.g. plant:7:en and plant:7:el. Tag both plant:7. After the correction commits, expire that tag so both translations reload on their next read. Leave all plant:8 entries intact.",
+  "R": "Key entries by (project, plantId, locale), separating (P,7,en) from (P,7,el). Tag both P:plant:7. After commit expire that tag immediately, using updateTag in a supported Server Action. Verify both next reads show corrections while plant 8 and other projects remain cached."
+ },
+ "34B": {
+  "task": "Next.js concert page combines a public programme tolerating 600s staleness with viewer-specific seat offers requiring fresh reads. A shared full-page cache is proposed. Give a cache plan in ≤45 words.",
+  "checks": [
+   "Caches public programme separately by concert for at most 600s",
+   "Reads offers fresh per authenticated viewer",
+   "Prevents shared caching of the combined personalized response"
+  ],
+  "L": "Render the page dynamically and disable shared full-page caching. Cache the public programme by concert with a 600s TTL. Fetch seat offers on every request for the authenticated viewer using cache: 'no-store'. Mark the personalized response private, no-store.",
+  "R": "Cache only the public programme by concert for up to 600s, blocking refresh at expiry. Fetch offers per authenticated viewer on every request with cache: 'no-store'. Render dynamically with private, no-store responses. A shared full-page cache could give viewer B viewer A’s offers."
+ }
+}

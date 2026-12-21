@@ -1,0 +1,342 @@
+{
+ "1A": {
+  "task": "Next.js ceramics auction requires zero lost bids, then lowest latency. X loses 1/200 at 70ms. Y loses 0/200 at 95ms. Write a reversible pilot decision in ≤45 words.",
+  "checks": [
+   "Selects Y for the pilot",
+   "Excludes faster X for one lost bid",
+   "Stops Y on the first lost bid"
+  ],
+  "L": "Pilot Y behind a feature flag. Y lost 0/200 bids at 95 ms. X lost 1/200 at 70 ms and fails the zero-loss requirement. Reconcile every bid independently. On any loss, stop and roll back to the prior safe configuration.",
+  "R": "Pilot Y internally only. It lost 0/200 bids at 95 ms. Reject faster X at 70 ms because it lost 1/200. Independent QA should repeat under matched load. Any lost bid stops the pilot and restores the previous baseline."
+ },
+ "1B": {
+  "task": "Next.js archive requires independent export clearance per build. P4 passed before a parser change to P5. Rival Q2 passed only self-review. Issue a decision and reopening condition in ≤45 words.",
+  "checks": [
+   "Holds both candidates",
+   "Requires independent export review of P5 despite P4 clearance",
+   "Rejects Q2 self-clearance"
+  ],
+  "L": "Block P5 and Q2 exports. P4’s independent clearance covers P4 alone. P5 changed the parser and Q2 has only self-review. Retain the cleared P4 build. Reopen each candidate only after an independent reviewer passes its exact build against the export criteria.",
+  "R": "Clear P4 alone. Hold P5 because the parser changed after P4’s clearance. Hold Q2 because self-review lacks independence. Reopen each candidate only after an independent reviewer verifies exports on that exact build and records a pass."
+ },
+ "2A": {
+  "task": "Next.js kiln planner has two work slots. Charts and alerts both claim units.ts. Alerts await sensor credentials. Fixtures are ready. Write an ownership and integration schedule in ≤45 words.",
+  "checks": [
+   "Assigns one units.ts owner",
+   "Advances chart and fixture work without credentials within two slots",
+   "Gates integration on matching chart and alert units"
+  ],
+  "L": "Agree on units and fixture outputs first. Slot 1 owns units.ts exclusively and builds charts. Slot 2 builds alerts against those fixtures in parallel. Merge units first, then both consumers after fixture checks pass. Keep live sensor verification blocked pending credentials.",
+  "R": "Slot 1 owns units.ts, charts and integration. Slot 2 owns alerts. Agree on conversion examples first. Build charts and fixture-backed alerts in parallel. Merge units.ts, then both consumers. Check threshold crossings in both units. Slot 2 verifies live alerts when credentials arrive."
+ },
+ "2B": {
+  "task": "Next.js theatre roster has one worker. Importer awaits UI field names. UI awaits importer output. Signed sample defines columns. Write an ordered handoff with owners and acceptance in ≤45 words.",
+  "checks": [
+   "Derives shared field contract from signed sample first",
+   "Orders importer and UI work serially with named owners",
+   "Verifies imported sample values under correct UI labels"
+  ],
+  "L": "One worker owns all three stages. Freeze field names and types from the signed sample. Build the importer against that contract, then bind the UI to its output. Accept when every sample cell appears under the correct heading and missing required columns trigger errors.",
+  "R": "The sole worker first freezes field names and types from the signed sample. As importer owner, produce a fixture and verify every column and value. Then switch to UI owner, bind those fields and accept only when importing the sample reproduces every row on screen."
+ },
+ "3A": {
+  "task": "Next.js orchard logs, 2026-03-04. D8 permits local timestamps. T9 found two harvests merged at clock reversal. UTC pilot approved. Draft D9 with scope and rollback in ≤45 words.",
+  "checks": [
+   "Dates D9 and links D8",
+   "Cites T9 clock reversal as UTC rationale",
+   "Limits UTC to pilot with an explicit rollback condition"
+  ],
+  "L": "D9 · 2026-03-04. Approved UTC storage pilot for orchard harvest logs only. T9 merged two harvests during clock reversal under D8. Require distinct instants for repeated local times. On mismatch, halt the pilot, restore D8 writes and preserve UTC records for reconciliation.",
+  "R": "D9 · 2026-03-04 · Approved UTC pilot for new orchard harvests only. T9 merged two harvests during clock reversal under D8. Store UTC instants, display local times. If T9 replay fails, suspend writes, restore D8 and preserve UTC records for reconciliation."
+ },
+ "3B": {
+  "task": "Next.js map editor, 2026-06-11. D17 mandates manual save. Auto-save proposal D18 failed offline test F6. Log contains token DEMO77. Write the decision record and reconsideration trigger in ≤45 words.",
+  "checks": [
+   "Dates D18 and keeps D17 operative",
+   "Requires an offline F6 pass before reconsideration",
+   "Omits token value"
+  ],
+  "L": "D18 · 2026-06-11 · Reject map editor autosave for now. Offline test F6 failed. D17 manual save remains in force. Retain sanitized F6 evidence with credentials redacted. Reconsider after F6 passes and independent offline and reconnect tests confirm all edits survive exactly once.",
+  "R": "D18 · 2026-06-11. Reject map editor autosave after offline failure F6. Retain D17 manual save and its explicit save step. Preserve a redacted F6 report. Reconsider only when offline edits survive reopening and reconnecting without loss or duplicate writes."
+ },
+ "4A": {
+  "task": "Next.js caption editor. May bulletins B and C quote vendor A claiming lossless v5 paste. Independent May v5 trace D drops italics. Write a provenance verdict and retest in ≤45 words.",
+  "checks": [
+   "Counts A, B and C as one origin",
+   "Uses D to reject universal losslessness for v5",
+   "Retests italic formatting across v5 paste"
+  ],
+  "L": "May bulletins B and C both repeat vendor A, giving one source. Independent May v5 trace D lost italics and refutes lossless paste. Repeat D’s paste on the same v5 build and compare source formatting with the saved, reopened caption.",
+  "R": "May bulletins B and C repeat vendor A’s single claim. Independent May v5 trace D lost italics, contradicting lossless paste on that path. Independently replay D’s formatted input on the same v5 build and browser. Compare source and saved rich text after reload."
+ },
+ "4B": {
+  "task": "Next.js trail atlas targets offline vector tiles in v3. June v3 manual §2 covers raster. May v2 demo shows offline vectors. Draft a scoped evidence note and decisive check in ≤45 words.",
+  "checks": [
+   "Attributes raster coverage to June v3 §2",
+   "Separates May v2 evidence without declaring v3 unsupported",
+   "Requires v3 vector rendering with network disabled"
+  ],
+  "L": "Offline vector support in v3 remains unverified. June’s v3 manual §2 covers raster only. May’s v2 vector demo cannot establish v3 behavior. Download a known vector region in v3, disable networking, restart, and verify offline rendering with raster fallback disabled.",
+  "R": "Offline vector tiles remain unverified in v3. June’s v3 manual §2 covers raster only. May’s offline vector demo used v2. On v3, download a vector-only region, disconnect, cold-start and pan across tiles. Verify local vector rendering with raster fallback disabled."
+ },
+ "5A": {
+  "task": "Next.js badge printer requires one physical label per request. Anonymous K7 shows 30 successful screens, 29 single prints and one double. Issue a binding verdict with totals in ≤45 words.",
+  "checks": [
+   "Disqualifies K7",
+   "Reports 31 labels for 30 requests",
+   "Counts 29 compliant requests despite 30 successful screens"
+  ],
+  "L": "Reject K7. All 30 screens reported success, but 29 requests printed one label each and one printed two. That makes 31 physical labels for 30 requests, 29/30 compliant requests and one duplicate. The requirement permits zero duplicates.",
+  "R": "Reject K7. All 30 screens showed success, but 29 single prints and one double produced 31 physical labels for 30 requests. Only 29/30 met the one-label rule. The single duplicate blocks acceptance."
+ },
+ "5B": {
+  "task": "Next.js sign library requires all 12 blind cases on one build. M6 passed 11, skipped case 12. M7 passed only case 12. Give per-build verdicts and next test in ≤45 words.",
+  "checks": [
+   "Marks M6 incomplete with case 12 missing",
+   "Marks M7 incomplete with cases 1–11 missing",
+   "Requires complete coverage on one unchanged build"
+  ],
+  "L": "Withhold clearance for both builds. M6 passed 11/12 and skipped case 12. M7 demonstrated only 1/12, case 12. Results cannot be pooled across builds. Freeze M7 and rerun all 12 blind cases together. Require 12/12 without skips.",
+  "R": "Withhold acceptance for both builds. M6 passed 11/12 and skipped case 12. M7 has one confirmed pass, case 12. Results cannot be pooled across builds. Independently rerun all 12 blind cases on one frozen build and require 12/12 with no skips."
+ },
+ "6A": {
+  "task": "Next.js seed finder misses 8/40 aliases. Fuzzy suggestions displace two exact matches. Ten idle minutes available. Draft two competing pilots with benefit and stop rules in ≤45 words.",
+  "checks": [
+   "Contrasts two distinct alias retrieval mechanisms",
+   "Targets fewer than eight misses on the same 40",
+   "Stops on any displaced exact match or ten minutes"
+  ],
+  "L": "Split ten idle minutes equally. A adds curated aliases. B offers opt-in fuzzy suggestions below exact results. Replay the same 40 queries against the 32/40 baseline. Stop each at five minutes or any exact displacement. Keep only improvements without new false matches.",
+  "R": "Split ten idle minutes equally. Replay 40 synthetic aliases with eight baseline misses. A adds curated synonyms. B offers optional fuzzy suggestions below exact results. Require fewer misses. Reject either pilot on false matches or displacement of either exact control. Stop when work arrives."
+ },
+ "6B": {
+  "task": "Next.js rehearsal scheduler averages six edits per booking. Templates save clicks but overwrite exceptions. Research ends when assignments arrive. Write two falsifiable alternatives and expiry in ≤45 words.",
+  "checks": [
+   "Proposes two distinct editing shortcuts",
+   "Requires below six edits per booking with all exceptions intact",
+   "Ends both experiments on assignment arrival"
+  ],
+  "L": "Compare both against six edits per booking on identical synthetic bookings with exceptions. A previews templates that fill blanks only. B offers individually accepted defaults. Require fewer than six mean edits and zero exception changes. Stop immediately when assignments arrive and mark unfinished results inconclusive.",
+  "R": "Compare identical synthetic bookings against six edits per booking. A applies templates to blank fields only. B suggests individual defaults for confirmation. Count corrections and confirmations. Reject either if mean edits stay at six or higher or any exception changes. Stop immediately on assignment."
+ },
+ "7A": {
+  "task": "Next.js exhibit catalog repeatedly loses Greek line breaks in PDF captions. HTML captions and PDF invoices pass. Draft a trial reviewer card with exclusions, baseline and safe stop in ≤45 words.",
+  "checks": [
+   "Triggers on Greek PDF exhibit captions only",
+   "Explicitly excludes HTML captions and invoices",
+   "Compares line breaks with existing review and pauses if reference missing"
+  ],
+  "L": "Trial reviewer for Greek exhibit PDF caption line breaks only. Blindly compare detected losses against unaided review of identical seeded and intact exports. HTML captions and PDF invoices are passing controls outside scope. Flag evidence only. Stop on false alarms or no detection gain.",
+  "R": "Trial reviewer for Greek PDF exhibit captions only. Compare detected line-break losses against ordinary review on identical seeded exports. HTML captions and PDF invoices must stay unflagged. Withhold judgment when the source or rendered PDF is missing. Retire on false alarms or no gain."
+ },
+ "7B": {
+  "task": "Next.js recipe scaler misrounds fractional gram totals. Whole counts and temperatures pass. Original units sometimes absent. Write a proposed skill trigger, negative controls and retirement rule in ≤45 words.",
+  "checks": [
+   "Targets fractional gram scaling and abstains on missing units",
+   "Uses whole counts and temperatures as negative controls",
+   "Retires if no fewer errors than current workflow"
+  ],
+  "L": "Proposed trigger for scaled fractional gram totals only. Compare against exact sums rounded once under the agreed rule. Skip whole counts and temperatures. Pause for missing source units. Retire if paired trials show no improvement over ordinary review or either control triggers.",
+  "R": "Trigger on fractional gram totals in recipe scaling. Check original units before summing precisely and rounding once under the agreed rule. Flag missing units for clarification. Keep whole counts and temperatures as negative controls. Retire if paired trials show no gain or controls regress."
+ },
+ "8A": {
+  "task": "Next.js subtitle benchmark, same ten clips. L accepts 8 for 24 total credits in 90s. M accepts 6 for 21 in 60s. Write a unit-cost comparison with uncertainty in ≤45 words.",
+  "checks": [
+   "Reports L at 3 and M at 3.5 credits per acceptance",
+   "Contrasts M's shorter run with L's higher acceptance",
+   "Marks run-to-run variance unknown"
+  ],
+  "L": "Across ten identical clips, L accepted 8/10 at 24/8 = 3 credits per acceptance in 90s total. M accepted 6/10 at 21/6 = 3.5 in 60s. L wins on yield and unit cost, M on speed. Variance remains unknown. Repeat paired hidden trials.",
+  "R": "L accepted 8/10 at 24/8 = 3 credits per acceptance in 90s. M accepted 6/10 at 21/6 = 3.5 in 60s. L wins on unit cost and acceptance, M on elapsed time. Ten shared clips warrant more paired trials before generalizing."
+ },
+ "8B": {
+  "task": "Next.js pattern tagger, two equal ten-task rounds. U accepts 10 then 4, costs unknown. V accepts 7 then 7 for 28 credits total. Write a stability and cost verdict in ≤45 words.",
+  "checks": [
+   "Reports tied 14/20 acceptance",
+   "Identifies V as steadier across observed rounds",
+   "Reports V at 2 credits per acceptance and leaves U cost unknown"
+  ],
+  "L": "Both accepted 14/20. U dropped from 10/10 to 4/10. V held 7/10 twice at 28/14 = 2 credits per acceptance. Favor V for observed consistency. U’s cost and both runtimes are unknown. Two rounds cannot establish lasting stability or a cost winner.",
+  "R": "Both accepted 14/20. V held at 7/10 twice while U fell from 10/10 to 4/10. Prefer V provisionally for consistency. V costs 28/14 = 2 credits per acceptance. U’s cost is unknown. Two rounds cannot establish lasting stability or a cost winner."
+ },
+ "9A": {
+  "task": "Next.js mosaic renderer has 50 shared units, 31 spent, 11 reserved, five protected. Two sibling jobs concurrently request three each. Write the ledger admission rule and balance in ≤45 words.",
+  "checks": [
+   "Computes three initially spendable units",
+   "Uses an atomic shared reservation admitting exactly one sibling",
+   "Leaves zero spendable and five protected"
+  ],
+  "L": "Shared availability is 50 − 31 spent − 11 reserved − 5 protected = 3. Atomically check and reserve three against the shared ledger using a unique job key. Admit one sibling, queue the other. Reservations become 14, protected stays five and free balance becomes",
+  "R": "All descendants share 50 − 31 − 11 − 5 = 3 available units. Atomically check and reserve three for one sibling. Defer the other with zero available and five protected. Ten simultaneous claims on one final unit must yield one reservation."
+ },
+ "9B": {
+  "task": "Next.js audio index has 18 units, ten spent. A six-unit lease expired after submission with no receipt. New job needs four. Write a ledger ruling and release condition in ≤45 words.",
+  "checks": [
+   "Keeps six units encumbered after expiry",
+   "Reports two available and defers the four-unit request",
+   "Reconciles original submission before releasing funds without resubmitting"
+  ],
+  "L": "Keep six reserved despite lease expiry. Missing receipts cannot establish nonpayment. Only 18 − 10 − 6 = 2 remain available. Defer the four-unit job. Reconcile against authoritative settlement records, book confirmed spend once and release only verified unused units before reassessing.",
+  "R": "Hold all six units as unresolved after submission. Lease expiry proves no cancellation. Only 18 − 10 − 6 = 2 remain available. Defer the four-unit job. Reconcile by submission ID, post confirmed charges and release only the verified unused balance. Never resubmit blindly."
+ },
+ "10A": {
+  "task": "Next.js mural register stripped leading zeros from private site code WALL-071's numeric labels, merging 007 and 7. Write a reusable synthetic regression card with applicability in ≤45 words.",
+  "checks": [
+   "Uses a fresh padded and unpadded pair without source identifiers",
+   "Preserves both distinct labels after round-trip",
+   "Restricts rule to text identifiers rather than numeric quantities"
+  ],
+  "L": "For opaque identifiers where padding matters, import synthetic text labels ‘0042’ and ‘42’. Save, reload and export. Assert two distinct records with both strings unchanged. A numeric cast should fail this test. Exclude quantities where both forms represent the same value.",
+  "R": "Synthetic register regression for identifiers where padding matters. Import labels ‘004’ and ‘4’ under fictitious site DEMO. Save, reload and export. Require two independently retrievable records with unchanged strings. Numeric coercion must fail this test. Exclude measured quantities."
+ },
+ "10B": {
+  "task": "Next.js language school sorted room strings lexically, putting source room L12 before L3. Alphanumeric serials require lexical order. Draft a transferable synthetic test card in ≤45 words.",
+  "checks": [
+   "Uses new numbered examples without L12 or L3",
+   "Shows natural numeric room ordering with differing digit lengths",
+   "Preserves lexical ordering for serials as a control"
+  ],
+  "L": "Synthetic sorting regression for rooms with a common prefix and numeric suffix. Insert R20 then R4. Require room order R4, R20. Reuse the strings as serials and require lexical R20, R4. Fail if either field inherits the other’s ordering rule.",
+  "R": "Seed synthetic rooms R21 and R4. Sort ascending by prefix and numeric suffix. Expect R4 before R21. Repeat with the same strings as serials and require lexical R21 before R4. Applying either comparator globally must fail one test."
+ },
+ "11A": {
+  "task": "Next.js print shop needs duplex SVG. June capture of Plot v4 §6 lists duplex PDF. Blog cites §6 for SVG. Private slug INK91. Write a research brief with safe query in ≤45 words.",
+  "checks": [
+   "Cites June Plot v4 §6 for duplex PDF",
+   "Marks duplex SVG unverified despite blog",
+   "Provides a generic duplex SVG query excluding INK91"
+  ],
+  "L": "Duplex SVG remains unverified. The June capture of Plot v4 §6 documents duplex PDF. The blog repeats that source without SVG evidence. Proposed public query “Plot v4 duplex SVG official documentation”. Independently print two synthetic SVG pages and inspect both sides of one sheet.",
+  "R": "The June capture of Plot v4 §6 documents duplex PDF. The blog repeats that citation without evidence for duplex SVG. SVG support remains unverified. Search “Plot v4 duplex SVG printing official documentation” and independently test two SVG pages on one physical sheet."
+ },
+ "11B": {
+  "task": "Next.js photo vault targets Pack 2.1. April capture of §8 promises metadata retention. Official erratum E3 excludes GPS on 2.1 mobile. Write a sourced scope ruling and falsifier in ≤45 words.",
+  "checks": [
+   "Attributes broad claim to April §8",
+   "Applies E3 only to 2.1 mobile GPS",
+   "Tests a known GPS tag through 2.1 mobile export"
+  ],
+  "L": "Official erratum E3 overrides April’s §8 retention promise for GPS on Pack 2.1 mobile. Other platforms and fields remain untested. Challenge the exclusion by independently round-tripping a synthetic geotagged photo on 2.1 mobile and verifying identical GPS coordinates in the exported file.",
+  "R": "April’s Pack 2.1 §8 promises metadata retention. Official erratum E3 excludes GPS on 2.1 mobile. Reject blanket retention there. Other platforms remain untested. Independently round-trip a synthetic geotagged image on that mobile build. Unchanged GPS coordinates would challenge E3 for that path."
+ },
+ "12A": {
+  "task": "Next.js studio directory. May conversions per unique visitor were 18/120 locally and 22/200 nationally. Rival claims 17% per session. Write comparable rates, gap and ranking limit in ≤45 words.",
+  "checks": [
+   "Computes 15% local and 11% national",
+   "Reports local lead of four percentage points",
+   "Excludes rival session rate from visitor ranking"
+  ],
+  "L": "May conversions per unique visitor were 18/120 = 15% locally and 22/200 = 11% nationally, a local lead of 4 percentage points. Repeat visits change session denominators. Exclude the rival’s 17% per session from rankings until period, population and denominator match.",
+  "R": "May conversions per unique visitor were 18/120 = 15% locally and 22/200 = 11% nationally. Local leads by four percentage points. The rival’s 17% uses sessions. Withhold ranking until all three share a period, conversion definition and denominator."
+ },
+ "12B": {
+  "task": "Next.js choir platform needs ten seats for twelve months. X costs 9 credits per seat monthly. Y costs 960 annually for ten. Z advertises 700 per concert. Write a comparison in ≤45 words.",
+  "checks": [
+   "Annualizes X to 1080 for ten seats",
+   "Reports Y saves 120 annually versus X",
+   "Excludes Z without concert count and equivalent coverage"
+  ],
+  "L": "For ten seats over twelve months, X costs 9 × 10 × 12 = 1,080 credits. Y costs 960, saving 120 annually or one credit per seat-month. Z’s advertised 700 per concert requires concert count and equivalent seat coverage before comparison.",
+  "R": "For ten seats over twelve months, X costs 9 × 10 × 12 = 1,080 credits. Y costs 960, saving 120 assuming equivalent coverage. Z costs 700 per concert. Ranking Z requires concert count and confirmation of equivalent seat access and term."
+ },
+ "13A": {
+  "task": "Next.js weather kiosk. Current v6 traces show A=800ms, B=1.2s. Mirror C republishes B. Archived v5 trace D=0.1s. Write an independent current mean and exclusions in ≤45 words.",
+  "checks": [
+   "Normalizes A and B to a mean of 1000ms or 1s",
+   "Excludes C as a duplicate of B",
+   "Excludes D for version mismatch"
+  ],
+  "L": "The current v6 mean across two independent traces is (800 ms + 1,200 ms) / 2 = 1,000 ms (1 second). A contributes 800 ms and B contributes 1.2 seconds. Exclude C as B’s duplicate and D as archived v5 evidence.",
+  "R": "The independent v6 mean is (800 ms + 1200 ms) / 2 = 1000 ms (1.0 s) from A and B. Exclude C because it republishes B and D because its 100 ms trace belongs to archived v5."
+ },
+ "13B": {
+  "task": "Next.js lending library v4. East lends 9/10 items, West 30/50. Summary repeats East. Last year's v3 rate was 84%. Reconstruct current pooled utilization with exclusions in ≤45 words.",
+  "checks": [
+   "Computes 39/60 or 65% using pooled counts",
+   "Counts East once despite summary",
+   "Excludes archived v3 rate"
+  ],
+  "L": "Current v4 pooled utilization is (9 + 30) / (10 + 50) = 39/60 = 65%. Count East and West once each, weighting by inventory size. Exclude the summary duplicating East and last year’s v3 rate of 84%.",
+  "R": "Current v4 pooled utilization is (9 + 30) / (10 + 50) = 39/60 = 65%. Count East and West once each. Exclude the summary because it duplicates East and last year’s 84% because it describes v3."
+ },
+ "14A": {
+  "task": "Next.js cutting planner compares manual layout, greedy packing and rotation search. Scrap falls with rotation but grain violations increase. Write a five-job synthetic comparison protocol in ≤45 words.",
+  "checks": [
+   "Runs all three methods on the same five jobs",
+   "Records scrap and time per job",
+   "Disqualifies grain violations regardless of scrap savings"
+  ],
+  "L": "Freeze five synthetic jobs including constrained and unrestricted grain. Run manual layout, greedy packing and rotation search on each with identical stock, parts and time limits. Independently reject any grain violation, overlap or missing part. Compare paired scrap and runtime only among fully valid methods.",
+  "R": "Run manual layout, greedy packing and rotation search on the same five synthetic jobs under equal budgets, including grain restrictions that forbid a waste-saving turn. Blindly score each layout for scrap, steps, runtime, cost, failures and grain violations. Reject any violating method before comparing scrap."
+ },
+ "14B": {
+  "task": "Next.js museum locator compares floor list, route overlay and landmark prompts. Overlay shortens paths but sometimes uses closed stairs. Write a five-route simulated trial and rejection rule in ≤45 words.",
+  "checks": [
+   "Tests all three methods on five matched routes with identical closures",
+   "Tracks steps and completion per route",
+   "Rejects closed-stair use without inferring visitor preference"
+  ],
+  "L": "Freeze five simulated routes including closed stairs and an accessible detour. Test floor list, route overlay and landmark prompts on each with identical endpoints, closures and time budgets. Independently reject any method using a closed or forbidden edge. Compare completions, distance and time.",
+  "R": "Simulate the same five routes with floor list, route overlay and landmark prompts. Include a closed staircase on the shortest route. Log steps, distance, time, cost, detours and failures per route. Reject any closure breach or unreachable destination. Simulation cannot establish visitor preference."
+ },
+ "15A": {
+  "task": "Next.js weaving workshop. Checkout loses the selected loom slot while valid pattern and contact fields remain. Replacement slots cost more. Write the recovery flow and button labels in ≤45 words.",
+  "checks": [
+   "Preserves pattern and contact fields",
+   "Explains lost availability and offers replacement selection",
+   "Shows changed price before explicit reconfirmation"
+  ],
+  "L": "Explain that the loom slot became unavailable. Preserve pattern and contact details. Offer ‘Choose another slot’ or ‘Cancel’. Show each replacement’s price, increase and new total. Recheck availability and price before ‘Confirm and pay [total]’. Require fresh consent for any change.",
+  "R": "Show ‘Slot unavailable’. Preserve pattern and contact details. Offer ‘Choose another slot’ and ‘Save draft’. Show each price increase and revised total. Require ‘Confirm new slot and price’. Recheck availability before charging. If lost again, return to choices with details intact."
+ },
+ "15B": {
+  "task": "Next.js zine editor. Draft changes title and caption. Server changes only caption. Saving reports conflict. Write a recovery flow with user choices and final confirmation in ≤45 words.",
+  "checks": [
+   "Carries forward local title",
+   "Shows both caption versions for explicit choice",
+   "Confirms save only after server acceptance"
+  ],
+  "L": "Keep the draft title. Show original, draft and server captions together. Offer ‘Keep mine’, ‘Use server caption’, ‘Edit merge’ or ‘Cancel and keep draft’. Review both fields, then ‘Confirm and save’ against the latest version. Reopen on another conflict. Confirm only after success.",
+  "R": "Keep the draft title. Show draft and server captions side by side. Offer ‘Keep mine’, ‘Use server caption’ or ‘Edit together’. Review the final title and caption before ‘Confirm and save’. Check the server version again and confirm success only after persistence."
+ },
+ "16A": {
+  "task": "Next.js Greek planetarium. Filters can return zero shows. A failed refresh leaves two old shows. Write Greek screen copy and actions for loading, empty, failed and successful states in ≤45 words.",
+  "checks": [
+   "Distinguishes loading from empty in Greek",
+   "Offers filter reset for zero results",
+   "Labels stale pair with retry separately from fresh success"
+  ],
+  "L": "«Φορτώνουμε τις προβολές…» [Ακύρωση]\n«Δεν βρέθηκαν προβολές με αυτά τα φίλτρα.» [Καθαρισμός φίλτρων]\n«Η ανανέωση απέτυχε. Οι 2 προβολές είναι από την προηγούμενη ενημέρωση.» [Νέα προσπάθεια]\n«Οι προβολές ενημερώθηκαν.» [Επιλογή προβολής]",
+  "R": "Αναζητούμε προβολές… «Ακύρωση».\nΔεν βρέθηκαν προβολές με αυτά τα φίλτρα. «Καθαρισμός φίλτρων».\nΗ ανανέωση απέτυχε. Οι δύο προηγούμενες προβολές ίσως έχουν αλλάξει. «Δοκιμή ξανά».\nΟι προβολές ενημερώθηκαν. «Δείτε ώρες και λεπτομέρειες»."
+ },
+ "16B": {
+  "task": "Next.js Greek poster studio. Upload can succeed while preview fails. Write Greek status lines and actions for no file, uploading, preview failure and ready in ≤45 words.",
+  "checks": [
+   "Separates file selection and uploading in Greek",
+   "Acknowledges stored upload and retries preview alone",
+   "Offers review or continuation in ready state"
+  ],
+  "L": "Δεν επιλέξατε αρχείο. «Επιλογή αφίσας».\nΗ αφίσα ανεβαίνει… «Ακύρωση».\nΗ αφίσα αποθηκεύτηκε, αλλά η προεπισκόπηση απέτυχε. «Νέα προσπάθεια προεπισκόπησης».\nΗ προεπισκόπηση είναι έτοιμη. «Έλεγχος αφίσας».",
+  "R": "«Δεν έχει επιλεγεί αρχείο.» [Επιλογή αρχείου]\n«Η μεταφόρτωση βρίσκεται σε εξέλιξη…» [Ακύρωση]\n«Το αρχείο ανέβηκε. Η προεπισκόπηση απέτυχε.» [Νέα προσπάθεια προεπισκόπησης]\n«Η προεπισκόπηση είναι έτοιμη.» [Άνοιγμα προεπισκόπησης]"
+ },
+ "17A": {
+  "task": "Next.js lighthouse guide prioritizes opening hours. X shows panoramic art but clips hours at 360px. Y shows hours at 360/1280px with repetitive icons. Write an art direction decision and fix in ≤45 words.",
+  "checks": [
+   "Recommends Y for opening-hour hierarchy",
+   "Connects X's 360px clipping to Y's readability at both widths",
+   "Addresses Y's repeated icons with a concrete refinement"
+  ],
+  "L": "Choose Y. Opening hours stay visible at 360px and 1280px. X’s panorama clips them at 360px. Give hours the strongest type hierarchy and replace repeated icons with one meaningful marker. Recheck both widths with long seasonal hours.",
+  "R": "Choose Y. Opening hours remain visible at 360px and 1280px. X’s panorama adds atmosphere but clips essential hours at 360px. Remove repeated icons and retain one lighthouse illustration below the schedule. Budget a small layout pass and retest long holiday hours at both widths."
+ },
+ "17B": {
+  "task": "Next.js chamber festival prioritizes performer names. X keeps names legible at 390/1440px with inconsistent spacing. Y has elegant uniform rhythm but truncates names at 390px. Write a direction and tradeoff in ≤45 words.",
+  "checks": [
+   "Chooses X for legibility at both widths",
+   "Identifies Y's narrow truncation despite consistent rhythm",
+   "Proposes a spacing correction preserving full names"
+  ],
+  "L": "Choose X. Performer names remain legible at 390px and 1440px. Y’s polished rhythm sacrifices names at 390px. Normalize X’s spacing around flexible, wrapping name blocks. Allow uneven row heights. Budget one spacing pass and check the longest names at both widths.",
+  "R": "Choose X for complete performer names at 390px and 1440px. Y’s uniform rhythm costs names at 390px. Standardize spacing between entries while allowing names to wrap and rows to grow. Recheck both widths with the longest names."
+ }
+}
