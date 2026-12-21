@@ -1,0 +1,80 @@
+[
+  {
+    "path": "skills/studio-evidence-check/SKILL.md",
+    "name": "studio-evidence-check",
+    "origin": "repository",
+    "sha256": "4b7d301e07a315fc6e970b4e3a84fe3db4133ef07bb233e305faf712e15b483a"
+  },
+  {
+    "path": "skills/studio-gm-decision/SKILL.md",
+    "name": "studio-gm-decision",
+    "origin": "repository",
+    "sha256": "ec065da7ace29fa774259f32f99b7291f7c1844875fefd3c3594f6943cf8c505"
+  },
+  {
+    "path": "skills/studio-independent-eval/SKILL.md",
+    "name": "studio-independent-eval",
+    "origin": "repository",
+    "sha256": "69d7bb1e9b5974f13a63908121b1b77d5cf45e1fed981789c27afe5c7468d4e8"
+  },
+  {
+    "path": "/opt/bcoders/python/playwright/driver/package/lib/tools/skills/playwright-cli/SKILL.md",
+    "name": "playwright-cli",
+    "origin": "package",
+    "sha256": "d0b07a4ff700c3033baa6316ac9b4171265432cb9ea57ede47dec1922861a413"
+  },
+  {
+    "path": "/opt/bcoders/python/playwright/driver/package/lib/tools/skills/playwright-component-testing/SKILL.md",
+    "name": "playwright-component-testing",
+    "origin": "package",
+    "sha256": "60f57b31767d562c30cc5332081418c2945f4d9c998efa6e09191333654dd429"
+  },
+  {
+    "path": "/opt/bcoders/python/playwright/driver/package/lib/tools/skills/playwright-trace/SKILL.md",
+    "name": "playwright-trace",
+    "origin": "package",
+    "sha256": "e8d7534236f3fd8cc14f3a9441f3da5bf1ba024d88fa40b5a1d6fc8219e0cc5d"
+  },
+  {
+    "path": "/var/lib/bc-pro/codex/skills/.system/create-statusline/SKILL.md",
+    "name": "create-statusline",
+    "origin": "codex",
+    "sha256": "5d1d616ab6d334ac8f6fcff6de7d21c974eb02a349e54b42538bf8aa8dcea26e"
+  },
+  {
+    "path": "/var/lib/bc-pro/codex/skills/.system/imagegen/SKILL.md",
+    "name": "imagegen",
+    "origin": "codex",
+    "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba"
+  },
+  {
+    "path": "/var/lib/bc-pro/codex/skills/.system/match-settings-to-the-task/SKILL.md",
+    "name": "match-settings-to-the-task",
+    "origin": "codex",
+    "sha256": "4d901c4364191f7c79525ee7e8ab38807d5f3e9ec5b0aedc8340fbf6824bd901"
+  },
+  {
+    "path": "/var/lib/bc-pro/codex/skills/.system/openai-docs/SKILL.md",
+    "name": "openai-docs",
+    "origin": "codex",
+    "sha256": "4db32796ccb3a742a5cdccff3a74f23d24870a0bb2ae11d0b8447c9c210f600a"
+  },
+  {
+    "path": "/var/lib/bc-pro/codex/skills/.system/review-agent/SKILL.md",
+    "name": "review-agent",
+    "origin": "codex",
+    "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+  },
+  {
+    "path": "/var/lib/bc-pro/codex/skills/.system/skill-creator/SKILL.md",
+    "name": "skill-creator",
+    "origin": "codex",
+    "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+  },
+  {
+    "path": "/var/lib/bc-pro/codex/skills/.system/skill-installer/SKILL.md",
+    "name": "skill-installer",
+    "origin": "codex",
+    "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+  }
+]
