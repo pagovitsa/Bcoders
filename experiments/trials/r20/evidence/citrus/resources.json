@@ -1,0 +1,17 @@
+{
+  "build": {
+    "elapsedSec": 6.95,
+    "userSec": 7.62,
+    "systemSec": 0.97,
+    "peakKiB": 456092.0
+  },
+  "browser": {
+    "elapsedSec": 1.94,
+    "userSec": 1.07,
+    "systemSec": 0.41,
+    "peakKiB": 224400.0
+  },
+  "chars": 8044,
+  "sourceSha256": "7ae198cd1bd91ca0c8c4a1b8bee282a76fad00dea82d97f6d5ab1784bc99e4aa",
+  "htmlBytes": 233045
+}

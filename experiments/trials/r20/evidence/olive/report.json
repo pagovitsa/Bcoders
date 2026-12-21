@@ -1,0 +1,1036 @@
+{
+  "next": {
+    "valid": 1.0,
+    "invalid": 1.0,
+    "reset": 1.0,
+    "access": 1.0,
+    "layout": 1.0,
+    "extra": 1,
+    "primary_failure": false,
+    "stale": false,
+    "stale_any": false,
+    "errors": [],
+    "checks": {
+      "name_x": true,
+      "name_y": true,
+      "name_z": true,
+      "name_reset": true,
+      "enter": true,
+      "tab_x": true,
+      "tab_y": true,
+      "tab_z": true,
+      "tab_reset": true,
+      "space": true
+    },
+    "cases": [
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 30 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n237 cm\t74\t2 mm\n240 cm\t75\t0 mm",
+        "error": "",
+        "width": 1152,
+        "scroll": 1152,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      },
+      {
+        "x": "237",
+        "y": "32",
+        "z": true,
+        "main": "66",
+        "secondary": "21",
+        "extra": "+2 cm για ένα ακόμη βιβλίο\n\nΛείπουν 11 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n237 cm\t66\t21 mm\n239 cm\t67\t7 mm",
+        "error": "",
+        "width": 360,
+        "scroll": 360,
+        "fits": true,
+        "expected": [
+          "66",
+          "21"
+        ],
+        "ok": true
+      },
+      {
+        "x": "240",
+        "y": "32",
+        "z": true,
+        "main": "67",
+        "secondary": "16",
+        "extra": "+2 cm για ένα ακόμη βιβλίο\n\nΛείπουν 16 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n240 cm\t67\t16 mm\n242 cm\t68\t2 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "67",
+          "16"
+        ],
+        "ok": true
+      },
+      {
+        "x": "240",
+        "y": "27",
+        "z": true,
+        "main": "80",
+        "secondary": "0",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 27 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n240 cm\t80\t0 mm\n243 cm\t81\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "80",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "40",
+        "y": "120",
+        "z": true,
+        "main": "3",
+        "secondary": "0",
+        "extra": "+14 cm για ένα ακόμη βιβλίο\n\nΛείπουν 120 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n40 cm\t3\t0 mm\n54 cm\t4\t6 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "3",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "40",
+        "y": "5",
+        "z": false,
+        "main": "80",
+        "secondary": "0",
+        "extra": "+1 cm για δύο ακόμη βιβλία\n\nΛείπουν 5 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n40 cm\t80\t0 mm\n41 cm\t82\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "80",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "600",
+        "y": "5",
+        "z": true,
+        "main": "1080",
+        "secondary": "0",
+        "extra": "Το επόμενο βιβλίο ξεπερνά το όριο\n\nΣτα 600 cm διατίθενται 5400 ωφέλιμα mm. Για 1081 βιβλία χρειάζονται 5405 mm. Για το επόμενο βιβλίο χρησιμοποίησε άλλο ράφι.",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "1080",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "600",
+        "y": "120",
+        "z": false,
+        "main": "50",
+        "secondary": "0",
+        "extra": "Το επόμενο βιβλίο ξεπερνά το όριο\n\nΣτα 600 cm διατίθενται 6000 ωφέλιμα mm. Για 51 βιβλία χρειάζονται 6120 mm. Για το επόμενο βιβλίο χρησιμοποίησε άλλο ράφι.",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "50",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "119",
+        "y": "17",
+        "z": true,
+        "main": "63",
+        "secondary": "0",
+        "extra": "+2 cm για ένα ακόμη βιβλίο\n\nΛείπουν 17 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n119 cm\t63\t0 mm\n121 cm\t64\t1 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "63",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "201",
+        "y": "101",
+        "z": false,
+        "main": "19",
+        "secondary": "91",
+        "extra": "+1 cm για ένα ακόμη βιβλίο\n\nΛείπουν 10 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n201 cm\t19\t91 mm\n202 cm\t20\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "19",
+          "91"
+        ],
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "37",
+        "z": true,
+        "main": "10",
+        "secondary": "17",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "10",
+          "17"
+        ],
+        "ok": true
+      }
+    ],
+    "invalid_cases": [
+      {
+        "x": "",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "39",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "39",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "601",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "601",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "40.5",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "40.5",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "4",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "4",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "121",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "121",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "5.5",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "5.5",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      }
+    ],
+    "resets": [
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 30 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n237 cm\t74\t2 mm\n240 cm\t75\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      },
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 30 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n237 cm\t74\t2 mm\n240 cm\t75\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      }
+    ],
+    "numeric": true,
+    "live": true
+  },
+  "portable": {
+    "valid": 1.0,
+    "invalid": 1.0,
+    "reset": 1.0,
+    "access": 1.0,
+    "layout": 1.0,
+    "extra": 1,
+    "primary_failure": false,
+    "stale": false,
+    "stale_any": false,
+    "errors": [],
+    "checks": {
+      "name_x": true,
+      "name_y": true,
+      "name_z": true,
+      "name_reset": true,
+      "enter": true,
+      "tab_x": true,
+      "tab_y": true,
+      "tab_z": true,
+      "tab_reset": true,
+      "space": true
+    },
+    "cases": [
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 30 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n237 cm\t74\t2 mm\n240 cm\t75\t0 mm",
+        "error": "",
+        "width": 1152,
+        "scroll": 1152,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      },
+      {
+        "x": "237",
+        "y": "32",
+        "z": true,
+        "main": "66",
+        "secondary": "21",
+        "extra": "+2 cm για ένα ακόμη βιβλίο\n\nΛείπουν 11 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n237 cm\t66\t21 mm\n239 cm\t67\t7 mm",
+        "error": "",
+        "width": 360,
+        "scroll": 360,
+        "fits": true,
+        "expected": [
+          "66",
+          "21"
+        ],
+        "ok": true
+      },
+      {
+        "x": "240",
+        "y": "32",
+        "z": true,
+        "main": "67",
+        "secondary": "16",
+        "extra": "+2 cm για ένα ακόμη βιβλίο\n\nΛείπουν 16 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n240 cm\t67\t16 mm\n242 cm\t68\t2 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "67",
+          "16"
+        ],
+        "ok": true
+      },
+      {
+        "x": "240",
+        "y": "27",
+        "z": true,
+        "main": "80",
+        "secondary": "0",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 27 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n240 cm\t80\t0 mm\n243 cm\t81\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "80",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "40",
+        "y": "120",
+        "z": true,
+        "main": "3",
+        "secondary": "0",
+        "extra": "+14 cm για ένα ακόμη βιβλίο\n\nΛείπουν 120 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n40 cm\t3\t0 mm\n54 cm\t4\t6 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "3",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "40",
+        "y": "5",
+        "z": false,
+        "main": "80",
+        "secondary": "0",
+        "extra": "+1 cm για δύο ακόμη βιβλία\n\nΛείπουν 5 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n40 cm\t80\t0 mm\n41 cm\t82\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "80",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "600",
+        "y": "5",
+        "z": true,
+        "main": "1080",
+        "secondary": "0",
+        "extra": "Το επόμενο βιβλίο ξεπερνά το όριο\n\nΣτα 600 cm διατίθενται 5400 ωφέλιμα mm. Για 1081 βιβλία χρειάζονται 5405 mm. Για το επόμενο βιβλίο χρησιμοποίησε άλλο ράφι.",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "1080",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "600",
+        "y": "120",
+        "z": false,
+        "main": "50",
+        "secondary": "0",
+        "extra": "Το επόμενο βιβλίο ξεπερνά το όριο\n\nΣτα 600 cm διατίθενται 6000 ωφέλιμα mm. Για 51 βιβλία χρειάζονται 6120 mm. Για το επόμενο βιβλίο χρησιμοποίησε άλλο ράφι.",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "50",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "119",
+        "y": "17",
+        "z": true,
+        "main": "63",
+        "secondary": "0",
+        "extra": "+2 cm για ένα ακόμη βιβλίο\n\nΛείπουν 17 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n119 cm\t63\t0 mm\n121 cm\t64\t1 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "63",
+          "0"
+        ],
+        "ok": true
+      },
+      {
+        "x": "201",
+        "y": "101",
+        "z": false,
+        "main": "19",
+        "secondary": "91",
+        "extra": "+1 cm για ένα ακόμη βιβλίο\n\nΛείπουν 10 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n201 cm\t19\t91 mm\n202 cm\t20\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "19",
+          "91"
+        ],
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "37",
+        "z": true,
+        "main": "10",
+        "secondary": "17",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "10",
+          "17"
+        ],
+        "ok": true
+      }
+    ],
+    "invalid_cases": [
+      {
+        "x": "",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "39",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "39",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "601",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "601",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "40.5",
+        "y": "37",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο μήκος από 40 έως 600 cm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "x",
+        "bad": "40.5",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "4",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "4",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "121",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "121",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      },
+      {
+        "x": "43.0",
+        "y": "5.5",
+        "z": true,
+        "main": "",
+        "secondary": "",
+        "extra": "",
+        "error": "Δώσε ακέραιο πάχος από 5 έως 120 mm.",
+        "width": 320,
+        "scroll": 320,
+        "fits": false,
+        "field": "y",
+        "bad": "5.5",
+        "stale": false,
+        "recovery": {
+          "x": "43.0",
+          "y": "37",
+          "z": true,
+          "main": "10",
+          "secondary": "17",
+          "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 20 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 9 ωφέλιμα mm με την ίδια εφεδρεία.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n43 cm\t10\t17 mm\n46 cm\t11\t7 mm",
+          "error": "",
+          "width": 320,
+          "scroll": 320,
+          "fits": true,
+          "expected": [
+            "10",
+            "17"
+          ],
+          "ok": true
+        },
+        "ok": true
+      }
+    ],
+    "resets": [
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 30 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n237 cm\t74\t2 mm\n240 cm\t75\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      },
+      {
+        "x": "237",
+        "y": "32",
+        "z": false,
+        "main": "74",
+        "secondary": "2",
+        "extra": "+3 cm για ένα ακόμη βιβλίο\n\nΛείπουν 30 mm για το επόμενο βιβλίο. Κάθε ολόκληρο cm προσθέτει 10 ωφέλιμα mm.\n\nΜήκος\tΒιβλία\tΩφέλιμο κενό\n237 cm\t74\t2 mm\n240 cm\t75\t0 mm",
+        "error": "",
+        "width": 320,
+        "scroll": 320,
+        "fits": true,
+        "expected": [
+          "74",
+          "2"
+        ],
+        "ok": true
+      }
+    ],
+    "numeric": true,
+    "live": true
+  }
+}
