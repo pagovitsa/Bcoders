@@ -16,6 +16,17 @@ function text(value: unknown, pattern = /^[^\u0000-\u001f]{1,100}$/u) {
   if (typeof value !== 'string' || value !== value.trim() || !pattern.test(value)) invalid()
   return value
 }
+function group(value: unknown, seats: number): { adults: number, children: number, offer: 'SAVE10' | null } | undefined {
+  if (value === undefined) return
+  if (!value || typeof value !== 'object' || Array.isArray(value)) invalid()
+  const fields = value as Input
+  shape(fields, 'adults children offer')
+  const adults = count(fields.adults)
+  const { children, offer } = fields
+  if (typeof children !== 'number' || !Number.isInteger(children) || children < 0 ||
+      adults + children !== seats || (offer !== null && offer !== 'SAVE10')) invalid()
+  return { adults, children, offer }
+}
 function count(value: unknown) {
   if (typeof value !== 'number' || !Number.isInteger(value) || value < 1 || value > 200) invalid()
   return value
@@ -90,7 +101,8 @@ async function handle(request: Request, op: string, headers: Headers) {
       if (op === 'version') return { version: await version(tx, tenant) }
       if (op === 'report' || op === 'export') {
         if (user.role === 'driver') reject(403, 'Χωρίς πρόσβαση')
-        return report(tx, tenant, url.searchParams.get('day'))
+        if (url.searchParams.getAll('day').length > 1 || url.searchParams.getAll('shift').length > 1) invalid()
+        return report(tx, tenant, url.searchParams.get('day'), url.searchParams.get('shift'))
       }
       if (op === 'vouchers') {
         requireRole('staff')
@@ -147,12 +159,14 @@ async function handle(request: Request, op: string, headers: Headers) {
       case 'holds':
       case 'bookings': {
         requireRole('staff')
-        shape(body, op === 'holds' ? 'outboundId returnId seats key ttlSeconds' : 'outboundId returnId seats key')
+        const keys = op === 'holds' ? 'outboundId returnId seats key ttlSeconds' : 'outboundId returnId seats key'
+        shape(body, Object.hasOwn(body,'fare') ? keys + ' fare' : keys)
+        const seats = count(body.seats)
         const ttl = op === 'holds' ? body.ttlSeconds : null
         if (op === 'holds' && (typeof ttl !== 'number' || !Number.isInteger(ttl) || ttl < 1 || ttl > 900)) invalid()
-        return book(tx, user, text(body.outboundId), text(body.returnId), count(body.seats),
+        return book(tx, user, text(body.outboundId), text(body.returnId), seats,
           text(body.key, /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i).toLowerCase(),
-          typeof ttl === 'number' ? ttl : null)
+          typeof ttl === 'number' ? ttl : null, group(body.fare, seats))
       }
       case 'board':
         requireRole('driver')

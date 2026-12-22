@@ -1,0 +1,1 @@
+ALTER TABLE "Voucher" ADD COLUMN "fare" JSONB;

@@ -21,6 +21,7 @@ for n in {01..09};do
  grep -q "^PASS FS$n " "$out/transfer.log"
  grep -qx "START mutant$n" "$out/transfer.log"
 done
+grep -q '^PASS case11 Athens' "$out/transfer.log"
 grep -qx 'FS10 PASS 90 36 digital only' "$out/transfer.log"
 grep -q '^PASS rollback, database restart and independent restore' "$out/transfer.log"
 grep -q '^PASS lost response, hard refresh' "$out/stock.log"

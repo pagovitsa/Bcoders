@@ -50,6 +50,19 @@ export function Setup({ submit, state }: Submit & { state: State }) {
 
 export const roles = { admin: "Διαχείριση", staff: "Κρατήσεις", driver: "Επιβιβάσεις" }
 
+export function Passengers() {
+  return <>
+    <label>Θέσεις συνολικά<input name="seats" type="number" min="1" max="200" defaultValue="1" required/></label>
+    <label>Παιδιά στις παραπάνω θέσεις<input name="children" type="number" min="0" max="199" defaultValue="0" required/></label>
+    <label>Προσφορά<select name="offer">
+      <option value="">Χωρίς έκπτωση</option>
+      <option value="SAVE10">SAVE10 · 10% στην υπηρεσία</option>
+    </select></label>
+    <p>Τουλάχιστον ένας ενήλικας ανά κράτηση. Μετάβαση Ιούνιο–Αύγουστο 16 € ανά ενήλικα, αλλιώς 12 €. Παιδιά στη μισή τιμή. Επιπλέον 50 € ανά θέση επί του οχήματος.</p>
+    <p>Οι ώρες αναχώρησης εμφανίζονται σε ώρα Ελλάδας.</p>
+  </>
+}
+
 export function Counter({ submit, state, ticket }: Submit & { state: State, ticket: Voucher | null }) {
   const options = state.departures.map(d =>
     <option key={d.id} value={d.id} disabled={d.available < 1}>{d.name} · {when(d)} · {d.available} διαθέσιμες</option>)
@@ -58,7 +71,7 @@ export function Counter({ submit, state, ticket }: Submit & { state: State, tick
       <h2>Νέα κράτηση</h2>
       <label>Μετάβαση<select name="outboundId" required><option value="">Επιλογή αναχώρησης</option>{options}</select></label>
       <label>Επιστροφή<select name="returnId" required><option value="">Επιλογή επιστροφής</option>{options}</select></label>
-      <label>Θέσεις<input name="seats" type="number" min="1" defaultValue="1" required/></label>
+      <Passengers/>
       <button>Έκδοση voucher</button>
     </form>
     <form id="search" onSubmit={submit}>

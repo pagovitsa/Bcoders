@@ -1,0 +1,78 @@
+3b83314aea9120949bb9c22a26435856e8115414 4ca33307a9690a03f986956810c302fbbfd6538e
+2026-12-22T03:18:29Z
+2026-12-22T03:23:26Z
+f43e35b92b0173caa318b469af18420d4b409f0e65f3352bc734a37ae89a1e9a  p1-evidence.json
+efab007f28e5aaca4066795c5ae2622636ed65dc7b0d925295acb54297c97397  ../post-3b83314aea9120949bb9c22a26435856e8115414.log
+1398d055ee7bcadffd8a4efb8016f2478277ee1081bde2b91386844f5e28e594  clients.log
+adb8320de943366e616cf4a76680710ba1c935b647ef5b05e86a8c9051d6c2c6  maintenance.log
+a538aa92a925222b004bf620052975913609f5753bcb0953f15f9152280aa6ce  stock.log
+d15da39d255ffe7c916fb4458b2350fd4450aa33ee1c290f6f72dcc4278ec9ef  transfer.log
+PASS local navigation and PDF policy
+PASS digital voucher node 48
+PASS digital voucher java 48
+PASS digital voucher node 80
+PASS digital voucher java 80
+PASS digital voucher node 102
+PASS digital voucher java 102
+PASS
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+MUSEUM baseline [12, 2, 5]
+MUSEUM first [2, 5, 12]
+LAB RELEASE 9d1393da225e9e9f6b339950567283234d65da7ea008363a2ce2b9fceda6f892
+PASS GM synthetic QA maintenance fef00d6c87fd3f0b7473941b4205c4fd3c4679f8a7369e69643e87ab39ee9e5d
+MUSEUM second [2, 5, 12]
+LAB RELEASE 68f72aee7b7f6601845728f99174c3cea7c95a67e423a98ebc224e9209fb57c5
+PASS GM synthetic QA maintenance ed9bf7606a66429f2fc4336e989df74ef09be8953a7c8a53c81b861949de210a
+PASS
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+PASS role, warehouse, invalid quantity and transfer rollback
+reserve peak overlapping handlers 2 / 2
+PASS overlapping last-item requests, single reservation, authorized return and replay
+PASS lost response, hard refresh and stable reservation key
+PASS transfer, conflicting key, mobile reserve/return and persisted stock
+LAB RELEASE 64445d28409729bf4ee5e2d12f4a29cfe16ea7daa144188f15b992921d255f39
+PASS GM synthetic QA stock 9ed813083df4e76791d72f510e2bb0eca4f67d441b9340e8377458b25fdfc855
+PASS
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+PASS 8 clerks, 1 voucher, 7 conflicts, same-key replay and remaining seats
+PASS mobile booking, separate lookup, assigned-only boarding and duplicate confirmation
+PASS two tenants, final availability and persisted vouchers
+LAB RELEASE ef01eb556eae6fd214b86b7fd5e06a1177c63b526a7a8c8e7f033663afdf87f0
+PASS GM synthetic QA transfer b61c69e3fb4753a304a22f538f74551ca50149f3437c1e27f81b3bc109da3056
+bookings peak overlapping handlers 8 / 8
+PASS FS01 last seat
+bookings peak overlapping handlers 2 / 2
+PASS FS02 discarded response bodies and replay
+bookings peak overlapping handlers 2 / 2
+PASS FS03 shared seats (25, 14)
+bookings peak overlapping handlers 2 / 2
+PASS FS03 shared seats (3, 5)
+PASS FS04 private updates, reports and exports
+PASS FS05 reconnect, draft and revocation
+PASS FS06 board cut before send and after commit, repeat and wrong assignment
+pay peak overlapping handlers 16 / 16
+PASS FS07 16 concurrent payments + replay, stable receipt, split amounts and simulator
+PASS rollback, database restart and independent restore 819664b15d68007d945910f2ed38d9f85251fbd46118e7fd6f76bf4b2bf65e38  -
+PASS FS08 expired hold resold, duplicate late notification
+schedule?tenant=a peak overlapping handlers 16 / 16
+PASS FS09 16 public requests with cache hits for both tenants
+FS10 PASS 90 36 digital only
+START mutant01
+START mutant02
+START mutant03
+START mutant04
+START mutant05
+START mutant06
+START mutant07
+START mutant08
+START mutant09
+LAB RELEASE f469cb5784c6e4ebce947ab14bc3e7321c4fc2d6f7cc321fd4d7ac7d97c8ffe2
+PASS GM synthetic QA transfer e18e5b81c8c60895169afebd3cd6c56a3eb64462e70e4f3170007db8fd08b1ed
+PASS
+END unit
+END pair
+END counter
+END intake

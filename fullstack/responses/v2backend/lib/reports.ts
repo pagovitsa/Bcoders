@@ -5,14 +5,18 @@ const athens = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit'
 })
 
-export async function report(tx: Tx, tenant: string, day: string | null) {
+const hour = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Athens', hour: '2-digit', hourCycle: 'h23' })
+
+export async function report(tx: Tx, tenant: string, day: string | null, shift: string | null) {
+  if (shift !== null && (!day || !['morning','evening'].includes(shift))) reject(400, 'Μη έγκυρη βάρδια')
   if (day !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day))
       || new Date(day).toISOString().slice(0,10) !== day)) reject(400, 'Μη έγκυρη ημερομηνία')
-  const included = (row: { createdAt: Date | null }) => !day || (row.createdAt && athens.format(row.createdAt) === day)
+  const included = ({ createdAt }: { createdAt: Date | null }) => !day || (createdAt && athens.format(createdAt) === day &&
+    (!shift || (Number(hour.format(createdAt)) < 12 ? 'morning' : 'evening') === shift))
   const where = { tenant }
   const vouchers = (await tx.voucher.findMany({ where, select: {
     code: true, seats: true, outboundId: true, returnId: true, status: true, paid: true,
-    serviceCents: true, onboardCents: true, createdAt: true, ttlSeconds: true
+    serviceCents: true, onboardCents: true, createdAt: true, ttlSeconds: true, fare: true
   } })).filter(included)
   const allReceipts = await tx.receipt.findMany({ where })
   const receipts = allReceipts.filter(included)
@@ -22,7 +26,7 @@ export async function report(tx: Tx, tenant: string, day: string | null) {
   const outbox = (await tx.outbox.findMany({ where: { voucher: { tenant } } })).filter(included)
   const refunded = new Set(calls.filter(c => c.kind === 'refund').map(c => c.code))
   return {
-    tenant, day, vouchers, receipts, reviews, calls, boardings, outbox,
+    tenant, day, shift, vouchers, receipts, reviews, calls, boardings, outbox,
     serviceCents: receipts.reduce((sum,r) => sum + r.serviceCents, 0),
     onboardCents: receipts.reduce((sum,r) => sum + r.onboardCents, 0),
     refundCents: allReceipts.reduce((sum,r) => sum + (refunded.has(r.code) ? r.serviceCents : 0), 0)

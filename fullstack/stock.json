@@ -12,6 +12,9 @@
           29,
           43
         ]
+      ],
+      "checks": [
+        "stock/check.py"
       ]
     }
   ]

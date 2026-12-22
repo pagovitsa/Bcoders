@@ -5,7 +5,10 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {lab,one,pool,tx} from '../current/runtime/db.mjs'
 import {hash} from '../current/runtime/rpc.mjs'
 import {edition} from './procedures.mjs'
-import {enqueue,initialize} from './manager.mjs'
+import {createServer} from 'node:http'
+import {once} from 'node:events'
+import {spawn} from 'node:child_process'
+import {enqueue,initialize,http} from './manager.mjs'
 import {operate,record} from './operations.mjs'
 import {initLab} from './lab-db.mjs'
 
@@ -15,12 +18,29 @@ assert.ok(['transfer','maintenance','stock'].includes(suite))
 const plan=readFileSync('/study/'+suite+'.json','utf8')
 const config=JSON.parse(plan)
 const file='/tmp/manager/request.json'
-const text='Εργαστηριακή δοκιμή '+suite+' '+hash(plan)
 const prior=action==='revise'||(action==='finish'&&config.releases.length>1)
+const brief=config.releases[prior?1:0].brief
+const text=typeof brief==='string'?JSON.parse(readFileSync('/study/'+brief,'utf8')).goal.replace(/^> /,''):brief.goal||brief.change
+assert.ok(text)
 const base=prior?readFileSync('/tmp/manager/first.pass','utf8'):null
 const options={scope:'fullstack',platform:'web',fullstack:{
  mode:prior?'revise':config.import?'import':'create',suite,digest:base??config.approved??null}}
 const read=()=>JSON.parse(readFileSync(file,'utf8'))
+async function browser(input){
+ const server=createServer(http)
+ try{
+  server.listen('/tmp/manager/lab.sock')
+  await once(server,'listening')
+  const child=spawn('python3',['-IB','/study/qa/handoff.py'],{
+   stdio:['pipe','pipe','inherit'],env:{...process.env,HOME:'/tmp/manager',PLAYWRIGHT_BROWSERS_PATH:'/opt/bcoders/browsers'}})
+  const ended=once(child,'close')
+  child.stdin.end(JSON.stringify(input))
+  let output=''
+  for await(const chunk of child.stdout)output+=chunk
+  assert.equal((await ended)[0],0)
+  return output.trim()
+ }finally{server.close()}
+}
 async function locked(c,id){
  const control=await one(c,'SELECT paused FROM control FOR UPDATE')
  assert.equal(control.paused,false)
@@ -63,6 +83,8 @@ async function accept(request,proof){
   assert.deepEqual(proof.request,request)
   assert.match(proof.source,/^[a-f0-9]{64}$/)
   const phase=prior?'second':'first'
+  assert.deepEqual(proof.inventory,JSON.parse(readFileSync('/tmp/manager/'+phase+'.inventory','utf8')))
+  assert.deepEqual(proof.inventory.checks,config.releases[prior?1:0].checks)
   const zip=readFileSync('/tmp/manager/'+phase+'.zip')
   assert.equal(hash(zip),proof.archive)
   assert.equal(readFileSync('/tmp/manager/'+phase+'.pass','utf8'),proof.source)
@@ -92,7 +114,7 @@ try {
   const cancelled=await claim(await submit())
   assert.equal(await operate({id:cancelled.id,version:cancelled.version,action:'cancel'}),200)
   await assert.rejects(claim(cancelled.id),assert.AssertionError)
-  const request=await claim(await submit())
+  const request=await claim(await browser({text,options}))
   await assert.rejects(claim(request.id),assert.AssertionError)
   writeFileSync(file,JSON.stringify(request),{flag:prior?'w':'wx',mode:0o600})
   console.log('GM CLAIM',suite,request.id)
@@ -107,6 +129,7 @@ try {
   await assert.rejects(accept(request,proof),assert.AssertionError)
   assert.equal((await one(pool,"SELECT count(*)::int AS n FROM office_records WHERE kind='synthetic-qa'")).n,prior?2:1)
   assert.equal(hash((await one(pool,'SELECT archive FROM lab_packages WHERE job=$1',[request.id])).archive),proof.archive)
+  await browser({proof:proof.archive})
   console.log('PASS GM synthetic QA',suite,proof.archive)
  }
 }finally{await pool.end()}

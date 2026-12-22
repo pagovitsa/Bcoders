@@ -5,7 +5,7 @@ import type { current } from './auth'
 
 export type Actor = Awaited<ReturnType<typeof current>>
 export type Tx = Prisma.TransactionClient
-const ticket = { code: true, outboundId: true, returnId: true, seats: true, boarded: true,
+const ticket = { code: true, outboundId: true, returnId: true, seats: true, boarded: true, fare: true,
   serviceCents: true, onboardCents: true, paid: true, expiresAt: true, status: true } as const
 const missing = (): never => reject(404, 'Δεν βρέθηκε')
 const conflict = (): never => reject(409, 'Η ενέργεια δεν επιτρέπεται στην τρέχουσα κατάσταση')
@@ -121,22 +121,43 @@ async function reserve(tx: Tx, tenant: string, outboundId: string, returnId: str
   if (legs[0].id !== outboundId || legs[0].startsAt >= legs[1].startsAt || legs[0].startsAt <= new Date()
       || legs[0].pool === legs[1].pool) reject(400, 'Μη έγκυρη σειρά ή ώρα αναχώρησης')
   for (const leg of legs) await adjust(tx, leg.pool, -seats)
+  return legs[0].startsAt
 }
 
-export async function book(tx: Tx, user: Actor, outboundId: string, returnId: string, seats: number, key: string, ttlSeconds: number | null) {
+type Group = { adults: number, children: number, offer: 'SAVE10' | null }
+const month = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Athens', month: 'numeric' })
+
+function highSeason(departure: Date) {
+  return [6,7,8].includes(Number(month.format(departure)))
+}
+
+function price(group: Group, departure: Date) {
+  const peak = highSeason(departure)
+  const gross = (peak ? 800 : 600) * (2 * group.adults + group.children)
+  const discountCents = group.offer ? gross / 10 : 0
+  return { serviceCents: gross - discountCents, fare: { ...group, discountCents, season: peak ? 'peak' : 'regular' } }
+}
+
+function sameGroup(fare: Prisma.JsonValue, group?: Group) {
+  if (!group) return fare === null
+  return fare && typeof fare === 'object' && !Array.isArray(fare) && fare.adults === group.adults &&
+    fare.children === group.children && fare.offer === group.offer
+}
+
+export async function book(tx: Tx, user: Actor, outboundId: string, returnId: string, seats: number, key: string, ttlSeconds: number | null, group?: Group) {
   const { tenant, id: staffId } = user
   const existing = await tx.voucher.findFirst({ where: { tenant, staffId, key } })
   if (existing) {
     if (existing.originalOut !== outboundId || existing.originalBack !== returnId ||
-        existing.seats !== seats || existing.ttlSeconds !== ttlSeconds) conflict()
+        existing.seats !== seats || existing.ttlSeconds !== ttlSeconds || !sameGroup(existing.fare, group)) conflict()
     return lookup(tenant, existing.code, tx)
   }
-  await reserve(tx, tenant, outboundId, returnId, seats)
+  const start = await reserve(tx, tenant, outboundId, returnId, seats)
   const code = randomBytes(10).toString('hex').toUpperCase()
   const voucher = await tx.voucher.create({
     data: { tenant, staffId, key, seats, outboundId, returnId, code,
       originalOut: outboundId, originalBack: returnId, createdAt: new Date(),
-      serviceCents: 1234 * seats, onboardCents: 5000 * seats,
+      ...(group ? price(group, start) : { serviceCents: 1234 * seats }), onboardCents: 5000 * seats,
       ttlSeconds, expiresAt: ttlSeconds ? new Date(Date.now() + ttlSeconds * 1000) : null,
       status: ttlSeconds ? 'held' : 'confirmed'
     }, select: ticket
@@ -191,7 +212,11 @@ export async function modify(tx: Tx, tenant: string, code: string, op: 'cancel' 
   await release(tx, voucher)
   if (legs) {
     const [outboundId, returnId] = legs
-    await reserve(tx, tenant, outboundId, returnId, voucher.seats)
+    const next = await reserve(tx, tenant, outboundId, returnId, voucher.seats)
+    // An ordinary reschedule cannot silently change the agreed tariff.
+    const fare = voucher.fare
+    if (fare !== null && (typeof fare !== 'object' || Array.isArray(fare) ||
+        fare.season !== (highSeason(next) ? 'peak' : 'regular'))) conflict()
     return tx.voucher.update({ where: { tenant, code }, data: { outboundId, returnId }, select: ticket })
   }
   if (op === 'refund') {

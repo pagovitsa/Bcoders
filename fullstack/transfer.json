@@ -14,11 +14,14 @@
           27,
           38
         ]
+      ],
+      "checks": [
+        "qa/first.py"
       ]
     },
     {
       "brief": {
-        "change": "shared capacity, recovery, accounting and print",
+        "change": "shared capacity, recovery, accounting, print, seasonal group fares, offers and Athens shift reports",
         "acceptance": "FS01–FS10"
       },
       "steps": [
@@ -37,6 +40,13 @@
           29,
           43
         ]
+      ],
+      "checks": [
+        "qa/second.py",
+        "qa/paper.py",
+        "qa/fares.py",
+        "qa/mutations.py",
+        "recovery.sh"
       ]
     }
   ]

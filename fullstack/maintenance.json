@@ -13,6 +13,9 @@
           27,
           38
         ]
+      ],
+      "checks": [
+        "maintenance/check.py"
       ]
     },
     {
@@ -25,6 +28,9 @@
           29,
           43
         ]
+      ],
+      "checks": [
+        "maintenance/check.py"
       ]
     }
   ]

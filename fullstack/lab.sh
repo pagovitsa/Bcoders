@@ -66,7 +66,7 @@ app node node_modules/eslint/bin/eslint.js app lib
 app node node_modules/typescript/bin/tsc --noEmit
 app node node_modules/next/dist/bin/next build --webpack
 cases=("$phase")
-if [[ $suite == transfer && $phase == second ]]; then cases=({01..10} mutant{01..09}); fi
+if [[ $suite == transfer && $phase == second ]]; then cases=({01..11} mutant{01..09}); fi
 failed=0
 for scenario in "${cases[@]}";do
  database=product
@@ -89,6 +89,7 @@ for scenario in "${cases[@]}";do
  for i in {1..100};do curl -fsS http://127.0.0.1:39141/ >/dev/null 2>&1 && break;sleep .2;done
  curl -fsS http://127.0.0.1:39141/ >/dev/null
  testfile=/study/qa/$phase.py
+ if [[ $scenario == 11 ]];then testfile=/study/qa/fares.py;args=();fi
  if [[ $suite != transfer ]];then testfile=/study/$suite/check.py;fi
  if [[ $suite == maintenance ]];then args=("$phase");fi
  qa(){ runuser -u bc-core -- env HOME=/tmp/manager PLAYWRIGHT_BROWSERS_PATH=/opt/bcoders/browsers python3 -IB "$testfile" "${args[@]}"; }

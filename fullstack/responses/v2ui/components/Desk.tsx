@@ -3,7 +3,7 @@
 import { useState, useEffect, type FormEvent } from "react"
 import { Login, Counter, Setup, roles } from "./Forms"
 import { Operations, Permissions, Reports } from "./Operations"
-import { type Report, api, when, RequestError, type State, type Voucher } from "./model"
+import { type Report, type Fare, api, when, RequestError, type State, type Voucher } from "./model"
 
 export default function Desk({ logoutAction }: { logoutAction: () => Promise<void> }) {
   const [state, setState] = useState<State | null>(null)
@@ -78,7 +78,7 @@ export default function Desk({ logoutAction }: { logoutAction: () => Promise<voi
     if (busy) return
     const form = event.currentTarget
     const path = form.id || "board"
-    const body: Record<string, string | number> = Object.fromEntries(
+    const body: Record<string, string | number | Fare> = Object.fromEntries(
       Array.from(new FormData(form).entries(), ([key, value]) => [key, String(value)]))
     setBusy(true)
     setError("")
@@ -101,6 +101,12 @@ export default function Desk({ logoutAction }: { logoutAction: () => Promise<voi
       if (path === "report" && state) {
         const params = new URLSearchParams({ tenant: state.user.tenant })
         if (body.day) params.set("day", String(body.day))
+        if (body.shift && !body.day) {
+          setMessage("")
+          setError("Επιλέξτε ημέρα για την αναφορά βάρδιας.")
+          return
+        }
+        if (body.shift) params.set("shift", String(body.shift))
         setReport(await api<Report>("report?" + params))
         setMessage("Η αναφορά είναι έτοιμη.")
         return
@@ -112,11 +118,21 @@ export default function Desk({ logoutAction }: { logoutAction: () => Promise<voi
         return
       }
       if (path !== "refresh") {
-        if (path === "departures") body.startsAt = new Date(body.startsAt!).toISOString()
+        if (path === "departures") body.startsAt = new Date(String(body.startsAt)).toISOString()
         if (path === "vehicles") body.capacity = Number(body.capacity)
         if (path === "bookings" || path === "holds") {
           if (path === "holds") body.ttlSeconds = Number(body.ttlSeconds)
           body.seats = Number(body.seats)
+          const children = Number(body.children)
+          const adults = body.seats - children
+          if (adults < 1) {
+            setMessage("")
+            setError("Οι θέσεις πρέπει να περιλαμβάνουν τουλάχιστον έναν ενήλικα.")
+            return
+          }
+          body.fare = { adults, children, offer: body.offer === "SAVE10" ? "SAVE10" : null }
+          delete body.children
+          delete body.offer
           const fingerprint = JSON.stringify(body)
           const attempt = retry?.fingerprint === fingerprint ? retry : { fingerprint, key: crypto.randomUUID() }
           setRetry(attempt)

@@ -65,6 +65,7 @@ model Voucher {
   expiresAt DateTime?
   status String @default("confirmed")
   serviceCents Int @default(0)
+  fare Json?
   onboardCents Int @default(0)
   paid Boolean @default(false)
   createdAt DateTime?

@@ -24,7 +24,8 @@
     "lib/reports.ts",
     "lib/transit.ts",
     "prisma/schema.prisma",
-    "prisma/migrations/20261222010000_operations/migration.sql"
+    "prisma/migrations/20261222010000_operations/migration.sql",
+    "prisma/migrations/20261222030000_fares/migration.sql"
   ],
   "responses/v2print": [
     "receipt.py",

@@ -5,6 +5,7 @@ import sys
 import zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent))
+from inventory import inventory,verify
 from projects import Projects,snapshot,digest,dump
 
 root=Path(__file__).parent
@@ -27,12 +28,14 @@ elif index:
     prior=phases[index-1]
     if Path(f'/tmp/manager/{prior}.pass').read_text()!=s['hash']:
         raise ValueError('missing QA')
+    record=json.loads((folder/(prior+'.inventory')).read_text())
+    verify(s['files'],plan['releases'][index-1],record)
     s=db.change(project,s['version'],'review',artifact=s['hash'],reviewer=s['task']['reviewer'],passed=True,scope='isolated lab QA')
     s=db.change(project,s['version'],'deliver',artifact=s['hash'])
     print('LAB RELEASE',s['hash'])
     if phase in ('checkpoint','finish'):
         archive=hashlib.sha256((folder/(prior+'.zip')).read_bytes()).hexdigest()
-        (folder/'proof.json').write_text(dump(dict(request=request,archive=archive,source=s['hash'])))
+        (folder/'proof.json').write_text(dump(dict(request=request,archive=archive,source=s['hash'],inventory=record)))
         sys.exit()
 release=plan['releases'][index]
 brief=release['brief']
@@ -67,6 +70,7 @@ for step,author,reviewer in steps:
         if not required<=s['files'].keys() or not any(p.endswith('/migration.sql') for p in s['files']):
             raise ValueError('incomplete contract')
         s=db.change(project,s['version'],'review',artifact=s['hash'],reviewer=reviewer,passed=True,scope='synthetic completeness only')
+(folder/(phase+'.inventory')).write_text(dump(inventory(s['files'],release)))
 with zipfile.ZipFile(f'/tmp/manager/{phase}.zip','x',zipfile.ZIP_DEFLATED) as z:
     for name,value in sorted(s['files'].items()):
         z.writestr(name,value)

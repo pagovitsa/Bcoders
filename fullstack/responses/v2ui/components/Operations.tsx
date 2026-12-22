@@ -1,4 +1,5 @@
 import type { FormEventHandler } from "react"
+import { Passengers } from "./Forms"
 import { when, type State, type Report, type Voucher } from "./model"
 
 type Submit = FormEventHandler<HTMLFormElement>
@@ -55,12 +56,17 @@ export function Operations({ state, submit, ticket }: Props & { ticket: Voucher 
       <form id="holds" onSubmit={submit}>
         <h2>Προσωρινή δέσμευση</h2>
         <Legs state={state}/>
-        <label>Θέσεις<input name="seats" type="number" defaultValue="1" min="1" max="200" required/></label>
+        <Passengers/>
         <label>Διάρκεια σε δευτερόλεπτα<input name="ttlSeconds" type="number" defaultValue="300" min="1" max="900" required/></label>
         <button>Δέσμευση θέσεων</button>
       </form>
       {ticket && <section>
         <h2>{ticket.code}</h2>
+        {ticket.fare && <>
+          <p>Ενήλικες · {ticket.fare.adults} · Παιδιά · {ticket.fare.children}</p>
+          <p>{ticket.fare.season === "peak" ? "Θερινός ναύλος" : "Κανονικός ναύλος"}</p>
+          {ticket.fare.offer && <p>Έκπτωση {ticket.fare.offer} · {euros(ticket.fare.discountCents)}</p>}
+        </>}
         <p>Υπηρεσία · {euros(ticket.serviceCents)}</p>
         <p>Επί του οχήματος · {euros(ticket.onboardCents)}</p>
         {ticket.status === "held" && ticket.expiresAt &&
@@ -93,17 +99,26 @@ export function Operations({ state, submit, ticket }: Props & { ticket: Voucher 
 }
 
 export function Reports({ submit, state, report }: Props & { report: Report | null }) {
+  const params = new URLSearchParams({ tenant: state.user.tenant })
+  if (report?.day) params.set("day", report.day)
+  if (report?.shift) params.set("shift", report.shift)
   return <section>
     <div className="bar">
       <h2>Αναφορές</h2>
-      <a href={"/api/export?tenant=" + encodeURIComponent(state.user.tenant)} download>Εξαγωγή JSON</a>
+      <a href={"/api/export?" + params.toString()} download>Εξαγωγή JSON</a>
     </div>
     <div className="grid">
       <form id="report" onSubmit={submit}>
         <label>Ημέρα Ελλάδας (προαιρετικά)<input type="date" name="day"/></label>
+        <label>Βάρδια (ώρα Ελλάδας)<select name="shift">
+          <option value="">Όλες οι βάρδιες</option>
+          <option value="morning">Πρωί · 00:00–11:59</option>
+          <option value="evening">Απόγευμα · 12:00–23:59</option>
+        </select></label>
         <button>Προβολή αναφοράς</button>
       </form>
       {report && <article data-report="">
+        <p>{report.day || "Όλες οι ημέρες"} · {report.shift === "morning" ? "Πρωί" : report.shift === "evening" ? "Απόγευμα" : "Όλες οι βάρδιες"}</p>
         <p>Voucher · {report.vouchers.length}</p>
         <p>Επιβιβάσεις · {report.boardings.length}</p>
         <p>Αποδείξεις · {report.receipts.length}</p>

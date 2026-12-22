@@ -55,6 +55,20 @@ class TestProjects(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.db.change('a',3,'assign',task=self.task)
 
+    def test_source_map(self):
+        from inventory import inventory,verify
+        files={'app/page.tsx':'a','prisma/schema.prisma':'model Stop {',
+               'prisma/migrations/one/migration.sql':'CREATE TABLE sample(id int)',
+               'package-lock.json':'{}','package.json':'{"dependencies":{},"devDependencies":{}}'}
+        release={'steps':[['step',27,38]],'checks':['qa/test.py']}
+        record=inventory(files,release)
+        self.assertEqual(record['models'],['Stop'])
+        verify(files,release,record)
+        with self.assertRaises(ValueError):
+            verify({**files,'app/page.tsx':'other'},release,record)
+        with self.assertRaises(ValueError):
+            verify(files,{**release,'checks':['different']},record)
+
     def test_boundaries(self):
         for p in ('../x','x/../y','.env','/tmp/x','node_modules/x','x\\y','lib/a.ts/x','LIB/A.TS'):
             with self.assertRaises(ValueError):
