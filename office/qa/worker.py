@@ -46,6 +46,9 @@ def validate(line):
     for key in ("hash", "sourceHash"):
         require(re.fullmatch("[0-9a-f]{64}", job[key]))
     require(type(job["checks"]) is list and len(job["checks"]) <= 12)
+    acted = False
+    result = None
+    read_back = False
     for step in job["checks"]:
         require(type(step) is dict and set(step) in ({"id", "action", "value"}, {"id", "action"}))
         require(re.fullmatch("[a-z][a-z0-9]*(?:-[a-z0-9]+)*", step["id"]) and len(step["id"]) <= 80)
@@ -57,6 +60,19 @@ def validate(line):
             require(value.strip())
         if action == "fill":
             require("value" in step)
+        # Pin the first result of the last write, even if other text checks follow.
+        if read_back and action != "visible":
+            require(step == result)
+            read_back = False
+        if action in ("click", "keyboard", "fill"):
+            acted = True
+            result = None
+        elif action == "text" and acted and result is None:
+            result = step
+        elif action in ("reload", "second-tab"):
+            require(result is not None)
+            read_back = True
+    require(not read_back)
     raw = base64.b64decode(job["artifact"], validate=True)
     require(len(raw) <= 8_000_000 and sha(raw) == job["hash"])
     # No extraction, package scripts, untrusted file paths or build-time code in the QA process.
