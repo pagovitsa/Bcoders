@@ -1,0 +1,330 @@
+{
+  "timeline": [
+    {
+      "name": "repair-team-v1-0-manager",
+      "start": "2026-12-22T21:06:13.532+00:00",
+      "stop": "2026-12-22T21:06:22.324+00:00",
+      "seconds": 8.792,
+      "role": 1
+    },
+    {
+      "name": "repair-team-v1-0-w0_0",
+      "start": "2026-12-22T21:06:22.353+00:00",
+      "stop": "2026-12-22T21:06:51.471+00:00",
+      "seconds": 28.559,
+      "role": 29
+    },
+    {
+      "name": "repair-team-v1-0-author",
+      "start": "2026-12-22T21:06:51.499+00:00",
+      "stop": "2026-12-22T21:07:25.374+00:00",
+      "seconds": 33.304,
+      "role": 27
+    },
+    {
+      "name": "repair-team-v1-0-critique",
+      "start": "2026-12-22T21:07:25.402+00:00",
+      "stop": "2026-12-22T21:07:34.404+00:00",
+      "seconds": 9.002,
+      "role": 36
+    },
+    {
+      "name": "repair-direct-v1-0-w0_0",
+      "start": "2026-12-22T21:07:34.879+00:00",
+      "stop": "2026-12-22T21:08:04.466+00:00",
+      "seconds": 29.009,
+      "role": 29
+    },
+    {
+      "name": "repair-direct-v1-0-author",
+      "start": "2026-12-22T21:08:04.493+00:00",
+      "stop": "2026-12-22T21:08:39.478+00:00",
+      "seconds": 34.393,
+      "role": 27
+    },
+    {
+      "name": "repair-direct-v2-0-w0_0",
+      "start": "2026-12-22T21:08:55.128+00:00",
+      "stop": "2026-12-22T21:09:36.518+00:00",
+      "seconds": 40.166,
+      "role": 29
+    },
+    {
+      "name": "repair-direct-v2-0-author",
+      "start": "2026-12-22T21:09:36.546+00:00",
+      "stop": "2026-12-22T21:10:12.865+00:00",
+      "seconds": 35.717,
+      "role": 27
+    },
+    {
+      "name": "repair-team-v2-0-manager",
+      "start": "2026-12-22T21:10:13.338+00:00",
+      "stop": "2026-12-22T21:10:22.562+00:00",
+      "seconds": 9.223,
+      "role": 1
+    },
+    {
+      "name": "repair-team-v2-0-w0_0",
+      "start": "2026-12-22T21:10:22.591+00:00",
+      "stop": "2026-12-22T21:10:57.530+00:00",
+      "seconds": 34.464,
+      "role": 29
+    },
+    {
+      "name": "repair-team-v2-0-author",
+      "start": "2026-12-22T21:10:57.560+00:00",
+      "stop": "2026-12-22T21:11:32.960+00:00",
+      "seconds": 34.912,
+      "role": 27
+    },
+    {
+      "name": "repair-team-v2-0-critique",
+      "start": "2026-12-22T21:11:32.992+00:00",
+      "stop": "2026-12-22T21:11:43.307+00:00",
+      "seconds": 9.787,
+      "role": 36
+    },
+    {
+      "name": "repair-team-v3-0-manager",
+      "start": "2026-12-22T21:11:58.819+00:00",
+      "stop": "2026-12-22T21:12:09.005+00:00",
+      "seconds": 10.186,
+      "role": 1
+    },
+    {
+      "name": "repair-team-v3-0-w0_0",
+      "start": "2026-12-22T21:12:09.034+00:00",
+      "stop": "2026-12-22T21:12:47.410+00:00",
+      "seconds": 37.305,
+      "role": 29
+    },
+    {
+      "name": "repair-team-v3-0-author",
+      "start": "2026-12-22T21:12:47.441+00:00",
+      "stop": "2026-12-22T21:13:24.348+00:00",
+      "seconds": 36.357,
+      "role": 27
+    },
+    {
+      "name": "repair-team-v3-0-critique",
+      "start": "2026-12-22T21:13:24.378+00:00",
+      "stop": "2026-12-22T21:13:37.891+00:00",
+      "seconds": 13.513,
+      "role": 36
+    },
+    {
+      "name": "repair-direct-v3-0-w0_0",
+      "start": "2026-12-22T21:13:38.407+00:00",
+      "stop": "2026-12-22T21:14:16.111+00:00",
+      "seconds": 37.146,
+      "role": 29
+    },
+    {
+      "name": "repair-direct-v3-0-author",
+      "start": "2026-12-22T21:14:16.143+00:00",
+      "stop": "2026-12-22T21:14:51.967+00:00",
+      "seconds": 35.251,
+      "role": 27
+    }
+  ],
+  "records": [
+    {
+      "name": "repair-team-v1",
+      "v": 1,
+      "side": "team",
+      "api": 28.559,
+      "ui": 33.304,
+      "gm": 8.792,
+      "review": 9.002,
+      "gate": 79.657,
+      "qa": 4.519,
+      "elapsed": 99.167,
+      "calls": 4,
+      "fixes": 0,
+      "accepted": true,
+      "digest": "a7a62b87991911221a660d4ca57926aacc1a45555c02297b5a24d6e530249d0d",
+      "tests": [
+        {
+          "name": "repair-team-v1-0",
+          "ok": true,
+          "tsc": 0,
+          "build": 0,
+          "passed": 15,
+          "total": 15,
+          "hidden": 8,
+          "errors": [],
+          "mutation": true,
+          "restore": true,
+          "recheck": true,
+          "seconds": 4.519,
+          "qa": "504432f598624959db8783a0b963d67598f04120d3315bcaf99548baba995416"
+        }
+      ]
+    },
+    {
+      "name": "repair-direct-v1",
+      "v": 1,
+      "side": "direct",
+      "api": 29.009,
+      "ui": 34.393,
+      "gm": 0,
+      "review": 0,
+      "gate": 63.402,
+      "qa": 4.499,
+      "elapsed": 75.424,
+      "calls": 2,
+      "fixes": 0,
+      "accepted": true,
+      "digest": "c3b56701206c8cdacbab4e5e9a9e8f19f6de738e2ae3629c719e1b82ee43998f",
+      "tests": [
+        {
+          "name": "repair-direct-v1-0",
+          "ok": true,
+          "tsc": 0,
+          "build": 0,
+          "passed": 15,
+          "total": 15,
+          "hidden": 8,
+          "errors": [],
+          "mutation": true,
+          "restore": true,
+          "recheck": true,
+          "seconds": 4.499,
+          "qa": "2f8e6aa12dace2d0b0324751e1d237f3096323078c5d0c28c71d6baae7d08ad0"
+        }
+      ]
+    },
+    {
+      "name": "repair-direct-v2",
+      "v": 2,
+      "side": "direct",
+      "api": 40.166,
+      "ui": 35.717,
+      "gm": 0,
+      "review": 0,
+      "gate": 75.883,
+      "qa": 4.85,
+      "elapsed": 96.479,
+      "calls": 2,
+      "fixes": 0,
+      "accepted": true,
+      "digest": "c3dc13de5d34ca0503d4cb94b2e1554f6849518bab7a6e9cf887adcb24d3ea0a",
+      "tests": [
+        {
+          "name": "repair-direct-v2-0",
+          "ok": true,
+          "tsc": 0,
+          "build": 0,
+          "passed": 16,
+          "total": 16,
+          "hidden": 9,
+          "errors": [],
+          "mutation": true,
+          "restore": true,
+          "recheck": true,
+          "seconds": 4.85,
+          "qa": "fc4ac75cfeec792dfbf808f2f8c26b38af543e529c237aeaa29c8737c6ef9594"
+        }
+      ]
+    },
+    {
+      "name": "repair-team-v2",
+      "v": 2,
+      "side": "team",
+      "api": 34.464,
+      "ui": 34.912,
+      "gm": 9.223,
+      "review": 9.787,
+      "gate": 88.386,
+      "qa": 4.827,
+      "elapsed": 100.262,
+      "calls": 4,
+      "fixes": 0,
+      "accepted": true,
+      "digest": "60e2c09b809e780481bb680dd58ffafbb092c486bc2711bd98fdd7b0469d295b",
+      "tests": [
+        {
+          "name": "repair-team-v2-0",
+          "ok": true,
+          "tsc": 0,
+          "build": 0,
+          "passed": 16,
+          "total": 16,
+          "hidden": 9,
+          "errors": [],
+          "mutation": true,
+          "restore": true,
+          "recheck": true,
+          "seconds": 4.827,
+          "qa": "a55c421e98b4ab7b4448d59635bf6db9442a7f900da39c73c8871f69ff3fddb2"
+        }
+      ]
+    },
+    {
+      "name": "repair-team-v3",
+      "v": 3,
+      "side": "team",
+      "api": 37.305,
+      "ui": 36.357,
+      "gm": 10.186,
+      "review": 13.513,
+      "gate": 97.361,
+      "qa": 5.589,
+      "elapsed": 118.521,
+      "calls": 4,
+      "fixes": 0,
+      "accepted": true,
+      "digest": "c80e7827237b1d3e42ca93eaee53b232d9b07f23738f122ed95dace3e7f18224",
+      "tests": [
+        {
+          "name": "repair-team-v3-0",
+          "ok": true,
+          "tsc": 0,
+          "build": 0,
+          "passed": 19,
+          "total": 19,
+          "hidden": 12,
+          "errors": [],
+          "mutation": true,
+          "restore": true,
+          "recheck": true,
+          "seconds": 5.589,
+          "qa": "98f5c3099f9f2bd214c4851dc8b3091d0fcbcbab28e5eeac7c5e8d0524d2798c"
+        }
+      ]
+    },
+    {
+      "name": "repair-direct-v3",
+      "v": 3,
+      "side": "direct",
+      "api": 37.146,
+      "ui": 35.251,
+      "gm": 0,
+      "review": 0,
+      "gate": 72.397,
+      "qa": 5.514,
+      "elapsed": 85.237,
+      "calls": 2,
+      "fixes": 0,
+      "accepted": true,
+      "digest": "8615d3ffcdd586b456f835bd1acaa534abd59b37066934d6cdb8c4cbf18d4074",
+      "tests": [
+        {
+          "name": "repair-direct-v3-0",
+          "ok": true,
+          "tsc": 0,
+          "build": 0,
+          "passed": 19,
+          "total": 19,
+          "hidden": 12,
+          "errors": [],
+          "mutation": true,
+          "restore": true,
+          "recheck": true,
+          "seconds": 5.514,
+          "qa": "70180a7d4004ee13254cb6ff700c99c1596c1dcdb36ebc98377f8a34d3f46069"
+        }
+      ]
+    }
+  ]
+}

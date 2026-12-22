@@ -1,0 +1,18 @@
+{
+  "team": {
+    "duels": 40,
+    "concurrent_replays": 20,
+    "conflicts": 20,
+    "recovery": 4,
+    "replay_after_unread_response": true,
+    "integrity": true
+  },
+  "direct": {
+    "duels": 40,
+    "concurrent_replays": 20,
+    "conflicts": 20,
+    "recovery": 4,
+    "replay_after_unread_response": true,
+    "integrity": true
+  }
+}
