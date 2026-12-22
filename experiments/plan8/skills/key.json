@@ -1,0 +1,18 @@
+{
+  "1": {
+    "base": "B",
+    "instruction": "K"
+  },
+  "2": {
+    "base": "Z",
+    "instruction": "Q"
+  },
+  "3": {
+    "base": "E",
+    "instruction": "V"
+  },
+  "4": {
+    "base": "G",
+    "instruction": "S"
+  }
+}

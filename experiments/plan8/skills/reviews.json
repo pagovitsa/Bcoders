@@ -1,0 +1,6 @@
+{
+  "pairs": [["Q", "Z"], ["S", "G"], ["V", "E"], ["Q", "Q"], ["B", "K"]],
+  "codes": ["clear", "count", "empty", "fixed", "message", "query", "rows", "status", "swap", "technician"],
+  "first": ["T", "R", "T", "T", "T"],
+  "reversed": ["T", "L", "T", "T", "T"]
+}

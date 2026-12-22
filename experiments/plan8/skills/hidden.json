@@ -1,0 +1,10 @@
+{
+  "records": [
+    {"id": 101, "device": "Printer", "technician": "Εύα", "status": "Εκκρεμεί"},
+    {"id": 76, "device": "Printer Max", "technician": "Γιάννης", "status": "Ολοκληρώθηκε"},
+    {"id": 243, "device": "Scanner", "technician": "Εύα", "status": "Ολοκληρώθηκε"},
+    {"id": 33, "device": "Display", "technician": "Γιάννης", "status": "Εκκρεμεί"}
+  ],
+  "query": "RiN", "missing": "Scanner", "technician": "Εύα", "other": "Γιάννης",
+  "status": "Ολοκληρώθηκε"
+}

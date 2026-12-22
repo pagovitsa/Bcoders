@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="el">
+<meta charset="utf-8">
+<title>Συνθετικές παρατηρήσεις επισκευών</title>
+<div id="actions"></div>
+<main></main>
+<script>
+const data = __DATA__
+const cases = __CASES__
+const inputs = {q:[0,data.query], d:[0,data.missing], a:[1,data.technician],
+                b:[1,data.other], s:[2,data.status]}
+const blank = () => ["", "", ""]
+function matches([q,t,s]) {
+  return data.records.filter(row =>
+    row.device.toLowerCase().includes(q.toLowerCase()) &&
+    (!t || t === row.technician) && (!s || s === row.status)
+  ).map(row => row.id)
+}
+const actions = document.querySelector("#actions")
+for (const key of "qdabsx") {
+  const button = document.createElement("button")
+  button.textContent = key
+  button.onclick = () => edit(key)
+  actions.append(button)
+}
+
+const active = {}
+for (const name of cases) {
+  const store = name === "session" ? sessionStorage : localStorage
+  const output = document.createElement("pre")
+  document.querySelector("main").append(output)
+  const filters = JSON.parse(store.getItem(name)) || blank()
+  const restored = store.getItem(name) !== null
+  if (restored) {
+    if (name === "twice") store.removeItem(name)
+    if (name === "query") filters[0] = ""
+    if (name === "technician") filters[1] = ""
+    if (name === "status") filters[2] = ""
+    if (name === "empty" && !matches(filters).length) filters.fill("")
+  }
+  active[name] = {store, output, filters}
+  render(name, restored)
+}
+function render(name, restored) {
+  const {output, filters} = active[name]
+  let ids = matches(filters)
+  let count = ids.length
+  if (restored && name === "count") count = data.records.length
+  if (restored && name === "rows") ids = data.records.map(row => row.id)
+  if (restored && name === "fixed" && filters[0] === data.query &&
+      filters[1] === data.technician && !filters[2]) ids = [1]
+  output.textContent = JSON.stringify({filters, ids, count, empty:!ids.length && name !== "message"})
+}
+function edit(key) {
+  for (const name of cases) {
+    const {store, filters} = active[name]
+    const before = filters[1]
+    if (key === "x") filters.fill("")
+    else {
+      const [index, value] = inputs[key]
+      filters[index] = value
+    }
+    const copy = filters.slice()
+    if (name === "swap" && before && copy[1] && copy[1] !== before) copy[1] = before
+    if (name !== "clear" || key !== "x") store.setItem(name, JSON.stringify(copy))
+    render(name, false)
+  }
+}
+</script>
+</html>
