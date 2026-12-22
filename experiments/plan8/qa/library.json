@@ -1,0 +1,12 @@
+{
+  "given": {
+    "borrower": "Εύα", "queue": ["Νίκος", "Άννα"],
+    "new": "Άννα Π", "unknown": "Άνν",
+    "duplicate": "  ΝΙΚΟΣ  ", "cancel": " ΑΝΝΑ "
+  },
+  "variant": {
+    "borrower": "Ίριδα", "queue": ["Θωμάς", "Άρης", "Άρης Π"],
+    "new": "Κλειώ", "unknown": "Άρη",
+    "duplicate": " ΘΩΜΑΣ ", "cancel": "  ΑΡΗΣ "
+  }
+}

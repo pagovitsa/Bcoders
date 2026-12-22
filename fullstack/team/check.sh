@@ -18,3 +18,5 @@ python3 -IB test_exam_cases.py
 python3 -IB test_exams.py
 python3 -IB test_screen_snapshot.py
 python3 -IB test_pair_reviews.py
+python3 -IB test_exam_pause.py
+python3 -IB test_accept8.py

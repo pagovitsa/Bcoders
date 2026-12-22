@@ -1,0 +1,21 @@
+{
+  "given": {
+    "records": [
+      {"id": 1, "device": "Laptop", "technician": "Άννα", "status": "Ανοιχτή"},
+      {"id": 2, "device": "Laptop", "technician": "Πέτρος", "status": "Σε εξέλιξη"},
+      {"id": 3, "device": "Tablet", "technician": "Άννα", "status": "Σε εξέλιξη"}
+    ],
+    "query": "lap", "technician": "Άννα", "other": "Πέτρος", "missing": "Tablet",
+    "status": "Σε εξέλιξη", "queryIds": [1, 2], "pairIds": [1], "statusIds": [3], "tripleIds": [2]
+  },
+  "variant": {
+    "records": [
+      {"id": 42, "device": "Router", "technician": "Άρης", "status": "Έτοιμη"},
+      {"id": 106, "device": "Mouse", "technician": "Δανάη", "status": "Έτοιμη"},
+      {"id": 7, "device": "Router Max", "technician": "Δανάη", "status": "Παραλαβή"},
+      {"id": 931, "device": "Monitor", "technician": "Άρης", "status": "Παραλαβή"}
+    ],
+    "query": "oUt", "technician": "Δανάη", "other": "Άρης", "missing": "Mouse",
+    "status": "Έτοιμη", "queryIds": [42, 7], "pairIds": [7], "statusIds": [106], "tripleIds": [42]
+  }
+}
