@@ -12,6 +12,7 @@ for suite in transfer maintenance stock;do
  grep -qx PASS "$log"
  grep -q '^Ran [1-9]' "$log"
  grep -q '^PASS patch contract' "$log"
+ grep -Fxq 'PASS isolated patch permission and replay rejection without CLI' "$log"
  grep -q '^LAB RELEASE ' "$log"
  expected=2
  [[ $suite != stock ]] || expected=1

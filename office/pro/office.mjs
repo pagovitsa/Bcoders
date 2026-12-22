@@ -183,7 +183,7 @@ function decode(role, text) {
   return JSON.stringify(body)
 }
 
-export function contractFor(request, {synthetic=false}={}) {
+export function contractFor(request, {patch=false}={}) {
   if (!Object.hasOwn(request ?? {}, 'office')) {
     standardRequest(request)
     return standard
@@ -206,7 +206,7 @@ export function contractFor(request, {synthetic=false}={}) {
   if (office === 'panel') requireSafe(Array.isArray(data.entries) && data.entries.length===2 && !Object.hasOwn(data,'previous'),'INVALID_REQUEST')
   if (office === 'decision') requireSafe(Array.isArray(data.proposals) && data.proposals.length === 2, 'INVALID_REQUEST')
   if (office==='projectPatch') {
-    requireSafe(synthetic===true, 'INVALID_REQUEST')
+    requireSafe(patch===true, 'INVALID_REQUEST')
     const safePath=p=>/^[a-zA-Z0-9_@()\[\]./-]{1,200}$/.test(p) &&
       p.split('/').every(part=>part && !part.startsWith('.') && !part.endsWith('.') &&
         !/^(?:node_modules|con|aux|nul|prn|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part))

@@ -66,20 +66,24 @@ function invalidate(reasons) {
   }
 }
 
-async function invoke(request, cwd, fd, lines, url, { schema, readTurn, proposal }) {
+async function invoke(request, cwd, fd, lines, url, { schema, readTurn, proposal, claim }) {
   const { CODEX_BIN: bin, ...childEnv } = env
   childEnv.HTTPS_PROXY=childEnv.HTTP_PROXY=url
   const run = async (args, timeout, fallback, handler) => {
     process.stdout.write(JSON.stringify({requestStart:args[0]})+'\n')
     const grant=(await lines.next()).value
     requireSafe(!existsSync('/etc/bcoders/installer'), 'SLOT_BUSY')
+    requireSafe(currentGrant(grant),'SLOT_BUSY')
     if(args[0]==='exec'){
+      if (claim) {
+        claim()
+        requireSafe(!existsSync('/etc/bcoders/installer') && currentGrant(grant),'SLOT_BUSY')
+      }
       const now=Date.now()
       requireSafe(now>=Date.parse(before.checkedAt)&&now-Date.parse(before.checkedAt)<=60000&&
         Date.parse(before.expiresAt)>now&&before.windows.every(w=>w.resetsAt==null||w.resetsAt*1000>now),'QUOTA_UNKNOWN')
+      started=true
     }
-    requireSafe(currentGrant(grant),'SLOT_BUSY')
-    if(args[0]==='exec')started=true
     const pending = runChild({ bin, args, env: childEnv, cwd, fd, timeout, fallback, marker }, handler)
     process.stdout.write('{"spawned":true}\n')
     return pending
@@ -151,7 +155,7 @@ async function invoke(request, cwd, fd, lines, url, { schema, readTurn, proposal
   return { ...before, ...record, source }
 }
 
-async function main() {
+async function main(resolve) {
   process.umask(0o077)
   const inputStream = createInterface({input:process.stdin,crlfDelay:Infinity})
   const lines=inputStream[Symbol.asyncIterator]()
@@ -161,7 +165,7 @@ async function main() {
   let request
   try { request = JSON.parse(input) } catch { throw new Error('INVALID_REQUEST') }
   requireSafe(input.length <= 32768 || (['author','critique'].includes(request?.office) && typeof request.previous === 'string'), 'INVALID_REQUEST')
-  const contract = contractFor(request)
+  const contract = resolve(request)
   const fd = deployment()
   const cwd = mkdtempSync(join(home, 'work-'))
   let proxy
@@ -175,7 +179,9 @@ async function main() {
   }
 }
 
-if (import.meta.main) {
-  const result = await main().catch(e => status([failure(e, 'CONFIG_HOLD')], { started }))
+export async function serve(resolve) {
+  const result = await main(resolve).catch(e => status([failure(e, 'CONFIG_HOLD')], { started }))
   process.stdout.write(JSON.stringify(result) + '\n')
 }
+
+if (import.meta.main) await serve(contractFor)
