@@ -40,12 +40,12 @@
     "oracle": ["11-01", "0-101"]
   },
   "45": {
-    "task": "A the worker lease is current, B the job generation matches, C the previous write has unknown outcome, D the destination confirms the key is absent, E the destination enforces unique operation keys. Approve another write exactly when lease and generation are valid, uniqueness is enforced and any unknown prior outcome has been resolved by confirming absence. A known prior failure needs no absence check.",
+    "task": "A the worker lease is current, B the job generation matches, C the previous write timed out with unknown outcome instead of failing definitively, D the destination confirms the key is absent, E the destination enforces unique operation keys. Approve another write exactly when lease and generation are valid, uniqueness is enforced and any timeout has been resolved by confirming absence. A definite failure needs no absence check.",
     "oracle": ["110-1", "11-11"]
   },
   "46": {
-    "task": "A the backup checksum passes, B the restored row totals match, C the target is disposable, D this is a point in time restore, E the log chain is complete. Approve the restore drill exactly when the checksum and totals pass on a disposable target. Additionally require a complete log chain for point in time restores.",
-    "oracle": ["1110-", "111-1"]
+    "task": "A the backup checksum passes, B the restored row totals match, C the target is disposable, D the restore used a full snapshot alone, E the restore replayed a complete log chain. Approve the drill exactly when the checksum and totals pass on a disposable target and exactly one restore method is reported. Reject both a missing method and conflicting reports of both methods.",
+    "oracle": ["11110", "11101"]
   },
   "47": {
     "task": "A the trace contains sensitive fields, B the request failed, C the trace was sampled, D the correlation ID is present, E an error span is present. Approve retention exactly when the trace is free of sensitive fields and carries a correlation ID, with an error span required for failed requests and sampling required for successful requests. Failed requests need no sampling.",
