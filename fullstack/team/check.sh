@@ -6,3 +6,4 @@ fi
 cd /source/fullstack/team
 python3 -IB test_catalog.py
 python3 -IB test_schedule.py
+python3 -IB test_probes.py

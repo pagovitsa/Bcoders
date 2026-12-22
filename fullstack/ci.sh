@@ -11,6 +11,7 @@ for suite in transfer maintenance stock;do
  bash lab.sh "$deps/cache" "$suite" >"$log" 2>&1
  grep -qx PASS "$log"
  grep -q '^Ran [1-9]' "$log"
+ grep -q '^PASS patch contract' "$log"
  grep -q '^LAB RELEASE ' "$log"
  expected=2
  [[ $suite != stock ]] || expected=1

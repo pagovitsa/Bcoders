@@ -9,7 +9,7 @@ cp -R /source/runtime "$rt"
 cp -R /source/experiments/offices/base "$rt/template"
 cp /source/experiments/offices/lab/portable.mjs /source/experiments/parallel/r09/roles.json "$rt/"
 bash /source/office/stage.sh "$rt" /opt/bcoders/office
-cp /source/office/{full-lab,full-intake.test}.mjs /opt/bcoders/office/
+cp /source/office/{full-lab,full-intake.test,patch-lab}.mjs /opt/bcoders/office/
 pg initdb -D /tmp/pg/manager --locale=C.UTF-8 --auth-local=peer --auth-host=reject >/dev/null
 pg pg_ctl -D /tmp/pg/manager -l /tmp/pg/mgr.log -w -o "-h '' -p 55427 -k /run/bc-db" start
 sql -h /run/bc-db -p 55427 -d postgres -c 'CREATE ROLE "bc-core" LOGIN' -c 'CREATE DATABASE lab_hq0000000099 OWNER "bc-core"'

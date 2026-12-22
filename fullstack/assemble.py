@@ -1,5 +1,7 @@
 """Only trusted archived fixtures are used by this local GM simulation."""
 import hashlib
+import subprocess
+from uuid import uuid4
 import json
 import sys
 import zipfile
@@ -61,9 +63,25 @@ for step,author,reviewer in steps:
     files=snapshot(root/step)
     if set(files)!=set(allowed[step]):
         raise ValueError('scope')
-    s=db.change(project,s['version'],'assign',task=dict(paths=allowed[step],step=step,author=author,reviewer=reviewer))
-    s=db.change(project,s['version'],'patch',step=step,base=s['hash'],lease=s['lease'],
-                edits=[(p,'update',digest(s['files'][p]),v) if p in s['files'] else (p,'create',None,v) for p,v in files.items()])
+    attempt=str(uuid4())
+    s=db.change(project,s['version'],'assign',task=dict(paths=allowed[step],step=step,author=author,reviewer=reviewer,attempt=attempt))
+    binding=dict(project='office-'+project,attempt=attempt,version=s['version'],step=step,
+                 lease=s['lease'],base=s['hash'],author=author)
+    targets=[dict(path=p,action='update' if p in s['files'] else 'create',
+                  expected=digest(s['files'][p]) if p in s['files'] else '') for p in allowed[step]]
+    goal=dict(**binding,brief=dump(brief),allowed=targets)
+    envelope=dict(action='exec',kind='project',expected=8,office='projectPatch',
+                  project=binding['project'],attempt=attempt,goal=dump(goal))
+    fixture=dict(**binding,edits=[dict(**t,content=files[t['path']]) for t in targets])
+    packet=dump(dict(request=envelope,response=fixture))
+    result=subprocess.run(['/opt/bcoders/node/bin/node','/opt/bcoders/office/patch-lab.mjs'],
+                          input=packet,text=True,stdout=subprocess.PIPE,timeout=20,check=True)
+    parsed=json.loads(result.stdout)
+    if parsed!=fixture:
+        raise ValueError('unexpected transport result')
+    edits=[(p['path'],p['action'],p['expected'] or None,p['content']) for p in parsed['edits']]
+    s=db.change(project,s['version'],'patch',step=step,base=s['hash'],lease=s['lease'],edits=edits)
+    print('PASS patch contract',step,len(edits))
     if step!=steps[-1][0]:
         # Only the contract is reviewed at this point, never a release.
         required={'prisma/schema.prisma','prisma/seed.cjs'}

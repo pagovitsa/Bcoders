@@ -7,7 +7,12 @@ const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 const object = properties => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties })
 const string = { type: 'string' }
 const check = object({ id: string, action: { ...string, enum: ['visible', 'click', 'fill', 'text','reload','second-tab','keyboard','benefit'] }, value: string })
+const integer = {type:'integer'}
+const binding = {project:string,attempt:string,step:string,lease:string,base:string,version:integer,author:integer}
+const target = {path:string,expected:string,action:{...string,enum:['create','update','delete']}}
+const patchGoal = object({...binding,brief:string,allowed:{type:'array',items:object(target)}})
 const schemas = {
+  projectPatch:object({...binding,edits:{type:'array',items:object({...target,content:string})}}),
   conversation: object({
     intent: { ...string, enum:['reply','show','status','team'] }, reply:string,
   }),
@@ -34,6 +39,11 @@ const schemas = {
 }
 
 const instructions = {
+  projectPatch:[
+    'Επίστρεψε μόνο το JSON της ανάθεσης. Αντίγραψε ακριβώς project, attempt, step, lease, base, version, author.',
+    'Δώσε μία αλλαγή ανά επιτρεπόμενο αρχείο με την ίδια διαδρομή, ενέργεια και αρχικό αποτύπωμα.',
+    'Στο content δώσε το πλήρες νέο κείμενο, ή κενό μόνο για εγκεκριμένη διαγραφή.',
+  ],
   conversation: [
     'Είσαι ο General Manager της εσωτερικής Bcoders. Απάντησε συγκεκριμένα στα ελληνικά.',
     'Η συνομιλία είναι μόνο για ερωτήσεις. Μην αναλάβεις έργο, μη δώσεις εντολές σε ειδικούς και μη δηλώσεις ότι ξεκίνησε εργασία.',
@@ -173,7 +183,7 @@ function decode(role, text) {
   return JSON.stringify(body)
 }
 
-export function contractFor(request) {
+export function contractFor(request, {synthetic=false}={}) {
   if (!Object.hasOwn(request ?? {}, 'office')) {
     standardRequest(request)
     return standard
@@ -195,8 +205,37 @@ export function contractFor(request) {
   if(office==='critique')requireSafe(!!data.previous&&!!previous&&typeof data.sourceHash==='string'&&data.sourceHash===createHash('sha256').update(previous).digest('hex'),'INVALID_REQUEST')
   if (office === 'panel') requireSafe(Array.isArray(data.entries) && data.entries.length===2 && !Object.hasOwn(data,'previous'),'INVALID_REQUEST')
   if (office === 'decision') requireSafe(Array.isArray(data.proposals) && data.proposals.length === 2, 'INVALID_REQUEST')
+  if (office==='projectPatch') {
+    requireSafe(synthetic===true, 'INVALID_REQUEST')
+    const safePath=p=>/^[a-zA-Z0-9_@()\[\]./-]{1,200}$/.test(p) &&
+      p.split('/').every(part=>part && !part.startsWith('.') && !part.endsWith('.') &&
+        !/^(?:node_modules|con|aux|nul|prn|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part))
+    const sha=x=>/^[0-9a-f]{64}$/.test(x)
+    requireSafe(matches(data,patchGoal) && data.project===base.project && data.attempt===base.attempt &&
+      data.version>=1 && [27,29,30,31,33].includes(data.author) && sha(data.base) &&
+      /^[a-f0-9]{32}$/.test(data.lease) && safePath(data.step) && data.brief.trim() &&
+      data.allowed.length>0 && data.allowed.length<=32 &&
+      new Set(data.allowed.map(x=>x.path.toLowerCase())).size===data.allowed.length &&
+      data.allowed.every(x=>safePath(x.path) && (x.action==='create'?x.expected==='':sha(x.expected))),
+      'INVALID_REQUEST')
+  }
   const prompt = instructions[office].join(' ') + ' ' + boundary + '\n' + JSON.stringify(data)
-  const proposal = text => decode(office, text)
+  const proposal = text => {
+    const result=decode(office,text)
+    if(office==='projectPatch'){
+      const patch=JSON.parse(result)
+      const pending=new Map(data.allowed.map(x=>[x.path,x]))
+      requireSafe(Object.keys(binding).every(k=>patch[k]===data[k]),'INVALID_OUTPUT')
+      for(const edit of patch.edits){
+        const approved=pending.get(edit.path)
+        requireSafe(approved && approved.action===edit.action && approved.expected===edit.expected &&
+          (edit.action==='delete'?edit.content==='':!!edit.content.trim()),'INVALID_OUTPUT')
+        pending.delete(edit.path)
+      }
+      requireSafe(pending.size===0,'INVALID_OUTPUT')
+    }
+    return result
+  }
   return {
     schema: schemas[office], proposal,
     readTurn: async (io, _goal, record) => proposal(await readOfficeTurn(io, prompt, record)),

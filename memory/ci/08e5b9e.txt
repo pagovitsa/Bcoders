@@ -1,0 +1,87 @@
+08e5b9e6abb8a08756a06801a4ae7a0b3d9c2354 902a82a058c41352b4feae84438328b78fdb7d66
+2026-12-22T03:33:20Z
+2026-12-22T03:38:16Z
+PASS 51 versioned roles, 11 offices, six draft mappings, no promoted skills
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.132s
+
+OK
+09cbbd05b2817dde3d748171340ac74719f6ea8f5a6f1d712976e87dfdfc660b  p1-evidence.json
+34663e0971ace8f30b933413db1aad5922c04383b21d8b319db4926eb0288b33  ../post-08e5b9e6abb8a08756a06801a4ae7a0b3d9c2354.log
+b3fb65eb5d38cc8d0533805d436630ec6d12336d0bdf8ab8c47dd61c936f6982  clients.log
+24558f944291de5b8c98ebb31e7197f0815be2331d88c9be3496475bd9ff82b7  maintenance.log
+8ef9dbd136962dd55ee7db870ffa1cd7fd7c01174ef2a3a91a0076f1e3bc7b90  stock.log
+86395cbed243a00a444919c970dfc0a25014458921da4389c1cbca91fc440466  transfer.log
+PASS local navigation and PDF policy
+PASS digital voucher node 48
+PASS digital voucher java 48
+PASS digital voucher node 80
+PASS digital voucher java 80
+PASS digital voucher node 102
+PASS digital voucher java 102
+PASS
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+MUSEUM baseline [12, 2, 5]
+MUSEUM first [2, 5, 12]
+LAB RELEASE 9d1393da225e9e9f6b339950567283234d65da7ea008363a2ce2b9fceda6f892
+PASS GM synthetic QA maintenance 35a7bc1d2c860c96d8d05da45319d4aee8bd5b8a7e8e2eed357f0c61fa9da104
+MUSEUM second [2, 5, 12]
+LAB RELEASE 68f72aee7b7f6601845728f99174c3cea7c95a67e423a98ebc224e9209fb57c5
+PASS GM synthetic QA maintenance a282cd6073aefc06d67b60469776921b760d2a5bdd387f0e06ad61b66b8a8836
+PASS
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+PASS role, warehouse, invalid quantity and transfer rollback
+reserve peak overlapping handlers 2 / 2
+PASS overlapping last-item requests, single reservation, authorized return and replay
+PASS lost response, hard refresh and stable reservation key
+PASS transfer, conflicting key, mobile reserve/return and persisted stock
+LAB RELEASE 64445d28409729bf4ee5e2d12f4a29cfe16ea7daa144188f15b992921d255f39
+PASS GM synthetic QA stock 3a2f9210873a5f035c30ed46b3816d1bd02e6c798346cbd887c30fd57fbed61a
+PASS
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+PASS 8 clerks, 1 voucher, 7 conflicts, same-key replay and remaining seats
+PASS mobile booking, separate lookup, assigned-only boarding and duplicate confirmation
+PASS two tenants, final availability and persisted vouchers
+LAB RELEASE ef01eb556eae6fd214b86b7fd5e06a1177c63b526a7a8c8e7f033663afdf87f0
+PASS GM synthetic QA transfer b47377f3b51d4cdbd541395ef923a3c7d960f34a8cec91a2dac9daa7ab5a4b12
+bookings peak overlapping handlers 8 / 8
+PASS FS01 last seat
+bookings peak overlapping handlers 2 / 2
+PASS FS02 discarded response bodies and replay
+bookings peak overlapping handlers 2 / 2
+PASS FS03 shared seats (25, 14)
+bookings peak overlapping handlers 2 / 2
+PASS FS03 shared seats (3, 5)
+PASS FS04 private updates, reports and exports
+PASS FS05 reconnect, draft and revocation
+PASS FS06 board cut before send and after commit, repeat and wrong assignment
+pay peak overlapping handlers 16 / 16
+PASS FS07 16 concurrent payments + replay, stable receipt, split amounts and simulator
+PASS rollback, database restart and independent restore a8692a2f866ae4caa8c13f1c731bfb23d841e95b51841bf5a0bcd43c107350c6  -
+PASS FS08 expired hold resold, duplicate late notification
+schedule?tenant=a peak overlapping handlers 16 / 16
+PASS FS09 16 public requests with cache hits for both tenants
+FS10 PASS 90 36 digital only
+PASS case11 Athens season boundaries, family offers, replay, independent vehicles and shift exports
+cancel peak overlapping handlers 2 / 2
+PASS case12 simultaneous cancellation, tenant isolation, single resale and mobile lookup
+START mutant01
+START mutant02
+START mutant03
+START mutant04
+START mutant05
+START mutant06
+START mutant07
+START mutant08
+START mutant09
+LAB RELEASE 9f751334724bac6ddb0d551637ed12eb399f9bde714b57fb984e503497cee059
+PASS GM synthetic QA transfer 073d9502624f40c73d84590e6e4312d0df95c72ce5e8aa7e243e5218a370413f
+PASS
+END unit
+END pair
+END counter
+END intake
