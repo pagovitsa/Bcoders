@@ -31,6 +31,8 @@ else
  bash /study/office/stage.sh "$rt" "$PWD/office"
 fi
 cp /study/office/qa/check.py office/qa/
+cp /study/office/{rv03.test,active.test,rv09-lab,transition8-lab,eight-demo}.mjs /study/office/rv03.test.py office/
+cp -R /study/office/demo8 office/
 node -v;python3 --version;/opt/bcoders/pg/usr/lib/postgresql/16/bin/postgres --version
 cat "$rt/revision";echo;df -h /var/lib
 sha256sum office/{manager.mjs,qa/worker.py} "$rt"/{db.mjs,worker.py}
@@ -54,7 +56,7 @@ for suite in "$@";do
  case "$suite" in
  pair) core bash /study/office/test-pair.sh "$rt";;
  unit) core node --test booking/server.test.mjs; core node tests/booking-tip.mjs; core bash ops/test-pro-login.sh; core node --test --test-reporter=tap pro/*.test.mjs; cd ../../office; core node --test pro/role.test.mjs pro/exam.test.mjs; core node --test *.test.mjs pro/office.test.mjs;;
- qa) cd ../../office;core python3 -IB qa/check.py;;
+ qa) cd ../../office;core python3 -IB qa/check.py;core python3 -IB rv03.test.py;;
  backup)
     test "${queue_db:-}" != ""
     sql "ALTER DATABASE $queue_db RENAME TO studio"
@@ -88,9 +90,25 @@ for suite in "$@";do
 
  pilot) fresh;core node tests/pilot.mjs --lab="$db";core node tests/coverage.mjs --lab="$db";cd /study/tools;core python3 -IB test_pilot_window.py;core python3 -B -m unittest test_bcoders_l2 test_production_login;;
  operator) fresh;cd ../../office;core node lease-lab.mjs --lab="$db";bash "$rt/ops/test-operator.sh" "$db";;
- lab|lease-lab|probe-lab|evolution-lab) fresh;cd ../../office;core node "$suite.mjs" --lab="$db";;
+ hotel-browser) core bash tests/hotel-browser.sh;;
+ skills8)
+  cd /study/experiments/plan8/skills
+  core python3 -B run.py > /tmp/skills8.json
+  core python3 -B audit.py /tmp/skills8.json;;
+ eight-demo)
+  fresh
+  cd ../../office
+  core node eight-demo.mjs --lab="$db"
+  core python3 -IB /study/experiments/plan8/qa/run.py /tmp/eight-demo/repairs-v1.zip /tmp/eight-demo/repairs-v2.zip /tmp/eight-demo/qa --emit
+  core python3 -IB /study/experiments/plan8/qa/run.py /tmp/eight-demo/library-v1.zip /tmp/eight-demo/library-v2.zip /tmp/eight-demo/library-qa --emit --project library
+  core python3 -IB /study/fullstack/team/accept8.py /tmp/eight-demo --lab="$db"
+  for key in repairs-v1 repairs-v2 library-v1 library-v2; do
+   echo "PLAN8_RECEIPT $key $(base64 -w0 /tmp/eight-demo/$key.json)"
+   echo "PLAN8_ZIP $key $(base64 -w0 /tmp/eight-demo/$key.zip)"
+  done;;
+ lab|lease-lab|probe-lab|evolution-lab|rv09-lab|transition8-lab) fresh;cd ../../office;core node "$suite.mjs" --lab="$db";;
  intake) fresh;cd ../../office;core python3 -IB intake.test.py "$db";;
- queue|outage|learn|time) fresh;if [[ $suite == queue ]];then queue_db=$db;fi;core node cli.mjs init-lab --lab="$db";if [[ $suite == outage ]];then touch /etc/bcoders/installer;fi;core node tests/"$suite".mjs --lab="$db";if [[ $suite == outage ]];then unlink /etc/bcoders/installer;fi;;
+ queue|outage|learn|time|connection|revision|hotel-goal) fresh;if [[ $suite == queue ]];then queue_db=$db;fi;core node cli.mjs init-lab --lab="$db";if [[ $suite == outage ]];then touch /etc/bcoders/installer;fi;core node tests/"$suite".mjs --lab="$db";if [[ $suite == outage ]];then unlink /etc/bcoders/installer;fi;;
  isolation) core node tests/isolation.mjs --p1-lab;;
  capacity) core python3 -IB tests/capacity.py;;
  hotel) bash ops/lab.sh;;

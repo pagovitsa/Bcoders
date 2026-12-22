@@ -10,9 +10,9 @@ date -u +%FT%TZ >"$out/start"
 run(){ bash runtime/ops/private-lab.sh "$@" >"$out/$1.log" 2>&1; }
 sudo -n systemd-run --quiet --pipe --collect --wait -p DynamicUser=yes -p PrivateNetwork=yes -p PrivateTmp=yes -p ProtectHome=yes -p ProtectSystem=strict -p TemporaryFileSystem="/run /var/lib /opt" -p BindReadOnlyPaths="$PWD/runtime/ops:/test" -p WorkingDirectory=/tmp -p RuntimeMaxSec=45 bash /test/test-merge.sh >"$out/merge.log" 2>&1
 grep -qx PASS "$out/merge.log"
-run unit pair operator counter lease-lab lease-lab pilot pilot pilot probe-lab evolution-lab intake &
+run unit pair operator counter lease-lab lease-lab pilot pilot pilot probe-lab evolution-lab rv09-lab transition8-lab intake &
 a=$!
-run queue backup time outage learn &
+run queue backup time outage connection revision hotel-goal learn &
 b=$!
 run hotel &
 c=$!
@@ -23,7 +23,11 @@ wait "$a" || rc=1
 run qa isolation capacity || rc=1
 wait "$b" || rc=1
 wait "$c" || rc=1
+run eight-demo &
+e=$!
+run hotel-browser skills8 || rc=1
 wait "$d" || rc=1
+wait "$e" || rc=1
 ((rc == 0)) || exit 1
 bash fullstack/team/check.sh >"$out/team.log" 2>&1
 grep -q '^PASS 51 versioned roles' "$out/team.log"
@@ -31,6 +35,8 @@ grep -Fxq 'PASS 51 synthetic evidence filters, 306 checks, no live certification
 grep -qx OK "$out/team.log"
 (cd fullstack && bash ci.sh "${BC_LAB_DEPS:?missing lab dependencies}" "$out/fullstack") > "$out/stack.log" 2>&1
 grep -qx PASS "$out/stack.log"
+(cd fullstack && bash eight/lab.sh "$BC_LAB_DEPS/cache" "$out/garden") > "$out/garden.log" 2>&1
+grep -qx 'PASS garden verified packages' "$out/garden.log"
 grep -qx 'PASS fullstack intake UI' "$out/unit.log"
 cd "$out"
 python3 -IB "$OLDPWD/runtime/ops/ci-report.py"
