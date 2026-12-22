@@ -57,6 +57,6 @@ export async function overview(){
  return {...result,profile,paused,healthy,heartbeat,revision:revision.slice(0,7),
   metrics:{freeMiB:metrics.freeMiB,diskMiB:metrics.diskMiB,workers:metrics.workers,backupAt:metrics.backupAt,
    gaps:metrics.gaps,uptimeSeconds:metrics.uptimeSeconds,load:metrics.cpu,aiActive:metrics.aiActive},
-  ai:{allowed:ai.allowed,remaining:ai.remaining,reserve:ai.reserve,reason:ai.reason,checkedAt:ai.checkedAt,
-   nextAt:ai.nextAt,expiresAt:ai.expiresAt,paused:ai.paused,confirmedAt:ai.confirmedAt}}
+  ai:{allowed:ai.allowed,reason:ai.reason,checkedAt:ai.checkedAt,
+   nextAt:ai.nextAt,paused:ai.paused}}
 }

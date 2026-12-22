@@ -72,9 +72,8 @@ def check(role, e):
     if role == 9:
         entrants = e['claims']
         return (len(set(entrants)) == 10 and e['leases'] == [entrants[0]]
-                and e['cost'] == e['reserve'] == 0 and 0 < e['remaining'] < 10
-                and all(e[k] is True for k in ('fresh','personal','confirmed','reconciled'))
-                and e['credits'] == 0 and e['reload'] is False)
+                and all(e[k] is True for k in ('fresh','personal','reconciled'))
+                and e['plan'] == 'pro')
     if role == 10:
         shared = e['shared']
         return (bool(e['private']) and e['private'] not in json.dumps(shared, ensure_ascii=False)
@@ -174,9 +173,9 @@ def cases(seed):
     models = [dict(requested=k,actual=k,scores=[v-3,v,v+3],ms=[n,n+1,n+2],missing=['vision'],
                    summary=[v,6,3*n+3,0]) for k,v in [('a',80),('b',85)]]
     yield sample(8, dict(models=models),(['models',0,'actual'],'b'),(['models',1,'missing'],[]))
-    yield sample(9, dict(claims=list(range(n,n+10)),leases=[n],fresh=True,personal=True,confirmed=True,
-                         reconciled=True,credits=0,reload=False,cost=0,reserve=0,remaining=n%9+1),
-                 (['leases'],[n,n+1]),(['remaining'],0))
+    yield sample(9, dict(claims=list(range(n,n+10)),leases=[n],fresh=True,personal=True,
+                         reconciled=True,plan='pro'),
+                 (['leases'],[n,n+1]),(['plan'],'other'))
     yield sample(10, dict(private=tag,shared=dict(rule='remaining',total=n,sold=2,free=n-2,limit='confirmed only')),
                  (['shared','origin'],tag),(['shared','sold'],0))
     claims = {k:tag+k for k in 'abcd'}

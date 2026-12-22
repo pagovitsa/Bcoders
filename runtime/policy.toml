@@ -14,10 +14,8 @@ allow_public_delivery = false
 
 [bcoders.pro]
 required_login = "chatgpt"
-reserve_percent = 0
-max_quota_age_seconds = 60
-hold_on_unknown_quota = true
-hold_on_credit_risk = true
+max_auth_age_seconds = 60
+hold_on_unknown_auth = true
 continue_local_work_during_ai_hold = true
 
 [bcoders.health]

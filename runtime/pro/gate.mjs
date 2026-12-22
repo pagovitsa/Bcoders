@@ -5,12 +5,12 @@ import { userInfo } from 'node:os'
 import { existsSync, lstatSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { dirname, join } from 'node:path'
-import { attest, evaluate, failure, requireSafe, status, validateRequest } from './policy.mjs'
+import { accountBinding, evaluate, failure, requireSafe, status, validateRequest } from './policy.mjs'
 import { cliVersion, env, inspectServer, proposal, readTurn, schema, verifyEnvironment } from './protocol.mjs'
 import { lockDescriptor, runChild } from './runner.mjs'
 
 const home = env.HOME
-const receiptPath = join(home, 'confirmation.json')
+const identityPath = join(home, 'pro-identity.json')
 const marker = join(home, 'active-group')
 let started = false
 // Leave space for both account checks and teardown inside the service lifetime.
@@ -52,17 +52,19 @@ export function deployment() {
   return lockDescriptor(join(home, 'cli.lock'))
 }
 
-function readReceipt() {
-  if (!existsSync(receiptPath)) return null
-  const st = lstatSync(receiptPath)
-  requireSafe(st.isFile() && st.uid === process.getuid() && !(st.mode & 0o077) && st.size <= 1024, 'CREDIT_HOLD')
-  try { return JSON.parse(readFileSync(receiptPath, 'utf8')) } catch { throw new Error('CREDIT_HOLD') }
-}
-
-function invalidate(reasons) {
-  if (reasons.some(r => ['AUTH_REQUIRED', 'ACCOUNT_CHANGED', 'CREDIT_HOLD'].includes(r))) {
-    rmSync(receiptPath, { force: true })
+// Both gateways share cli.lock. Pin only the first verified Pro identity.
+function checkIdentity(session) {
+  if (!existsSync(identityPath)) {
+    const salt = randomUUID()
+    const file = join(home, '.' + randomUUID())
+    writeFileSync(file, JSON.stringify({salt, binding:accountBinding(session,salt)}),
+      {flag:'wx', mode:0o600, flush:true})
+    renameSync(file,identityPath)
   }
+  const stat = lstatSync(identityPath)
+  requireSafe(stat.isFile() && stat.uid===process.getuid() && !(stat.mode & 0o077) && stat.size<=1024, 'CONFIG_HOLD')
+  const pin = JSON.parse(readFileSync(identityPath,'utf8'))
+  requireSafe(typeof pin.salt==='string' && pin.binding===accountBinding(session,pin.salt), 'ACCOUNT_CHANGED')
 }
 
 async function invoke(request, cwd, fd, lines, url) {
@@ -74,8 +76,7 @@ async function invoke(request, cwd, fd, lines, url) {
     requireSafe(!existsSync('/etc/bcoders/installer'), 'SLOT_BUSY')
     if(args[0]==='exec'){
       const now=Date.now()
-      requireSafe(now>=Date.parse(before.checkedAt)&&now-Date.parse(before.checkedAt)<=60000&&
-        Date.parse(before.expiresAt)>now&&before.windows.every(w=>w.resetsAt==null||w.resetsAt*1000>now),'QUOTA_UNKNOWN')
+      requireSafe(now>=Date.parse(before.checkedAt)&&now-Date.parse(before.checkedAt)<=60000,'AUTH_REQUIRED')
     }
     requireSafe(currentGrant(grant),'SLOT_BUSY')
     if(args[0]==='exec')started=true
@@ -88,28 +89,13 @@ async function invoke(request, cwd, fd, lines, url) {
       requireSafe(await run(['--version'], 3500, 'CONFIG_HOLD') === 'codex-cli ' + cliVersion, 'CONFIG_HOLD')
       const login = await run(['login', 'status'], 5000, 'AUTH_REQUIRED')
       requireSafe(login === 'Logged in using ChatGPT', 'AUTH_REQUIRED')
-      const snapshot = await run(['app-server', '--strict-config', '--stdio'], 15000, 'QUOTA_UNKNOWN',
+      const snapshot = await run(['app-server', '--strict-config', '--stdio'], 15000, 'AUTH_REQUIRED',
         io => inspectServer(io, cwd))
-      let receipt = readReceipt()
-      if (input.action === 'confirm') {
-        receipt = attest(snapshot.session, snapshot.limits, Date.now())
-      }
-      const result = evaluate(snapshot, receipt, input)
-      invalidate(result.reasons)
-      if (input.action === 'confirm' && result.confirmedAt) {
-        requireSafe(result.remaining !== null, 'QUOTA_UNKNOWN')
-        const temp = join(home, '.' + randomUUID())
-        writeFileSync(temp, JSON.stringify(receipt), { flag: 'wx', mode: 0o600, flush: true })
-        renameSync(temp, receiptPath)
-      }
+      const result = evaluate(snapshot,input)
+      if (result.allowed) checkIdentity(snapshot.session)
       return result
     } catch (e) {
-      const code = failure(e, 'QUOTA_UNKNOWN')
-      const reasons = [code]
-      if (['AUTH_REQUIRED', 'NETWORK_HOLD', 'EXEC_TIMEOUT'].includes(code)) reasons.push('QUOTA_UNKNOWN')
-      if (code === 'AUTH_REQUIRED') reasons.push('CREDIT_HOLD')
-      invalidate(reasons)
-      return status(reasons)
+      return status([failure(e, 'AUTH_REQUIRED')])
     }
   }
 
@@ -120,9 +106,8 @@ async function invoke(request, cwd, fd, lines, url) {
   requireSafe(deployment() === fd, 'SLOT_BUSY')
   const start = Date.now()
   const age = start - Date.parse(before.checkedAt)
-  requireSafe(age >= 0 && age <= 60_000 && Date.parse(before.expiresAt) > start
-    && before.windows.every(w => w.resetsAt == null || w.resetsAt * 1000 > start), 'QUOTA_UNKNOWN')
-  const record = { started:true, thread: null, usage: null }
+  requireSafe(age >= 0 && age <= 60_000, 'AUTH_REQUIRED')
+  const record = { started:true, thread: null }
   let source, error
   const t0 = performance.now()
   try {
@@ -141,10 +126,9 @@ async function invoke(request, cwd, fd, lines, url) {
   }
   record.elapsedMs = Math.round(performance.now() - t0)
   try {
-    if (error) invalidate([error])
     record.after = await check({ action: 'check' })
   } catch {
-    record.after = status(['CREDIT_HOLD', 'QUOTA_UNKNOWN'])
+    record.after = status(['AUTH_REQUIRED'])
   }
   if (error) return status([error, ...record.after.reasons], { ...before, ...record })
   return { ...before, ...record, source }

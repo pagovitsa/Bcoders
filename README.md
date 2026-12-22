@@ -1,5 +1,7 @@
 # Bcoders
 
+[Σύνδεση ChatGPT Pro στην ανεξάρτητη VM](docs/R27-OWNER.md). Μετά την εγκατάσταση η εντολή `bcoders handoff --installation-complete` παραδίδει την τοπική θέση στην υπηρεσία. Το Codex των Windows μπορεί να παραμένει ανοιχτό. Η Bcoders δεν διαβάζει υπόλοιπα ή ρυθμίσεις χρέωσης και δεν εγγυάται το κόστος του κοινού λογαριασμού.
+
 [R42 · Βιβλιοθήκη 45 πρωτοτύπων](experiments/r42/README.md)
 
 [R41 · 36 builds Next.js και έλεγχοι Chromium](experiments/r41/README.md)

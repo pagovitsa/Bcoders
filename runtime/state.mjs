@@ -29,7 +29,7 @@ export async function state(){
     return {id:r.project,title:r.goal,kind:r.kind,status:r.status,step:stageName[r.step]||r.step,
       generation:r.generation,priority:r.priority,profile:r.profile,fixture:r.fixture,
       reason:r.paused?'Παύση έργου':r.reason||r.plan.rationale,worker:steps[r.step]?.actor||'',reviewer:'QA · Έλεγχος ακεραιότητας',
-      updatedAt:r.updated,events:r.events||[],receipt:r.receipt,qa,tokens:null,seconds:Math.max(0,Number(r.seconds)),
+      updatedAt:r.updated,events:r.events||[],receipt:r.receipt,qa,seconds:Math.max(0,Number(r.seconds)),
       needsOwner:r.status==='failed'||r.fixture==='brief'||r.reason.includes('έκβαση'),actions,
       next:!active?'Καμία ανάθεση':blocked?'Αναμονή άρσης':r.reason||stageName[r.step],
       alternatives:r.plan.alternatives,dependencies:r.plan.tasks.find(t=>t.name===r.step)?.after||[]}
@@ -45,11 +45,11 @@ export async function state(){
   const metrics={cpu:loadavg()[0],freeMiB:Math.floor(Number(readFileSync('/proc/meminfo','utf8').match(/MemAvailable:\s+(\d+)/)[1])/1024),
     diskMiB:disk(),backupAt:ctrl.backup,uptimeSeconds:ctrl.started?seconds(ctrl.started):0,oldestSeconds:stats.oldest?seconds(stats.oldest):0,
     gaps:stats.gaps,interruptions,workers:stats.workers,aiActive:!!ctrl.active_ai,deliveriesToday:stats.done,failuresToday:stats.failed}
-  const ai={auth:null,windows:[],otherAuthAttempted:null,autoReload:null,reserve:0,remaining:null,reasons:[],reason:'Αναμονή',...ctrl.ai,
+  const {allowed,auth=null,plan=null,otherAuthAttempted=null,reasons=[],reason='Αναμονή'}=ctrl.ai
+  const ai={allowed,auth,plan,otherAuthAttempted,reasons,reason,
     paused:ctrl.ai_paused,checkedAt:ctrl.measured_at,nextAt:ctrl.next_check,proOnly:true}
   ai.allowed=!!(ai.allowed&&healthy&&profile==='local-pro'&&!ctrl.ai_paused&&!paused&&!ctrl.active_ai&&
-    ctrl.measured_at&&seconds(ctrl.measured_at)<60&&Date.parse(ai.expiresAt)>Date.now())
-  if(ai.confirmedAt)ai.autoReload='Δήλωση απενεργοποίησης μέχρι '+ai.expiresAt
+    auth==='chatgpt'&&plan==='pro'&&ctrl.measured_at&&Date.parse(ctrl.measured_at)<=Date.now()&&seconds(ctrl.measured_at)<60)
   const daily='Σήμερα (ώρα Ελλάδας) · '+stats.done+' παραδόσεις · '+stats.failed+' αποτυχημένες προσπάθειες. '+
     (stats.learned||'Χωρίς νέα πειραματική απόφαση.')+' '+(profile==='local-test'?'Συνθετικό AI. ':'')+
     (paused?'Παύση ιδιοκτήτη.':!healthy?'Καθυστερημένα δεδομένα.':stats.oldest?'Αναμονή στην ουρά.':stats.workers?'Ενεργή εργασία.':'Άδεια ουρά εκτέλεσης.')

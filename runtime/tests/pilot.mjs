@@ -125,7 +125,7 @@ try{
   const approved=await approvedPilot()
   await assert.rejects(approved.arm(),/PILOT_BLOCKED/)
   await query(`UPDATE control SET profile='local-pro',heartbeat=$1,backup=$1,measured_at=$1,enabled_revision=$2,ai=$3`,
-   [new Date(now),revision,{allowed:true,remaining:1,reasons:[],expiresAt:new Date(now+hour)}])
+   [new Date(now),revision,{allowed:true,reasons:[],auth:'chatgpt',plan:'pro'}])
   const {project}=await approved.arm()
   assert.equal((await approved.arm()).project,project)
   await approved.advance()

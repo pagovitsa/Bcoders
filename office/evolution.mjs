@@ -126,10 +126,9 @@ export async function evolution(c){
  const params=proofSettings()
  const {rows}=await c.query(`
   WITH recent AS (
-    SELECT o.role,o.skill,o.outcome,coalesce(w.result,a.result)->'usage' AS usage,
+    SELECT o.role,o.skill,o.outcome,
       row_number() OVER(PARTITION BY o.job,o.role,o.stage ORDER BY o.at,o.id) AS seq,
-      extract(epoch FROM a.ended-a.started)+coalesce(extract(epoch FROM w.ended-w.started),0) AS seconds,
-      w.lease IS NULL AND o.stage IN ('quality','trial0','trial1') AS local
+      extract(epoch FROM a.ended-a.started)+coalesce(extract(epoch FROM w.ended-w.started),0) AS seconds
     FROM ${live} o JOIN office_attempts a ON a.lease=o.attempt
     LEFT JOIN office_attempts w ON w.lease=o.author_attempt AND w.job=o.job
     WHERE o.version=$1 AND o.expires>now() AND o.outcome<>'revoked' AND NOT o.witness
@@ -137,9 +136,7 @@ export async function evolution(c){
   )
   SELECT role,skill,count(*)::int samples,count(*) FILTER(WHERE seq=1 AND outcome='success')::int AS first,
    count(*) FILTER(WHERE outcome='failure')::int failures,count(*) FILTER(WHERE outcome='repair')::int repairs,
-   round(sum(seconds))::int seconds,
-   sum(coalesce((usage->>'input_tokens')::bigint,0)+coalesce((usage->>'output_tokens')::bigint,0))::float8 tokens,
-   count(*) FILTER(WHERE NOT local AND (usage->>'input_tokens' IS NULL OR usage->>'output_tokens' IS NULL))::int missing
+   round(sum(seconds))::int seconds
   FROM recent GROUP BY role,skill ORDER BY role,skill`,params)
  const roles=rows.map(({role,skill,first,...rest})=>({...rest,role:cards.get(role).role,firstPass:first,
   version:edition.slice(0,7)+' · '+skill}))

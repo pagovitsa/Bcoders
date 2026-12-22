@@ -193,22 +193,24 @@ export async function finish(t,result){
   let data=null,info={revision,origin:j.profile==='local-test'||(j.criteria.smoke&&j.generation===1)?'SIMULATED_AI':'CODEX_PRO'}
   let ok=result?.ok===true
   if(real){
-   const {source,after,usage,thread,...probe}=result||{}
+   const probe=result||{}
+   const {source,after,thread}=probe
    ok=result?.allowed===true&&result.started===true&&typeof source==='string'&&
      typeof thread==='string'&&after&&typeof after.allowed==='boolean'&&Array.isArray(after.reasons)
    const unconfirmed=!ok&&!(result?.started===false&&result.allowed===false&&Array.isArray(result.reasons)&&result.reasons.length>0)
-   const status=ok?after:probe
+   const {allowed,auth,plan,checkedAt,reasons,reason}=ok?after:probe
+   const status={allowed,auth,plan,checkedAt,reasons,reason}
    if(unconfirmed)Object.assign(status,{allowed:false,reason:'Άγνωστη έκβαση. Απαιτείται συμφωνία.',reasons:['RECONCILE']})
    await c.query("UPDATE control SET active_ai=$1,ai=$2,measured_at=now(),next_check=CASE WHEN $3 THEN NULL ELSE now()+interval '5 minutes' END",
       [unconfirmed?t.lease:null,status,ok])
    if(!ok){
      await c.query("UPDATE attempts SET usage=$2,seconds=extract(epoch from clock_timestamp()-started) WHERE lease=$1",
-       [t.lease,{thread:thread||null,usage:usage||null,reasons:status.reasons||['UNCERTAIN'],
+       [t.lease,{thread:thread||null,reasons:status.reasons||['UNCERTAIN'],
          failureCode:probe.failureCode,phase:probe.phase,elapsedMs:probe.elapsedMs,resultPresent:probe.resultPresent}])
      await hold(c,t,status.reason||'Αβέβαιη έκβαση Codex',unconfirmed)
      return
    }
-   info={...info,usage:usage||null,thread:thread||null}
+   info={...info,thread:thread||null}
   }
   if(ok&&t.step==='produce'){
     ok=typeof result.source==='string'&&Buffer.byteLength(result.source)<=131072&&result.source.includes('Studio')
@@ -229,7 +231,7 @@ export async function finish(t,result){
     info={...info,checks:result.checks,passed:ok,hash:result.hash,details:result.details||{}}
     await c.query('INSERT INTO reviews VALUES($1,$2,$3,$4,$5,$6)',[t.id,build.task,build.digest,t.actor,ok,info])
   }
-  const done=await one(c,"UPDATE attempts SET finished=clock_timestamp(),outcome=$2,seconds=extract(epoch from clock_timestamp()-started),usage=$3 WHERE lease=$1 AND finished IS NULL RETURNING seconds",[t.lease,ok?'accepted':'failed',info.usage||{}])
+  const done=await one(c,"UPDATE attempts SET finished=clock_timestamp(),outcome=$2,seconds=extract(epoch from clock_timestamp()-started) WHERE lease=$1 AND finished IS NULL RETURNING seconds",[t.lease,ok?'accepted':'failed'])
   if(!done)throw Error('attempt')
   const transient=!ok&&result?.transient===true&&!real&&cur.attempts<3
   const state=ok?'accepted':transient?'retry':'failed'
@@ -307,5 +309,5 @@ export async function delivery(id){
 export function freshAI(ctrl){
  const age=Date.now()-new Date(ctrl.measured_at).getTime()
  return (lab||(!existsSync('/etc/bcoders/installer')&&ctrl.enabled_revision===revision&&level()==='L1'))&&ctrl.ai.allowed===true&&
-  age>=0&&age<60000&&Date.parse(ctrl.ai.expiresAt)>Date.now()
+  ctrl.ai.auth==='chatgpt'&&ctrl.ai.plan==='pro'&&age>=0&&age<60000
 }

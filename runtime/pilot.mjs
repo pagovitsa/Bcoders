@@ -15,10 +15,10 @@ const active=ctrl=>!ctrl.paused&&!ctrl.ai_paused&&!ctrl.active_ai&&ctrl.profile=
 export async function plan(){
  const ctrl=await one(pool,'select * from control')
  return {revision,title:'R27 · Αυτόνομος πιλότος του studio',level:level(),clock:stamp(),
-  rebootVerified:reboot(),eligibleForSmoke:!!active(ctrl)&&level()==='L1'&&!lab,measured:ctrl.measured_at,remaining:ctrl.ai.remaining,
+  rebootVerified:reboot(),eligibleForSmoke:!!active(ctrl)&&level()==='L1'&&!lab,measured:ctrl.measured_at,
   reasons:ctrl.ai.reasons,paused:ctrl.paused,aiPaused:ctrl.ai_paused,
   stages:['hotel Pro smoke','hotel-full Pro synthetic data','local secondary','urgent local during research'],
-  resources:{local:2,ai:1,reserve:0,api:0},checks:'booking-v1, 17+4, one receipt, no chargeable action',
+  resources:{local:2,ai:1,api:0},checks:'booking-v1, 17+4, one receipt, no chargeable action',
   durationHours:[72,168,720],target:0.99,intervalSec:300,pause:'bcoders pause --all'}
 }
 export async function arm(){
@@ -65,7 +65,7 @@ export async function advance(){
   if(!row||row.manifest.origin!=='CODEX_PRO'||row.manifest.generation<2)return
   if(!await one(c,"SELECT 1 FROM tasks t JOIN reviews r ON r.task=t.id WHERE t.project=$1 AND t.generation=1 AND t.step='quality' AND NOT r.passed",[smoke.info.project]))return
   const id=randomUUID()
-  const plan={...smoke.info.plan,clock:stamp(),remaining:ctrl.ai.remaining,smoke:row.manifest.receipt}
+  const plan={...smoke.info.plan,clock:stamp(),smoke:row.manifest.receipt}
   plan.primary=await submit(c,ctrl,{fixture:'hotel-full',requestId:randomUUID()})
   plan.secondary=await submit(c,{...ctrl,profile:'local-test'},{fixture:'hotel',requestId:randomUUID()})
   await c.query("INSERT INTO observation(id,revision,deadline,plan) VALUES ($1,$2,now()+interval '72 hours',$3)",[id,revision,plan])

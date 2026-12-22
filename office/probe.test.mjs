@@ -1,15 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {execution,outcome,quotaStops,request,verify} from './probe.mjs'
+import {execution,outcome,authStops,request,verify} from './probe.mjs'
 import {contractFor} from './pro/office.mjs'
 import {proposal} from './pro/protocol.mjs'
 import {hash} from '../current/runtime/rpc.mjs'
 
 const now=Date.UTC(2026,11,22)
-const ai={allowed:true,reasons:[],auth:'chatgpt',plan:'pro',reserve:0,
- checkedAt:new Date(now).toISOString(),confirmedAt:new Date(now-3000).toISOString(),
- expiresAt:new Date(now+100000).toISOString(),remaining:1,
- windows:[{remaining:1,usedPercent:99,resetsAt:null},{remaining:90,usedPercent:10,resetsAt:now/1000+120}]}
+const ai={allowed:true,reasons:[],auth:'chatgpt',plan:'pro',checkedAt:new Date(now).toISOString()}
 const source='"use client"; export default function Studio(){return <main>Δοκιμή</main>}'
 
 test('only an explicit single flag can arm the fixed research request',()=>{
@@ -27,27 +24,25 @@ test('only an explicit single flag can arm the fixed research request',()=>{
  assert.notEqual(req.attempt,request().attempt)
 })
 
-test('a positive official allowance needs no extra percentage threshold, but must be current and consistent',()=>{
- assert.deepEqual(quotaStops(ai,now),[])
- const empty={remaining:0,windows:[{remaining:0,usedPercent:100,resetsAt:null}]}
- assert.deepEqual(quotaStops({...ai,...empty},now),['QUOTA_HOLD'])
- for(const override of [{auth:'api'},{plan:'other'},{allowed:false},{confirmedAt:null},{expiresAt:ai.checkedAt},
-  {remaining:null},{remaining:90},{windows:[]},{windows:[{...ai.windows[0],resetsAt:now/1000}]}])
-  assert.ok(quotaStops({...ai,...override},now).length)
- for(const when of [now-1,now+60000])assert.ok(quotaStops(ai,when).length)
- assert.deepEqual(quotaStops({allowed:false,reasons:['CREDIT_HOLD','private text']},now),['CREDIT_HOLD','QUOTA_UNKNOWN'])
+test('only fresh authenticated Pro sessions without provider refusal can proceed',()=>{
+ assert.deepEqual(authStops(ai,now),[])
+ assert.deepEqual(authStops({...ai,allowed:false,reasons:['QUOTA_HOLD']},now),['QUOTA_HOLD'])
+ for(const override of [{auth:'api'},{plan:'other'},{allowed:false},{checkedAt:null},{checkedAt:'invalid'},{reasons:null},{reasons:['QUOTA_HOLD']}])
+  assert.ok(authStops({...ai,...override},now).length)
+ for(const when of [now-1,now+60000])assert.ok(authStops(ai,when).length)
+ assert.deepEqual(authStops({allowed:false,reasons:['QUOTA_HOLD','private text']},now),['QUOTA_HOLD','AUTH_REQUIRED'])
 })
 
 test('only a canonical completed turn or explicit non-start can release the Pro slot',()=>{
  const good={...ai,started:true,source,phase:'completed',thread:request().attempt,after:ai}
- const denied={started:false,allowed:false,reasons:['CREDIT_HOLD']}
+ const denied={started:false,allowed:false,reasons:['QUOTA_HOLD']}
  assert.equal(outcome(good,now),'checking')
  assert.equal(outcome({...good,after:{allowed:false,reasons:['QUOTA_HOLD']}},now),'checking')
  assert.equal(outcome(denied,now),'rejected')
  for(const bad of [null,{}, {...good,source:JSON.stringify({source})},{...good,source:'invalid'},
   {...good,thread:null},{...good,phase:'message'},{...good,after:null},{...good,started:false},{...good,auth:'api'},
-  {...good,after:{allowed:true,reasons:[]}},{...good,remaining:90},
-  {...good,after:{allowed:true,reasons:['QUOTA_UNKNOWN']}},{...denied,started:true},{...denied,source}])
+  {...good,after:{allowed:true,reasons:[]}},{...good,checkedAt:'bad'},
+  {...good,after:{allowed:true,reasons:['AUTH_REQUIRED']}},{...denied,started:true},{...denied,source}])
   assert.equal(outcome(bad,now),'held')
 })
 

@@ -39,21 +39,14 @@ export function request(){
  return req
 }
 
-const percent=n=>Number.isInteger(n)&&n>=0&&n<=100
 const codes=ai=>Array.isArray(ai?.reasons)?ai.reasons.map(message=>
- typeof message==='string'?failure({message},'QUOTA_UNKNOWN'):'QUOTA_UNKNOWN'):[]
-export function quotaStops(ai,now=Date.now()){
+ typeof message==='string'?failure({message},'AUTH_REQUIRED'):'AUTH_REQUIRED'):[]
+export function authStops(ai,now=Date.now()){
  const stops=codes(ai)
- if(ai?.allowed!==true||!Array.isArray(ai.reasons))return stops.length?stops:['QUOTA_UNKNOWN']
+ if(ai?.allowed!==true||!Array.isArray(ai.reasons))return stops.length?stops:['AUTH_REQUIRED']
  if(ai.auth!=='chatgpt'||ai.plan!=='pro')stops.push('AUTH_REQUIRED')
- if(!(Date.parse(ai.confirmedAt)<=now&&Date.parse(ai.expiresAt)>now))stops.push('CREDIT_HOLD')
  const age=now-Date.parse(ai.checkedAt)
- if(!(age>=0&&age<60000)||!percent(ai.remaining)||
-    !Array.isArray(ai.windows)||!ai.windows.length||
-    !ai.windows.every(w=>percent(w?.remaining)&&w.usedPercent===100-w.remaining&&
-     (w.resetsAt===null||Number.isSafeInteger(w.resetsAt)&&w.resetsAt*1000>now))||
-    ai.remaining!==Math.min(...ai.windows.map(w=>w.remaining)))stops.push('QUOTA_UNKNOWN')
- else if(ai.remaining===0)stops.push('QUOTA_HOLD')
+ if(!(age>=0&&age<60000))stops.push('AUTH_REQUIRED')
  return stops
 }
 
@@ -74,7 +67,7 @@ async function guard(c,lease=null,beforeExec=true,replaceLost=false){
   if(await one(c,officePending))reasons.push('OFFICE_PENDING')
   if(await one(c,runPending))reasons.push('RUN_PENDING')
   if(disk()<2048)reasons.push('DISK')
-  reasons.push(...quotaStops(s.ai))
+  reasons.push(...authStops(s.ai))
   if(!freshAI(s))reasons.push('NO_FRESH_ALLOW')
  }
  if(lease){
@@ -85,7 +78,7 @@ async function guard(c,lease=null,beforeExec=true,replaceLost=false){
    AND archive IS NULL AND evidence->>'failure'='LOCAL_CHECK' AND evidence->>'origin'='CODEX_PRO'
    AND NOT EXISTS(SELECT 1 FROM office_probe_incident)`))reasons.push('NO_LOST_BUILD')
  }else if(await one(c,'SELECT 1 FROM office_probe'))reasons.push('ALREADY_CLAIMED')
- return {reasons,remaining:percent(s.ai?.remaining)?s.ai.remaining:null}
+ return {reasons}
 }
 
 async function archiveIncident(c){
@@ -139,8 +132,8 @@ export function outcome(row,now=Date.now()){
     typeof row.thread!=='string'||!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(row.thread)||
     typeof row.source!=='string'||!row.source.isWellFormed()||
     !Array.isArray(row.after?.reasons)||row.after.allowed!==(row.after.reasons.length===0)||
-    quotaStops(row,Date.parse(row.checkedAt)).length||Date.parse(row.checkedAt)>now||
-    (row.after.allowed&&quotaStops(row.after,now).length))return 'held'
+    authStops(row,Date.parse(row.checkedAt)).length||Date.parse(row.checkedAt)>now||
+    (row.after.allowed&&authStops(row.after,now).length))return 'held'
  try{proposal(JSON.stringify({source:row.source}))}catch{return 'held'}
  return 'checking'
 }
@@ -158,11 +151,7 @@ async function settle(lease,row){
   if(state==='checking'){
    evidence.origin=lab?'SIMULATED_AI':'CODEX_PRO'
    evidence.source=hash(row.source)
-   evidence.before=percent(row.remaining)?row.remaining:null
-   evidence.after=percent(ai.remaining)?ai.remaining:null
    if(Number.isSafeInteger(row.elapsedMs)&&row.elapsedMs>=0)evidence.elapsedMs=row.elapsedMs
-   evidence.usage=Object.fromEntries(['input_tokens','cached_input_tokens','output_tokens','reasoning_output_tokens']
-    .map(k=>[k,row.usage?.[k]]).filter(([,n])=>Number.isSafeInteger(n)&&n>=0))
   }
   const saved=await c.query(`UPDATE office_probe SET state=$2,evidence=evidence||$3::jsonb,candidate=$4,
    deadline=CASE WHEN $2='checking' THEN clock_timestamp()+interval '10 minutes' ELSE deadline END,

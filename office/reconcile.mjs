@@ -47,7 +47,7 @@ export async function reconcile(mode,input,simulation){
    if(release){
     const updated=await c.query(`UPDATE control SET active_ai=NULL,measured_at=NULL,next_check=NULL,
       version=version+1,ai=ai||$2::jsonb WHERE active_ai=$1`,
-     [lease,{allowed:false,reasons:['QUOTA_UNKNOWN'],reason:'Απαιτείται νέος έλεγχος.'}])
+     [lease,{allowed:false,reasons:['AUTH_REQUIRED'],reason:'Απαιτείται νέος έλεγχος.'}])
     if(updated.rowCount!==1)throw Error('ownership')
    }
    return 'resolved'

@@ -42,7 +42,7 @@ protected(){
  core -c "SELECT encode(sha256(convert_to(jsonb_build_array(
   (SELECT jsonb_agg(d) FROM deliveries d),(SELECT jsonb_agg(o ORDER BY task) FROM outputs o),
   (SELECT jsonb_agg(m ORDER BY id) FROM migrations m WHERE id<='002.sql'),
-  (SELECT (to_jsonb(c)-'backup') #- '{ai,reserve}' FROM control c))::text,'UTF8')),'hex')"
+  (SELECT (to_jsonb(c)-'backup'-'ai') || jsonb_build_object('ai',ai - ARRAY['reserve','remaining','allowed','reason','reasons']) FROM control c))::text,'UTF8')),'hex')"
 }
 for reserve in 0 10; do
  core -c 'CREATE TABLE migrations(id text PRIMARY KEY,hash text NOT NULL, applied timestamptz DEFAULT now())'
@@ -64,7 +64,7 @@ for reserve in 0 10; do
   cd "$rt"
   runuser -u bc-core -- /opt/bcoders/node/bin/node --input-type=module -e 'import {tx,migrateSchema,pool} from "./db.mjs";await tx(migrateSchema);await pool.end()'
  )
- [[ $(protected) == "$before" && $(core -c "SELECT ai->>'reserve' FROM control") == 0 ]]
+ [[ $(protected) == "$before" && $(core -c "SELECT (NOT ai ? 'reserve' AND ai->>'allowed'='false' AND ai->'reasons'='[\"AUTH_REQUIRED\"]'::jsonb) FROM control") == t ]]
  backup backup
  compare legacy
  if [[ $reserve == 0 ]]; then

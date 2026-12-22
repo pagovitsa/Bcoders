@@ -15,7 +15,7 @@ import {policy} from '../current/runtime/policy.mjs'
 import {level} from '../current/runtime/level.mjs'
 import {freshAI,disk} from '../current/runtime/queue.mjs'
 import {hash} from '../current/runtime/rpc.mjs'
-import {installing,inspect,retryIn} from '../current/runtime/account.mjs'
+import {installing,inspect,retrySeconds} from '../current/runtime/account.mjs'
 import {exchange,transportTimeout} from '../current/runtime/permit.mjs'
 import {contractFor} from './pro/office.mjs'
 import {build,publish,importApproved} from './quality.mjs'
@@ -25,7 +25,7 @@ const stages={manager:'Ανάλυση εντολής',first:'Πρώτη πρότ
 const questions=new Map([['Δείξε μου το αποτέλεσμα','show'],['Τι δουλεύεις τώρα;','status'],['Ποιοι συμμετέχουν;','team']])
 const name=id=>roles.find(r=>r.id===id)?.role
 const configured=s=>!s.paused&&!s.ai_paused&&(lab?s.profile==='local-test':!installing()&&s.profile==='local-pro'&&s.enabled_revision===revision&&level()==='L1')
-const available=s=>configured(s)&&s.ai.allowed===true&&Date.parse(s.ai.expiresAt)>Date.now()
+const available=s=>configured(s)&&freshAI(s)
 const current=c=>one(c,`SELECT stage,state,context->'team' team,context->'plan'->>'title' title,context->'route' route
  FROM office_jobs WHERE state IN ('queued','running') AND NOT paused AND NOT cancelled ORDER BY priority DESC,created LIMIT 1`)
 const latest=c=>one(c,'SELECT id,title,digest,evidence FROM office_deliveries ORDER BY created DESC LIMIT 1')
@@ -360,8 +360,8 @@ export async function finish(job,result){
    const status=ok?result.after:rejected?result:result?.invalid?ctrl.ai:{allowed:false,reason:'Απαιτείται συμφωνία.',reasons:['RECONCILE']}
    if(invalid)await c.query('UPDATE control SET active_ai=NULL WHERE active_ai=$1',[job.lease])
    else await c.query("UPDATE control SET active_ai=$1,ai=$2,measured_at=now(),next_check=now()+$3*interval '1 second' WHERE active_ai=$4",
-    [uncertain?job.lease:null,status,ok||uncertain?null:retryIn(status),job.lease])
-   receipt={thread:result?.thread,usage:result?.usage,reasons:rejected?result.reasons:status.reasons,failureCode:result?.failureCode,
+    [uncertain?job.lease:null,status,ok||uncertain?null:retrySeconds,job.lease])
+   receipt={thread:result?.thread,reasons:rejected?result.reasons:status.reasons,failureCode:result?.failureCode,
     reconcile:uncertain,revoked:live.revoked}
    if(rejected){
     state='held'

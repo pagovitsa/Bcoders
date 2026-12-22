@@ -30,7 +30,7 @@ for row in Path('PLAN.md').read_text().splitlines():
 assert list(checks)==[f'T{i:02}' for i in range(1,25)]
 data = dict(boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),revision=revision, uncommitted='excluded by git archive', suite=suite, environment=platform.platform(),
             path=str(report), real='Ubuntu guest, local processes and tools. PostgreSQL for state tests.',
-            simulated='AI, auth, billing, context, reset, guest sleep. No billable endpoint.',
+            simulated='AI, auth, context, service refusal, guest sleep. No live endpoint.',
             tests=list(checks.values()))
 node = ['sudo','-n','-u','bc-core','/opt/bcoders/node/bin/node']
 def save():

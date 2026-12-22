@@ -4,8 +4,7 @@ import { failure, requireSafe } from './policy.mjs'
 function classify(message) {
   const text = typeof message === 'string' ? message : ''
   if (/authenticat|401|unauthorized|sign in|login|keyring|credentials?|token expired/i.test(text)) return 'AUTH_REQUIRED'
-  if (/credit|billing|reload/i.test(text)) return 'CREDIT_HOLD'
-  if (/quota|usage limit|rate.limit|429/i.test(text)) return 'QUOTA_HOLD'
+  if (/credit|billing|quota|usage limit|rate.limit|429/i.test(text)) return 'QUOTA_HOLD'
   if (/context|too many tokens/i.test(text)) return 'CONTEXT_HOLD'
   if (/approval|permission request/i.test(text)) return 'APPROVAL_HOLD'
   if (/network|connect|timeout|timed out|dns|transport|offline/i.test(text)) return 'NETWORK_HOLD'
@@ -42,10 +41,6 @@ export async function readOfficeTurn({ next, end }, prompt, record) {
           last = item.text
         }
       } else if (state === 'turn' && event.type === 'turn.completed') {
-        const counters = ['input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens']
-        const usage = Object.fromEntries(counters.map(k => [k, event.usage?.[k] ?? null]))
-        requireSafe(Object.values(usage).every(n => n === null || (Number.isSafeInteger(n) && n >= 0)), 'INVALID_OUTPUT')
-        record.usage = usage
         record.phase = 'completed'
         state = 'done'
       } else throw new Error('INVALID_OUTPUT')

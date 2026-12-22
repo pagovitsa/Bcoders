@@ -78,7 +78,7 @@ def draw():
     for n, (name, value) in enumerate([
         ("Ενεργοί workers", s.get("workers", "—")),
         ("Παραδόσεις σήμερα · όλες", s.get("delivered", "—")),
-        ("Τελευταίο διαθέσιμο Pro", str(s["remaining"])+"%" if s.get("remaining") is not None else "—"),
+        ("Λογαριασμός", "ChatGPT Pro" if fresh and s.get("signedIn") else "Μη επιβεβαιωμένος"),
         ("Χρόνος παρατήρησης", duration if fresh else "—"),
     ]):
         x = 70 + n*294

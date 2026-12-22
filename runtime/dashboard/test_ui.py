@@ -20,7 +20,7 @@ def fixture():
             worker="Worker A", reviewer="QA B", step="Δοκιμή", reason="Αναμονή ελεγκτή" if i == 0 else "",
             receipt="a" * 64 if i in (0, 2) else None, updatedAt=STAMP,
             events=[dict(actor="GM", message="Δοκιμή <img src='x'>", at=STAMP)],
-            generation=2, priority=4, profile="local-test", fixture="hotel", tokens=None, seconds=38,
+            generation=2, priority=4, profile="local-test", fixture="hotel", seconds=38,
             qa="Σε εξέλιξη", next="Επανέλεγχος", needsOwner=i == 0,
             actions=["review", "approve", "resume", "priority", "cancel"] if i == 0 else ["pause"] if i == 1 else [],
         ))
@@ -31,9 +31,9 @@ def fixture():
         daily="Δοκιμαστική αναφορά", jobs=jobs,
         roles=[dict(id=i, name="Σχεδιαστής" if i == 1 else f"Αναλυτής {i}", office="Προϊόν" if i == 1 else "Έρευνα",
                     reviewer=2 if i == 1 else 1) for i in range(1, 52)],
-        ai=dict(allowed=False, reason="Εκκρεμεί σύνδεση", reasons=["AUTH_REQUIRED"], remaining=None,
-                reserve=10, checkedAt=None, windows=[], source=None, nextAt=None, auth=None,
-                autoReload=None, proOnly=False, otherAuthAttempted=None, paused=False),
+        ai=dict(allowed=False, reason="Εκκρεμεί σύνδεση", reasons=["AUTH_REQUIRED"],
+                checkedAt=None, nextAt=None, auth=None,
+                proOnly=False, otherAuthAttempted=None, paused=False),
     )
 
 
@@ -96,10 +96,10 @@ def scenario(browser, html, axe, width):
     article = page.get_by_role("article")
     expect(article).to_contain_text("Μη επιβεβαιωμένη")
     expect(article.get_by_role("link")).to_have_count(0)
-    expect(page.get_by_text("Άγνωστο", exact=True).first).to_be_visible()
+    expect(page.locator(".overview").get_by_text("Εκκρεμεί σύνδεση", exact=True)).to_be_visible()
     assert "synthetic-only" not in page.content() and page.url == ORIGIN + "/"
     layout(page, axe)
-    page.get_by_text("Σύνδεση και όρια Pro", exact=True).press("Enter")
+    page.get_by_text("Σύνδεση Pro", exact=True).press("Enter")
     expect(page.get_by_text("AUTH_REQUIRED")).to_be_visible()
     page.get_by_text("Νέο αίτημα", exact=True).press("Enter")
     layout(page, axe)
@@ -138,10 +138,10 @@ def scenario(browser, html, axe, width):
     expect(page.get_by_text("Η έκδοση άλλαξε", exact=False)).to_be_visible()
     expect(pause).to_be_disabled()
     state["version"] += 1
-    state["ai"].update(remaining=0, windows=[dict(bucket=1, window="primary", remaining=0,
-                       windowDurationMins=300, resetsAt=1797831360)])
+    state["ai"].update(reason="Παύση από τον πάροχο", reasons=["QUOTA_HOLD"])
     refresh.click()
-    expect(page.get_by_text("0%", exact=True)).to_be_visible()
+    expect(page.get_by_text("Παύση από τον πάροχο", exact=True)).to_be_visible()
+    expect(page.locator("meter")).to_have_count(0)
     result = None
     pause.click()
     expect(page.get_by_text("Άγνωστη έκβαση", exact=False)).to_be_visible()
@@ -192,7 +192,8 @@ def offline_copy(browser, document):
             expect(page.get_by_text("Δεν ήταν δυνατή", exact=False)).to_be_visible()
         else:
             expect(page.get_by_role("article")).to_contain_text(data["jobs"][0]["title"])
-            expect(page.locator(".overview").get_by_text("Άγνωστο", exact=True)).to_have_count(2)
+            expect(page.locator(".overview").get_by_text("Άγνωστο", exact=True)).to_have_count(1)
+            expect(page.locator("meter")).to_have_count(0)
         expect(page.get_by_role("button", name="Γενική παύση")).to_have_count(0)
         expect(page.get_by_role("link")).to_have_count(0)
     assert not calls, calls

@@ -645,7 +645,6 @@ function quality(check, stats) {
   $('#quality-data').hidden = !stats?.projects
   show($('#quality-window'), stats ? 'Τρέχουσα έκδοση · Έργα που καταχωρίστηκαν τις τελευταίες ' + stats.days + ' ημέρες' : '')
   if (!stats?.projects) {
-    $('#quality-usage').textContent = ''
     for (const list of document.querySelectorAll('#quality ul')) list.replaceChildren()
     return
   }
@@ -658,13 +657,8 @@ function quality(check, stats) {
     'Έργα ' + number(row.projects), ['Παραδόσεις', number(row.delivered)],
     ['Καινοτομία', row.mode === 'Z' ? innovation(row) : 'Δεν μετράται']
   ]), 'Δεν έχει επιλεγεί δομή.')
-  const usage = $('#quality-usage')
-  usage.classList.toggle('partial', stats.missing > 0)
-  show(usage, 'Καταγεγραμμένα tokens · Είσοδος ' + number(stats.input) + ' · Έξοδος ' + number(stats.output) +
-    (stats.missing ? ' · Προσπάθειες με ελλιπή καταγραφή ' + number(stats.missing) : ''))
   qualityRows('#quality-roles', stats.roles.map(row => [
-    row.role, row.skill, ['Αποδοχές', number(row.accepted) + ' / ' + number(row.attempts)],
-    ['Είσοδος / έξοδος', number(row.input) + ' / ' + number(row.output)]
+    row.role, row.skill, ['Αποδοχές', number(row.accepted) + ' / ' + number(row.attempts)]
   ]), 'Δεν έχουν καταγραφεί προσπάθειες.')
 }
 
@@ -695,8 +689,7 @@ function evolution(data) {
   $('#evolution-roles').hidden = !roles.length
   qualityRows('#evolution-roles', roles.map(row => [
     row.role + ' · Έκδοση ' + row.version,
-    number(row.seconds) + ' δευτ. · ' + number(row.tokens) + ' tokens' +
-      (row.missing ? ' · Ελλιπείς καταγραφές χρήσης ' + number(row.missing) : ''),
+    number(row.seconds) + ' δευτ.',
     ['Με την πρώτη', number(row.firstPass) + ' / ' + number(row.samples)],
     ['Αστοχίες / διορθώσεις', number(row.failures) + ' / ' + number(row.repairs)]
   ]))
@@ -742,12 +735,12 @@ function dashboard(ops,officeData){
  show($('#daily'),'Σήμερα στην HQ · '+day.deliveries+' παραδόσεις · '+day.calls+' κλήσεις με καταγραφή · '+day.failures+' αστοχίες · '+day.lessons+' ανασκοπήσεις')
  if(m){
   const items=[
-   ops.profile+' · Πυρήνας '+ops.revision+' · '+officeData.handbook.version+' · Δεν επιτρέπεται πρόσθετη δαπάνη',
+   ops.profile+' · Πυρήνας '+ops.revision+' · '+officeData.handbook.version,
    'Σήμα υπηρεσίας · '+pretty(ops.heartbeat)+' · Τοπικοί workers πυρήνα '+m.workers+' · Κενά '+m.gaps,
    'Φορτίο 1 λεπτού '+m.load.toFixed(2)+' · Ελεύθερη RAM '+m.freeMiB+' MiB · Δίσκος '+(m.diskMiB/1024).toFixed(1)+' GiB',
    'Αντίγραφο · '+pretty(m.backupAt)+' · Έλεγχος Pro · '+pretty(ai.checkedAt),
-   'Τελευταία μέτρηση υπολοίπου Pro · '+(Number.isFinite(ai.remaining)?ai.remaining+'%':'Άγνωστο'),
-   'Λήξη επιβεβαίωσης δαπάνης · '+pretty(ai.expiresAt)+' · Επανέλεγχος · '+(ai.nextAt?pretty(ai.nextAt):'Δεν έχει προγραμματιστεί'),
+   'Σύνδεση Pro · '+(ai.allowed===true?'Διαθέσιμη':'Σε αναμονή'),
+   'Επανέλεγχος · '+(ai.nextAt?pretty(ai.nextAt):'Δεν έχει προγραμματιστεί'),
    ai.reason||'Δεν αναφέρεται περιορισμός.']
   $('#metrics').replaceChildren()
   for(const text of items)add($('#metrics'),'p',text)

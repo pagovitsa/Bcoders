@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto'
 import {one,pool,startQueue,close,lab} from '../db.mjs'
 import {command,claim,work,finish,recover} from '../queue.mjs'
 import {watch} from '../watch.mjs'
-import {retryIn,inspect,installing} from '../account.mjs'
+import {retrySeconds,inspect,installing} from '../account.mjs'
 import {status} from '../pro/policy.mjs'
 assert.ok(lab&&process.argv[2]==='--lab='+lab)
 assert.equal((await one(pool,'select current_database() as n')).n,lab)
@@ -15,7 +15,7 @@ try{
  await startQueue()
  assert.equal((await ctrl()).version,0)
  const offline=await issue('submit')
- await pool.query("update control set profile='local-pro',measured_at=now(),ai=$1",[{allowed:true,expiresAt:'2035-01-01T00:00:00Z'}])
+ await pool.query("update control set profile='local-pro',measured_at=now(),ai=$1",[{allowed:true,auth:'chatgpt',plan:'pro'}])
  const online=await issue('submit')
  assert.equal(installing(),true)
  await assert.rejects(inspect('check'),/INSTALLER_ACTIVE/)
@@ -24,7 +24,7 @@ try{
  await work(local)
  const pro=await claim('produce')
  assert.equal(pro.project,online)
- const outage=status(['NETWORK_HOLD','QUOTA_UNKNOWN'],{started:false})
+ const outage=status(['NETWORK_HOLD'],{started:false})
  await finish(pro,outage)
  await work(await claim('build'))
  const next=(await ctrl()).next_check
@@ -33,9 +33,9 @@ try{
    await pool.query("update control set next_check=now()-interval '1 second'")
    await recover()
    assert.equal(await claim('produce'),undefined)
-   assert.equal(retryIn(outage,+next+i*300000),300)
+   assert.equal(retrySeconds,300)
  }
- await pool.query("update control set ai=$1",[status(['AUTH_REQUIRED','CREDIT_HOLD'])])
+ await pool.query("update control set ai=$1",[status(['AUTH_REQUIRED'])])
  await recover()
  assert.equal(await claim('produce'),undefined)
  const qa=await claim('quality')
@@ -50,7 +50,7 @@ try{
  assert.equal(await watch(),'paused')
  assert.deepEqual(await one(pool,'select count(*) as n from cycles'),before)
  await issue('resume')
- await pool.query("update control set measured_at=now(),ai=$1,next_check=null",[{allowed:true,expiresAt:'2035-01-01T00:00:00Z'}])
+ await pool.query("update control set measured_at=now(),ai=$1,next_check=null",[{allowed:true,auth:'chatgpt',plan:'pro'}])
  await recover()
  const newLease=await claim('produce')
  assert.equal(newLease.project,online)

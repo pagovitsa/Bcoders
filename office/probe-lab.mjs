@@ -11,10 +11,7 @@ await initLab()
 await initialize(pool)
 const req=request()
 const now=Date.now()
-const ai={allowed:true,reasons:[],auth:'chatgpt',plan:'pro',reserve:0,
- checkedAt:new Date(now).toISOString(),confirmedAt:new Date(now-3000).toISOString(),
- expiresAt:new Date(now+100000).toISOString(),remaining:1,
- windows:[{remaining:1,usedPercent:99,resetsAt:null}]}
+const ai={allowed:true,reasons:[],auth:'chatgpt',plan:'pro',checkedAt:new Date(now).toISOString()}
 const source=`"use client"
 import {useState,useEffect} from "react"
 export default function Studio(){

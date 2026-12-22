@@ -12,26 +12,26 @@ const route=[
  ...['trial0','trial1','quality'].map(key=>({key,id:38,kind:'local'}))
 ]
 
-test('one project per delivery, one observation per completed attempt, no local token charges',()=>{
+test('one project per delivery, one observation per completed attempt, no additional metrics',()=>{
  const attempts=[
-  {stage:'manager',accepted:true,input:10,output:4,cached_input_tokens:6,reasoning_output_tokens:3},
-  {stage:'synthesis',accepted:true,input:3,output:1},
-  {stage:'author',skill:'focus',accepted:false,input:7,output:2},
-  {stage:'author',skill:'focus',accepted:true,input:0,output:0},
-  {stage:'quality',checks:0,input:100},
+  {stage:'manager',accepted:true},
+  {stage:'synthesis',accepted:true},
+  {stage:'author',skill:'focus',accepted:false},
+  {stage:'author',skill:'focus',accepted:true},
+  {stage:'quality',checks:0},
   {stage:'quality',checks:22}
  ]
  const {roles,...report}=summarize([{mode:'A',route,delivered:true,repairs:1,attempts}],cards)
  const counts={projects:1,delivered:1,innovation:0,opportunities:0}
- assert.deepEqual(report,{days:30,...counts,repairs:1,input:20,output:7,missing:0,
+ assert.deepEqual(report,{days:30,...counts,repairs:1,
   modes:[{mode:'A',...counts}]})
  assert.equal(roles.length,3)
  assert.deepEqual(roles.find(r=>r.role===cards.get(1).role),
-  {role:'General Manager',skill:'Συντονισμός',attempts:2,accepted:2,input:13,output:5})
+  {role:'General Manager',skill:'Συντονισμός',attempts:2,accepted:2})
  assert.deepEqual(roles.find(r=>r.role===cards.get(27).role),
-  {role:'Μηχανικός διεπαφών',skill:'Εστίαση',attempts:2,accepted:1,input:7,output:2})
+  {role:'Μηχανικός διεπαφών',skill:'Εστίαση',attempts:2,accepted:1})
  assert.deepEqual(roles.find(r=>r.role===cards.get(38).role),
-  {role:'Έλεγχος ροών',skill:'Δοκιμή',attempts:2,accepted:1,input:0,output:0})
+  {role:'Έλεγχος ροών',skill:'Δοκιμή',attempts:2,accepted:1})
 })
 
 test('only a delivered Z winner with a matching eligible trial confirms a benefit',()=>{
@@ -52,17 +52,16 @@ test('only a delivered Z winner with a matching eligible trial confirms a benefi
  assert.equal(report.opportunities,4)
  assert.equal(report.innovation,1)
  assert.equal(report.roles[0].accepted,1)
- assert.equal(report.missing,0)
 })
 
-test('no free text leaks and incomplete Pro usage is visible even before planning',()=>{
+test('attempts before planning count without leaking text or metadata',()=>{
  const privateText='PRIVATE-TEXT'
  const report=summarize([
-  {route:null,mode:'Z',attempts:[{stage:'manager',input:8,output:null,thread:privateText}]},
+  {route:null,mode:'Z',attempts:[{stage:'manager',thread:privateText,get input(){throw Error('unexpected access')}}]},
   {mode:privateText,route:[{key:'worker',id:27,role:privateText,task:privateText}],attempts:[
-   {stage:'worker',skill:privateText,input:-1,output:2,accepted:'true'},
-   {stage:'worker',skill:'__proto__',input:'5',output:null},
-   {stage:'worker',skill:'panel',input:0,output:0,accepted:true},
+   {stage:'worker',skill:privateText,accepted:'true'},
+   {stage:'worker',skill:'__proto__'},
+   {stage:'worker',skill:'panel',accepted:true},
    {stage:privateText,skill:privateText}
   ]},
   {attempts:null}
@@ -70,9 +69,6 @@ test('no free text leaks and incomplete Pro usage is visible even before plannin
  assert(!JSON.stringify(report).includes(privateText))
  assert.equal(report.projects,3)
  assert.deepEqual(report.modes,[])
- assert.equal(report.missing,4)
- assert.equal(report.input,8)
- assert.equal(report.output,2)
  assert.equal(report.roles.find(r=>r.role==='General Manager').attempts,1)
  assert.equal(report.roles.find(r=>r.skill==='Διεπαφή').accepted,0)
  assert.equal(report.roles.find(r=>r.skill==='Ομάδα κριτών').accepted,1)

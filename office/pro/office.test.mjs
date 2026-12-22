@@ -32,7 +32,9 @@ const contract = office => contractFor({ ...request, office })
 const thread = { type: 'thread.started', thread_id: uuid }
 const turn = { type: 'turn.started' }
 const message = body => ({ type: 'item.completed', item: { type: 'agent_message', text: JSON.stringify(body) } })
-const done = { type: 'turn.completed', usage: { input_tokens: 123, output_tokens: 19, extra: 'private' } }
+const done = Object.defineProperty({ type: 'turn.completed' }, 'usage', {
+  get(){ throw Error('unexpected access') }
+})
 const reasoning = { type: 'item.completed', item: { type: 'reasoning', text: 'private' } }
 const rows = body => [thread, turn, reasoning, message(body), done]
 function read(role, events, record = {}, end = () => {}) {
@@ -40,7 +42,8 @@ function read(role, events, record = {}, end = () => {}) {
 }
 
 test('existing actions and TSX contract are unchanged', () => {
-  for (const value of [{ action: 'check' }, { action: 'confirm', ack: 'MY_PRO_NO_RELOAD_NO_CREDITS_24H' },
+  assert.throws(() => contractFor({ action: 'confirm' }), /INVALID_REQUEST/)
+  for (const value of [{ action: 'check' },
     { action: 'exec', kind: 'research', expected: 1, goal: 'fixture', project: 'demo', attempt: 'a1' }]) {
     assert.equal(contractFor(value), standard)
   }
@@ -90,7 +93,7 @@ for (const [role, body] of Object.entries(bodies)) {
     assert.equal(proposal(JSON.stringify(body, null, 2)), fromStream)
     assert.equal(record.phase, 'completed')
     assert.equal(record.thread, uuid)
-    assert.equal(record.usage.input_tokens, 123)
+    assert.equal('usage' in record, false)
     assert.ok(!JSON.stringify(record).includes('private'))
     for (const invalid of [{ ...body, command: 'run' }, { ...body, [schema.required[0]]: null }, {}, [], null]) {
       assert.throws(() => proposal(JSON.stringify(invalid)), /INVALID_OUTPUT/)
@@ -127,13 +130,13 @@ test('no partial output, extra turn, tools, bad metadata or unredacted diagnosti
   await assert.rejects(read('manager', [thread, turn, answer], record), /INVALID_OUTPUT/)
   assert.deepEqual(record, { thread: uuid, phase: 'message' })
   for (const events of [[thread, turn, done], [turn, answer, done], [thread, turn, answer, done, done],
-    [thread, turn, answer, { ...done, usage: { input_tokens: -1 } }], [thread, turn, ...Array(48).fill(reasoning)]]) {
+    [thread, turn, answer, { type: 'turn.started' }], [thread, turn, ...Array(48).fill(reasoning)]]) {
     await assert.rejects(read('manager', events), /INVALID_OUTPUT/)
   }
   for (const type of ['command_execution', 'web_search', 'mcp_tool_call', 'file_change']) {
     await assert.rejects(read('manager', [thread, turn, { type: 'item.started', item: { type } }]), /APPROVAL_HOLD/)
   }
-  for (const [message, code] of [['quota', 'QUOTA_HOLD'], ['credit', 'CREDIT_HOLD'], ['context', 'CONTEXT_HOLD'],
+  for (const [message, code] of [['quota', 'QUOTA_HOLD'], ['credit', 'QUOTA_HOLD'], ['context', 'CONTEXT_HOLD'],
     ['approval', 'APPROVAL_HOLD'], ['network', 'NETWORK_HOLD'], ['login', 'AUTH_REQUIRED']]) {
     await assert.rejects(read('manager', [thread, turn, { type: 'turn.failed', error: { message: message + ' private' } }]),
       { message: code })

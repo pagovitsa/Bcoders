@@ -38,7 +38,7 @@ const events=[
  {type:'thread.started',thread_id:request.attempt},
  {type:'turn.started'},
  {type:'item.completed',item:{type:'agent_message',text:JSON.stringify(response)}},
- {type:'turn.completed',usage:{}}
+ {type:'turn.completed'}
 ]
 function stream(sequence){
  return {next:async()=>sequence.shift()??null,end:prompt=>assert.ok(prompt.endsWith(JSON.stringify(goal)))}

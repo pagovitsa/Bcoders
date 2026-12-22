@@ -405,7 +405,7 @@ figcaption button[aria-pressed=true] { color: var(--pine); background: var(--sag
 .report p, .report li, .report summary { font-size: .875rem }
 .report p, .report li { color: var(--muted) }
 #quality #quality-status { font-weight: 600; color: var(--pine) }
-#quality #quality-status[data-alert=true], #quality .partial { color: var(--rust) }
+#quality #quality-status[data-alert=true] { color: var(--rust) }
 .report summary { padding: .75rem 0 }
 .report summary:hover { text-decoration: underline; text-underline-offset: .2em }
 #quality-period, #evolution-studies, #evolution-graph { border-top: 1px solid var(--line); padding-top: 1rem }

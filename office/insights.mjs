@@ -4,11 +4,11 @@ const labels=new Map([
 ])
 const counter=n=>Number.isSafeInteger(n)&&n>=0
 
-// One row per project. Repeated attempts contribute their own usage, never another delivery.
+// One row per project. Repeated attempts never count as additional deliveries.
 export function summarize(rows,cards){
  const roles=new Map(),modes=new Map()
  const totals=()=>({projects:0,delivered:0,innovation:0,opportunities:0})
- const report={days:30,...totals(),repairs:0,input:0,output:0,missing:0}
+ const report={days:30,...totals(),repairs:0}
  for(const job of rows){
   const {mode,route,source}=job
   const planned=route?.length&&['A','Z'].includes(mode)
@@ -29,7 +29,7 @@ export function summarize(rows,cards){
    const role=card?.role||'Άγνωστος ρόλος'
    const skill=labels.get(a.skill)||card?.method||'Χωρίς καταγεγραμμένη μέθοδο'
    const key=role+'\0'+skill
-   if(!roles.has(key))roles.set(key,{role,skill,attempts:0,accepted:0,input:0,output:0})
+   if(!roles.has(key))roles.set(key,{role,skill,attempts:0,accepted:0})
    const entry=roles.get(key)
    entry.attempts++
    if(step?.kind==='local'){
@@ -37,12 +37,6 @@ export function summarize(rows,cards){
     continue
    }
    if(a.accepted===true)entry.accepted++
-   if(!counter(a.input)||!counter(a.output))report.missing++
-   for(const field of ['input','output']){
-    if(!counter(a[field]))continue
-    entry[field]+=a[field]
-    report[field]+=a[field]
-   }
   }
  }
  return {...report,roles:[...roles.values()].sort((a,b)=>a.role.localeCompare(b.role,'el')||a.skill.localeCompare(b.skill,'el')),
@@ -63,8 +57,7 @@ export async function insights(pool,excluded){
    (SELECT jsonb_agg(jsonb_build_object('source',t->'source','eligible',t->'eligible','benefit',t->'benefit'))
     FROM jsonb_array_elements(d.evidence->'trials') AS t) AS trials,
    jsonb_agg(jsonb_build_object('stage',a.stage,'skill',a.result->'skill','accepted',a.result->'accepted',
-    'eligible',a.result->'eligible','checks',a.result->'checks',
-    'input',a.result#>'{usage,input_tokens}','output',a.result#>'{usage,output_tokens}'))
+    'eligible',a.result->'eligible','checks',a.result->'checks'))
     FILTER(WHERE a.lease IS NOT NULL) AS attempts
   FROM office_jobs j JOIN office_project_requests r USING(id)
   LEFT JOIN office_deliveries d ON d.id=j.id

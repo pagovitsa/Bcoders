@@ -23,7 +23,7 @@ type Role = { id: number; name: string; office: string; reviewer: number }
 type Snapshot = {
   generatedAt: string
   paused: boolean
-  ai: { allowed: boolean; reason: string; remaining: number | null; reserve: number }
+  ai: { allowed: boolean; reason: string }
   jobs: Job[]
   roles: Role[]
 }
@@ -37,12 +37,8 @@ type Action = keyof typeof captions
 type Command = { action: Action; project: string; priority?: number; fixture?: string; goal?: string }
 type LiveJob = Job & {
   generation: number; priority: number; profile: string; fixture: string
-  tokens: number | null; seconds: number; qa: string; next: string
+  seconds: number; qa: string; next: string
   needsOwner: boolean; actions: string[]; dependencies?: string[]; alternatives?: string[]
-}
-type Quota = {
-  bucket: number; window: string; remaining: number
-  windowDurationMins: number | null; resetsAt: number | null
 }
 type Live = Omit<Snapshot, "jobs"> & {
   version: number; profile: "local-test" | "local-pro"; healthy: boolean
@@ -54,9 +50,9 @@ type Live = Omit<Snapshot, "jobs"> & {
     deliveriesToday?: number; failuresToday?: number
   }
   ai: Snapshot["ai"] & {
-    checkedAt: string | null; windows: Quota[]; reasons: string[]; source?: string | null
-    limitSource?: string | null; plan?: string | null
-    nextAt: string | null; auth: string | null; autoReload: string | null; proOnly: boolean
+    checkedAt: string | null; reasons: string[]
+    plan?: string | null
+    nextAt: string | null; auth: string | null; proOnly: boolean
     otherAuthAttempted: boolean | null; paused: boolean
   }
 }
@@ -80,8 +76,7 @@ const measure = (value: number) => Number.isFinite(value) && value >= 0
 function validSnapshot(data: Snapshot) {
     const { ai, jobs, roles } = data
     return validTime(data.generatedAt) && typeof data.paused === "boolean" &&
-        typeof ai.allowed === "boolean" && strings(ai.reason) && ai.reserve === 10 &&
-        (ai.remaining === null || (Number.isFinite(ai.remaining) && ai.remaining >= 0 && ai.remaining <= 100)) &&
+        typeof ai.allowed === "boolean" && strings(ai.reason) &&
         Array.isArray(jobs) && jobs.every(job =>
           strings(job.id, job.title, job.step, job.worker, job.reviewer, job.reason, job.status) &&
           (job.kind === "project" || job.kind === "research") && Object.keys(states).includes(job.status) &&
@@ -100,19 +95,15 @@ function validLive(data: Live) {
     typeof m.aiActive === "boolean" && optionalTime(m.backupAt) &&
     (m.interruptions === undefined || (Array.isArray(m.interruptions) &&
       m.interruptions.every(entry => validTime(entry.at) && strings(entry.message)))) &&
-    optionalTime(ai.checkedAt) && optionalTime(ai.nextAt) && labels(ai.reasons) && Array.isArray(ai.windows) &&
-    ai.windows.every(w => natural(w.bucket) && strings(w.window) && measure(w.remaining) && w.remaining <= 100 &&
-      (w.resetsAt === null || (natural(w.resetsAt) && w.resetsAt < 8640000000000)) &&
-      (w.windowDurationMins === null || measure(w.windowDurationMins))) &&
-    (ai.auth === null || strings(ai.auth)) && (ai.autoReload === null || strings(ai.autoReload)) &&
-    strings(ai.source ?? "", ai.plan ?? "", ai.limitSource ?? "") &&
+    optionalTime(ai.checkedAt) && optionalTime(ai.nextAt) && labels(ai.reasons) &&
+    (ai.auth === null || strings(ai.auth)) && strings(ai.plan ?? "") &&
     natural(m.deliveriesToday ?? 0) && natural(m.failuresToday ?? 0) &&
     typeof ai.paused === "boolean" && typeof ai.proOnly === "boolean" &&
     (ai.otherAuthAttempted === null || typeof ai.otherAuthAttempted === "boolean") &&
     data.jobs.every(job => job.id.trim() && !["all", ".", ".."].includes(job.id) &&
       natural(job.priority) && job.priority <= 9 && natural(job.generation) &&
       strings(job.profile, job.fixture, job.qa, job.next) && measure(job.seconds) &&
-      (job.tokens === null || natural(job.tokens)) && typeof job.needsOwner === "boolean" && labels(job.actions) &&
+      typeof job.needsOwner === "boolean" && labels(job.actions) &&
       (job.dependencies === undefined || labels(job.dependencies)) &&
       (job.alternatives === undefined || labels(job.alternatives)))
 }
@@ -131,11 +122,6 @@ function Overview({ data, live }: { data: Snapshot; live: Live | undefined }) {
       <span>Διαθεσιμότητα Codex Pro</span>
       <strong className={canAssign ? "" : "held"}>{canAssign ? "Επιτρέπεται η ανάθεση" : "Παύση αναθέσεων"}</strong>
       {ai.reason && <small>{ai.reason}</small>}
-      {ai.remaining === null ? <strong>Άγνωστο</strong> :
-        <strong className={ai.remaining <= ai.reserve ? "held" : ""}>{ai.remaining}%
-          <meter aria-label="Υπόλοιπο Codex Pro" min={0} max={100} low={ai.reserve} optimum={100} value={ai.remaining} />
-        </strong>}
-      <span>Υπόλοιπο · εφεδρεία {ai.reserve}%</span>
     </div>
     <div>
       <span>Εργασίες που χρειάζονται εμένα</span>
@@ -173,23 +159,16 @@ function System({ data }: { data: Live }) {
       {m.gaps > 0 && !m.interruptions?.length && <p>Δεν υπάρχει αναλυτικό χρονολόγιο διακοπών.</p>}
     </details>
     <details>
-      <summary>Σύνδεση και όρια Pro</summary>
+      <summary>Σύνδεση Pro</summary>
       <dl>
         <Fact name="Τύπος σύνδεσης">{[ai.auth, ai.plan].filter(Boolean).join(" · ")}</Fact>
-        <Fact name="Πηγή">{ai.source || ai.limitSource}</Fact>
-        <Fact name="Τελευταία μέτρηση">{ai.checkedAt && <Stamp at={ai.checkedAt} />}</Fact>
+        <Fact name="Τελευταίος έλεγχος σύνδεσης">{ai.checkedAt && <Stamp at={ai.checkedAt} />}</Fact>
         <Fact name="Επόμενος έλεγχος">{ai.nextAt && <Stamp at={ai.nextAt} />}</Fact>
         <Fact name="Ενεργή ανάθεση AI">{m.aiActive ? "Ναι" : "Όχι"}</Fact>
         <Fact name="Παύση AI από ιδιοκτήτη">{ai.paused ? "Ναι" : "Όχι"}</Fact>
-        <Fact name="Εγκεκριμένο όριο API">0 €</Fact>
-        <Fact name="Αυτόματη αναφόρτιση">{ai.autoReload}</Fact>
         <Fact name="Μόνη επιτρεπόμενη σύνδεση AI μέσω Pro">{ai.proOnly ? "Ναι" : "Όχι"}</Fact>
         <Fact name="Απόπειρα άλλης σύνδεσης">{ai.otherAuthAttempted === null ? "Άγνωστο" : ai.otherAuthAttempted ? "Ναι" : "Όχι"}</Fact>
       </dl>
-      {!ai.windows.length && <p>Άγνωστα όρια ανά περίοδο.</p>}
-      {ai.windows.map((w, i) => <p key={i}>Όριο {w.bucket} · {w.window}
-        {w.windowDurationMins ? ` · ${w.windowDurationMins} λεπτά` : ""} · Υπόλοιπο {w.remaining}%
-        <br/>Ανανέωση {w.resetsAt === null ? "άγνωστη" : <Stamp at={new Date(w.resetsAt * 1000).toISOString()} />}</p>)}
       {ai.reasons.length > 0 && <code>{ai.reasons.join(" · ")}</code>}
     </details>
     <details>
@@ -254,7 +233,7 @@ function Project({ job, control }: { job: LiveJob; control: Controls }) {
       <Fact name="Έκδοση έργου">{job.generation}</Fact>
       <Fact name="Προτεραιότητα">{job.priority}</Fact>
       <Fact name="Προφίλ και σενάριο">{job.profile} · {job.fixture}</Fact>
-      <Fact name="Χρόνος και χρήση">{duration(job.seconds)} · {job.tokens ?? "άγνωστα"} tokens</Fact>
+      <Fact name="Χρόνος">{duration(job.seconds)}</Fact>
       <Fact name="Ανεξάρτητος έλεγχος">{job.qa}</Fact>
       <Fact name="Επόμενο βήμα">{job.next}</Fact>
       <Fact name="Εξαρτήσεις">{job.dependencies && (job.dependencies.join(" · ") || "Καμία")}</Fact>
@@ -509,7 +488,7 @@ function Freshness({ data }: { data: Live }) {
   const last = data.ai.checkedAt
   if (old) return <p role="status" className="notice">Η προβολή είναι παλαιότερη από ένα λεπτό. Ανανεώστε για τρέχουσες μετρήσεις.</p>
   if (last && Date.parse(data.generatedAt) - Date.parse(last) > 60000) {
-    return <p className="notice">Η τελευταία μέτρηση Pro είναι παλιά.</p>
+    return <p className="notice">Χρειάζεται νέος έλεγχος σύνδεσης Pro.</p>
   }
   return null
 }
@@ -604,7 +583,6 @@ body{margin:0}
 .studio .overview>div{padding:0 1.25rem}
 .studio .overview>div+div{border-left:1px solid var(--rule)}
 .studio .overview strong{display:flex;align-items:center;gap:.75rem;margin:.125rem 0}
-.studio meter{width:9rem;height:1.125rem}
 .studio .counts{grid-template-columns:repeat(7,1fr);padding:.375rem;gap:.25rem}
 .studio .counts.live{grid-template-columns:repeat(8,1fr)}
 .studio .counts button{border-radius:.375rem;font-size:.875rem}
@@ -698,7 +676,6 @@ body{margin:0}
   .studio .overview>div{padding:.625rem 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.125rem .5rem}
   .studio .overview>div+div{border-left:0;border-top:1px solid var(--rule)}
   .studio .overview small{width:100%}
-  .studio meter{width:4rem}
   .studio .counts button{padding:.375rem .125rem;font-size:.8125rem}
   .studio .counts strong{font-size:1.25rem}
   .studio .search,.studio .rows button{padding:.75rem 1rem}

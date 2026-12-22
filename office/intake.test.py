@@ -25,18 +25,18 @@ createServer(http).listen(process.env.LAB_SOCKET,()=>console.log('READY'))
 async def check_quality_view(page, state):
     # Only the read response is synthetic. No job or delivery is created.
     state['ops'].update(revision='lab', metrics=dict(workers=1, gaps=0, load=0, freeMiB=300, diskMiB=800),
-                        ai=dict(allowed=True, remaining=1))
+                        ai=dict(allowed=True))
     state['assurance'] = dict(passed=False, killed=9, total=10, controls=2, current=3,
                               stale=1, legacy=4, version='R34.9', fingerprint='ab' * 32)
     state['insights'] = dict(days=30, projects=5, delivered=3, repairs=1, innovation=1,
-        opportunities=2, input=840, output=120, missing=1, modes=[
+        opportunities=2, modes=[
             dict(mode='A', projects=2, delivered=1, innovation=0, opportunities=0),
             dict(mode='Z', projects=3, delivered=2, innovation=1, opportunities=2)],
-        roles=[dict(role='Ελεγκτής', skill='<i>έλεγχος</i>', attempts=5, accepted=3, input=840, output=120)])
+        roles=[dict(role='Ελεγκτής', skill='<i>έλεγχος</i>', attempts=5, accepted=3)])
     state['evolution'] = dict(studies=[dict(name='Δοκιμή <i>ανάκτησης</i>', reason='Αστοχία', status='rejected',
         first=[21,21,3,3], second=[15,15,3,3], recovery=[0,3], reference=[21,15,3,3,3])], days=30, total=18, failures=6, repairs=4, open=1, active=1, rollbacks=1,
         roles=[dict(role='Μηχανικός διεπαφών', version='v2', samples=18, firstPass=8,
-                    failures=6, repairs=4, seconds=72, tokens=980, missing=2)],
+                    failures=6, repairs=4, seconds=72)],
         candidates=[dict(role='Μηχανικός διεπαφών', name='Εστίαση', version='v' + str(i),
                          status=status, occurrences=3, projects=2, reason='<i>Δοκιμή πληκτρολογίου</i>')
                     for i, status in enumerate(('shadow', 'trial', 'rejected', 'reverted', 'expired'), 3)],
@@ -49,7 +49,7 @@ async def check_quality_view(page, state):
     view = page.get_by_role('region', name='Ποιότητα παραδόσεων')
     await expect(view.get_by_role('status')).to_contain_text('Ο έλεγχος δεν πέρασε')
     await page.get_by_text('Πόροι, όρια και αντίγραφα').click()
-    await expect(page.get_by_text('Τελευταία μέτρηση υπολοίπου Pro · 1%')).to_be_visible()
+    await expect(page.get_by_text('Σύνδεση Pro · Διαθέσιμη')).to_be_visible()
     await expect(page.locator('#metrics')).not_to_contain_text('Στόχος αποθέματος')
     await expect(page.locator('#health-pro')).to_have_text('Διαθέσιμο')
     await expect(view).to_contain_text('9 / 10')
@@ -68,13 +68,12 @@ async def check_quality_view(page, state):
     await expect(view.get_by_text('Δεν μετράται')).to_be_visible()
     await expect(view.get_by_text('<i>έλεγχος</i>')).to_be_visible()
     await expect(view.get_by_text('3 / 5')).to_be_visible()
-    await expect(view.get_by_text('840 / 120')).to_be_visible()
-    await expect(view.get_by_text('Προσπάθειες με ελλιπή καταγραφή 1', exact=False)).to_be_visible()
+    await expect(view.locator('#quality-roles li > div')).to_have_count(2)
     await expect(evolution.locator('dd')).to_have_text(['18', '6', '4', '1', '1', '1'])
     await expect(evolution.get_by_text('Μηχανικός διεπαφών · Έκδοση v2')).to_be_visible()
     await expect(evolution.get_by_text('8 / 18')).to_be_visible()
     await expect(evolution.get_by_text('6 / 4')).to_be_visible()
-    await expect(evolution.get_by_text('72 δευτ. · 980 tokens · Ελλιπείς καταγραφές χρήσης 2')).to_be_visible()
+    await expect(evolution.get_by_text('72 δευτ.')).to_be_visible()
     changes = evolution.get_by_role('listitem').filter(has_text='Εστίαση')
     await expect(changes).to_have_count(5)
     for i, status in enumerate(('Μόνο αξιολόγηση', 'Περιορισμένη χρήση', 'Απορρίφθηκε',

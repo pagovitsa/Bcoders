@@ -28,7 +28,7 @@ async function run(){
  if(key==='pilot plan --duration 72h')return plan()
  if(['pilot report','pilot status'].includes(key))return report()
  if(key==='history')return (await pool.query('SELECT domain,claim,source,evidence,recorded,revisit FROM knowledge ORDER BY id DESC LIMIT 20')).rows
- if(key==='pro check'||key==='pro confirm --no-auto-reload --no-credits'||key==='pro enable'){
+ if(key==='pro check'||key==='pro enable'){
    if(args[1]==='enable'&&level()!=='L1')throw Error('L1_REQUIRED')
    const result=await inspect(args[1])
    if(!result.ai.allowed||args[1]==='enable'&&!result.activate)process.exitCode=2

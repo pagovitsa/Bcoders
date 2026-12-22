@@ -99,7 +99,7 @@ async function pauseAndRestart() {
     assert.equal(state, 'blocked')
     t = await row("SELECT * FROM tasks WHERE state='running'")
     await sql("UPDATE control SET ai=$1,measured_at=now(),next_check=now()+interval '1 hour'",
-      [{ allowed: false, reasons: ['QUOTA_HOLD'], remaining: 0 }])
+      [{ allowed: false, reasons: ['QUOTA_HOLD'] }])
     const oldUI = (await control()).version
     await issue('pro-pause')
     await assert.rejects(issue('pause', { version: oldUI }), /stale/)
@@ -117,7 +117,7 @@ async function pauseAndRestart() {
   assert.deepEqual((await control()).ai.reasons, ['QUOTA_HOLD'])
   pass('T10', 'Μπλοκαρισμένος κάτοχος ανάθεσης και αποτυχημένη εντολή παλιάς οθόνης. Ανεξάρτητη γενική παύση, απόρριψη παλιάς ανάθεσης, ανανέωσης και νέας υποβολής.')
   await sql("UPDATE control SET ai=$1,measured_at=now(),next_check=NULL",
-    [{ allowed: true, reasons: [], remaining: 90, expiresAt: new Date(Date.now() + 3600000).toISOString() }])
+    [{ allowed: true, reasons: [], auth: 'chatgpt', plan: 'pro' }])
   await restart('paused')
   assert.equal((await control()).ai_paused, true)
   await issue('pro-resume')
@@ -125,7 +125,7 @@ async function pauseAndRestart() {
   await issue('resume')
   await recover()
   assert.equal((await task(t.id)).state, 'ready')
-  pass('T23', 'Τρεις νέες διεργασίες. Η γενική παύση επέζησε συνθετικής ανανέωσης ορίου και άρσης της παύσης AI.')
+  pass('T23', 'Τρεις νέες διεργασίες. Η γενική παύση επέζησε συνθετικής επανασύνδεσης και άρσης της παύσης AI.')
 }
 
 // Both connections must actually be waiting for the same locked control row before release.
@@ -306,7 +306,7 @@ async function independence(a) {
 async function lostResponse() {
   // Synthetic DB state only. Never call work() or the Pro socket in this case.
   await sql("UPDATE control SET profile='local-pro',ai=$1,measured_at=now(),next_check=NULL", [
-    { allowed: true, remaining: 90, reasons: [], expiresAt: new Date(Date.now() + 3600000).toISOString() },
+    { allowed: true, reasons: [], auth: 'chatgpt', plan: 'pro' },
   ])
   const project = await issue('submit', { fixture: 'hotel' })
   const t = await claim('produce')

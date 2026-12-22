@@ -19,7 +19,7 @@ const ctrl=()=>one(pool,'SELECT * FROM control')
 const change=async action=>command({project:'all',action,requestId:randomUUID(),version:(await ctrl()).version})
 const attempts=new Map()
 const check=['--version','login','app-server']
-const ok={allowed:true,reasons:[],expiresAt:new Date(Date.now()+3600000).toISOString()}
+const ok={allowed:true,reasons:[],auth:'chatgpt',plan:'pro',checkedAt:new Date().toISOString()}
 async function start(project=false){
  const id=randomUUID()
  await enqueue({id,text:'Συνθετικό δείγμα'},project?'project':'message')

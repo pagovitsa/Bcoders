@@ -37,8 +37,7 @@ export function verifyConfig({ config: c, layers }) {
 function classify(message, fallback) {
   const text = typeof message === 'string' ? message : ''
   if (/authenticat|401|unauthorized|sign in|login|keyring|credentials?|token expired/i.test(text)) return 'AUTH_REQUIRED'
-  if (/credit|billing|reload/i.test(text)) return 'CREDIT_HOLD'
-  if (/quota|usage limit|rate.limit|429/i.test(text)) return 'QUOTA_HOLD'
+  if (/credit|billing|quota|usage limit|rate.limit|429/i.test(text)) return 'QUOTA_HOLD'
   if (/context|too many tokens/i.test(text)) return 'CONTEXT_HOLD'
   if (/approval|permission request/i.test(text)) return 'APPROVAL_HOLD'
   if (/network|connect|timeout|timed out|dns|transport|offline/i.test(text)) return 'NETWORK_HOLD'
@@ -83,12 +82,9 @@ export async function inspectServer({ send, next, end }, cwd) {
   const session = await rpc('account/read', { refreshToken: false }, 'AUTH_REQUIRED')
   requireSafe(isPro(session), 'AUTH_REQUIRED')
   const measuredAt = Date.now()
-  const limits = await rpc('account/rateLimits/read', {
-    excludeResetCreditDetails: true, supportsLunaReserve: false,
-  }, 'QUOTA_UNKNOWN')
   end()
-  requireSafe(await next() === null, 'QUOTA_UNKNOWN')
-  return { session, limits, measuredAt }
+  requireSafe(await next() === null, 'CONFIG_HOLD')
+  return { session, measuredAt }
 }
 
 export const schema = {
@@ -106,7 +102,7 @@ export function proposal(text) {
   return source
 }
 
-// Persist only a validated phase label, thread handle and usage counters on failure.
+// Persist only a validated phase label and thread handle on failure.
 export async function readTurn({ next, end }, goal, record) {
   end('Produce one strict TypeScript Next.js 16.5.3 React 19.3.1 client component. Return only JSON with source. '
     + 'Begin with "use client". Export default function Studio(). Only imports from react. '
@@ -141,10 +137,6 @@ export async function readTurn({ next, end }, goal, record) {
           last = item.text
         }
       } else if (state === 'turn' && event.type === 'turn.completed') {
-        const counters = ['input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens']
-        const usage = Object.fromEntries(counters.map(k => [k, event.usage?.[k] ?? null]))
-        requireSafe(Object.values(usage).every(n => n === null || (Number.isSafeInteger(n) && n >= 0)), 'INVALID_OUTPUT')
-        record.usage = usage
         record.phase = 'completed'
         state = 'done'
       } else throw new Error('INVALID_OUTPUT')

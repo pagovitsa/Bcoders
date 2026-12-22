@@ -5,8 +5,8 @@ import {once} from 'node:events'
 import {setTimeout as delay} from 'node:timers/promises'
 import {lab,one,pool,startQueue,close} from '../db.mjs'
 import {maintain,interval,stamp} from '../watch.mjs'
-import {retryIn} from '../account.mjs'
-import {status} from '../pro/policy.mjs'
+import {retrySeconds} from '../account.mjs'
+import {freshAI} from '../queue.mjs'
 const a={...stamp(),ai:false,ok:true}
 assert(Number.isSafeInteger(a.mono))
 assert.notEqual(a.boot,'')
@@ -17,9 +17,11 @@ for(const changes of [{boot:'other'},{utc:b.utc+466144},{mono:b.mono-181000},{ok
  const i=interval(a,{...b,...changes})
  assert.equal(i.verified,0)
 }
-const reset={windows:[{remaining:0,resetsAt:a.utc/1000+3600}]}
-assert.equal(retryIn(reset,a.utc),3600)
-assert.equal(retryIn(status(['NETWORK_HOLD']),a.utc),300)
+const auth={allowed:true,auth:'chatgpt',plan:'pro'}
+assert.equal(retrySeconds,300)
+assert.equal(freshAI({ai:auth,measured_at:new Date()}),true)
+assert.equal(freshAI({ai:auth,measured_at:new Date(Date.now()-61000)}),false)
+assert.equal(freshAI({ai:{...auth,plan:'free'},measured_at:new Date()}),false)
 assert.equal(interval(a,{...b,utc:b.utc+30000,mono:b.mono+30000}).unknown,30000)
 assert.equal(interval({...a,ai:true},{...b,ai:true}).ai,300000)
 assert.ok(lab&&process.argv[2]==='--lab='+lab)

@@ -20,8 +20,8 @@ try{
    assert(Date.now()<until,'expected both migrators waiting')
  }finally{await blocker.query('ROLLBACK');blocker.release()}
  await both
- assert.equal((await read()).reserve,0)
- assert.equal((await read()).history.length,3)
+ assert.equal((await read()).reserve,null)
+ assert.equal((await read()).history.length,4)
  for(const reserve of [10,0]){
   await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public; CREATE TABLE migrations(id text PRIMARY KEY,hash text NOT NULL, applied timestamptz DEFAULT now())')
   const original=file('db/001.sql').replace('"reserve":10','"reserve":'+reserve)
@@ -48,8 +48,10 @@ try{
   assert.equal((await row("SELECT count(*)::int AS n FROM information_schema.columns WHERE table_name='control' AND column_name='enabled_revision'")).n,0)
   await upgrade()
   const after=await read()
-  assert.deepEqual({...after,reserve,history:after.history.slice(0,1)},before)
-  assert.equal(after.reserve,0)
+  assert.deepEqual({...after,ai:before.ai,reserve,history:after.history.slice(0,1)},before)
+  assert.equal(after.reserve,null)
+  assert.deepEqual(after.ai,{allowed:false,reasons:['AUTH_REQUIRED'],reason:'Απαιτείται σύνδεση ChatGPT Pro',extra:{keep:true}})
+  assert.equal(after.history.length,4)
   await upgrade()
   assert.deepEqual(await read(),after)
  }

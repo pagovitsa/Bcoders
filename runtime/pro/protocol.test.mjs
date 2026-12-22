@@ -19,13 +19,13 @@ test('T22 · interrupted turn retains only its last validated phase and the hand
   await assert.rejects(readTurn({end(){},next:async()=>rows.shift()??null},'fixture',record), /INVALID_OUTPUT/)
   assert.deepEqual(record,{thread:thread_id,phase:'message'})
 })
-test('T22 · malformed usage never enters failure diagnostics', async () => {
+test('T22 · ignore usage without reading it even on missing proposal', async () => {
   const rows=[{type:'thread.started',thread_id:'12345678-0000-0000-0000-000000000001'},
-    {type:'turn.started'},{type:'turn.completed',usage:{input_tokens:'untrusted'}}]
-  const record={usage:null}
+    {type:'turn.started'},{type:'turn.completed',get usage(){assert.fail('read usage counters')}}]
+  const record={}
   await assert.rejects(readTurn({end(){},next:async()=>rows.shift()??null},'fixture',record), /INVALID_OUTPUT/)
-  assert.equal(record.usage,null)
-  assert.equal(record.phase,'turn')
+  assert.equal('usage' in record,false)
+  assert.equal(record.phase,'completed')
 })
 const current = {
   layers: [{ name: { type: 'user', file: env.CODEX_HOME + '/config.toml' } }, { name: { type: 'system' }, config: {} }],
@@ -41,7 +41,6 @@ const current = {
   },
 }
 const session = { requiresOpenaiAuth: true, account: { type: 'chatgpt', planType: 'pro', email: 'private@example.invalid' } }
-const limits = { ordinaryUsageAllowed: true, rateLimits: { primary: { usedPercent: 22 } } }
 
 function rpcFixture(...answers) {
   const calls = []
@@ -63,42 +62,40 @@ test('T17 · effective project config, alternative routing, tools and hooks must
   }
 })
 
-test('T18 · private stdio only reads effective settings, account and usage', async () => {
-  const { calls, io } = rpcFixture(init, config, auth, { id: 4, result: limits })
+test('T18 · private stdio only reads effective settings and Pro identity', async () => {
+  const { calls, io } = rpcFixture(init, config, auth)
   const snapshot = await inspectServer(io, '/synthetic')
-  assert.deepEqual(snapshot.limits, limits)
-  assert.deepEqual(calls.map(x => x?.method), ['initialize', 'initialized', 'config/read', 'account/read', 'account/rateLimits/read', undefined])
+  assert.deepEqual(snapshot, {session, measuredAt:snapshot.measuredAt})
+  assert.ok(Number.isSafeInteger(snapshot.measuredAt))
+  assert.deepEqual(calls.map(x => x?.method), ['initialize', 'initialized', 'config/read', 'account/read', undefined])
   assert.deepEqual(calls[3].params, { refreshToken: false })
-  assert.deepEqual(calls[4].params, { excludeResetCreditDetails: true, supportsLunaReserve: false })
   assert.equal(calls.at(-1), null)
 })
 
 test('T17 · initial routing ready for the same Pro owner is not a change of identity', async () => {
   const route = { method:'account/updated', emittedAtMs:1797833138626, params:{ reason:'workspaceRoutingReady', authMode:'chatgpt', planType:'pro' } }
-  const usage = {id:4,result:limits}
-  const ok = rpcFixture(init,config,route,auth,usage)
+  const ok = rpcFixture(init,config,route,auth)
   assert.deepEqual((await inspectServer(ok.io, '/synthetic')).session,session)
   for (const change of [{reason:'unknown'}, {reason:null}, {authMode:'apikey'}, {planType:'plus'},
     {authMode:null}, {planType:null}, {newField:true}]) {
-    const bad=rpcFixture(init,config,{...route,params:{...route.params,...change}},auth,usage)
+    const bad=rpcFixture(init,config,{...route,params:{...route.params,...change}},auth)
     await assert.rejects(inspectServer(bad.io,'/synthetic'),/CONFIG_HOLD/)
-    assert.ok(!bad.calls.some(call=>call?.method==='account/rateLimits/read'))
   }
-  for(const rows of [[route,route,auth,usage],[auth,route,usage],[{...route,id:3},auth,usage],
-    [{...route,emittedAtMs:'invalid'},auth,usage],[{...route,unexpected:true},auth,usage]]) {
+  for(const rows of [[route,route,auth],[auth,route],[{...route,id:3},auth],
+    [{...route,emittedAtMs:'invalid'},auth],[{...route,unexpected:true},auth]]) {
     await assert.rejects(inspectServer(rpcFixture(init,config,...rows).io,'/synthetic'),/CONFIG_HOLD/)
   }
   await assert.rejects(inspectServer(rpcFixture(init,config,route,{id:3,result:{account:null}}).io,'/synthetic'),/AUTH_REQUIRED/)
 })
 
-test('T21 · locked credential store, disconnected or ambiguous session stops before quota call', async () => {
+test('T21 · locked credential store, disconnected or ambiguous session is rejected', async () => {
   for (const msg of [{ id: 3, error: { message: 'locked keyring private' } }, { id: 3, result: { account: null } },
     { id: 3, result: { requiresOpenaiAuth: true, account: { type: 'apiKey' } } }]) {
     const { io, calls } = rpcFixture(init, config, msg)
     await assert.rejects(inspectServer(io, '/synthetic'), { message: 'AUTH_REQUIRED' })
     assert.equal(calls.length, 4)
   }
-  await assert.rejects(inspectServer(rpcFixture(init, config, auth, { id: 4, error: { message: 'network offline private' } }).io,
+  await assert.rejects(inspectServer(rpcFixture(init, config, { id: 3, error: { message: 'network offline private' } }).io,
     '/synthetic'), { message: 'NETWORK_HOLD' })
 })
 
@@ -123,7 +120,7 @@ test('T06 · real child process, invalid or partial JSONL, late failure, oversiz
   ]) await assert.rejects(child(code), { message: 'INVALID_OUTPUT' })
   await assert.rejects(child('setTimeout(() => {}, 8000)', 100), { message: 'EXEC_TIMEOUT' })
   for (const [message, code] of [['context exceeded', 'CONTEXT_HOLD'], ['network offline', 'NETWORK_HOLD'],
-    ['approval pending', 'APPROVAL_HOLD'], ['usage limit reached', 'QUOTA_HOLD'], ['authentication', 'AUTH_REQUIRED']]) {
+    ['approval pending', 'APPROVAL_HOLD'], ['usage limit reached', 'QUOTA_HOLD'], ['billing refusal','QUOTA_HOLD'], ['authentication', 'AUTH_REQUIRED']]) {
     await assert.rejects(child(emit([start, turn, { type: 'turn.failed', error: { message: message + ' private' } }])), { message: code })
   }
   await assert.rejects(child(emit([start, turn, { type: 'item.started', item: { type: 'command_execution' } }])),
@@ -135,7 +132,7 @@ test('T06 · only one schema-valid proposal, no raw events or reasoning in metad
   const reasoning = { type: 'item.completed', item: { type: 'reasoning', text: 'private' } }
   assert.equal(await child(emit([start, turn, reasoning, answer, done]), 3000, record), source)
   assert.equal(record.thread, start.thread_id)
-  assert.equal(record.usage.input_tokens, 31)
+  assert.equal('usage' in record,false)
   assert.ok(!JSON.stringify(record).includes('private'))
   for (const invalid of [{ source, extra: true }, { source: 'text' }, { source: source + '\nfetch("/")' },
     { source: source.replace('"react"', '"other"') }, { source: source.repeat(1024) }]) {

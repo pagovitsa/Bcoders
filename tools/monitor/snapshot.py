@@ -68,7 +68,7 @@ def snapshot():
         "healthy": state["healthy"] is True,
         "paused": state["paused"] is True,
         "pro": state["profile"] == "local-pro",
-        "remaining": ai.get("remaining") if type(ai.get("remaining")) is int else None,
+        "signedIn": ai.get("auth") == "chatgpt" and ai.get("plan") == "pro",
         "reconcile": "RECONCILE" in ai.get("reasons", []),
         "allowed": ai.get("allowed") is True,
         "workers": int(metrics["workers"]),

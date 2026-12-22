@@ -55,7 +55,7 @@ async function take(){
  const j=await job()
  assert.equal(j.state,'queued')
  if(!isBuild(j.stage))await pool.query(`UPDATE control SET ai=$1,measured_at=now(),next_check=NULL WHERE active_ai IS NULL`,
-   [{allowed:true,expiresAt:new Date(Date.now()+60000)}])
+   [{allowed:true,auth:'chatgpt',plan:'pro',checkedAt:new Date().toISOString()}])
  assert.equal((await claim())?.id,id)
  return job()
 }
@@ -174,7 +174,7 @@ assert.equal(chat.office,'conversation')
 assert(!chat.goal.includes(note.text))
 assert.throws(()=>contractFor(chat).proposal(JSON.stringify({intent:'create',reply:'OK'})),/INVALID_OUTPUT/)
 assert.equal(JSON.parse(contractFor(chat).proposal(JSON.stringify({intent:'reply',reply:'OK'}))).reply,'OK')
-await pool.query('UPDATE control SET ai=$1,measured_at=now()',[{allowed:true,expiresAt:new Date(Date.now()+60000)}])
+await pool.query('UPDATE control SET ai=$1,measured_at=now()',[{allowed:true,auth:'chatgpt',plan:'pro',checkedAt:new Date().toISOString()}])
 const rejected=await claim()
 assert.equal(rejected.id,invalid)
 await pool.query('UPDATE control SET measured_at=NULL')
