@@ -58,6 +58,13 @@ assert 'PASS RV09' in u and 'PASS Plan8 fresh' in u and 'PASS Plan8 duplicate' i
 evidence=dict(revision=rev,tree=tree,scope="Isolated. Simulated Pro. T12 guest reboot BLOCKED.",cases=cases,capacity=capacity,qa=30,office=50,guards=29,
  summaries=[l for l in u.splitlines()+logs['lab'].splitlines() if l.startswith(('PASS','Paired manifest','Pair ·','{"stale'))],
  logs={k:hashlib.sha256(v.encode()).hexdigest() for k,v in logs.items()})
+garden=json.loads(Path('garden/proof.json').read_text())
+assert garden['revision']==rev and len(garden['versions'])==2
+for phase,row in zip(('first','second'),garden['versions']):
+ assert hashlib.sha256(Path('garden',phase+'.zip').read_bytes()).hexdigest()==row['archive']
+prototypes=[json.loads(line.split(' ',1)[1]) for line in logs['eight-demo'].splitlines() if line.startswith('PLAN8_QA ')]
+assert [p['project'] for p in prototypes]==['repairs','library'] and all(p['passed'] for p in prototypes)
+evidence['plan8']=dict(garden=garden,prototypes=prototypes,livePro=False,synthetic=True)
 Path('p1-evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
 print(len(cases),[k for k,v in cases.items() if not v['pass']])
 for s in snapshots:print(s['snapshot'],s['rpo_ms'],s['rto_ms'])

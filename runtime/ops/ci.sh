@@ -20,22 +20,32 @@ run lab &
 d=$!
 rc=0
 wait "$a" || rc=1
-run qa isolation capacity || rc=1
+run qa isolation capacity &
+qa=$!
 wait "$b" || rc=1
 wait "$c" || rc=1
 run eight-demo &
 e=$!
-run hotel-browser skills8 || rc=1
+run hotel-browser skills8 &
+browser=$!
 wait "$d" || rc=1
+wait "$qa" || rc=1
+wait "$browser" || rc=1
+if ((rc)); then wait "$e" || true; exit 1; fi
+# Separate namespaces, outputs and databases. Both suites use the read-only offline cache.
+(cd fullstack && bash ci.sh "${BC_LAB_DEPS:?missing lab dependencies}" "$out/fullstack") > "$out/stack.log" 2>&1 &
+stack=$!
+(cd fullstack && bash eight/lab.sh "$BC_LAB_DEPS/cache" "$out/garden") > "$out/garden.log" 2>&1 &
+garden=$!
 wait "$e" || rc=1
+wait "$stack" || rc=1
+wait "$garden" || rc=1
 ((rc == 0)) || exit 1
 bash fullstack/team/check.sh >"$out/team.log" 2>&1
 grep -q '^PASS 51 versioned roles' "$out/team.log"
 grep -Fxq 'PASS 51 synthetic evidence filters, 306 checks, no live certifications' "$out/team.log"
 grep -qx OK "$out/team.log"
-(cd fullstack && bash ci.sh "${BC_LAB_DEPS:?missing lab dependencies}" "$out/fullstack") > "$out/stack.log" 2>&1
 grep -qx PASS "$out/stack.log"
-(cd fullstack && bash eight/lab.sh "$BC_LAB_DEPS/cache" "$out/garden") > "$out/garden.log" 2>&1
 grep -qx 'PASS garden verified packages' "$out/garden.log"
 grep -qx 'PASS fullstack intake UI' "$out/unit.log"
 cd "$out"
