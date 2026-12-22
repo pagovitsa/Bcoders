@@ -20,7 +20,7 @@ export async function operate(body){
    await c.query("UPDATE office_jobs SET cancelled=true,paused=true,state=CASE WHEN state='running' THEN state ELSE 'held' END WHERE id=$1",[id])
   }else if(action==='pause'||action==='resume'){
    const pause=action==='pause'
-   if(j.paused===pause||j.state==='held'||(!pause&&(j.state==='running'||j.context.file.edition!==edition)))return 409
+   if(j.paused===pause||j.state==='held'||(!pause&&j.context.file.edition!==edition))return 409
    await c.query('UPDATE office_jobs SET paused=$2 WHERE id=$1',[id,pause])
   }else{
    const priority=Number(action==='urgent')
@@ -48,7 +48,10 @@ export async function overview(){
   (SELECT count(*)::int FROM office_lessons WHERE revisit<=now()) due
   FROM (SELECT date_trunc('day',now(),'Europe/Athens') d) t`)
  const activity=(await pool.query('SELECT job,kind,at,version FROM office_records ORDER BY at DESC LIMIT 12')).rows
- const result={projects,bases,day,activity,platforms}
+ const {slot,reviews}=await one(pool,`SELECT CASE WHEN active_ai IS NULL THEN 'idle'
+  WHEN ai->'reasons' ? 'RECONCILE' THEN 'reconcile' ELSE 'active' END slot,
+  (SELECT count(*)::int FROM office_jobs WHERE state='held' AND context ? 'pending') reviews FROM control`)
+ const result={projects,bases,day,activity,platforms,slot,reviews}
  if(lab)return {...result,profile:'local-test'}
  const {healthy,profile,metrics,ai,heartbeat,paused,revision}=await core()
  return {...result,profile,paused,healthy,heartbeat,revision:revision.slice(0,7),

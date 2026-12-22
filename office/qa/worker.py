@@ -103,6 +103,10 @@ def audit(session, axe, width):
     require(result["width"] == width and result["fits"] and result["visible"] and result["accessible"])
 
 
+def normalized(text):
+    return " ".join(re.sub(r"[\u200b\u00ad]", "", text).split())
+
+
 def interact(page, step, mobile):
     target = page.get_by_test_id(step["id"])
     expect(target).to_be_visible()
@@ -169,9 +173,20 @@ def inspect(browser, mode, html, steps, axe, result):
         session = context.new_cdp_session(page)
         audit(session, axe, width)
         result["checks"] += 1
+        pending = None
         for n, step in enumerate(steps, 1):
             reason = f"Αστοχία στο βήμα {n}."
             action = step["action"]
+            # The first text assertion following a command is its observable result.
+            # Fill may prepare a command. Reload and second-tab are persistence reads.
+            if action in ("click", "keyboard", "fill"):
+                following = next((s for s in steps[n:] if s["action"] != "visible"), None)
+                if following and following["action"] == "text":
+                    target = page.get_by_test_id(following["id"])
+                    before = target.inner_text() if target.is_visible() else None
+                    pending = (following["id"], before)
+                else:
+                    require(action == "fill" and following and following["action"] in ("fill", "click", "keyboard"))
             if action in ("reload", "second-tab"):
                 served = False
                 if action == "second-tab":
@@ -200,6 +215,13 @@ def inspect(browser, mode, html, steps, axe, result):
                     result["benefit"] += 1
             else:
                 interact(page, step, mobile)
+                if action == "text" and pending:
+                    key, before = pending
+                    reason = f"Αμετάβλητο αποτέλεσμα στο βήμα {n}."
+                    after = normalized(page.get_by_test_id(key).inner_text())
+                    require(key == step["id"] and after and after == normalized(step["value"])
+                            and (before is None or normalized(before) != after))
+                    pending = None
             result["checks"] += 1
         if steps:
             reason = "Αστοχία διάταξης ή προσβασιμότητας μετά τις ενέργειες."

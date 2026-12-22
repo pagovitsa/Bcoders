@@ -60,6 +60,11 @@ SQL
 bash "$1" backup
 if bash "$1" restore-test >fault 2>&1; then exit 1; fi
 grep -q 'Ασυμφωνία πακέτου ή εγκρίσεων' fault
-echo 'T13 · OK'
 TEST
 ROOT
+rt=$(dirname "$(dirname "$script")")
+office=/opt/bcoders/office
+if [[ -f $office/schema.sql ]]; then
+  bash "$rt/ops/test-upgrade.sh" "$office"
+fi
+echo 'T13 · OK'

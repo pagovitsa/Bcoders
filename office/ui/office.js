@@ -568,7 +568,7 @@ function tickets(ops){
   add(card,'p',[job.platform,job.paused?'Παύση':labels[job.state],'Έκδοση '+job.version,job.priority?'Επείγον':'Κανονική σειρά'].join(' · '))
   if(job.reason)add(card,'p',job.reason)
   const choices=['cancel']
-  if(job.state!=='held'&&!(job.paused&&job.state==='running'))choices.unshift(job.paused?'resume':'pause')
+  if(job.state!=='held')choices.unshift(job.paused?'resume':'pause')
   if(job.state==='queued'&&!job.paused)choices.unshift(job.priority?'normal':'urgent')
   for(const action of choices){
    const b=add(card,'button',actions[action])
@@ -714,7 +714,8 @@ function dashboard(ops,officeData){
  const health=(id,msg,alert)=>{const el=$('#health-'+id);show(el,msg);el.dataset.alert=String(alert)}
  const needs=ops.projects.filter(j=>!j.cancelled&&(j.state==='held'||j.paused)).length
  health('local',ops.paused?'Γενική παύση':ops.healthy?'Σε λειτουργία':ops.profile==='local-test'?'Εργαστήριο':'Χωρίς πρόσφατο σήμα',!ops.healthy||ops.paused)
- health('pro',!ai?'Προσομοίωση':ai.paused?'Σε παύση':m.aiActive?'Ενεργή εργασία':ai.allowed?'Διαθέσιμο':'Αναμονή ελέγχου',!ai?.allowed)
+ const slot=ops.slot==='reconcile'?'Άγνωστη έκβαση · απόφαση χειριστή':ops.slot==='active'?'Ενεργή εργασία':!ai?'Προσομοίωση':ai.paused?'Σε παύση':ai.allowed?'Διαθέσιμο':'Αναμονή ελέγχου'
+ health('pro',slot+(ops.reviews?' · Απαντήσεις για εξέταση '+ops.reviews:''),!ai?.allowed||!!ops.reviews)
  health('owner',String(needs)+' '+(needs===1?'έργο':'έργα'),needs>0)
  const day=ops.day
  show($('#daily'),'Σήμερα στην HQ · '+day.deliveries+' παραδόσεις · '+day.calls+' κλήσεις με καταγραφή · '+day.failures+' αστοχίες · '+day.lessons+' ανασκοπήσεις')

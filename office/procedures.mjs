@@ -68,7 +68,7 @@ export function validReview(x){
  return x.critique?.verdict==='pass'
 }
 export function decisionGate(x,result){
- if(!x.file||x.file.edition!==edition||fingerprint(x.plan)!==x.criteriaHash||!validReview(x))return false
+ if(!x.plan?.checks?.length||!x.file||x.file.edition!==edition||fingerprint(x.plan)!==x.criteriaHash||!validReview(x))return false
  if(x.polish?.phase==='recheck'&&(!x.polish.baseline.eligible||result.qa<x.polish.baseline.qa||
      result.sourceHash===x.polish.baseline.source||x.critique.verdict!=='pass'))return false
  if(x.plan.mode==='Z'){

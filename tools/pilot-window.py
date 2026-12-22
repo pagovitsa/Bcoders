@@ -13,14 +13,24 @@ def read(*args):
     return json.loads(p.stdout)
 
 
+def measuring(pilot, revision, project):
+    if (pilot.get("revision") != revision or pilot.get("smoke") != {"project": project}
+            or pilot.get("closed") or pilot.get("pending")):
+        raise SystemExit("HOLD")
+    if pilot.get("measurement") == "MEASURING" and pilot.get("started") and pilot.get("deadline"):
+        print("MEASURING", pilot["started"], pilot["deadline"])
+        return True
+    if pilot.get("measurement") != "NOT_RUN" or pilot.get("started"):
+        raise SystemExit("HOLD")
+    return False
+
+
 def ready(revision, project):
     pilot = read("pilot", "status")
-    if pilot.get("started"):
-        print("MEASURING", pilot["started"], pilot["deadline"])
+    if measuring(pilot, revision, project):
         return False
     gate = read("pilot", "plan", "--duration", "72h")
-    if not (pilot.get("measurement") == "NOT_RUN" and pilot["revision"] == revision == gate["revision"]
-            and pilot["rebootVerified"] and pilot.get("smoke") == {"project": project}
+    if not (revision == gate["revision"] and pilot["rebootVerified"]
             and gate["level"] == "L1" and not gate["paused"] and not gate["aiPaused"]):
         raise SystemExit("HOLD")
     status = read("doctor")
@@ -45,8 +55,7 @@ if __name__ == "__main__":
             for _ in range(14):
                 time.sleep(5)
                 observation = read("pilot", "status")
-                if observation.get("started"):
-                    print("MEASURING", observation["started"], observation["deadline"])
+                if measuring(observation, revision, project):
                     sys.exit(0)
         else:
             raise SystemExit("NOT_RUN")

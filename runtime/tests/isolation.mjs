@@ -2,12 +2,14 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { once } from 'node:events'
-import { statfsSync } from 'node:fs'
+import { existsSync, readFileSync, statfsSync } from 'node:fs'
 import { createConnection, createServer } from 'node:net'
 import { freemem } from 'node:os'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { call, hash } from '../rpc.mjs'
 
+const privateLab = process.argv.includes('--p1-lab')
+if (privateLab) assert.ok(existsSync('/run/p1-lab'), 'missing private lab marker')
 const T08 = { pass: false, observed: 'Δεν επαληθεύτηκε η απομόνωση.' }
 const T15 = { pass: false, observed: 'Δεν ολοκληρώθηκαν οι μετρήσεις.', samples: [] }
 const roles = ['author', 'build', 'qa', 'review']
@@ -38,7 +40,9 @@ async function waitIdle(role) {
   assert.ok(roles.includes(role))
   const start = performance.now()
   while (performance.now() - start < 8000) {
-    const active = execFileSync('/usr/bin/systemctl', ['show', '-p', 'NConnections', '--value', 'bc-' + role + '.socket'],
+    const active = privateLab
+      ? readFileSync('/run/' + role + '.active', 'utf8').trim()
+      : execFileSync('/usr/bin/systemctl', ['show', '-p', 'NConnections', '--value', 'bc-' + role + '.socket'],
       { encoding: 'utf8', timeout: 2000 }).trim()
     if (active === '0') return round(performance.now() - start)
     await sleep(20)

@@ -5,7 +5,15 @@ cd "$(dirname "$0")"
 [[ $EUID -eq 0 && $(hostname) == bcoders-hq ]]
 rt=/opt/bcoders/current/runtime
 dst=/opt/bcoders/office
-[[ $(<"$rt/revision") == 394e6595ba19d3377d36365f5fba7480d71d5765 ]]
+# Pair two clean trees at one explicit, operator-approved revision.
+pin=${1:-}
+[[ $(git rev-parse HEAD) == "$pin" ]]
+changes=$(git status --porcelain --untracked-files=all -- . ../runtime)
+[[ -z $changes ]]
+bash check-pair.sh "$rt" "$pin"
+git ls-files -z --full-name ../runtime | while IFS= read -r -d '' file; do
+    cmp "../$file" "$rt/${file#runtime/}"
+done
 test -r /etc/bcoders/monitor/viewer
 test -r /etc/bcoders/monitor/passwd
 test -d /opt/bcoders/monitor/core
@@ -15,15 +23,8 @@ if systemctl is-active --quiet bc-manager.service; then
     echo 'Active manager. Drain and stop bc-manager.socket and bc-manager.service before replacing code.' >&2
     exit 1
 fi
-install -d -m755 "$dst" "$dst"/{pro,qa,ui,gateway,clock} /etc/systemd/system/{bc-pro@.service.d,bc-db.service.d}
-install -m644 "$rt"/pro/{protocol,runner,egress}.mjs "$rt"/pro/config.toml "$dst/pro/"
-install -m644 ../runtime/pro/policy.mjs "$dst/pro/"
-install -m644 pro/{gate,turn,office,office.test}.mjs "$dst/pro/"
-install -m644 qa/worker.py "$dst/qa/"
-install -m644 ui/* "$dst/ui/"
-install -m644 gateway/* "$dst/gateway/"
-install -m644 {manager,quality,company,procedures,selection,selection.test,operations,lab,mutations,mutations.test,evidence,panel,panel.test,insights,insights.test,probe,probe.test,probe-lab,development,development.test,study-fixture,evolution,evolution-lab,recall,recall.test}.mjs studies.json schema.sql registry.json intake.test.py "$dst/"
-install -m644 clock/check.py "$dst/clock/"
+install -d -m755 /etc/systemd/system/{bc-pro@.service.d,bc-db.service.d}
+bash stage.sh "$rt" "$dst"
 install -m644 clock/clock.conf /etc/systemd/system/bc-db.service.d/clock.conf
 install -m644 bc-manager.* qa/bc-* gateway/bc-* /etc/systemd/system/
 cmd=$(sed -n 's|/opt/bcoders/current/runtime/pro/gate.mjs|/opt/bcoders/office/pro/gate.mjs|p' /etc/systemd/system/bc-pro@.service)

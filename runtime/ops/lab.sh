@@ -24,7 +24,7 @@ exec /usr/bin/python3 -I -B - <<'PY'
 import base64, hashlib, io, json, os, signal, subprocess, sys, time, zipfile
 from pathlib import Path
 
-db = 'lab_hotel01'
+db = 'lab_hq9000000002'
 data = '/var/lib/bc-pg/fixture'
 node = '/opt/bcoders/node/bin/node'
 flag = '--lab=' + db

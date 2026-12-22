@@ -17,6 +17,19 @@ CREATE TABLE IF NOT EXISTS office_attempts (
  lease uuid PRIMARY KEY, job uuid REFERENCES office_jobs NOT NULL, stage text NOT NULL,
  started timestamptz NOT NULL DEFAULT clock_timestamp(), ended timestamptz, result jsonb
 );
+ALTER TABLE office_attempts ADD COLUMN IF NOT EXISTS job_version integer;
+ALTER TABLE office_attempts ADD COLUMN IF NOT EXISTS revoked boolean NOT NULL DEFAULT false;
+ALTER TABLE office_attempts ADD COLUMN IF NOT EXISTS decision jsonb;
+CREATE INDEX IF NOT EXISTS office_open_attempts ON office_attempts(lease) WHERE ended IS NULL;
+-- command() holds control until commit. A resume never revives a grant.
+CREATE OR REPLACE FUNCTION office_pause() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ UPDATE office_attempts SET revoked=true WHERE ended IS NULL AND NOT revoked
+   AND (NEW.paused OR lease=NEW.active_ai);
+ RETURN NEW;
+END $$;
+CREATE OR REPLACE TRIGGER office_pause_change AFTER UPDATE OF paused,ai_paused ON control
+ FOR EACH ROW WHEN (NEW.paused OR NEW.ai_paused) EXECUTE FUNCTION office_pause();
 -- Local owner notes are not chat, jobs or material for a model prompt.
 CREATE TABLE IF NOT EXISTS office_design_notes (
  seq bigserial PRIMARY KEY, id uuid UNIQUE NOT NULL, body text NOT NULL CHECK(length(body) BETWEEN 1 AND 3000),

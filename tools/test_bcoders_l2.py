@@ -37,7 +37,7 @@ class Handoff(unittest.TestCase):
         if command == HANDOFF:
             return 2
         if command == CONTINUE:
-            self.pilot["id"] = "test"
+            self.pilot.update(id="test", measurement="MEASURING")
             self.pilot["started"] = self.pilot["deadline"] = "fixture"
         return self.return_code
 

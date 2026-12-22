@@ -53,6 +53,7 @@ const instructions = {
     'Κάθε worker πρέπει να έχει τον επιλεγμένο lead στον κατάλογο. Ο επικεφαλής συνθέτει και εργάζεται ο ίδιος. Διάλεξε επιπλέον worker όπου υπάρχει αυτοτελές ερώτημα. Κανείς δύο φορές, έως 6 άτομα συνολικά. Στη Z ακριβώς δύο ομάδες ίδιου μεγέθους.',
     'Ο Project Lead χρειάζεται μόνο για πραγματικές εξαρτήσεις. Οι μηχανισμοί υλοποίησης Next.js, ανεξάρτητου ελέγχου και παράδοσης ενεργοποιούνται χωριστά.',
     'Στο reason εξήγησε γιατί αυτή η οργάνωση και ποια η εξάρτηση. Στο reply περίγραψε τη δική σου απόφαση, χωρίς προεξόφληση επιτυχίας.',
+    'Μετά από κάθε click ή keyboard βάλε text με τη νέα τιμή του αποτελέσματος πριν από άλλη ενέργεια. Έλεγξε τη μεταβολή πριν από reload ή second-tab.',
     'Πάγωσε 2 έως 10 διαδοχικά checks για κινητό και desktop. Κάθε id είναι data-testid με πεζά λατινικά, ψηφία και μονές εσωτερικές παύλες, έως 48 χαρακτήρες. Ξεκίνα με γράμμα.',
     'Απαραίτητα click, keyboard ή fill και μετά text για ορατή αλλαγή. Στα text και benefit δήλωσε ολόκληρο το αναμενόμενο κείμενο του στοιχείου. Value έως 160 χαρακτήρες, κενό για click ή visible. Για χειρισμό Enter χρησιμοποίησε keyboard. Για απαίτηση διατήρησης μετά από επανεκκίνηση σελίδας ή νέα καρτέλα βάλε reload ή second-tab και μετά text. Στις τρεις αυτές ενέργειες το value είναι κενό.',
     'Μόνο στη Z πρόσθεσε τελευταίο check benefit με ID και συγκεκριμένο ορατό κείμενο πρόσθετης λειτουργίας, με ξεχωριστό id από τα υποχρεωτικά text. Μην ορίσεις προαιρετικό κάποιο αναγκαίο αποτέλεσμα.',
@@ -80,6 +81,7 @@ const instructions = {
     'Μόνο αν ζητείται κατασκευή δώσε create για νέο έργο ή revise για αλλαγή του επιλεγμένου έργου.',
     'Τότε συνόψισε σε title και brief το προϊόν, τον χρήστη, την κύρια ροή και ένα μετρήσιμο αποτέλεσμα.',
     'Επίλεξε έως τέσσερα διαφορετικά ακέραια ID ειδικοτήτων από τον κατάλογο (1 έως 51).',
+    'Κάθε click ή keyboard πρέπει να ακολουθείται από text που αλλάζει, πριν από νέα ενέργεια ή reload.',
     'Πρότεινε 2 έως 12 διαδοχικά checks για την ίδια ροή σε υπολογιστή και κινητό. Κάθε id είναι data-testid με πεζά',
     'λατινικά, αρχικό γράμμα, ψηφία και μονές εσωτερικές παύλες, έως 48 χαρακτήρες. Το value έχει έως 160 χαρακτήρες.',
     'Χρησιμοποίησε click ή fill και μετά text για ορατή αλλαγή. Δώσε κενό value για click και visible.',
@@ -135,17 +137,25 @@ function matches(value, spec) {
 function validatePlan({ reply, intent, roles, checks, brief, title }) {
   requireSafe(reply.trim() && roles.length <= 4 && roles.every(id => id >= 1 && id <= 51)
     && new Set(roles).size === roles.length && checks.length <= 12, 'INVALID_OUTPUT')
-  let acted = false, verified = false
+  let acted = false, verified = false, pending = false
   for (const { id, action, value } of checks) {
     requireSafe(id.length <= 48 && /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)
       && value.length <= 160 && (action !== 'text' || value.trim()), 'INVALID_OUTPUT')
-    if(action==='reload'||action==='second-tab')verified=false
+    if (pending && action !== 'visible') {
+      requireSafe(action === 'text', 'INVALID_OUTPUT')
+      pending = false
+    }
+    if (action === 'click' || action === 'keyboard') pending = true
+    if(action==='reload'||action==='second-tab'){
+      requireSafe(verified,'INVALID_OUTPUT')
+      verified=false
+    }
     if(['keyboard','click','reload','second-tab','visible'].includes(action))requireSafe(value==='', 'INVALID_OUTPUT')
     if(action==='benefit')requireSafe(value.trim()&&checks.at(-1).action==='benefit'&&!checks.some(c=>c.action==='text'&&c.id===id),'INVALID_OUTPUT')
     if (action === 'click' || action === 'fill' || action==='keyboard') acted = true
     if (acted && action === 'text') verified = true
   }
-  if (intent === 'create' || intent === 'revise') requireSafe(title.trim() && brief.trim() && verified, 'INVALID_OUTPUT')
+  if (intent === 'create' || intent === 'revise') requireSafe(title.trim() && brief.trim() && verified && !pending, 'INVALID_OUTPUT')
 }
 
 function decode(role, text) {

@@ -68,6 +68,17 @@ def batch(ids, cmd, kind='json'):
             assert not code and p.stdout.strip().endswith('T13 · OK')
             s=next(json.loads(line) for line in p.stdout.splitlines() if 'events_lost' in line)
             assert s['events_lost']==1 and s['within_target'] and s['deliveries'] and s['rollback'] and s['incompatible_rejected']
+            assert s['integrity'] and s['office_status'] in ('complete','not_applicable')
+            assert s['events']==dict(missing=1,changed=0,backup_only=0)
+            if s['office_status']=='complete':
+                assert all(item==dict(missing=0,changed=0,backup_only=0) for item in s['office'].values())
+            if Path('/opt/bcoders/office/schema.sql').is_file():
+                assert 'T13 HQ · OK' in p.stdout
+                hq=next(json.loads(line) for line in p.stdout.splitlines() if 'events_lost' in line and json.loads(line)['events_lost']==0)
+                assert hq['integrity'] and hq['office_status']=='complete' and hq['within_target']
+                assert set(hq['office'])=={'office_'+name for name in ('messages','records','attempts','deliveries','certificates','jobs')}
+                assert all(item==dict(missing=1,changed=0,backup_only=0) for item in hq['office'].values())
+                data['hqRecovery']=hq
             parsed['T13']={'pass':True,'observed':'Isolated restored snapshot, simulated one-event loss, rollback, invalid backup and QA rejected.', 'metrics':s}
         assert set(parsed)==set(ids)
     except Exception as e:

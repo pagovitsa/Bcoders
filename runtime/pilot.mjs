@@ -4,7 +4,7 @@ import {level} from './level.mjs'
 export {level}
 import {one,pool,tx,event,revision,lab} from './db.mjs'
 import {submit,freshAI} from './queue.mjs'
-import {stamp,interval} from './watch.mjs'
+import {stamp,coverage} from './watch.mjs'
 function reboot(){
  if(level()!=='L1')return false
  const baseline=JSON.parse(readFileSync('/etc/bcoders/verified.json','utf8'))
@@ -29,6 +29,7 @@ export async function arm(){
   if(!active(ctrl))throw Error('PILOT_BLOCKED')
   const old=await one(c,"SELECT * FROM cycles WHERE kind='smoke' AND slot=$1",[revision])
   if(old)return old.info
+  if(await one(c,'SELECT 1 FROM observation WHERE closed IS NULL OR revision=$1',[revision]))throw Error('PILOT_BLOCKED')
   const project=await submit(c,ctrl,{fixture:'hotel',requestId:randomUUID(),smoke:true})
   await c.query("INSERT INTO cycles(kind,slot,info) VALUES ('smoke',$1,$2)",[revision,{project,plan:p}])
   await c.query('UPDATE control SET version=version+1')
@@ -36,19 +37,21 @@ export async function arm(){
  })
 }
 export async function advance(){
- if(lab||level()!=='L1')return
  await tx(async c=>{
   const ctrl=await one(c,'SELECT * FROM control FOR UPDATE')
   if(ctrl.paused||ctrl.ai_paused)return
+  const live=await one(c,'SELECT * FROM observation WHERE closed IS NULL FOR UPDATE')
+  const reason=closure(live,Date.now())
+  if(reason){
+   await c.query(`UPDATE observation SET closed=clock_timestamp(),plan=plan||$2::jsonb
+    WHERE id=$1 AND closed IS NULL`,[live.id,{closeReason:reason}])
+   await c.query('UPDATE control SET version=version+1')
+   return
+  }
+  if(lab||level()!=='L1')return
   const smoke=await one(c,"SELECT * FROM cycles WHERE kind='smoke' AND slot=$1",[revision])
   if(!smoke)return
-  const live=await one(c,'SELECT * FROM observation WHERE closed IS NULL')
   if(live){
-   if(live.revision!==revision)return
-   if(new Date()-live.started>=720*3600000){
-     await c.query('UPDATE observation SET closed=now() WHERE id=$1',[live.id])
-     return
-   }
    if(new Date()-live.started>3600000&&!await one(c,"SELECT 1 FROM cycles WHERE kind='arrival' AND slot=$1",[live.id])){
     const project=await submit(c,{...ctrl,profile:'local-test'},{fixture:'hotel',priority:9,requestId:randomUUID()})
     await c.query("INSERT INTO cycles(kind,slot,info) VALUES ('arrival',$1,$2)",[live.id,{project}])
@@ -56,7 +59,7 @@ export async function advance(){
    }
    return
   }
-  if(smoke.completed||!active(ctrl)||!reboot())return
+  if(smoke.completed||!active(ctrl)||!reboot()||await one(c,'SELECT 1 FROM observation WHERE revision=$1',[revision]))return
   const row=await one(c,`SELECT d.manifest FROM deliveries d JOIN briefs b USING(project,version)
     WHERE d.project=$1 AND b.profile='local-pro' AND d.manifest->>'revision'=$2`,[smoke.info.project,revision])
   if(!row||row.manifest.origin!=='CODEX_PRO'||row.manifest.generation<2)return
@@ -71,32 +74,35 @@ export async function advance(){
   await event(c,plan.primary,'pilot','Έναρξη μέτρησης',{id})
  })
 }
-export async function report(){
- const o=await one(pool,'SELECT * FROM observation ORDER BY started DESC LIMIT 1')
- const smoke=await one(pool,"SELECT info->>'project' AS project FROM cycles WHERE kind='smoke' AND slot=$1",[revision])
- if(!o)return {revision,smoke:smoke||null,rebootVerified:reboot(),measurement:'NOT_RUN'}
- const rows=(await pool.query("SELECT info FROM cycles WHERE kind='watch' AND started >= $1 AND started <= coalesce($2,now()) ORDER BY started",[o.started,o.closed])).rows.map(r=>r.info)
- const windows=[]
- for(const hours of [72,168,720]){
-  const end=Math.min(+o.started+hours*3600000,+(o.closed||new Date()))
-  const samples=rows.filter(s=>s.utc<=end&&s.revision===o.revision)
-  let prev=o.plan.clock,confirmed=0,unknown=0,longest=0,ai=0
-  for(const sample of samples){
-   const d=interval(prev,sample)
-   confirmed+=d.verified
-   unknown+=d.unknown
-   longest=Math.max(longest,d.unknown)
-   ai+=d.ai
-   prev=sample
-  }
-  const elapsed=end-o.started,expected=Math.floor(elapsed/300000),ok=samples.filter(s=>s.ok).length
-  const tail=Math.max(0,end-prev.utc)
-  windows.push({hours,elapsed,expected,ok,gross:expected?Math.min(1,ok/expected):null,
-   confirmed,unknown:unknown+tail,longest:Math.max(longest,tail),ai,complete:elapsed>=hours*3600000})
- }
- const attempts=await one(pool,`SELECT count(*)::int attempts, sum(a.seconds) FILTER (WHERE t.step='produce' AND b.profile='local-pro') AS ai_seconds,
+function closure(o,now){
+ if(!o)return null
+ if(o.revision!==revision)return 'REVISION_CHANGED'
+ return now-o.started>=720*3600000?'COMPLETED':null
+}
+async function details(c,o,now){
+ const until=+(o.closed||now)
+ const rows=(await c.query("SELECT info FROM cycles WHERE kind='watch' AND started >= $1 AND started < $2::timestamptz+interval '1 millisecond' ORDER BY started,slot",[o.started,new Date(until)])).rows.map(r=>r.info)
+ const windows=[72,168,720].map(hours=>coverage(rows,o.revision,+o.started,until,hours))
+ const attempts=await one(c,`SELECT count(*)::int attempts, sum(a.seconds) FILTER (WHERE t.step='produce' AND b.profile='local-pro') AS ai_seconds,
    count(*) FILTER(WHERE a.outcome='failed')::int failures FROM attempts a JOIN tasks t ON t.id=a.task JOIN briefs b USING(project,version)
    WHERE a.started>=$1 AND a.started<=coalesce($2,now()) AND (t.project=ANY($3) OR t.project IN
       (SELECT info->>'project' FROM cycles WHERE kind='arrival' AND slot=$4))`,[o.started,o.closed,[o.plan.primary,o.plan.secondary],o.id])
- return {...o,windows,attempts,overlap:true,verdict:'Απαιτείται ανεξάρτητη αξιολόγηση'}
+ return {...o,closeReason:o.plan.closeReason??null,windows,attempts,overlap:true,verdict:'Απαιτείται ανεξάρτητη αξιολόγηση'}
+}
+export async function report(){
+ return tx(async c=>{
+  await c.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+  const now=Date.now()
+  const live=await one(c,'SELECT * FROM observation WHERE closed IS NULL')
+  const last=await one(c,'SELECT * FROM observation WHERE closed IS NOT NULL ORDER BY closed DESC,id LIMIT 1')
+  const previous=last?await details(c,last,now):null
+  const smoke=await one(c,"SELECT info->>'project' AS project,completed FROM cycles WHERE kind='smoke' AND slot=$1",[revision])
+  const pending=closure(live,now)
+  const used=smoke?.completed||await one(c,'SELECT 1 FROM observation WHERE revision=$1 AND closed IS NOT NULL',[revision])
+  const measurement=pending?'CLOSURE_PENDING':live?'MEASURING':used?'CLOSED':'NOT_RUN'
+  const current=live?await details(c,live,now):null
+  return {...(pending?{}:current),revision,smoke:smoke?{project:smoke.project}:null,
+   rebootVerified:!lab&&reboot(),measurement,previous,pending:pending?{...current,reason:pending}:null,
+   available:measurement==='NOT_RUN'}
+ })
 }

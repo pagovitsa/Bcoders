@@ -75,7 +75,7 @@ def snapshot():
         "delivered": int(metrics["deliveriesToday"]),
         "generation": int(job.get("generation", 0)),
         "job": job.get("status") if job.get("status") in ("held", "running", "done", "queued", "failed") else None,
-        "measuring": bool(pilot.get("started")) and not pilot.get("closed"),
+        "measuring": pilot.get("measurement") == "MEASURING" and bool(pilot.get("started")) and not pilot.get("closed"),
         "minutes": int((pilot.get("windows") or [{}])[0].get("elapsed",0) // 60000),
         "busy": metrics["aiActive"] is True,
     }

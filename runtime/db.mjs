@@ -1,7 +1,7 @@
 import pg from 'pg'
 import {PgBoss} from 'pg-boss'
-import {readFileSync,readdirSync} from 'node:fs'
-import {hash} from './rpc.mjs'
+import {readFileSync} from 'node:fs'
+import {scripts,verify} from './schema.mjs'
 const name = process.argv.find(s=>s.startsWith('--lab='))?.slice(6)
 if(name!==undefined && !/^lab_[a-z0-9]{6,20}$/.test(name)) throw Error('lab')
 export const lab=name
@@ -26,24 +26,28 @@ export async function tx(fn) {
  }catch(e){await c.query('ROLLBACK').catch(()=>{});throw e}
  finally{c.release()}
 }
-export async function migrate(){
- await tx(async c=>{
+export async function migrateSchema(c){
+  await c.query('SET LOCAL search_path=public')
   await c.query('SELECT pg_advisory_xact_lock(27001)')
   await c.query('CREATE TABLE IF NOT EXISTS migrations(id text PRIMARY KEY, hash text NOT NULL, applied timestamptz DEFAULT now())')
-  const files=readdirSync(new URL('./db/',import.meta.url)).filter(s=>s.endsWith('.sql')).sort()
-  for(const old of (await c.query('SELECT * FROM migrations')).rows)
-   if(!files.includes(old.id)||hash(file('db/'+old.id))!==old.hash)throw Error('schema incompatible')
-  for(const f of files){
-   if(await one(c,'SELECT 1 FROM migrations WHERE id=$1',[f]))continue
-   const sql=file('db/'+f)
+  const files=scripts()
+  const catalog=file('catalog.sql')
+  const history=async()=>(await c.query('SELECT id,hash FROM migrations ORDER BY id')).rows
+  const rows=await history()
+  if(rows.length)verify(files,rows,(await one(c,catalog)).fingerprint)
+  for(const {id,sql,hash} of files.slice(rows.length)){
    await c.query(sql)
-   await c.query('INSERT INTO migrations(id,hash) VALUES ($1,$2)',[f,hash(sql)])
+   await c.query('INSERT INTO migrations(id,hash) VALUES ($1,$2)',[id,hash])
   }
+  verify(files,await history(),(await one(c,catalog)).fingerprint)
+  if(!await one(c,'SELECT 1 FROM control WHERE singleton'))throw Error('missing control')
   if(new Set(roles.map(r=>r.id)).size!==51||roles.some(r=>r.id===r.reviewer))throw Error('roles')
   for(const r of roles)await c.query('INSERT INTO roles VALUES ($1,1,$2,$3) ON CONFLICT DO NOTHING',
     [r.id,{...r,limitSec:180,skills: r.id===38?['playwright-best-practices']:r.id===27?['nextjs-best-practices']:[],certified:false},
      [1,2,5,10,14,26,27,29,31,36,38,44,45,48,49,51].includes(r.id)])
- })
+}
+export async function migrate(){
+ await tx(migrateSchema)
  await startQueue()
 }
 export async function startQueue(){
