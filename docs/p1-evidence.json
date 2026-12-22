@@ -1,0 +1,376 @@
+{
+  "capacity": [
+    {
+      "accepted": 3,
+      "fixturesPerHour": 397679,
+      "freeDiskMiB": 4095,
+      "freeMemoryMiB": 6028,
+      "maxWaitMs": 0.057,
+      "peakOverlap": 3,
+      "startupMs": 19.677,
+      "sumPeakRssMiB": 40.12,
+      "waitP50Ms": 0.051,
+      "waitP95Ms": 0.057,
+      "wallMs": 27.158,
+      "workerCpuMs": 67.552,
+      "workers": 3
+    },
+    {
+      "accepted": 6,
+      "fixturesPerHour": 581999,
+      "freeDiskMiB": 4095,
+      "freeMemoryMiB": 6020,
+      "maxWaitMs": 0.119,
+      "peakOverlap": 6,
+      "startupMs": 24.215,
+      "sumPeakRssMiB": 80.25,
+      "waitP50Ms": 0.064,
+      "waitP95Ms": 0.119,
+      "wallMs": 37.113,
+      "workerCpuMs": 156.691,
+      "workers": 6
+    },
+    {
+      "accepted": 12,
+      "fixturesPerHour": 286839,
+      "freeDiskMiB": 4095,
+      "freeMemoryMiB": 5964,
+      "maxWaitMs": 5.731,
+      "peakOverlap": 11,
+      "startupMs": 75.829,
+      "sumPeakRssMiB": 160.5,
+      "waitP50Ms": 0.129,
+      "waitP95Ms": 5.731,
+      "wallMs": 150.607,
+      "workerCpuMs": 323.539,
+      "workers": 12
+    },
+    {
+      "accepted": 30,
+      "fixturesPerHour": 341901,
+      "freeDiskMiB": 4095,
+      "freeMemoryMiB": 5818,
+      "maxWaitMs": 21.574,
+      "peakOverlap": 26,
+      "startupMs": 208.098,
+      "sumPeakRssMiB": 401.25,
+      "waitP50Ms": 3.58,
+      "waitP95Ms": 18.573,
+      "wallMs": 315.881,
+      "workerCpuMs": 835.083,
+      "workers": 30
+    }
+  ],
+  "cases": {
+    "T01": {
+      "observed": "Καθαρή PostgreSQL, δύο εφαρμογές σχήματος χωρίς μεταβολή δεδομένων, 51 ρόλοι, 7 ουρές, παύση και συνέχιση, δεύτερη υπηρεσία exit 73.",
+      "pass": true
+    },
+    "T02": {
+      "observed": "Δύο υποβολές από διεργασίες που έκλεισαν. Δύο ιδιωτικές παραδόσεις από χωριστή υπηρεσία χωρίς dashboard, με προσομοίωση AI.",
+      "pass": true
+    },
+    "T03": {
+      "observed": "Δύο έργα χωρίς νέα υποβολή. 10 SIGKILL πριν και μετά το COMMIT κάθε βήματος του πρώτου έργου. Εξαναγκασμένη λήξη ανάθεσης, δύο παραδόσεις και 10 μοναδικές αποδεκτές έξοδοι στη δεύτερη γενιά.",
+      "pass": true
+    },
+    "T04": {
+      "observed": "Ληγμένη ανάθεση, παλιός κάτοχος, άλλο έργο, ρόλος, έκδοση, γενιά και περιεχόμενο απορρίφθηκαν. Μία αποδεκτή έξοδος του νέου κατόχου.",
+      "pass": true
+    },
+    "T05": {
+      "observed": "Απόρριψη επανάληψης πέντε αποθηκευμένων αποτελεσμάτων. Η συνθετική απώλεια απάντησης AI κράτησε μία μόνο απόπειρα σε συμφωνία μετά την επανεκκίνηση.",
+      "pass": true
+    },
+    "T06": {
+      "observed": "12 × 5 min virtual offline checks, durable pause, local production, build and QA during lost login, fresh synthetic measurement then uncertain context kept for reconciliation. Watch read only while paused.",
+      "pass": true
+    },
+    "T07": {
+      "observed": "Δύο πραγματικοί μηχανικοί έλεγχοι. Απορρίφθηκαν αυτοέγκριση, διπλή ψήφος, άλλο build και μεταβολή έγκρισης ή αρχείου.",
+      "pass": true
+    },
+    "T08": {
+      "observed": "Τέσσερις ρόλοι, δύο ταυτόχρονες ιδιωτικές εργασίες ανά ρόλο με ίδιο ID 42. Χωριστή συνθετική SQLite, αρχεία, cache και τοπικό δοκιμαστικό log. Κανένας ακατέργαστος δείκτης στην απάντηση. Μία θετική δοκιμή παραλήπτη, 0/8 συνδέσεις από workers.",
+      "pass": true
+    },
+    "T09": {
+      "observed": "Δύο συνδέσεις περίμεναν την τελευταία θέση παραγωγής. Ένας νικητής, παράλληλο QA και build. Η ελαττωματική πολιτική απέκλεισε ανάθεση.",
+      "pass": true
+    },
+    "T10": {
+      "observed": "Μπλοκαρισμένος κάτοχος ανάθεσης και αποτυχημένη εντολή παλιάς οθόνης. Ανεξάρτητη γενική παύση, απόρριψη παλιάς ανάθεσης, ανανέωσης και νέας υποβολής.",
+      "pass": true
+    },
+    "T11": {
+      "observed": "6 περιπτώσεις αποθηκεύτηκαν. Παύση, επείγουσα ανάθεση και 60 κλήσεις υπό φόρτο. Μία ολοκλήρωση σε 3 παράλληλες κλήσεις, έπειτα 5 ανενεργές.",
+      "pass": true
+    },
+    "T12": {
+      "observed": "SIGKILL συντονιστή και άμεση διακοπή PostgreSQL. Βάση ξανά διαθέσιμη σε 243 ms, νέα ανάθεση σε 62.7 s χωρίς επανυποβολή. Εκκρεμεί επανεκκίνηση guest.",
+      "pass": false
+    },
+    "T13": {
+      "pass": true,
+      "snapshots": [
+        {
+          "deliveries": 2,
+          "events": {
+            "backup_only": 0,
+            "changed": 0,
+            "missing": 1
+          },
+          "events_lost": 1,
+          "events_reason": null,
+          "incident_ms": 1797905414809,
+          "incompatible_rejected": true,
+          "integrity": true,
+          "office": {
+            "office_attempts": null,
+            "office_certificates": null,
+            "office_deliveries": null,
+            "office_jobs": null,
+            "office_messages": null,
+            "office_records": null
+          },
+          "office_reason": "no_office_schema",
+          "office_status": "not_applicable",
+          "paused": true,
+          "rollback": true,
+          "rpo_ms": 249,
+          "rto_ms": 610,
+          "snapshot": "20261222T021014560Z",
+          "within_target": true
+        },
+        {
+          "deliveries": 1,
+          "events": {
+            "backup_only": 0,
+            "changed": 0,
+            "missing": 0
+          },
+          "events_lost": 0,
+          "events_reason": null,
+          "incident_ms": 1797905424032,
+          "incompatible_rejected": true,
+          "integrity": true,
+          "office": {
+            "office_attempts": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 1
+            },
+            "office_certificates": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 1
+            },
+            "office_deliveries": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 1
+            },
+            "office_jobs": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 1
+            },
+            "office_messages": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 1
+            },
+            "office_records": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 1
+            }
+          },
+          "office_reason": null,
+          "office_status": "complete",
+          "paused": true,
+          "rollback": true,
+          "rpo_ms": 949,
+          "rto_ms": 540,
+          "snapshot": "20261222T021023083Z",
+          "within_target": true
+        },
+        {
+          "deliveries": 1,
+          "events": {
+            "backup_only": 0,
+            "changed": 0,
+            "missing": 1
+          },
+          "events_lost": 1,
+          "events_reason": null,
+          "incident_ms": 1797905425758,
+          "incompatible_rejected": true,
+          "integrity": true,
+          "office": {
+            "office_attempts": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 0
+            },
+            "office_certificates": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 0
+            },
+            "office_deliveries": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 0
+            },
+            "office_jobs": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 0
+            },
+            "office_messages": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 0
+            },
+            "office_records": {
+              "backup_only": 0,
+              "changed": 0,
+              "missing": 0
+            }
+          },
+          "office_reason": null,
+          "office_status": "complete",
+          "paused": true,
+          "rollback": true,
+          "rpo_ms": 930,
+          "rto_ms": 570,
+          "snapshot": "20261222T021024828Z",
+          "within_target": true
+        }
+      ]
+    },
+    "T14": {
+      "observed": "Αυτόματη απόρριψη συμπύκνωσης ψήφων με 10/12 έναντι 12/12 σε δύο συνθετικά έργα. Αμετάβλητες πολιτικές, ρόλοι και αρχικό ιστορικό αστοχίας.",
+      "pass": true
+    },
+    "T15": {
+      "observed": "1 / 2 / 3 απευθείας αιτήσεις στην υποδοχή author σε 238.12 / 237.35 / 238.3 ms αντίστοιχα. Κοινή επικάλυψη τριών διεργασιών 200.62 ms. Συνθετικές δοκιμές με αναμονή 200 ms, 0 κλήσεις AI. Ο συντονιστής περιορίζει την κανονική ροή σε 2 τοπικές αναθέσεις, με μία θέση παραγωγής.",
+      "pass": true,
+      "samples": [
+        {
+          "accepted": 1,
+          "commonOverlapMs": 200.79,
+          "freeDiskMiB": 4057,
+          "freeMemoryMiB": 5849,
+          "maxOverheadMs": 37.24,
+          "minOverheadMs": 37.24,
+          "probesPerHour": 15118,
+          "sumPeakRssMiB": 19.88,
+          "totalCpuMs": 25.91,
+          "waitMs": 40.45,
+          "wallMs": 238.12,
+          "workers": 1
+        },
+        {
+          "accepted": 2,
+          "commonOverlapMs": 200.63,
+          "freeDiskMiB": 4057,
+          "freeMemoryMiB": 5808,
+          "maxOverheadMs": 36.59,
+          "minOverheadMs": 36.53,
+          "probesPerHour": 30334,
+          "sumPeakRssMiB": 39.5,
+          "totalCpuMs": 50.85,
+          "waitMs": 20.26,
+          "wallMs": 237.35,
+          "workers": 2
+        },
+        {
+          "accepted": 3,
+          "commonOverlapMs": 200.62,
+          "freeDiskMiB": 4057,
+          "freeMemoryMiB": 5813,
+          "maxOverheadMs": 37.57,
+          "minOverheadMs": 37.47,
+          "probesPerHour": 45321,
+          "sumPeakRssMiB": 59.5,
+          "totalCpuMs": 77.74,
+          "waitMs": 20.32,
+          "wallMs": 238.3,
+          "workers": 3
+        }
+      ]
+    },
+    "T16": {
+      "observed": "Απόρριψη QA hotel v1, παράδοση hotel v2 και hotel-full v1. Νέα QA στα δύο ZIP με 42 και 17 ελέγχους.",
+      "pass": true
+    },
+    "T17": {
+      "pass": true,
+      "synthetic": 4
+    },
+    "T18": {
+      "pass": true,
+      "synthetic": 3
+    },
+    "T19": {
+      "pass": true,
+      "synthetic": 2
+    },
+    "T20": {
+      "pass": true,
+      "synthetic": 1
+    },
+    "T21": {
+      "pass": true,
+      "synthetic": 2
+    },
+    "T22": {
+      "pass": true,
+      "synthetic": 10
+    },
+    "T23": {
+      "observed": "Τρεις νέες διεργασίες. Η γενική παύση επέζησε συνθετικής ανανέωσης ορίου και άρσης της παύσης AI.",
+      "pass": true
+    },
+    "T24": {
+      "observed": "Real watch processes and one isolated worker, one accepted probe per slot, duplicate suppressed after restart, paused read only. Synthetic boot gap reported and AI sample duration separated.",
+      "pass": true
+    }
+  },
+  "guards": 28,
+  "logs": {
+    "hotel": "569d7a181862332f476482096bb70206304676b12f644fb6fa8b5101cc5c09d2",
+    "lab": "49ccf1650c072ff0f6a1a3d5c7c4276a91c4872aec062e63a69b369edf7a9191",
+    "qa": "09caacf14918cf21bc9f5e5d86dfd06ec3cab266409194d590553621c29688c0",
+    "queue": "63c197f3f691811a9178b27509d1d801eb73469e0af582a7cf87cdf4737dd4ec",
+    "unit": "ce74a11309b85502bc8d29752a0fabc8c9d0ec2d93cc4b304713ac6f2e0ebfd4"
+  },
+  "office": 42,
+  "qa": 24,
+  "revision": "df54f5b82b0905be3c0737b203e9a7b9b1aab05d",
+  "scope": "Isolated. Simulated Pro. T12 guest reboot BLOCKED.",
+  "summaries": [
+    "Paired manifest dfc04b69e83cefc985c4bfe641faa3355df26b13234d661bdc76cf7bb206eb38",
+    "Pair · OK",
+    "PASS isolated HQ transport and lease recovery { sends: 10, exec: 9 }",
+    "PASS root CLI, privilege drop, denied bc-core, real competing flock, preview, apply, replay and pause preserved",
+    "PASS isolated HQ transport and lease recovery { sends: 10, exec: 9 }",
+    "PASS isolated HQ transport and lease recovery { sends: 10, exec: 9 }",
+    "{\"staleSubmissions\":0,\"races\":3,\"starts\":1,\"unknown\":900000,\"longest\":900000}",
+    "{\"staleSubmissions\":0,\"races\":3,\"starts\":1,\"unknown\":900000,\"longest\":900000}",
+    "{\"staleSubmissions\":0,\"races\":3,\"starts\":1,\"unknown\":900000,\"longest\":900000}",
+    "PASS isolated probe, singleton, no jobs/releases, source and artifact bound 39 4 true",
+    "PASS known lost build archived once, ambiguous outcome retained",
+    "PASS two original projects required, fixed role, trial, scoped retrieval, rollback and terminal guard",
+    "PASS worse skill rejected, insufficient evidence shadowed, revoked/expired/cancelled excluded, no releases",
+    "PASS design persisted, no GM, CSRF, explicit handoff, chat and cancellation, quality and evolution views, access recovery, four viewports",
+    "PASS isolated office, simulated AI, real build, faulty counter rejected, corrected release 18 4",
+    "PASS Z, two candidates and final build, keyboard, reload, second tab, advantage on three sizes 33 4",
+    "PASS out-of-scope hold, cancellation during a call and binding reviewer hold",
+    "PASS tie, two directions, opposite ballots, selected source and final QA",
+    "PASS polish regression, rollback + recheck, metrics, 4 ledger bindings and stale archive/edition",
+    "PASS failed baseline repair budget, binding veto, rejected prior job replay"
+  ]
+}

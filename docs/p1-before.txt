@@ -1,0 +1,31 @@
+v24.24.0
+Python 3.12.3
+postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+7c9d9d73a986a20cb6a9d7b5821f811f23b17e38
+
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           4.0G     0  4.0G   0% /var/lib
+704fb3e71d9417528a40571f3770b41c3f2fe55563011e62ee655b26d0ea3b0c  office/manager.mjs
+f08065ff3bfce4b18c5a0bd943b230cb96d2c5dc1ad8f680a3c0aaca05249ea9  office/qa/worker.py
+89efe9e32ae2fed124d0782682e874388d36d678cb67d03ed6a4132107c0f632  /opt/bcoders/current/runtime/db.mjs
+ea955a790af4a6a9e31ba145d1ddf0aac42fce15d87a2dd01e174f9933b70d89  /opt/bcoders/current/runtime/worker.py
+waiting for server to start.... done
+server started
+START before
+{
+  before: true,
+  connections: 1,
+  writes: 0,
+  blocked: true,
+  staleCertificates: 1
+}
+inert PASS 18
+{"staleBlocked":true,"unknown":900000,"longest":300000}
+Historical 001 rejected
+{
+  "lab": "lab_hq0000000004",
+  "revision": "7c9d9d73a986a20cb6a9d7b5821f811f23b17e38"
+}
+{"snapshot":"20261222T021108611Z"}
+{"snapshot":"20261222T021108611Z","rpo_ms":119,"rto_ms":500,"events_lost":0,"deliveries":0,"rollback":true,"incompatible_rejected":true,"paused":true,"within_target":true}
+END before
