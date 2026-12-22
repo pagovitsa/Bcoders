@@ -1,0 +1,40 @@
+{
+  "revision": "c943f27bfcfffb508588b43761a6226664e25985",
+  "sessions": 4,
+  "provider": "ChatGPT Pro",
+  "scope": "design only, same provider, model diversity unverified",
+  "records": [
+    {
+      "step": "plan",
+      "actor": 2,
+      "mode": "author",
+      "verdict": "propose",
+      "digest": "1f7de43eef6bfdf1951c3b9be9e004a4edb9944fbeae40654dbd5a06b537bef4",
+      "prompt": "4138431100e324f91ecd48b509834f41066beb1211ec7be8580d3a9d46e31d06"
+    },
+    {
+      "step": "plan",
+      "actor": 5,
+      "mode": "reviewer",
+      "verdict": "pass",
+      "digest": "b20cadda3ec1b870805534959c97e85b3e2e62bc1e918157d7f41512a31d9101",
+      "prompt": "9bdd788f0bc775ad57a676d494abe050d5b65d83fc9cbc2e21a11ffe85e73e35"
+    },
+    {
+      "step": "schema",
+      "actor": 31,
+      "mode": "author",
+      "verdict": "propose",
+      "digest": "f930768da349090f69e9ebef6ddad411a61c17778270cc02391e91e747f18075",
+      "prompt": "32322b40c535ba00940d50ff1f31275a1011b51b181d8a97857a152e9c68089d"
+    },
+    {
+      "step": "schema",
+      "actor": 49,
+      "mode": "reviewer",
+      "verdict": "pass",
+      "digest": "2c0fc902610ca66fed55e8737f187baf022693ea1a35ca40b4a6bf58adfa942d",
+      "prompt": "c115b4af79aa4e03c857f26f50889c4c41ec1affdc591c503edbcef9b777894c"
+    }
+  ]
+}

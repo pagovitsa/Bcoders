@@ -23,6 +23,7 @@ for n in {01..09};do
  grep -q "^PASS FS$n " "$out/transfer.log"
  grep -qx "START mutant$n" "$out/transfer.log"
 done
+grep -q '^PASS cancellation response body discarded' "$out/transfer.log"
 grep -q '^PASS case12 simultaneous cancellation' "$out/transfer.log"
 grep -q '^PASS case11 Athens' "$out/transfer.log"
 grep -qx 'FS10 PASS 90 36 digital only' "$out/transfer.log"

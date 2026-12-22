@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from first import Client, booking, expect, leg, mobile, staff, sync_playwright
+from first import BASE, Client, booking, expect, leg, mobile, staff, sync_playwright
 from second import available, lookup, parallel
 
 
@@ -49,8 +49,42 @@ def main():
             page.locator("#search button").first.tap()
             expect(page.locator("#search [data-voucher]")).to_have_text(item["code"])
             expect(page.locator("#search [data-status]")).to_have_attribute("data-status", item["status"])
+        # Same network error before dispatch and after a confirmed commit.
+        dispatches = []
+        def lose_reply(route):
+            if dispatches:
+                reply = route.fetch(max_retries=0, max_redirects=0)
+                assert reply.status == 200
+                reply.dispose()
+                dispatches.append("committed")
+            else:
+                dispatches.append("unsent")
+            route.abort("connectionreset")
+
+        page.route(BASE + "/api/cancel", lose_reply)
+        for expected in ("unsent", "committed"):
+            assert page.evaluate("""async code => {
+                try {
+                    await fetch("/api/cancel", {method:"POST",
+                        headers:{"Content-Type":"application/json"}, body:JSON.stringify({code})})
+                    return false
+                } catch { return true }
+            }""", replacement["code"])
+            assert dispatches[-1] == expected
+            if expected == "unsent":
+                assert lookup(reseller, replacement["code"]) == replacement
+                assert available(a) == full
+        assert lookup(seller, replacement["code"]) == {**replacement, "status": "cancelled"}
+        page.reload()
+        page.locator("#search input").fill(replacement["code"])
+        page.locator("#search button").first.tap()
+        expect(page.locator("#search [data-voucher]")).to_have_text(replacement["code"])
+        expect(page.locator("#search [data-status]")).to_have_attribute("data-status", "cancelled")
+        assert dispatches == ["unsent", "committed"]
+        assert available(a) == empty and b.call("report") == foreign_before
         browser.close()
     assert not errors, errors
+    print("PASS cancellation response body discarded, recovery by fresh lookup")
     print("PASS case12 simultaneous cancellation, tenant isolation, single resale and mobile lookup")
 
 

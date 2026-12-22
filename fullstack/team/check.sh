@@ -11,3 +11,4 @@ python3 -IB test_owner_memory.py
 python3 -IB test_portfolio.py
 python3 -IB test_cancellation_checks.py
 python3 -IB test_evidence.py
+python3 -IB test_briefing.py

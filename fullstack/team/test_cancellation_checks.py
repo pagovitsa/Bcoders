@@ -31,6 +31,16 @@ class CancellationChecks(unittest.TestCase):
             request(self.path, 'seller', 'ticket', cancel=True)
         self.assertEqual(snapshot(self.path), before)
 
+    def test_same_code_in_both_tenants(self):
+        fixture(self.path)
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE bookings SET code='ticket' WHERE tenant='B'")
+        request(self.path, 'seller', 'ticket', cancel=True)
+        self.assertEqual(request(self.path, 'foreign', 'ticket'), 'confirmed')
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertEqual(db.execute("SELECT tenant,free FROM departures ORDER BY tenant").fetchall(),
+                             [('A', 1), ('B', 0)])
+
     def test_replay_after_resale(self):
         fixture(self.path)
         request(self.path, 'seller', 'ticket', cancel=True)
