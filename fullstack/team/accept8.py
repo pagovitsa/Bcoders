@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 VIEWS = {'390x844', '768x1024', '1280x840'}
 ROUTE = [('manager', 1), ('lead0', 26), ('synthesis', 1),
          ('author', 27), ('critique', 36), ('quality', 38)]
+DIRECT = [('manager', 1), ('author', 27), ('critique', 36), ('quality', 38)]
 COMMON = {'next', 'portable', 'keyboard', 'touch', 'reload', 'axe',
           'variant', 'mutation-rejected', 'recheck'}
 CASES = {'repairs': ('qa', {'clear', 'empty', 'second-reload', 'second-reload-mutation-rejected',
@@ -63,7 +64,10 @@ def verify(folder, project, rows, ledger, inputs):
         for key, value in ledger[row['id']].items():
             require(row[key] == value, 'lab mismatch '+key)
         require(row['briefHash'] == sha256(row['command'].encode()).hexdigest(), 'command')
-        require([(a['stage'], a['role']) for a in row['attempts']] == ROUTE, 'separate duties')
+        plan = ledger[row['id']]['plan']
+        require(plan['mode'] == 'A' and plan['coordination'] == 'gm', 'GM pilot')
+        expected = DIRECT if plan['teams'] == [] else ROUTE
+        require([(a['stage'], a['role']) for a in row['attempts']] == expected, 'separate duties')
         for a in row['attempts']:
             local = a['stage'] == 'quality'
             require(local == (a['thread'] is None), 'wrong session type')

@@ -48,6 +48,7 @@ class TechnicalAcceptance(unittest.TestCase):
                                   baseDigest=first.get('digest'), command=str(v),
                                   briefHash=sha256(str(v).encode()).hexdigest(), criteriaHash=str(v),
                                   wrongDigestRejected=v == 2, baseRecovered=v == 2,
+                                  plan=dict(mode='A',coordination='gm',teams=[dict(lead=26,workers=[])]),
                                   attempts=attempts, qa=15, review=4, checks=['test'],
                                   approvals=[dict(service='bc-office-qa', checks=15),
                                              dict(service='bc-review', checks=4)]))
@@ -67,6 +68,17 @@ class TechnicalAcceptance(unittest.TestCase):
         self.assertEqual(self.verify(), [row['digest'] for row in self.rows])
         self.proof['versions'][1]['checks'].remove('cancel')
         self.assertRaisesRegex(ValueError, 'coverage', self.verify)
+
+    def test_direct_requires_empty_advisory_plan_and_separate_review(self):
+        for row in (self.rows[1], self.ledger['2']):
+            del row['attempts'][1:3]
+        self.assertRaisesRegex(ValueError, 'separate duties', self.verify)
+        for row in (self.rows[1], self.ledger['2']):
+            row['plan']['teams'] = []
+        self.assertEqual(self.verify(), [row['digest'] for row in self.rows])
+        for row in (self.rows[1], self.ledger['2']):
+            row['attempts'][2]['role'] = 27
+        self.assertRaisesRegex(ValueError, 'separate duties', self.verify)
 
     def test_self_review_even_if_export_matches_ledger(self):
         for row in (self.rows[1], self.ledger['2']):
