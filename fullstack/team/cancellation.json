@@ -1,0 +1,201 @@
+[
+  {
+    "id": "plan",
+    "role": 2,
+    "reviewer": 5,
+    "deps": [],
+    "paths": [
+      "docs/cancellation.md"
+    ],
+    "criteria": "Όρισε εξαρτήσεις, συμβόλαιο ακύρωσης και κριτήρια για μία αποδέσμευση ανά κράτηση και απομόνωση επιχειρήσεων.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "flow",
+    "role": 15,
+    "reviewer": 38,
+    "deps": [
+      "plan"
+    ],
+    "paths": [
+      "docs/flow.md"
+    ],
+    "criteria": "Περιέγραψε επιβεβαίωση, υπαναχώρηση, απώλεια απάντησης και ανάκτηση κατάστασης μετά την ακύρωση.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "screens",
+    "role": 16,
+    "reviewer": 39,
+    "deps": [
+      "flow"
+    ],
+    "paths": [
+      "docs/screens.md"
+    ],
+    "criteria": "Προδιέγραψε οθόνες κινητού και υπολογιστή για εκκρεμή, απορριφθείσα και ολοκληρωμένη ακύρωση.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "schema",
+    "role": 31,
+    "reviewer": 49,
+    "deps": [
+      "plan"
+    ],
+    "paths": [
+      "prisma/schema.prisma"
+    ],
+    "criteria": "Τεκμηρίωσε μοναδική ταυτότητα κράτησης ανά επιχείρηση και ασφαλή μετάβαση κατάστασης με διατήρηση δεδομένων.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "atomic",
+    "role": 33,
+    "reviewer": 45,
+    "deps": [
+      "schema"
+    ],
+    "paths": [
+      "lib/release.ts"
+    ],
+    "criteria": "Σύνδεσε ατομικά την πρώτη ακύρωση με την επιστροφή της θέσης. Δεύτερη ταυτόχρονη ακύρωση δεν αλλάζει το απόθεμα.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "access",
+    "role": 30,
+    "reviewer": 43,
+    "deps": [
+      "plan"
+    ],
+    "paths": [
+      "lib/auth.ts"
+    ],
+    "criteria": "Έλεγξε δικαίωμα ακύρωσης βάσει ενεργής συνεδρίας και επιχείρησης χωρίς εμπιστοσύνη σε ταυτότητα που στέλνει ο χρήστης.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "service",
+    "role": 29,
+    "reviewer": 36,
+    "deps": [
+      "atomic",
+      "access"
+    ],
+    "paths": [
+      "lib/transit.ts"
+    ],
+    "criteria": "Σύνδεσε την υπηρεσία με τον έλεγχο πρόσβασης και την ατομική αποδέσμευση. Επανάληψη επιστρέφει την ίδια ακύρωση.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "interface",
+    "role": 27,
+    "reviewer": 40,
+    "deps": [
+      "screens"
+    ],
+    "paths": [
+      "components/Cancel.tsx"
+    ],
+    "criteria": "Υλοποίησε επιβεβαίωση με πληκτρολόγιο και προβολή της πραγματικής κατάστασης μετά την επανασύνδεση.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "integrate",
+    "role": 26,
+    "reviewer": 36,
+    "deps": [
+      "interface",
+      "service"
+    ],
+    "paths": [
+      "app/page.tsx",
+      "app/api/cancel/route.ts"
+    ],
+    "criteria": "Σύνδεσε UI και υπηρεσία με κοινό συμβόλαιο. Έλεγξε τύπους και κατασκευή Next.js.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "review",
+    "role": 36,
+    "reviewer": 49,
+    "deps": [
+      "integrate"
+    ],
+    "paths": [
+      "docs/review.md"
+    ],
+    "criteria": "Ανασκόπησε το τελικό diff για διπλή αποδέσμευση, μερική εγγραφή και παράκαμψη δικαιωμάτων με αναφορές σε αρχεία.",
+    "kind": "pro",
+    "limit": 2
+  },
+  {
+    "id": "behavior",
+    "role": 38,
+    "reviewer": 5,
+    "deps": [
+      "integrate"
+    ],
+    "paths": [
+      "qa/cancellation.py"
+    ],
+    "criteria": "Εκτέλεσε δύο επικαλυπτόμενες ακυρώσεις μίας θέσης και έλεγξε ότι βάση και οθόνη δείχνουν ακριβώς μία επιπλέον θέση.",
+    "kind": "local",
+    "limit": 2
+  },
+  {
+    "id": "privacy",
+    "role": 43,
+    "reviewer": 49,
+    "deps": [
+      "integrate"
+    ],
+    "paths": [
+      "qa/isolation.py"
+    ],
+    "criteria": "Επιβεβαίωσε άρνηση ανάγνωσης και ακύρωσης από δεύτερη επιχείρηση χωρίς διαρροή ή αλλαγή αποθέματος.",
+    "kind": "local",
+    "limit": 2
+  },
+  {
+    "id": "restore",
+    "role": 46,
+    "reviewer": 49,
+    "deps": [
+      "behavior",
+      "privacy"
+    ],
+    "paths": [
+      "qa/recovery.py"
+    ],
+    "criteria": "Επανέφερε αντίγραφο σε χωριστή βάση και έλεγξε ότι επανάληψη της ακύρωσης δεν επιστρέφει δεύτερη θέση.",
+    "kind": "local",
+    "limit": 2
+  },
+  {
+    "id": "package",
+    "role": 48,
+    "reviewer": 5,
+    "deps": [
+      "review",
+      "restore"
+    ],
+    "paths": [
+      "docs/package.md"
+    ],
+    "criteria": "Κατέγραψε αποτύπωμα πακέτου και επαλήθευσε καθαρή εγκατάσταση και επανάληψη ελέγχων στο ίδιο πακέτο.",
+    "kind": "local",
+    "limit": 2
+  }
+]

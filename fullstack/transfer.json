@@ -45,6 +45,7 @@
         "qa/second.py",
         "qa/paper.py",
         "qa/fares.py",
+        "qa/cancellation.py",
         "qa/mutations.py",
         "recovery.sh"
       ]

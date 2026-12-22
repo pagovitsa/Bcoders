@@ -25,6 +25,9 @@ wait "$b" || rc=1
 wait "$c" || rc=1
 wait "$d" || rc=1
 ((rc == 0)) || exit 1
+bash fullstack/team/check.sh >"$out/team.log" 2>&1
+grep -q '^PASS 51 versioned roles' "$out/team.log"
+grep -qx OK "$out/team.log"
 (cd fullstack && bash ci.sh "${BC_LAB_DEPS:?missing lab dependencies}" "$out/fullstack") > "$out/stack.log" 2>&1
 grep -qx PASS "$out/stack.log"
 grep -qx 'PASS fullstack intake UI' "$out/unit.log"

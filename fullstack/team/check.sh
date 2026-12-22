@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+if [[ ${1:-} != internal ]];then
+ exec sudo -n systemd-run --quiet --pipe --collect --wait -p DynamicUser=yes -p PrivateNetwork=yes -p PrivateTmp=yes -p ProtectSystem=strict -p ProtectHome=yes -p TemporaryFileSystem="/run /var/lib /opt" -p "BindReadOnlyPaths=$PWD:/source" -p RuntimeMaxSec=60 -p MemoryMax=256M -p TasksMax=32 bash /source/fullstack/team/check.sh internal
+fi
+cd /source/fullstack/team
+python3 -IB test_catalog.py
+python3 -IB test_schedule.py
