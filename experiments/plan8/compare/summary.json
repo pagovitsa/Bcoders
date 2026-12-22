@@ -1,0 +1,286 @@
+[
+  {
+    "name": "repair-team-v1",
+    "author": 71.556,
+    "review": 20.978,
+    "plan": 32.749,
+    "gate": 125.283,
+    "qa": 15.816,
+    "outside": 81.031,
+    "wall": 222.13,
+    "calls": 7,
+    "fixes": 1,
+    "accepted": true,
+    "digest": "b623aabbca7825c21a3586f403d48e6c59b4412ce8a6f5fe822a152c395d0f7e",
+    "tests": [
+      {
+        "tag": "repair-team-v1-0",
+        "ok": true,
+        "tsc": 0,
+        "passed": 12,
+        "total": 12,
+        "detected": 2,
+        "restored": 2,
+        "space": "0",
+        "axe": [],
+        "qa": "86e65ca91df7824ebd9c20b550e97ad49d29a7a79b9073737b2ca69f92498316"
+      },
+      {
+        "tag": "repair-team-v1-1",
+        "ok": true,
+        "tsc": 0,
+        "passed": 12,
+        "total": 12,
+        "detected": 2,
+        "restored": 2,
+        "space": "1",
+        "axe": [],
+        "qa": "23933179741cae4ca1ac0f37fff553fb6c9855f996dfbb9e496f75d8ec5e806c"
+      }
+    ]
+  },
+  {
+    "name": "repair-team-v2",
+    "author": 75.555,
+    "review": 21.891,
+    "plan": 30.312,
+    "gate": 127.758,
+    "qa": 21.992,
+    "outside": 39.296,
+    "wall": 189.046,
+    "calls": 7,
+    "fixes": 1,
+    "accepted": true,
+    "digest": "6c00ceed402d142bbd6a819688f6e054c9d03a13e6ec61d8de2809c1a4f524db",
+    "tests": [
+      {
+        "tag": "repair-team-v2-0",
+        "ok": true,
+        "tsc": 0,
+        "passed": 18,
+        "total": 18,
+        "detected": 2,
+        "restored": 2,
+        "space": "1",
+        "axe": [],
+        "qa": "12df6ad14688b959537599fb35b564f3cc02c2e2276ae71c432cd6f0eafddc4e"
+      },
+      {
+        "tag": "repair-team-v2-1",
+        "ok": true,
+        "tsc": 0,
+        "passed": 18,
+        "total": 18,
+        "detected": 2,
+        "restored": 2,
+        "space": "1",
+        "axe": [],
+        "qa": "7bda8e09163fa836d168ad56f3b78084304e564e79db59fd6a76e2ad694e66e4"
+      }
+    ]
+  },
+  {
+    "name": "repair-direct-v1",
+    "author": 68.021,
+    "review": 0,
+    "plan": 0,
+    "gate": 68.021,
+    "qa": 15.749,
+    "outside": 19.306,
+    "wall": 103.076,
+    "calls": 2,
+    "fixes": 1,
+    "accepted": true,
+    "digest": "dbca2571dbab735794c5035baa4b07e7442825ec9772220ba6e00977ba87f59f",
+    "tests": [
+      {
+        "tag": "repair-direct-v1-0",
+        "ok": true,
+        "tsc": 0,
+        "passed": 12,
+        "total": 12,
+        "detected": 2,
+        "restored": 2,
+        "space": "0",
+        "axe": [],
+        "qa": "c6ee456fb15025f0d01dfa2ff6473d6913cadbe14aa6d82495edd321453dd3cc"
+      },
+      {
+        "tag": "repair-direct-v1-1",
+        "ok": true,
+        "tsc": 0,
+        "passed": 12,
+        "total": 12,
+        "detected": 2,
+        "restored": 2,
+        "space": "1",
+        "axe": [],
+        "qa": "b1815860923111b4b6b6726eb4c1b098cdd3562eb346b2e0b13017b06521c345"
+      }
+    ]
+  },
+  {
+    "name": "repair-direct-v2",
+    "author": 73.765,
+    "review": 0,
+    "plan": 0,
+    "gate": 73.765,
+    "qa": 22.112,
+    "outside": 21.874,
+    "wall": 117.751,
+    "calls": 2,
+    "fixes": 1,
+    "accepted": true,
+    "digest": "6038a6a00cf10f26bce2f444edd7f3858d911cd1f8cd6c6e45c8ae19218b99a2",
+    "tests": [
+      {
+        "tag": "repair-direct-v2-0",
+        "ok": true,
+        "tsc": 0,
+        "passed": 18,
+        "total": 18,
+        "detected": 2,
+        "restored": 2,
+        "space": "1",
+        "axe": [],
+        "qa": "07588e3dffdc7c33f3ed742fe4550e71d5765d2d0e697545dda83913c8af220a"
+      },
+      {
+        "tag": "repair-direct-v2-1",
+        "ok": true,
+        "tsc": 0,
+        "passed": 18,
+        "total": 18,
+        "detected": 2,
+        "restored": 2,
+        "space": "1",
+        "axe": [],
+        "qa": "7c18a70579a259ec14a4925e3b4fbd2f3100b72b53fb22421bf2acae3b0a38f8"
+      }
+    ]
+  },
+  {
+    "name": "library-direct-v1",
+    "author": 35.221,
+    "review": 0,
+    "plan": 0,
+    "gate": 35.221,
+    "qa": 11.142,
+    "outside": 10.078,
+    "wall": 56.441,
+    "calls": 1,
+    "fixes": 0,
+    "accepted": true,
+    "digest": "6f704b9010fb56cda3851e7e47d0b71f8cf2e93df5d8bb227a1b9660b6aaa951",
+    "tests": [
+      {
+        "tag": "library-direct-v1-0",
+        "ok": true,
+        "tsc": 0,
+        "passed": 12,
+        "total": 12,
+        "detected": 1,
+        "restored": 2,
+        "space": null,
+        "axe": [],
+        "qa": "cbd140f1ea90c81e9a95e15a4863343b0f18192fd93252a313d1309af2bc449c"
+      }
+    ]
+  },
+  {
+    "name": "library-direct-v2",
+    "author": 39.658,
+    "review": 0,
+    "plan": 0,
+    "gate": 39.658,
+    "qa": 15.62,
+    "outside": 5.957,
+    "wall": 61.235,
+    "calls": 1,
+    "fixes": 0,
+    "accepted": true,
+    "digest": "db7b353b500f56a12904deefc430eb7d4a8548988649d8ef6b1b088ac79265ec",
+    "tests": [
+      {
+        "tag": "library-direct-v2-0",
+        "ok": true,
+        "tsc": 0,
+        "passed": 24,
+        "total": 24,
+        "detected": 1,
+        "restored": 2,
+        "space": null,
+        "axe": [],
+        "qa": "3508ed3af8ab42355d9da61d568083f1dc8ada4013410f37c20eb5ac93656b05"
+      }
+    ]
+  },
+  {
+    "name": "library-team-v1",
+    "author": 71.393,
+    "review": 22.219,
+    "plan": 31.239,
+    "gate": 124.851,
+    "qa": 21.742,
+    "outside": 26.33,
+    "wall": 172.923,
+    "calls": 7,
+    "fixes": 1,
+    "accepted": true,
+    "digest": "2c7241b1594468a99699650e735523f12707490d1f764dd14fac12ac6f8025c0",
+    "tests": [
+      {
+        "tag": "library-team-v1-0",
+        "ok": true,
+        "tsc": 0,
+        "passed": 12,
+        "total": 12,
+        "detected": 1,
+        "restored": 2,
+        "space": null,
+        "axe": [],
+        "qa": "a76e8052d4e0627abaab78a0070f2cc2466dea10af6c07b17fe4f1bab02713b3"
+      },
+      {
+        "tag": "library-team-v1-1",
+        "ok": true,
+        "tsc": 0,
+        "passed": 12,
+        "total": 12,
+        "detected": 1,
+        "restored": 2,
+        "space": null,
+        "axe": [],
+        "qa": "f6d5badd65559be9b7575f6c72bedc8d81ca257d3f5a33c5601bebab0febe50b"
+      }
+    ]
+  },
+  {
+    "name": "library-team-v2",
+    "author": 36.756,
+    "review": 9.873,
+    "plan": 29.28,
+    "gate": 75.909,
+    "qa": 15.669,
+    "outside": 10.309,
+    "wall": 101.887,
+    "calls": 5,
+    "fixes": 0,
+    "accepted": true,
+    "digest": "b65350774a08b642ece126dd045239d2d68c8b3a0292642a82e611c9364a2abb",
+    "tests": [
+      {
+        "tag": "library-team-v2-0",
+        "ok": true,
+        "tsc": 0,
+        "passed": 24,
+        "total": 24,
+        "detected": 1,
+        "restored": 2,
+        "space": null,
+        "axe": [],
+        "qa": "b7d75ffb2469b4ff122d832fc5f1aa873743f797058957ce9ef7016f759be281"
+      }
+    ]
+  }
+]
