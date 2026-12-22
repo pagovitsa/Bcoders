@@ -60,15 +60,15 @@ test('negative control must fail on exactly the changed expectation in all three
   assert.equal(zip,archive)
   assert.equal(d,digest)
   assert.equal(h,sourceHash)
-  assert.deepEqual(positive.slice(0,-1),wrong.slice(0,-1))
+  assert.deepEqual(positive,wrong.slice(0,-1))
   assert.equal(positive.at(-1).value,'4 kg')
   assert.equal(wrong.at(-1).value,'8 kg')
-  return {failure:'Υπολογιστής · Αστοχία στο βήμα 9. Κινητό · Αστοχία στο βήμα 9. Tablet · Αστοχία στο βήμα 9.'}
+  return {failure:'Υπολογιστής · Αστοχία στο βήμα 10. Κινητό · Αστοχία στο βήμα 10. Tablet · Αστοχία στο βήμα 10.'}
  }
  const result=await verify(source,permit,compile,negative)
  assert.equal(grants,2)
  assert.deepEqual(result,{state:'passed',digest,qa:39,review:4,negativeDetected:true})
- for(const response of [{},{failure:'Αστοχία στο βήμα 9.'},{failure:'unrelated failure'}])
+ for(const response of [{},{failure:'Αστοχία στο βήμα 10.'},{failure:'unrelated failure'}])
   assert.equal((await verify(source,permit,compile,async()=>response)).state,'failed')
  await assert.rejects(verify(source,permit,async input=>({...await compile(input),sourceHash:digest}),negative),/binding/)
  await assert.rejects(verify(source,async()=>{throw Error('expired')},compile,negative),/expired/)

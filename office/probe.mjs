@@ -173,7 +173,8 @@ export async function verify(source,permit,compile,inspect){
  const {archive,digest,sourceHash,qa,review}=result
  if(hash(source)!==sourceHash||hash(archive)!==digest||qa!==3*(4+checks.length)||review!==4)throw Error('binding')
  await permit()
- const wrong=checks.with(-1,{...checks.at(-1),value:'8 kg'})
+ // Keep the required persistence read intact. Fail on the next, deliberately false observation.
+ const wrong=[...checks,{...checks.at(-1),value:'8 kg'}]
  const negative=await inspect(archive,digest,sourceHash,wrong)
  const expected=['Υπολογιστής','Κινητό','Tablet'].map(view=>view+' · Αστοχία στο βήμα '+wrong.length+'.').join(' ')
  const detected=negative.failure===expected
