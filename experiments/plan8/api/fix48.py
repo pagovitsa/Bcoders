@@ -2,6 +2,7 @@
 from pathlib import Path
 import tempfile,subprocess,sys,json,shutil,hashlib,zipfile
 from replay import extract,require,BUILT,SOURCE,HERE,sha
+from accept49 import verify_candidate
 
 def patch(path):
     code=path.read_text()
@@ -34,6 +35,8 @@ def run(folder,output):
             require(q['ok'] and q['mutationRejected'] and q['recheck'] and q['restoreV1'],'regression')
             require((result/'index.html').read_bytes()==original_ui,'ui drift')
             shutil.copy(result/'domain.mjs',current/'domain.mjs')
+            checks=verify_candidate(tmp,v)
+            require(checks and all(c['passed'] for c in checks),f'write integrity V{v}: {checks}')
             name=f'fixed-v{v}'
             archive=output/(name+'.zip')
             with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as z:

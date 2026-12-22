@@ -62,7 +62,7 @@ test('static work samples stay isolated and require exact quotations and a separ
   }
 })
 
-test('pair review pins project, independent examiner, source, versions and read-only output',()=>{
+test('pair review pins project, independent examiner, source, versions and read-only output',async ()=>{
   const hash=s=>createHash('sha256').update(s).digest('hex')
   for(const project of ["office-cc1db05e-d146-4a05-9dcf-1573473d4c47","office-979050be-36df-48b0-8b77-a51638ea93e9"])for(const author of [27,29]){
     const {reviewer,version}=roster[author]
@@ -75,6 +75,11 @@ test('pair review pins project, independent examiner, source, versions and read-
     const output={verdict:'hold',finding:'missing',reproduce:'inspect'}
     assert.equal(verify(req,proof,commit,2),proof.digest)
     assert.equal(check(req).proposal(encode(output)),encode(output))
+    for (const review of [check(req),contractFor({...req,office:'critique'})]) {
+      let prompt
+      await assert.rejects(review.readTurn({end:value=>{prompt=value},next:async()=>null},req.goal,{}),/INVALID_OUTPUT/)
+      assert.match(prompt.split('\n')[0],/παράλειψη εγγραφής.*επανεκκίνηση και επανάληψη/)
+    }
     assert.throws(()=>check(req).proposal(encode({...output,edits:[]})))
     assert.throws(()=>contractFor(req))
     for(const delta of [{project:'office-'+randomUUID()},{previous:'other'},{previous:undefined}])
