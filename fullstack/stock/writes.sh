@@ -2,7 +2,7 @@
 [[ $BASHPID == 1 && $suite == stock && $database == write_test ]]
 testfile=/study/stock/writes.py
 stock_rows() {
-  sql -d write_test -c 'SELECT warehouse,sku,available FROM "Stock" ORDER BY 1,2' \
+  sql -d "$database" -c 'SELECT warehouse,sku,available FROM "Stock" ORDER BY 1,2' \
     -c 'SELECT * FROM "Reservation" ORDER BY id' -c 'SELECT * FROM "Transfer" ORDER BY id'
 }
 before=$(stock_rows)

@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(uuid())
+  username String @unique
+  password String
+  warehouse String?
+  role String
+  sessions Session[]
+  reservations Reservation[]
+  transfers Transfer[]
+}
+model Session {
+  token String @id
+  userId String
+  expires DateTime
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+}
+model Stock {
+  warehouse String
+  sku String
+  available Int
+  reservations Reservation[]
+  outgoing Transfer[] @relation("out")
+  incoming Transfer[] @relation("in")
+  events StockEvent[]
+  @@id([warehouse,sku])
+}
+model StockEvent {
+  kind String
+  source String
+  warehouse String
+  sku String
+  delta Int
+  stock Stock @relation(fields:[warehouse,sku], references:[warehouse,sku])
+  @@id([kind,source])
+}
+model Reservation {
+  id String @id @default(uuid())
+  warehouse String
+  sku String
+  quantity Int
+  key String
+  userId String
+  returned Boolean @default(false)
+  user User @relation(fields:[userId], references:[id])
+  stock Stock @relation(fields:[warehouse,sku], references:[warehouse,sku])
+  @@unique([userId,key])
+}
+model Transfer {
+  id String @id @default(uuid())
+  from String
+  to String
+  sku String
+  quantity Int
+  key String
+  userId String
+  user User @relation(fields:[userId], references:[id])
+  origin Stock @relation("out",fields:[from,sku], references:[warehouse,sku])
+  destination Stock @relation("in",fields:[to,sku], references:[warehouse,sku])
+  @@unique([userId,key])
+}

@@ -2,9 +2,8 @@
 set -euo pipefail
 suite=${2:-transfer}
 case "$suite" in
- transfer|eight) phases=(first second);;
+ transfer|eight|stock) phases=(first second);;
  maintenance) phases=(baseline first second);;
- stock) phases=(first);;
  *) exit 2;;
 esac
 if ((EUID));then
@@ -112,8 +111,14 @@ for scenario in "${cases[@]}";do
     source /study/eight/qa.sh
  elif [[ $scenario == writes ]];then
     source /study/stock/writes.sh
+ elif [[ $suite == stock && $phase == second ]];then
+    source /study/stock/history.sh
  else
     qa
+ fi
+ if [[ $suite == stock && $scenario == first ]];then
+    original_stock=$(stock_rows)
+    [[ -n $original_stock ]]
  fi
  if [[ $suite == transfer && $phase == first ]];then
     [[ $(sql -d product -c 'SELECT count(*) FROM "Voucher"') == 2 ]]

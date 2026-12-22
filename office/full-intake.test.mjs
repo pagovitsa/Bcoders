@@ -8,6 +8,7 @@ const request={scope:'fullstack',fullstack:create}
 
 test('only explicit synthetic projects produce a held full-stack dossier',()=>{
  for(const fullstack of [create,{...create,suite:'stock'},{...create,suite:'eight'},
+   {mode:'revise',suite:'stock',digest},
    {mode:'revise',suite:'eight',digest},{mode:'import',suite:'maintenance',digest},
    {mode:'revise',suite:'maintenance',digest},{mode:'revise',suite:'transfer',digest}]){
   const spec=intake({...request,fullstack})
@@ -19,6 +20,7 @@ test('only explicit synthetic projects produce a held full-stack dossier',()=>{
 })
 test('full-stack scope cannot accept shell options, unbound revisions or prototype metadata',()=>{
  for(const fullstack of [null,undefined,[],{},{mode:'import',suite:'eight',digest},{mode:'revise',suite:'eight',digest:null}, {...create,path:'/tmp'}, {...create,mode:'revise'},
+   {mode:'import',suite:'stock',digest},{mode:'revise',suite:'stock',digest:null},
    {...create,mode:'import',digest},{...create,digest},{...create,suite:'../stock'},
    {...create,mode:'revise',digest:[digest]},{...create,mode:'revise',digest:'abc'}]){
   assert.equal(intake({...request,fullstack}),null)

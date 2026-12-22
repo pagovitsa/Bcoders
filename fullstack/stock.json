@@ -14,7 +14,19 @@
         ]
       ],
       "checks": [
-        "stock/check.py"
+        "stock/check.py", "stock/writes.py", "stock/writes.sh"
+      ]
+    },
+    {
+      "brief": {
+        "goal": "Ιστορικό κινήσεων για παλιές και νέες δεσμεύσεις, επιστροφές και μεταφορές στην ίδια συναλλαγή, χωρίς απώλεια παλιών δεδομένων.",
+        "acceptance": "stock/history.sh"
+      },
+      "steps": [
+        ["stock/change", 29, 36]
+      ],
+      "checks": [
+        "stock/stock_hidden.py", "stock/history.sh", "stock/writes.py"
       ]
     }
   ]

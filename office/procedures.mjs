@@ -44,7 +44,7 @@ export function intake(value={}){
   if(platform!=='web'||base!==null||digest!==null||!request||typeof request!=='object'||Array.isArray(request))return null
   if(Object.keys(request).length!==3||!['mode','suite','digest'].every(k=>Object.hasOwn(request,k)))return null
   const {mode,suite,digest:expected}=request
-  const supported=mode==='create'?['transfer','stock','eight']:mode==='revise'?['transfer','maintenance','eight']:mode==='import'?['maintenance']:[]
+  const supported=mode==='create'?['transfer','stock','eight']:mode==='revise'?['transfer','maintenance','eight','stock']:mode==='import'?['maintenance']:[]
   if(!supported.includes(suite))return null
   if(mode==='create'?expected!==null:typeof expected!=='string'||!/^[a-f0-9]{64}$/.test(expected))return null
   return {platform,base,digest,scope,fullstack:{mode,suite,digest:expected}}

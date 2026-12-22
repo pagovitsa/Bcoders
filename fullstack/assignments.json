@@ -58,5 +58,9 @@
     "prisma/seed.cjs",
     "prisma/migrations/migration_lock.toml",
     "prisma/migrations/20261223000000_stock/migration.sql"
+  ],
+  "stock/change": [
+    "prisma/schema.prisma",
+    "prisma/migrations/20261224000000_stock_events/migration.sql"
   ]
 }
