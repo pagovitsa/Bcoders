@@ -1,0 +1,30 @@
+{
+  "name": "bcoders-fullstack",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "start": "next start -H 127.0.0.1 -p 39141",
+    "lint": "eslint app lib",
+    "seed": "node prisma/seed.cjs"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.1",
+    "prisma": "6.19.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.1"
+  }
+}

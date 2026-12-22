@@ -37,8 +37,19 @@ export const handbook={
 export const edition=hash(JSON.stringify([handbook,release]))
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
 export function intake(value={}){
- if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!['platform','base','digest','scope'].includes(k)))return null
+ if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!['platform','base','digest','scope','fullstack'].includes(k)))return null
  const {platform='web',base=null,digest=null,scope='prototype'}=value
+ if(scope==='fullstack'){
+  const request=value.fullstack
+  if(platform!=='web'||base!==null||digest!==null||!request||typeof request!=='object'||Array.isArray(request))return null
+  if(Object.keys(request).length!==3||!['mode','suite','digest'].every(k=>Object.hasOwn(request,k)))return null
+  const {mode,suite,digest:expected}=request
+  const supported=mode==='create'?['transfer','stock']:mode==='revise'?['transfer','maintenance']:mode==='import'?['maintenance']:[]
+  if(!supported.includes(suite))return null
+  if(mode==='create'?expected!==null:typeof expected!=='string'||!/^[a-f0-9]{64}$/.test(expected))return null
+  return {platform,base,digest,scope,fullstack:{mode,suite,digest:expected}}
+ }
+ if(Object.hasOwn(value,'fullstack'))return null
  if(typeof platform!=='string'||!Object.hasOwn(platforms,platform)||!['prototype','device','backend','structural'].includes(scope))return null
  if(!(base===null&&digest===null)&&!(typeof base==='string'&&uuid.test(base)&&typeof digest==='string'&&/^[a-f0-9]{64}$/.test(digest)))return null
  return {platform,base,digest,scope}
@@ -47,6 +58,7 @@ export function dossier(id,text,spec){
  return {id,edition,version:1,briefHash:hash(text),...spec,target:platforms[spec.platform]}
 }
 export function capability(spec){
+ if(spec.scope==='fullstack')return 'Σε αναμονή ελέγχου από το απομονωμένο εργαστήριο Full Stack. Χωρίς κλήση Pro.'
  return ({device:'Απαιτείται δοκιμή σε πραγματική συσκευή.',backend:'Απαιτείται χωριστή σύμβαση και ασφαλής έλεγχος backend.',structural:'Αλλαγή R2. Απαιτείται χωριστή μελέτη στο αποθετήριο.'})[spec.scope]
 }
 export const isBuild=stage=>['quality','trial0','trial1'].includes(stage)

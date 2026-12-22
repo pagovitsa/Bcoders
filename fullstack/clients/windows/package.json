@@ -1,0 +1,13 @@
+{
+  "name": "transfer-window-lab",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test policy.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "39.2.7"
+  }
+}

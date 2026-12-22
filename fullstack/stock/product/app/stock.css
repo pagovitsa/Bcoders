@@ -1,0 +1,27 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f3f5ef; color: #172f30; font: 1rem/1.5 system-ui,sans-serif }
+main { width: min(94%, 54rem); margin: auto; padding-bottom: 4rem }
+header,.row,.heading { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap }
+header,.row { padding: .8rem 0; border-bottom: 1px solid #becbc5 }
+header strong { font-size: 1.6rem; border-left: .4rem solid #c55523; padding-left: .6rem }
+h1,h2 { margin: 1.4rem 0 .7rem; line-height: 1.2 }
+h1 { font-size: clamp(1.55rem,4vw,2.1rem) }
+h2 { font-size: 1.25rem }
+.stock { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(9rem,100%),1fr)); gap: .6rem }
+article,form { background: white; border-radius: .6rem; padding: 1rem; border: 1px solid #ccd6cf }
+article b { font-size: 2rem; font-variant-numeric: tabular-nums }
+form { display: flex; flex-wrap: wrap; align-items: end; gap: .9rem; margin-top: 1rem }
+form h1,form h2 { margin: 0; width: 100% }
+label { flex: 1 1 10rem; min-width: 0; font-weight: 600 }
+input,select,button { font: inherit; color: inherit; min-height: 46px; border-radius: .4rem; padding: .5rem .7rem }
+input,select { width: 100%; background: white; border: 1px solid #607873; margin-top: .25rem }
+button { border: 1px solid #125752; background: #125752; color: white; cursor: pointer; font-weight: 600 }
+button.plain { background: transparent; color: #125752 }
+button:hover { background: #163c39; color: white }
+button:disabled { opacity: .7; cursor: wait }
+:focus-visible { outline: 3px solid #b64713; outline-offset: 3px }
+#login { display: grid; max-width: 23rem; margin: 8vh auto 0; gap: 1.2rem }
+[role=alert] { color: #982610 }
+[role=status] { color: #145547 }
+[role]:not(:empty) { padding-top: .75rem }
+@media (max-width: 32rem) { form>* { flex-basis: 100% } }

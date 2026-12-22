@@ -202,10 +202,25 @@
     <label for="scope">Τι χρειάζεται για την παραλαβή</label>
     <select id="scope">
       <option value="prototype">Λειτουργικό πρωτότυπο σε Chromium</option>
+      <option value="fullstack" id="lab-choice" hidden disabled>Full Stack · Ιδιωτικό εργαστήριο Next.js</option>
       <option value="device">Δοκιμή σε φυσική συσκευή</option>
       <option value="backend">Εφαρμογή με backend</option>
       <option value="structural">Οριζόντια αλλαγή R2</option>
     </select>
+    <div id="full-request" hidden>
+      <label for="full-action">Εργασία με συνθετικά δεδομένα</label>
+      <select id="full-action">
+        <option value="create:transfer">Νέο έργο μετακινήσεων</option>
+        <option value="create:stock">Νέο έργο αποθηκών</option>
+        <option value="revise:transfer">Αναθεώρηση έργου μετακινήσεων</option>
+        <option value="import:maintenance">Εισαγωγή εγκεκριμένου στιγμιοτύπου μουσείου</option>
+        <option value="revise:maintenance">Αναθεώρηση οδηγού μουσείου</option>
+      </select>
+      <div id="full-version" hidden>
+        <label for="full-digest">SHA-256 της εγκεκριμένης βάσης (64 ψηφία 0–9 ή a–f)</label>
+        <input id="full-digest" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+      </div>
+    </div>
     <p id="scope-info">Η προσομοίωση δεν πιστοποιεί φυσική συσκευή.</p>
     <label for="project-draft">Στόχος και κριτήρια αποδοχής</label>
     <textarea id="project-draft" maxlength="3000" rows="6" placeholder="Περίγραψε το έργο για την ομάδα…"></textarea>

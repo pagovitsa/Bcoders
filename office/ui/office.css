@@ -387,7 +387,8 @@ figcaption button[aria-pressed=true] { color: var(--pine); background: var(--sag
 .ticket {overflow-wrap:anywhere}
 .ticket button {padding:.6rem .8rem;border:1px solid #aebfb7;border-radius:.65rem;margin:.5rem .3rem 0 0}
 .ticket button[data-action=cancel]{color:var(--rust)}
-#assignment select,#role-search {font:inherit;background:white;width:100%;padding:.55rem .65rem;border:1px solid #a9bbb0;border-radius:.6rem;color:var(--ink)}
+#assignment #full-request {display:block}
+#assignment select,#full-digest,#role-search {font:inherit;background:white;width:100%;padding:.55rem .65rem;border:1px solid #a9bbb0;border-radius:.6rem;color:var(--ink)}
 #role-search {margin:.65rem 0 0;font-size:.9rem}
 #scope-info {font-size:.85rem;margin:.3rem 0}
 #assignment {max-height:92dvh;overflow:auto}

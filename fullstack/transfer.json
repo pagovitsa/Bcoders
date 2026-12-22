@@ -1,0 +1,43 @@
+{
+  "name": "transfer",
+  "releases": [
+    {
+      "brief": "brief.json",
+      "steps": [
+        [
+          "responses/backend",
+          29,
+          43
+        ],
+        [
+          "responses/ui",
+          27,
+          38
+        ]
+      ]
+    },
+    {
+      "brief": {
+        "change": "shared capacity, recovery, accounting and print",
+        "acceptance": "FS01–FS10"
+      },
+      "steps": [
+        [
+          "responses/v2backend",
+          29,
+          43
+        ],
+        [
+          "responses/v2ui",
+          27,
+          38
+        ],
+        [
+          "responses/v2print",
+          29,
+          43
+        ]
+      ]
+    }
+  ]
+}

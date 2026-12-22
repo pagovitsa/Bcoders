@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(uuid())
+  tenant String
+  username String @unique
+  password String
+  role String
+  sessions Session[]
+  drives Departure[]
+  bookings Voucher[]
+  @@unique([tenant,id])
+}
+model Session {
+  token String @id
+  userId String
+  expires DateTime
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+}
+model Vehicle {
+  id String @id @default(uuid())
+  tenant String
+  name String
+  capacity Int
+  departures Departure[]
+  @@unique([tenant,id])
+  @@unique([tenant,name])
+}
+model Departure {
+  id String @id @default(uuid())
+  tenant String
+  name String
+  vehicleId String
+  driverId String
+  startsAt DateTime
+  capacity Int
+  available Int
+  driver User @relation(fields:[tenant,driverId], references:[tenant,id])
+  vehicle Vehicle @relation(fields:[tenant,vehicleId], references:[tenant,id])
+  outbound Voucher[] @relation("out")
+  inbound Voucher[] @relation("back")
+  @@unique([tenant,id])
+  @@unique([tenant,vehicleId,startsAt])
+  @@unique([tenant,driverId,startsAt])
+}
+model Voucher {
+  code String @id
+  tenant String
+  staffId String
+  key String
+  seats Int
+  outboundId String
+  returnId String
+  boarded String[] @default([])
+  staff User @relation(fields:[tenant,staffId], references:[tenant,id])
+  outbound Departure @relation("out",fields:[tenant,outboundId], references:[tenant,id])
+  inbound Departure @relation("back",fields:[tenant,returnId], references:[tenant,id])
+  message Outbox?
+  @@unique([tenant,staffId,key])
+}
+model Outbox {
+  code String @id
+  createdAt DateTime @default(now())
+  voucher Voucher @relation(fields:[code], references:[code])
+}

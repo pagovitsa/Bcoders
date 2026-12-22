@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(uuid())
+  tenant String
+  username String @unique
+  password String
+  role String
+  active Boolean @default(true)
+  sessions Session[]
+  drives Departure[]
+  bookings Voucher[]
+  @@unique([tenant,id])
+}
+model Session {
+  token String @id
+  userId String
+  expires DateTime
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+}
+model Vehicle {
+  id String @id @default(uuid())
+  tenant String
+  name String
+  capacity Int
+  departures Departure[]
+  @@unique([tenant,id])
+  @@unique([tenant,name])
+}
+model Departure {
+  id String @id @default(uuid())
+  tenant String
+  name String
+  vehicleId String
+  driverId String
+  startsAt DateTime
+  capacity Int
+  available Int
+  pool String @default(uuid())
+  @@index([pool])
+  driver User @relation(fields:[tenant,driverId], references:[tenant,id])
+  vehicle Vehicle @relation(fields:[tenant,vehicleId], references:[tenant,id])
+  outbound Voucher[] @relation("out")
+  inbound Voucher[] @relation("back")
+  @@unique([tenant,id])
+  @@unique([tenant,vehicleId,startsAt])
+  @@unique([tenant,driverId,startsAt])
+}
+model Voucher {
+  code String @id
+  tenant String
+  staffId String
+  key String
+  seats Int
+  outboundId String
+  returnId String
+  originalOut String?
+  originalBack String?
+  ttlSeconds Int?
+  expiresAt DateTime?
+  status String @default("confirmed")
+  serviceCents Int @default(0)
+  onboardCents Int @default(0)
+  paid Boolean @default(false)
+  createdAt DateTime?
+  boarded String[] @default([])
+  staff User @relation(fields:[tenant,staffId], references:[tenant,id])
+  outbound Departure @relation("out",fields:[tenant,outboundId], references:[tenant,id])
+  inbound Departure @relation("back",fields:[tenant,returnId], references:[tenant,id])
+  message Outbox?
+  @@unique([tenant,staffId,key])
+}
+model Outbox {
+  code String @id
+  createdAt DateTime @default(now())
+  voucher Voucher @relation(fields:[code], references:[code])
+}
+
+
+model Invite {
+  token String @id
+  tenant String
+  partner String
+  departureId String @unique
+  expiresAt DateTime
+}
+model Revision {
+  tenant String @id
+  version Int @default(1)
+}
+model Boarding {
+  code String
+  tenant String
+  departureId String
+  driverId String
+  createdAt DateTime?
+  @@id([code,departureId])
+}
+model Receipt {
+  id String @id @default(uuid())
+  tenant String
+  code String @unique
+  number Int @unique @default(autoincrement())
+  transactionId String
+  serviceCents Int
+  onboardCents Int
+  createdAt DateTime @default(now())
+  @@unique([tenant,transactionId])
+}
+model Review {
+  code String @id
+  tenant String
+  transactionId String
+  createdAt DateTime @default(now())
+  @@unique([tenant,transactionId])
+}
+model SimCall {
+  code String
+  tenant String
+  kind String
+  transactionId String
+  createdAt DateTime @default(now())
+  @@id([code,kind])
+}

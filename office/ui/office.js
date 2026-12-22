@@ -120,7 +120,8 @@ function controls() {
   $('#send').disabled = !token || sending || !draft.value.trim()
   $('#new-project').disabled = !token || sending
   $('#save-note').disabled = !token || sending || !note.value.trim()
-  $('#authorize').disabled = !token || sending || !brief.value.trim()
+  $('#authorize').disabled = !token || sending || !brief.value.trim() ||
+    ($('#scope').value==='fullstack' && !$('#full-version').hidden && !/^[a-f0-9]{64}$/.test($('#full-digest').value))
   $('#back').disabled = sending
 }
 
@@ -216,6 +217,7 @@ async function refresh() {
       throw Error('state')
     }
     token = state.csrf
+    $('#lab-choice').disabled = $('#lab-choice').hidden = state.fullstackLab !== true
     show($('#notice'), '')
     const status = !state.available ? 'Οι νέες εργασίες μπαίνουν σε αναμονή' :
       state.busy ? 'Εργασία σε εξέλιξη' : 'Διαθέσιμος'
@@ -245,7 +247,7 @@ function acknowledge(message) {
   uncertain = null
   if(message.channel==='design')show($('#note-status'),'Αποθηκεύτηκε τοπικά χωρίς ανάθεση.')
   else {
-    if(message.channel==='project'){assignment.close();$('#base-version').value='';$('#platform').value='web';$('#scope').value='prototype';$('#scope').onchange();show($('#project-status'),'')}
+    if(message.channel==='project'){assignment.close();$('#full-action').selectedIndex=0;$('#full-version').hidden=true;$('#full-digest').value='';$('#base-version').value='';$('#platform').value='web';$('#scope').value='prototype';$('#scope').onchange();show($('#project-status'),'')}
     show($('#feedback'),message.channel==='project'?'Η εντολή καταγράφηκε.':'Το μήνυμα παραλήφθηκε.')
   }
   resizeDraft()
@@ -256,6 +258,10 @@ async function send(text, quick, channel='message') {
   const source=$('#base-version').selectedOptions[0]
   const spec=channel==='project'?{base:source.value||null,digest:source.dataset.digest||null,
     platform:$('#platform').value,scope:$('#scope').value}:undefined
+  if(spec?.scope==='fullstack'){
+    const [mode,suite]=$('#full-action').value.split(':')
+    spec.fullstack={mode,suite,digest:mode==='create'?null:$('#full-digest').value}
+  }
   const repeat=uncertain?.text===text&&uncertain.channel===channel&&JSON.stringify(spec)===JSON.stringify(uncertain.spec)
   if(uncertain&&uncertain.channel==='project'&&!repeat){
     show($('#project-status'),'Προηγούμενη εντολή αβέβαιης έκβασης. Έλεγξε πρώτα την κατάστασή της.')
@@ -533,7 +539,22 @@ for (const view of views) view.onclick = () => {
 let ticketSignature='',baseSignature='',edition=''
 const normalize=s=>s.toLocaleLowerCase('el').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ')
 $('#role-search').oninput=()=>updateOffice(snapshot,true)
+$('#full-digest').oninput=controls
+$('#full-action').onchange=()=>{
+ $('#full-version').hidden=$('#full-action').value.startsWith('create:')
+ $('#full-digest').value=''
+ controls()
+}
 $('#scope').onchange=()=>{
+ const full=$('#scope').value==='fullstack'
+ $('#full-request').hidden=!full
+ $('#base-version').disabled=full
+ $('#platform').disabled=full
+ if(full){
+  $('#base-version').value=''
+  $('#platform').value='web'
+ }
+ controls()
  const prototype=$('#scope').value==='prototype'
  show($('#scope-info'),prototype?'Η προσομοίωση δεν πιστοποιεί φυσική συσκευή.':'Το αίτημα θα καταγραφεί σε αναμονή ειδικού ελέγχου χωρίς κλήση Pro.')
  show($('#authorize'),prototype?'Ανάθεση στον Manager':'Καταγραφή σε αναμονή')

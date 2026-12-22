@@ -58,6 +58,7 @@ async function answer(c,kind){
 
 export async function enqueue({id,text,options},channel='message'){
  const spec=intake(options)
+ if(spec?.scope==='fullstack'&&!lab)return 403
  if(!spec||(channel!=='project'&&options!==undefined))return 400
  if(!['design','message','project'].includes(channel))return 400
  if(typeof id!=='string'||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)||typeof text!=='string'||!text.trim()||[...text].length>3000||text.includes('\0'))return 400
@@ -98,7 +99,7 @@ async function state(){
  ops.bases=ops.bases.filter(b=>!excluded.includes(b.id))
  const messages=(await pool.query('SELECT id,role,body AS text,at,delivery FROM office_messages ORDER BY seq DESC LIMIT 80')).rows.reverse()
  for(const m of messages)if(excluded.includes(m.delivery))m.delivery=null
- return {messages,ops,evolution:await evolution(pool),assurance:proof,insights:await insights(pool,excluded),busy:!!job,activity:job?(stageName(job,job.stage)||stages[job.stage]):'',available:available(s)&&ops.ai?.allowed===true,office:await board(),
+ return {fullstackLab:!!lab,messages,ops,evolution:await evolution(pool),assurance:proof,insights:await insights(pool,excluded),busy:!!job,activity:job?(stageName(job,job.stage)||stages[job.stage]):'',available:available(s)&&ops.ai?.allowed===true,office:await board(),
   notes:(await pool.query('SELECT id,body AS text,created AS at FROM office_design_notes ORDER BY seq DESC LIMIT 50')).rows}
 }
 const files={'desktop.png':'desktop','mobile.png':'mobile','project.zip':'archive'}

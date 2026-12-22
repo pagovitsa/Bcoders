@@ -1,0 +1,61 @@
+{
+  "responses/backend": [
+    "app/api/[operation]/route.ts",
+    "lib/auth.ts",
+    "lib/db.ts",
+    "lib/transit.ts",
+    "prisma/schema.prisma",
+    "prisma/seed.cjs",
+    "prisma/migrations/migration_lock.toml",
+    "prisma/migrations/20261222000000_initial/migration.sql"
+  ],
+  "responses/ui": [
+    "app/layout.tsx",
+    "app/page.tsx",
+    "app/style.css",
+    "components/Desk.tsx",
+    "components/Forms.tsx",
+    "components/model.ts"
+  ],
+  "responses/v2backend": [
+    "app/api/[operation]/route.ts",
+    "lib/auth.ts",
+    "lib/db.ts",
+    "lib/reports.ts",
+    "lib/transit.ts",
+    "prisma/schema.prisma",
+    "prisma/migrations/20261222010000_operations/migration.sql"
+  ],
+  "responses/v2print": [
+    "receipt.py",
+    "app/api/pdf/route.ts"
+  ],
+  "responses/v2ui": [
+    "components/Desk.tsx",
+    "components/Forms.tsx",
+    "components/model.ts",
+    "components/Operations.tsx"
+  ],
+  "maintenance/fix": [
+    "app/page.tsx"
+  ],
+  "maintenance/upgrade": [
+    "app/page.tsx",
+    "prisma/schema.prisma",
+    "prisma/migrations/20261222020000_transcript/migration.sql"
+  ],
+  "stock/product": [
+    "app/desk.tsx",
+    "app/layout.tsx",
+    "app/page.tsx",
+    "app/stock.css",
+    "app/api/[operation]/route.ts",
+    "lib/auth.ts",
+    "lib/db.ts",
+    "lib/stock.ts",
+    "prisma/schema.prisma",
+    "prisma/seed.cjs",
+    "prisma/migrations/migration_lock.toml",
+    "prisma/migrations/20261223000000_stock/migration.sql"
+  ]
+}

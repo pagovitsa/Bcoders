@@ -148,9 +148,15 @@ async def message(req, host, cookie):
                 raise ValueError("command")
             return json.dumps(body).encode()
         if isinstance(body,dict) and req.path == "/office/project" and "options" in body:
-            if not isinstance(body["options"],dict) or not set(body["options"]) <= {"scope","platform","base","digest"}:
+            if not isinstance(body["options"],dict) or not set(body["options"]) <= {"scope","platform","base","digest","fullstack"}:
                 raise ValueError("options")
-            if any(v is not None and (not isinstance(v,str) or len(v)>64) for v in body["options"].values()):
+            options=body["options"].copy()
+            if "fullstack" in options:
+                spec=options.pop("fullstack")
+                if options.get("scope")!="fullstack" or not isinstance(spec,dict) or set(spec)!={"mode","suite","digest"}:
+                    raise ValueError("fullstack")
+                options.update({"fs_"+k:v for k,v in spec.items()})
+            if any(v is not None and (not isinstance(v,str) or len(v)>64) for v in options.values()):
                 raise ValueError("option")
         elif isinstance(body,dict) and "options" in body:
             raise ValueError("channel")
