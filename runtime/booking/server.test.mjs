@@ -91,7 +91,10 @@ test("last room across two independent processes, restart, replay, cancellation 
   assert.equal((await b.request("/api/bookings", other, edge)).status, 201);
   await Promise.all([a.stop(), b.stop()]);
   const next = await a.start();
+  const before = Date.now();
   const list = await next.request("/api/bookings", mine);
+  const observed = Date.parse(list.today) + 86400000 - list.nextDayMs;
+  assert.ok(observed >= before && observed <= Date.now());
   assert.deepEqual(list.bookings, [result]);
   const replay = await next.request("/api/bookings", mine, stay);
   assert.equal(replay.status, 200);

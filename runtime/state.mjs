@@ -1,8 +1,10 @@
 import {loadavg} from 'node:os'
+import {activeProfile} from './active.mjs'
 import {readFileSync} from 'node:fs'
 import {tx,one,revision,roles} from './db.mjs'
 import {disk} from './queue.mjs'
-import {steps} from './policy.mjs'
+import {connection} from './account.mjs'
+import {steps,demoGoals} from './policy.mjs'
 
 const stageName={produce:'Δημιουργία',build:'Κατασκευή',quality:'Λειτουργικές δοκιμές',verify:'Έλεγχος ακεραιότητας',release:'Ιδιωτική παράδοση'}
 const seconds=d=>Math.max(0,Math.floor((Date.now()-new Date(d).getTime())/1000))
@@ -45,15 +47,18 @@ export async function state(){
   const metrics={cpu:loadavg()[0],freeMiB:Math.floor(Number(readFileSync('/proc/meminfo','utf8').match(/MemAvailable:\s+(\d+)/)[1])/1024),
     diskMiB:disk(),backupAt:ctrl.backup,uptimeSeconds:ctrl.started?seconds(ctrl.started):0,oldestSeconds:stats.oldest?seconds(stats.oldest):0,
     gaps:stats.gaps,interruptions,workers:stats.workers,aiActive:!!ctrl.active_ai,deliveriesToday:stats.done,failuresToday:stats.failed}
-  const {allowed,auth=null,plan=null,otherAuthAttempted=null,reasons=[],reason='Αναμονή'}=ctrl.ai
-  const ai={allowed,auth,plan,otherAuthAttempted,reasons,reason,
+  const {auth=null,plan=null,otherAuthAttempted=null,reasons=[],reason='Αναμονή'}=ctrl.ai
+  const status=connection(ctrl)
+  const ai={connection:status,allowed:status==='confirmed'&&healthy&&!ctrl.active_ai&&!(ctrl.next_check>new Date()),
+    auth,plan,otherAuthAttempted,reasons,reason,
     paused:ctrl.ai_paused,checkedAt:ctrl.measured_at,nextAt:ctrl.next_check,proOnly:true}
-  ai.allowed=!!(ai.allowed&&healthy&&profile==='local-pro'&&!ctrl.ai_paused&&!paused&&!ctrl.active_ai&&
-    auth==='chatgpt'&&plan==='pro'&&ctrl.measured_at&&Date.parse(ctrl.measured_at)<=Date.now()&&seconds(ctrl.measured_at)<60)
+  if(status==='paused')ai.reason='Παύση από τον ιδιοκτήτη.'
+  if(status==='unknown'&&profile==='local-pro'&&ctrl.ai.allowed)ai.reason='Απαιτείται νέος έλεγχος σύνδεσης.'
   const daily='Σήμερα (ώρα Ελλάδας) · '+stats.done+' παραδόσεις · '+stats.failed+' αποτυχημένες προσπάθειες. '+
     (stats.learned||'Χωρίς νέα πειραματική απόφαση.')+' '+(profile==='local-test'?'Συνθετικό AI. ':'')+
     (paused?'Παύση ιδιοκτήτη.':!healthy?'Καθυστερημένα δεδομένα.':stats.oldest?'Αναμονή στην ουρά.':stats.workers?'Ενεργή εργασία.':'Άδεια ουρά εκτέλεσης.')
-  return {generatedAt:new Date(),revision,version,profile,healthy,heartbeat,paused,ai,jobs,daily,metrics,
+  return {generatedAt:new Date(),revision,version,profile,healthy,heartbeat,paused,ai,jobs,daily,metrics,demoGoals,
+    specialties:(await activeProfile(c)).roles.map(({id,name,available,actions})=>({id,name,available,inRoute:actions.length>0})),
     roles:roles.map(({id,role,office,reviewer})=>({id,name:role,office,reviewer}))}
  })
 }

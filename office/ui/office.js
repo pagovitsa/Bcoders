@@ -164,6 +164,7 @@ function resizeDraft() {
 
 function connectionError(response) {
   $('#portfolio').replaceChildren()
+  archives()
   ticketSignature=''
   $('#metrics').replaceChildren()
   quality()
@@ -412,7 +413,8 @@ const r39Checks = {
 
 function chart(catalog) {
   const titles = new Map(catalog.map(role => [role.id, role.name]))
-  add(content, 'h4', 'Οργανόγραμμα · ' + catalog.length + ' ρόλοι')
+  add(content, 'h4', 'Ιστορικό · ' + catalog.length + ' ρόλοι')
+  add(content, 'p', 'Οι παλιές κάρτες παραμένουν για αναφορά. Η ομάδα κάθε νέου έργου επιλέγεται χωριστά.', 'note')
   add(content, 'p', 'R38 · 51/51 σωστές επιλογές με και χωρίς οδηγίες. Δεν αποδείχθηκε βελτίωση. Καμία νέα ενεργοποίηση.', 'note')
   add(content, 'p', 'R39 · 102 σύντομες εργασίες · πρώτη τυφλή κρίση. Τα έξι κριτήρια ανά ρόλο αφορούν δύο δείγματα. Καμία νέα πιστοποίηση.', 'note')
   const gallery = add(content, 'a', 'R42 · Άνοιγμα 45 πρωτοτύπων')
@@ -451,25 +453,49 @@ function chart(catalog) {
       if (marks) add(card, 'p', 'R39 · χωρίς οδηγίες ' + marks[0] + '/6 · με οδηγίες ' + marks[1] + '/6', 'note')
       add(card,'p','Δοκιμή επάρκειας · '+role.proof)
       if (role.accept) add(card, 'p', 'Κριτήριο · ' + role.accept)
-      add(card, 'p', ['Έκδοση ' + role.version, role.scope==='consultation'?'Συμβουλευτική μέσω Pro':role.available ? 'Διαθέσιμος' : 'Μη διαθέσιμος',
+      add(card, 'p', ['Ιστορική έκδοση ' + role.version, role.scope==='consultation'?'Συμβουλευτική μέσω Pro':role.available ? 'Διαθέσιμος' : 'Μη διαθέσιμος',
         role.certified ? 'Πιστοποιημένος' : 'Χωρίς πιστοποίηση'].join(' · '), 'note')
       if (role.skills?.length) add(card, 'p', role.skills.join(' · '), 'note')
     }
   }
 }
 
-const kind = step => step.kind === 'Pro' ? 'Pro' : 'Τοπικά'
+function specialties(data) {
+  const project = data.project
+  const selected = project?.matchesProfile ? project.steps : []
+  add(content, 'h3', data.specialties.length + ' ειδικότητες · Έκδοση ' + data.profileVersion)
+  if (selected.length) add(content, 'p', 'Επιλογή για το έργο «' + project.title + '»', 'note')
+  else add(content, 'p', 'Διαθεσιμότητα για νέα έργα', 'note')
+  const list = add(content, 'ul', '', 'specialties')
+  for (const role of data.specialties) {
+    const steps = selected.filter(s => s.id === role.id)
+    const executions = steps.reduce((n, s) => n + s.executions, 0)
+    const row = add(list, 'li', '')
+    add(row, 'strong', role.name + ' · #' + role.id)
+    const facts = [role.available ? 'Διαθέσιμη' : 'Ανενεργή']
+    if (!role.inRoute) facts.push('Εκτός διαδικασίας Α/Ζ')
+    if (selected.length) facts.push(steps.length ? 'Επιλέχθηκε' : 'Δεν επιλέχθηκε')
+    if (steps.length) facts.push(executions ? 'Εκτελέσεις ' + executions : 'Χωρίς επιβεβαιωμένη εκτέλεση')
+    add(row, 'p', facts.join(' · '), steps.length ? 'note kind' : 'note')
+  }
+}
+
 function projectView(p) {
   const steps = p.steps
+  const kind = step => step.kind === 'Pro' ? (p.simulated ? 'Προσομοίωση' : 'Pro') : 'Τοπικά'
   const current = steps.filter(s => s.state === 'running')
-  const next = steps.find(s => ['queued','pending'].includes(s.state))
-  add(content, 'h3', p.title)
-  add(content, 'p', [labels[p.state], p.stage, 'Σχήμα ' + p.mode].filter(Boolean).join(' · '), 'note')
+  add(content, 'h3', (p.state === 'done' ? 'Ιστορικό · ' : '') + p.title)
+  add(content, 'p', [labels[p.state], p.stage, 'Σχήμα ' + p.mode,
+    p.profileVersion ? 'Ομάδα v' + p.profileVersion : 'Χωρίς έκδοση ομάδας'].join(' · '), 'note')
   if(p.targets)add(content,'p',p.targets)
   if(p.selection?.reason)add(content,'p',p.selection.reason,'focus')
   if (p.hold) add(content, 'p', p.hold, 'focus hold')
   if (current.length) add(content, 'p', 'Τώρα · ' + current.map(s => s.role + ' — ' + s.label + ' (' + kind(s) + ')').join('\n'), 'focus')
-  if (next) add(content, 'p', 'Έπεται · ' + next.label + ' με ' + next.role)
+  if (p.pending.length) add(content, 'p', 'Εκκρεμούν εγκρίσεις\n' + p.pending.join('\n'), 'focus hold')
+  const facts = [(p.simulated ? 'Συνθετικές συνεδρίες ' : 'Συνεδρίες Pro ') + p.calls, 'Τοπικές δοκιμές ' + p.localChecks]
+  if (p.qa != null) facts.push('Έλεγχοι QA ' + p.qa)
+  if (p.review != null) facts.push('Έλεγχοι ακεραιότητας ' + p.review)
+  add(content, 'p', facts.join(' · '), 'note')
   if (page === 'team') {
     add(content, 'h4', 'Επιλογή του General Manager')
     add(content, 'p', p.reason)
@@ -477,7 +503,7 @@ function projectView(p) {
       add(content, 'h4', name)
       for (const [role, work] of groupBy(members, 'role')) {
         add(content, 'strong', role)
-        for (const step of work) add(content, 'p', [step.label, kind(step), labels[step.state]].join(' · '), 'note')
+        for (const step of work) add(content, 'p', [step.label, kind(step), labels[step.state], 'Εκτελέσεις ' + step.executions].join(' · '), 'note')
       }
     }
     return
@@ -491,10 +517,6 @@ function projectView(p) {
   add(details, 'p', p.brief)
   add(details, 'p', p.reason, 'note')
   add(content, 'h4', 'Χρονολόγιο')
-  const facts = ['Κλήσεις Pro ' + p.calls]
-  if (p.qa != null) facts.push('QA ' + p.qa)
-  if (p.review != null) facts.push('Αξιολόγηση ' + p.review)
-  add(content, 'p', facts.join(' · '), 'note')
   for (const step of steps) {
     const row = add(content, 'div', '', 'step ' + (Object.hasOwn(labels, step.state) ? step.state : ''))
     add(row, 'strong', step.label)
@@ -521,11 +543,17 @@ function updateOffice(data, switched = false) {
   show($('#office-status'), data ? [data.paused ? 'Γενική παύση' : data.aiPaused?'Παύση AI · Ουρά':'Εργασίες στην ουρά', data.queue].join(' · ') : 'Δεν υπάρχουν διαθέσιμα στοιχεία')
   if (!data) return
   if (page === 'catalog') chart(data.catalog)
-  else if (data.project) projectView(data.project)
   else {
-    add(content, 'h3', 'Δεν υπάρχει ενεργό έργο')
-    add(content, 'p', 'Με την πρώτη ανάθεση θα δεις εδώ την ομάδα που επέλεξε ο General Manager και την πορεία της εργασίας.', 'note')
-    chart(data.catalog)
+    for (const [label, job] of [['Εκτελείται', data.current], ['Επόμενο', data.next]]) {
+      if (!job) continue
+      const line = add(content, 'div', '', 'work-summary')
+      add(line, 'strong', label + ' ' + job.title + ' · ' + job.stage)
+      add(line, 'p', job.team.map(r => r.name + ' (#' + r.id + ')').join(' · '), 'note')
+    }
+    if (!data.project) add(content, 'p', 'Δεν υπάρχει ενεργό έργο.', 'note')
+    if (page === 'team' || !data.project) specialties(data)
+    if (data.project) projectView(data.project)
+    else if (page === 'work') chart(data.catalog)
   }
   content.querySelectorAll('details').forEach((d,i) => { d.open = open[i]??d.open })
   if (same && focus >= 0) content.querySelectorAll('summary')[focus]?.focus({preventScroll:true})
@@ -722,7 +750,29 @@ function evolution(data) {
     ' · Άμεσα τεκμήρια ' + number(graph.direct) + ' · Μέσω συνδέσεων ' + number(graph.related) : '')
 }
 
+let archiveSignature
+function archives(rows = []) {
+  const key = JSON.stringify(rows)
+  if (key === archiveSignature) return
+  archiveSignature = key
+  const section = $('#archives')
+  const list = section.querySelector('ul')
+  list.replaceChildren()
+  for (const row of rows) {
+    if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(row.id)) continue
+    const item = add(list, 'li', '')
+    const link = add(item, 'a', 'Λήψη ZIP · ' + row.title)
+    link.href = '/office/archive/' + row.id + '/project.zip'
+    link.download = ''
+    add(item, 'p', 'Αρχική έκδοση · ' + row.edition)
+    add(item, 'p', 'SHA-256 · ' + row.digest)
+  }
+  section.hidden = !list.childElementCount
+  if (section.hidden) section.open = false
+}
+
 function dashboard(ops,officeData){
+ archives(ops.archives)
  const m=ops.metrics,ai=ops.ai
  const pretty=d=>d?when.format(new Date(d)):'Άγνωστο'
  const health=(id,msg,alert)=>{const el=$('#health-'+id);show(el,msg);el.dataset.alert=String(alert)}

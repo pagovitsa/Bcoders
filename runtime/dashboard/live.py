@@ -143,7 +143,10 @@ def run(browser):
     for width in (1440, 768, 390, 320):
         page.set_viewport_size({"width": width, "height": 900})
         audit(page, width)
-    page.get_by_role("button", name="Ρόλοι (51)").press("Enter")
+    page.get_by_role("button", name="Ειδικότητες (8)").press("Enter")
+    expect(page.get_by_role("region", name="Ειδικότητες νέων έργων")).to_be_visible()
+    audit(page, 320)
+    page.get_by_role("button", name="Ιστορικοί ρόλοι (51)").press("Enter")
     expect(page.get_by_role("status")).to_contain_text("51 από 51")
     audit(page, 320)
     after = read_state(context.request)

@@ -20,12 +20,14 @@ type Job = {
   events: { at: string; actor: string; message: string }[]
 }
 type Role = { id: number; name: string; office: string; reviewer: number }
+type Specialty = { id: number; name: string; available: boolean; inRoute: boolean }
 type Snapshot = {
   generatedAt: string
   paused: boolean
   ai: { allowed: boolean; reason: string }
   jobs: Job[]
   roles: Role[]
+  specialties?: Specialty[]
 }
 
 const captions = {
@@ -41,6 +43,7 @@ type LiveJob = Job & {
   needsOwner: boolean; actions: string[]; dependencies?: string[]; alternatives?: string[]
 }
 type Live = Omit<Snapshot, "jobs"> & {
+  demoGoals: Record<"hotel" | "hotel-full", string>
   version: number; profile: "local-test" | "local-pro"; healthy: boolean
   heartbeat: string | null; daily: string; jobs: LiveJob[]
   metrics: {
@@ -50,6 +53,7 @@ type Live = Omit<Snapshot, "jobs"> & {
     deliveriesToday?: number; failuresToday?: number
   }
   ai: Snapshot["ai"] & {
+    connection?: "confirmed" | "denied" | "unknown" | "paused"
     checkedAt: string | null; reasons: string[]
     plan?: string | null
     nextAt: string | null; auth: string | null; proOnly: boolean
@@ -83,19 +87,25 @@ function validSnapshot(data: Snapshot) {
           (job.receipt === null || strings(job.receipt)) && validTime(job.updatedAt) &&
           Array.isArray(job.events) && job.events.every(event => validTime(event.at) && strings(event.actor, event.message))) &&
         new Set(jobs.map(job => job.id)).size === jobs.length &&
+        (data.specialties === undefined || (Array.isArray(data.specialties) && data.specialties.length === 8 &&
+          data.specialties.every(s => Number.isInteger(s.id) && strings(s.name) && typeof s.available === "boolean" && typeof s.inRoute === "boolean") &&
+          new Set(data.specialties.map(s => s.id)).size === data.specialties.length)) &&
         Array.isArray(roles) && roles.every(role => strings(role.name, role.office) &&
           Number.isInteger(role.id) && Number.isInteger(role.reviewer))
 }
 
 function validLive(data: Live) {
   const { ai, metrics: m } = data
-  return validSnapshot(data) && natural(data.version) && ["local-test", "local-pro"].includes(data.profile) &&
+  return validSnapshot(data) && [data.demoGoals?.hotel, data.demoGoals?.["hotel-full"]]
+    .every(goal => typeof goal === "string" && goal.trim().length > 0) &&
+    natural(data.version) && ["local-test", "local-pro"].includes(data.profile) &&
     typeof data.healthy === "boolean" && optionalTime(data.heartbeat) && strings(data.daily) &&
     [m.cpu, m.freeMiB, m.diskMiB, m.uptimeSeconds, m.oldestSeconds, m.gaps, m.workers].every(measure) &&
     typeof m.aiActive === "boolean" && optionalTime(m.backupAt) &&
     (m.interruptions === undefined || (Array.isArray(m.interruptions) &&
       m.interruptions.every(entry => validTime(entry.at) && strings(entry.message)))) &&
     optionalTime(ai.checkedAt) && optionalTime(ai.nextAt) && labels(ai.reasons) &&
+    (ai.connection === undefined || ["confirmed","denied","unknown","paused"].includes(ai.connection)) &&
     (ai.auth === null || strings(ai.auth)) && strings(ai.plan ?? "") &&
     natural(m.deliveriesToday ?? 0) && natural(m.failuresToday ?? 0) &&
     typeof ai.paused === "boolean" && typeof ai.proOnly === "boolean" &&
@@ -121,6 +131,9 @@ function Overview({ data, live }: { data: Snapshot; live: Live | undefined }) {
     <div>
       <span>Διαθεσιμότητα Codex Pro</span>
       <strong className={canAssign ? "" : "held"}>{canAssign ? "Επιτρέπεται η ανάθεση" : "Παύση αναθέσεων"}</strong>
+      {live?.ai.connection && <small>Σύνδεση · {({
+        confirmed:"Πρόσφατη επιβεβαίωση", denied:"Ρητή άρνηση", unknown:"Άγνωστη κατάσταση", paused:"Σε παύση",
+      })[live.ai.connection]}<br /></small>}
       {ai.reason && <small>{ai.reason}</small>}
     </div>
     <div>
@@ -186,6 +199,9 @@ function Priority({ value }: { value: number }) {
 
 function Commands({ control }: { control: Controls }) {
   const { data, disabled, send } = control
+  const [draft, setDraft] = useState("")
+  const [scenario, setScenario] = useState("brief")
+  const demo = scenario === "hotel" || scenario === "hotel-full"
   const pause = data.paused ? "resume" : "pause"
   const pro = data.ai.paused ? "pro-resume" : "pro-pause"
   return <div className="commands">
@@ -207,13 +223,18 @@ function Commands({ control }: { control: Controls }) {
           priority: Number(values.get("priority")), fixture: String(values.get("fixture")) })
       }}>
         <fieldset disabled={disabled || data.paused}>
-          <label>Στόχος<textarea name="goal" rows={3} maxLength={4000} required placeholder="Μόνο συνθετικά στοιχεία, χωρίς διαπιστευτήρια"
-            onChange={e => e.target.setCustomValidity(e.target.value.trim() ? "" : "Γράψτε τον στόχο του έργου.")} /></label>
+          <label>Στόχος<textarea name="goal" rows={3} maxLength={4000} required={!demo} readOnly={demo}
+            value={demo ? data.demoGoals[scenario] : draft} placeholder="Μόνο συνθετικά στοιχεία, χωρίς διαπιστευτήρια"
+            onChange={e => {
+              setDraft(e.target.value)
+              e.target.setCustomValidity(e.target.value.trim() ? "" : "Γράψτε τον στόχο του έργου.")
+            }} /></label>
+          {demo && <p role="status">Για διαφορετικό στόχο επιλέξτε «Νέος στόχος». Το αίτημα θα περιμένει ξεχωριστή ανάθεση και λειτουργική δοκιμή.</p>}
           <div className="actions">
-            <label>Σενάριο<select name="fixture" defaultValue="brief">
+            <label>Σενάριο<select name="fixture" value={scenario} onChange={e => setScenario(e.target.value)}>
               <option value="brief">Νέος στόχος</option>
-              <option value="hotel">Ξενοδοχείο</option>
-              <option value="hotel-full">Ξενοδοχείο · πλήρες</option>
+              <option value="hotel">Επιλογή δωματίου · σταθερό demo</option>
+              <option value="hotel-full">Κρατήσεις · σταθερό demo</option>
             </select></label>
             <Priority value={5} />
             <button type="submit" className="primary">{captions.submit}</button>
@@ -342,6 +363,17 @@ function Jobs({ jobs, control }: { jobs: Job[]; control: Controls | undefined })
       </article> : <p className="empty">Δεν βρέθηκε εργασία. Άλλαξε το φίλτρο ή την αναζήτηση.</p>}
     </div>
   </>
+}
+
+function Specialties({ rows }: { rows: Specialty[] }) {
+  return <section aria-label="Ειδικότητες νέων έργων" className="catalog">
+    <p>Ο GM επιλέγει ομάδα ανά έργο. Η επιλογή, οι εκτελέσεις και οι εγκρίσεις φαίνονται στο γραφείο του Manager.</p>
+    {rows.map(s => <div key={s.id} className="role">
+      <b>{s.name}</b><span>Τεχνικό ID {s.id}</span>
+      <div><strong className={s.available ? "done" : "held"}>{s.available ? "Διαθέσιμη" : "Ανενεργή"}</strong>
+        {!s.inRoute && <small> · Εκτός διαδικασίας Α/Ζ</small>}</div>
+    </div>)}
+  </section>
 }
 
 function Roles({ roles }: { roles: Role[] }) {
@@ -495,7 +527,7 @@ function Freshness({ data }: { data: Live }) {
 
 export default function Studio() {
   const { page, control, perform, busy, message, locked, submitted, offline } = useOwner()
-  const [catalog, setCatalog] = useState(false)
+  const [view, setView] = useState<"jobs" | "specialties" | "history">("jobs")
   const data = "data" in page ? page.data : null
   const live = control?.data
   const status = useRef<HTMLDivElement>(null)
@@ -509,15 +541,17 @@ export default function Studio() {
         </svg>Bcoders
       </div>
       {data && <nav aria-label="Προβολές">
-        <button aria-pressed={!catalog} onClick={() => setCatalog(false)}>Εργασίες</button>
-        <button aria-pressed={catalog} onClick={() => setCatalog(true)}>Ρόλοι ({data.roles.length})</button>
+        <button aria-pressed={view === "jobs"} onClick={() => setView("jobs")}>Εργασίες</button>
+        {data.specialties && <button aria-pressed={view === "specialties"} onClick={() => setView("specialties")}>Ειδικότητες ({data.specialties.length})</button>}
+        <button aria-pressed={view === "history"} onClick={() => setView("history")}>Ιστορικοί ρόλοι ({data.roles.length})</button>
       </nav>}
       <span className="private">{live ? (live.profile === "local-test" ? "local-test · Προσομοίωση AI" : "local-pro")
         : offline ? "Ιδιωτικό αντίγραφο" : "Ιδιωτική πρόσβαση"}</span>
     </div></header>
     <main className="wrap">
       <div className="line intro">
-        <h1>{page.kind === "login" ? "Σύνδεση ιδιοκτήτη" : catalog && data ? "Κατάλογος ρόλων" : "Εποπτεία εργασιών"}</h1>
+        <h1>{page.kind === "login" ? "Σύνδεση ιδιοκτήτη" : view === "history" ? "Ιστορικό ρόλων" :
+          view === "specialties" ? "Ειδικότητες νέων έργων" : "Εποπτεία εργασιών"}</h1>
         {data && <small>{live ? `Έκδοση ${live.version}` : "Στιγμιότυπο"} · <Stamp at={data.generatedAt} /> · Ώρα Ελλάδας</small>}
         {(live || (page.kind === "error" && !offline)) &&
           <button disabled={busy} onClick={() => perform()}>Ανανέωση</button>}
@@ -534,7 +568,8 @@ export default function Studio() {
         <button className="primary" type="submit" disabled={busy}>Σύνδεση</button>
       </form>}
       {live && <Freshness key={live.generatedAt} data={live} />}
-      {data && (catalog ? <Roles roles={data.roles} /> : <>
+      {data && (view === "history" ? <Roles roles={data.roles} /> : view === "specialties" ?
+        (data.specialties ? <Specialties rows={data.specialties} /> : <p>Δεν υπάρχουν στοιχεία ειδικοτήτων.</p>) : <>
         <Overview data={data} live={live} />
         {control && <><System data={control.data} /><Commands key={submitted} control={control} /></>}
         <Jobs jobs={data.jobs} control={control} />

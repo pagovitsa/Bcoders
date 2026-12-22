@@ -26,9 +26,13 @@ def fixture():
         ))
     return dict(
         version=3, profile="local-test", paused=False, healthy=True, heartbeat=STAMP, generatedAt=STAMP,
+        demoGoals={"hotel": "Δίγλωσση επιλογή δωματίου και τιμή",
+                   "hotel-full": "Δοκιμή κρατήσεων και ακύρωσης. Στο Pro προστίθεται μόνο δίγλωσση συμβουλή άφιξης."},
         metrics=dict(cpu=1.2, freeMiB=300, diskMiB=1500, backupAt=None, uptimeSeconds=3200, oldestSeconds=30,
                      gaps=1, workers=2, aiActive=False, deliveriesToday=1, failuresToday=1),
         daily="Δοκιμαστική αναφορά", jobs=jobs,
+        specialties=[dict(id=i, name=f"Ειδικότητα {i}", available=i != 17, inRoute=i != 48)
+                     for i in (1, 26, 17, 27, 29, 38, 36, 48)],
         roles=[dict(id=i, name="Σχεδιαστής" if i == 1 else f"Αναλυτής {i}", office="Προϊόν" if i == 1 else "Έρευνα",
                     reviewer=2 if i == 1 else 1) for i in range(1, 52)],
         ai=dict(allowed=False, reason="Εκκρεμεί σύνδεση", reasons=["AUTH_REQUIRED"],
@@ -103,12 +107,34 @@ def scenario(browser, html, axe, width):
     expect(page.get_by_text("AUTH_REQUIRED")).to_be_visible()
     page.get_by_text("Νέο αίτημα", exact=True).press("Enter")
     layout(page, axe)
+    scenario_picker = page.get_by_role("combobox", name="Σενάριο")
+    goal = page.get_by_role("textbox", name="Στόχος", exact=True)
+    goal.fill("πρόσθεσε φίλτρο πρωινού")
+    for fixture_name, expected in state["demoGoals"].items():
+        scenario_picker.select_option(fixture_name)
+        expect(goal).to_have_value(expected)
+        expect(goal).not_to_be_editable()
+        expect(page.get_by_text("Για διαφορετικό στόχο", exact=False)).to_be_visible()
+        messages = []
+        page.once("dialog", lambda dialog: (messages.append(dialog.message), dialog.dismiss()))
+        page.get_by_role("button", name="Υποβολή στόχου").click()
+        assert len(messages) == 1 and expected in messages[0] and "πρωινού" not in messages[0]
+    scenario_picker.select_option("brief")
+    expect(goal).to_have_value("πρόσθεσε φίλτρο πρωινού")
+    assert not sent
     page.get_by_role("button", name=re.compile("LAB-2")).press("Enter")
     expect(article).to_be_focused()
     expect(article.get_by_role("link")).to_have_attribute("href", "/api/delivery/LAB-2")
     page.get_by_role("button", name=re.compile("Επιστροφή")).press("Enter")
     expect(page.get_by_role("button", name=re.compile("LAB-2"))).to_be_focused()
-    page.get_by_role("button", name="Ρόλοι (51)").press("Enter")
+    page.get_by_role("button", name="Ειδικότητες (8)").press("Enter")
+    team = page.get_by_role("region", name="Ειδικότητες νέων έργων")
+    expect(team.get_by_text("Ανενεργή", exact=True)).to_have_count(1)
+    expect(team.get_by_text("Διαθέσιμη", exact=True)).to_have_count(7)
+    expect(team.get_by_text("Τεχνικό ID 17")).to_be_visible()
+    expect(team.get_by_text("Εκτός διαδικασίας Α/Ζ")).to_be_visible()
+    layout(page, axe)
+    page.get_by_role("button", name="Ιστορικοί ρόλοι (51)").press("Enter")
     page.get_by_role("searchbox", name="Αναζήτηση ρόλου").fill("ΣΧΕΔΙΑΣΤΗΣ")
     expect(page.get_by_role("status")).to_contain_text("1 από 51")
     page.get_by_role("combobox").select_option(label="Έρευνα")
@@ -122,10 +148,10 @@ def scenario(browser, html, axe, width):
     assert not sent
     page.on("dialog", lambda dialog: dialog.accept())
     page.get_by_text("Νέο αίτημα", exact=True).click()
-    page.get_by_label("Στόχος", exact=True).fill("   ")
+    goal.fill("   ")
     page.get_by_role("button", name="Υποβολή στόχου").click()
     assert not sent
-    page.get_by_label("Στόχος", exact=True).fill("Μόνο συνθετικό αίτημα")
+    goal.fill("Μόνο συνθετικό αίτημα")
     page.get_by_role("button", name="Υποβολή στόχου").evaluate("b=>{b.click(); b.click()}")
     expect(page.get_by_text("Έκδοση 4 ·", exact=False)).to_be_visible()
     assert len(sent) == 1 and sent[0]["action"] == "submit" and sent[0]["project"] == "all"

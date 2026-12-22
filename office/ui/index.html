@@ -43,6 +43,11 @@
       <details class="rules"><summary>Πόροι, όρια και αντίγραφα</summary><div id="metrics"></div></details>
       <div id="portfolio"></div>
       <p id="op-status" role="status"></p>
+      <details class="rules report" id="archives" hidden>
+        <summary>Ιστορικά ιδιωτικά ZIP</summary>
+        <p>Η λήψη αφορά την αρχική έκδοση. Για νέα ανάθεση χρειάζεται νέος έλεγχος και έγκριση.</p>
+        <ul></ul>
+      </details>
       <section id="quality" class="report" aria-labelledby="quality-title">
         <h2 id="quality-title">Ποιότητα παραδόσεων</h2>
         <p id="quality-status" role="status">Ανάκτηση μετρήσεων…</p>
@@ -106,8 +111,9 @@
         <div><b>Νέο έργο</b><span>Ρητή εντολή παραγωγής</span></div>
       </div>
       <div class="structure">
-        <h3>Πέντε βαθμίδες ευθύνης</h3>
-        <ol id="levels"></ol>
+        <h3>Ομάδα ανά έργο</h3>
+        <p>Ο GM επιλέγει από οκτώ ειδικότητες όσες χρειάζεται το έργο. Η «Ομάδα» δείχνει τη διαθεσιμότητα και τις καταγεγραμμένες εκτελέσεις.</p>
+        <details class="rules"><summary>Ποιος αποφασίζει σε κάθε στάδιο</summary><ol id="levels"></ol></details>
         <p>Η πολιτική ελέγχει τις άδειες. Η ανεξάρτητη αξιολόγηση μπορεί να σταματήσει την παράδοση σε κάθε βαθμίδα.</p>
         <details class="rules"><summary>Γραφεία πλατφορμών και κοινό Next.js</summary><div id="platforms"></div></details>
         <details class="rules"><summary>Κανόνες συνεργασίας και αξιολόγησης</summary><div id="rules"></div></details>
@@ -117,7 +123,7 @@
         <li><b>Ιδιοκτήτης</b><span>Δίνει στόχο και όρια από το «Νέο έργο». Η απλή συνομιλία δεν ενεργοποιεί παραγωγή.</span></li>
         <li><b>Τοπικός έλεγχος</b><span>Ελέγχει διπλές εντολές, παύση και σύνδεση Pro.</span></li>
         <li><b>General Manager</b><span>Ορίζει τα κριτήρια αποδοχής, επιλέγει δομή Α ή Ζ και αναθέτει σε επικεφαλής και ειδικούς.</span></li>
-        <li><b>Ομάδες έργου</b><span>Ο Project Lead συντονίζει τις εξαρτήσεις όπου χρειάζεται. Οι ειδικοί υποβάλλουν τεκμήρια και οι επικεφαλής συνθέτουν προτάσεις.</span></li>
+        <li><b>Ομάδες έργου</b><span>Ο GM συντονίζει τις αναθέσεις. Οι ειδικοί υποβάλλουν τεκμήρια και οι επικεφαλής συνθέτουν προτάσεις.</span></li>
         <li><b>Απόφαση και υλοποίηση</b><span>Ο GM αιτιολογεί την επιλογή και τον όρο αναίρεσης. Ο μηχανικός υλοποιεί το πρωτότυπο Next.js.</span></li>
         <li><b>Ανεξάρτητος έλεγχος</b><span>Δύο τοπικές υπηρεσίες ελέγχουν τη λειτουργία και το αρχείο. Μόνο η ελεγμένη έκδοση εμφανίζεται στην ιδιωτική συνομιλία.</span></li>
       </ol>
@@ -210,6 +216,8 @@
       <label for="full-action">Εργασία με συνθετικά δεδομένα</label>
       <select id="full-action">
         <option value="create:transfer">Νέο έργο μετακινήσεων</option>
+        <option value="create:eight">Νέος κήπος</option>
+        <option value="revise:eight">Αλλαγή κήπου</option>
         <option value="create:stock">Νέο έργο αποθηκών</option>
         <option value="revise:transfer">Αναθεώρηση έργου μετακινήσεων</option>
         <option value="import:maintenance">Εισαγωγή εγκεκριμένου στιγμιοτύπου μουσείου</option>
@@ -236,7 +244,7 @@
       <div class="views" role="group" aria-label="Προβολές γραφείου">
         <button type="button" data-page="work" aria-pressed="true">Πορεία</button>
         <button type="button" data-page="team" aria-pressed="false">Ομάδα</button>
-        <button type="button" data-page="catalog" aria-pressed="false">Οργανόγραμμα</button>
+        <button type="button" data-page="catalog" aria-pressed="false">Ιστορικό</button>
       </div>
       <input type="search" id="role-search" placeholder="Ρόλος, γραφείο ή skill" aria-label="Αναζήτηση ειδικότητας" hidden>
       <div id="office-content" tabindex="0" role="region" aria-label="Στοιχεία γραφείου"></div>

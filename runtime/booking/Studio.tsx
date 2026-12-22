@@ -218,27 +218,38 @@ export default function Studio() {
   );
 }
 
-function Finder({ session: { token, today }, en }: { session: Session; en: boolean }) {
+function Finder({ session: { token, today: initialDay }, en }: { session: Session; en: boolean }) {
+  const [lastDay, setLastDay] = useState(initialDay);
+  const [revision, refresh] = useState(0);
+  const stays = useRead<{ bookings: Booking[]; today: string; nextDayMs?: number }>(token, "bookings", "GET", revision);
+  const today = stays?.data?.today ?? lastDay;
+  useEffect(() => {
+    if (!stays?.data) return;
+    setLastDay(stays.data.today);
+    const delay = stays.data.nextDayMs || 86400000 - Date.now() % 86400000;
+    const timer = setTimeout(() => refresh(x => x + 1), delay);
+    return () => clearTimeout(timer);
+  }, [stays]);
   const [guests, setGuests] = useState("2");
   const [arrival, setArrival] = useState(offset(today, 1));
   const [departure, setDeparture] = useState(offset(today, 3));
   const [sea, setSea] = useState(false);
-  const [revision, refresh] = useState(0);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<"booked" | "recovered" | "cancelled" | "occupied" | "unknown" | "invalid">();
   const heading = useRef<HTMLHeadingElement>(null);
   const inFlight = useRef(false);
   const pending = useRef<{ payload: string; key: string } | null>(null);
   const nights = (Date.parse(departure) - Date.parse(arrival)) / 86400000;
-  const badDates = arrival.length !== 10 || departure.length !== 10 || arrival < today
+  const pastArrival = arrival.length === 10 && arrival < today;
+  const badDates = arrival.length !== 10 || departure.length !== 10 || pastArrival
     || !Number.isInteger(nights) || nights < 1 || nights > 14;
   const errors = [
     !valid(guests, 6) && (en ? "Enter 1 to 6 guests, in whole numbers." : "Δώστε ακέραιο αριθμό ατόμων από 1 έως 6."),
-    badDates && (en ? "Choose 1 to 14 nights starting today or later." : "Επιλέξτε από 1 έως 14 νύχτες, με άφιξη από σήμερα και μετά."),
+    pastArrival ? (en ? "Choose a new arrival date. The selected day has passed." : "Επιλέξτε νέα ημερομηνία άφιξης. Η επιλεγμένη ημέρα πέρασε.")
+      : badDates && (en ? "Choose 1 to 14 nights starting today or later." : "Επιλέξτε από 1 έως 14 νύχτες, με άφιξη από σήμερα και μετά."),
   ].filter(Boolean).join(" ");
   const query = errors ? "" : JSON.stringify({ arrival, departure, guests: Number(guests), sea });
   const quotes = useRead<{ rooms: Quote[] }>(token, "availability", query, revision);
-  const stays = useRead<{ bookings: Booking[] }>(token, "bookings", "GET", revision);
   const matches = quotes?.data?.rooms;
   const expired = stays?.error === 401 || quotes?.error === 401;
   const duration = nights === 1 ? (en ? "1 night" : "1 νύχτα") : nights + (en ? " nights" : " νύχτες");
@@ -322,8 +333,8 @@ function Finder({ session: { token, today }, en }: { session: Session; en: boole
             onChange={event => setArrival(event.currentTarget.value)}/>
         </label>
         <label>{en ? "Departure" : "Αναχώρηση"}
-          <input type="date" data-testid="departure" min={arrival || today} required value={departure}
-            aria-invalid={badDates} aria-describedby={badDates ? "room-error" : undefined}
+          <input type="date" data-testid="departure" min={arrival > today ? arrival : today} required value={departure}
+            aria-invalid={badDates && !pastArrival} aria-describedby={badDates && !pastArrival ? "room-error" : undefined}
             onChange={event => setDeparture(event.currentTarget.value)}/>
         </label>
         <Counter id="guests" label={en ? "Guests" : "Άτομα"} max={6} value={guests} change={setGuests} en={en}/>

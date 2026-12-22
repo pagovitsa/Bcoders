@@ -322,6 +322,10 @@ figcaption button[aria-pressed=true] { color: var(--pine); background: var(--sag
 #office .held::before { background: var(--rust) }
 #office .step p { margin: .2rem 0 }
 #office .kind { color: var(--pine); font-weight: 600 }
+#office .specialties { list-style: none; margin: .75rem 0 1.5rem; padding: 0 }
+#office .specialties li, #office .work-summary { padding: .5rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+#office .work-summary { margin: 0 0 .75rem }
+#office .work-summary strong { color: var(--pine) }
 @media (min-width: 70rem) {
   body { grid-template-columns: minmax(0, 1fr) clamp(23rem, 30vw, 29rem) }
   header { grid-column: 1 / -1 }
@@ -431,6 +435,8 @@ figcaption button[aria-pressed=true] { color: var(--pine); background: var(--sag
   padding: .65rem 0;
 }
 .report b { display: block; color: var(--ink) }
+#archives li { grid-template-columns: minmax(0, 1fr) }
+#archives a { justify-self: start; max-width: 100%; text-decoration: underline }
 #quality-roles, #evolution-candidates { border-top: 1px solid var(--line) }
 #evolution-totals, #evolution-studies, #evolution-graph { margin-top: .75rem }
 #evolution-studies li:first-child b { color:var(--pine) }

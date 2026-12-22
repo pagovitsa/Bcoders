@@ -212,7 +212,9 @@ function api(req, path, body) {
   const base = admin ? "/api/admin/bookings" : "/api/bookings";
   if (admin) requireThat(authorization(req, "Bearer " + owner), 403, "forbidden");
   if (!post && path === base) {
-    return [200, { bookings: admin ? all.all() : bookings.all(identify(req)), today: today() }];
+    const rows = admin ? all.all() : bookings.all(identify(req));
+    const now = new Date();
+    return [200, { bookings: rows, today: now.toISOString().slice(0, 10), nextDayMs: 86400000 - now.getTime() % 86400000 }];
   }
   if (post && path === "/api/availability") {
     identify(req);

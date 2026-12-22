@@ -9,6 +9,46 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import expect, sync_playwright
 
 
+def midnight(page, origin, arrival, invalid):
+    day = "2026-12-31"
+    page.clock.install(time="2026-12-31T23:59:00Z")
+    page.route("**/api/session", lambda route: route.fulfill(json={"token": "synthetic", "today": day}))
+    room = {"id": "cove", "rate": 90, "capacity": 2, "nights": 2, "total": 180}
+    page.route("**/api/availability", lambda route: route.fulfill(json={"rooms": [room]}))
+
+    def bookings(route):
+        assert route.request.method == "GET"
+        route.fulfill(json={"bookings": [], "today": day, "nextDayMs": 60000 if day == "2026-12-31" else 86000000})
+
+    page.route("**/api/bookings", bookings)
+    page.goto(origin)
+    field = page.get_by_test_id
+    expect(field("book-cove")).to_be_enabled()
+    field("arrival").fill(arrival)
+    field("departure").fill("2027-01-05")
+    expect(field("book-cove")).to_be_enabled()
+    day = "2027-01-01"
+    page.clock.fast_forward(120000)
+    expect(field("arrival")).to_have_attribute("min", day)
+    expect(field("arrival")).to_have_value(arrival)
+    expect(field("departure")).to_have_value("2027-01-05")
+    if invalid:
+        expect(field("error")).to_contain_text("νέα ημερομηνία άφιξης")
+        expect(field("arrival")).to_have_attribute("aria-invalid", "true")
+        expect(field("departure")).to_have_attribute("aria-invalid", "false")
+        expect(field("book-cove")).to_have_count(0)
+        field("arrival").fill(day)
+    expect(field("error")).to_have_count(0)
+    expect(field("book-cove")).to_be_enabled()
+    # A resumed tab must use the server day even when its own clock is behind.
+    day = "2027-01-02"
+    page.evaluate("window.dispatchEvent(new Event('focus'))")
+    expect(field("arrival")).to_have_attribute("min", day)
+    field("reset").click()
+    expect(field("arrival")).to_have_value("2027-01-03")
+    page.context.close()
+
+
 def exercise(browser, origin, private, axe, shots):
     failures = []
 
@@ -35,6 +75,9 @@ def exercise(browser, origin, private, axe, shots):
         if shots:
             page.screenshot(path=str(shots / (name + ".png")), full_page=True)
 
+    midnight(tab(), origin, "2026-12-31", True)
+    midnight(tab(), origin, "2027-01-03", False)
+    print("PASS RV10 UTC · expired and future arrivals, focus and reset")
     page = tab()
     page.goto(origin)
     t = page.get_by_test_id
