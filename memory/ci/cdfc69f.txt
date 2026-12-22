@@ -1,0 +1,133 @@
+cdfc69f4e8d64c597c1bf3b5392707a710f3bd05 e8b9b264cdff0422de1dde5296206e6b016520db
+2026-12-22T06:02:59Z
+2026-12-22T06:07:40Z
+PASS 51 versioned roles, 11 offices, six draft mappings, no promoted skills
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.103s
+
+OK
+Synthetic evidence seed 315706
+PASS 51 synthetic evidence filters, 306 checks, no live certifications
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.023s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.041s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.037s
+
+OK
+SQLite cancellation reference snapshot SHA256 84154a666eb426cf45e7c145e2a3cc93049cb5d23655e9a0775ab06882fbec4d
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.162s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+PASS design-only dossiers {'sessions': 30, 'design_pass': ['access', 'atomic', 'behavior', 'flow', 'integrate', 'interface', 'plan', 'review', 'schema', 'screens', 'service'], 'hold': ['privacy'], 'pending': ['package', 'restore'], 'certified': []}
+cac7dc53a8a636c51bbac536bfaebd6ffe0f1c3c5d11ed63756865eb7a45de40  p1-evidence.json
+cdd698cec86c3ac16de5758001d4fb20ffa5996e2c4a504c441d1c30e95a2b1d  ../post-cdfc69f4e8d64c597c1bf3b5392707a710f3bd05.log
+702d9fc51231138d496569c2206987d55e950f4efd56b38f701d64f54070f465  clients.log
+a8987205c49a5a7083ad09db30135063e9f46d00150dd59f5162c51191b25e63  maintenance.log
+54c2b9419e353c296d214fa50d835241df0aa232bdab851820979fcca1e4c0b3  stock.log
+2352b02e10c46b20a2ea7566b1fb5b0a6df68d3b9cb87aea8878302a28d38832  transfer.log
+PASS local navigation and PDF policy
+PASS digital voucher node 48
+PASS digital voucher java 48
+PASS digital voucher node 80
+PASS digital voucher java 80
+PASS digital voucher node 102
+PASS digital voucher java 102
+PASS
+PASS isolated patch permission and replay rejection without CLI
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+MUSEUM baseline [12, 2, 5]
+PASS patch contract maintenance/fix 1
+MUSEUM first [2, 5, 12]
+LAB RELEASE 9d1393da225e9e9f6b339950567283234d65da7ea008363a2ce2b9fceda6f892
+PASS GM synthetic QA maintenance cd440f282d18a31b4aa89e9ac7444a3e2cc9e3b7651f7d9454057128ae553674
+PASS patch contract maintenance/upgrade 3
+MUSEUM second [2, 5, 12]
+LAB RELEASE 68f72aee7b7f6601845728f99174c3cea7c95a67e423a98ebc224e9209fb57c5
+PASS GM synthetic QA maintenance 975c2171e69b18a4593372fe3679f4e92098a4ddfcfdc61ac607157eafde72f5
+PASS
+PASS isolated patch permission and replay rejection without CLI
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+PASS patch contract stock/product 12
+PASS role, warehouse, invalid quantity and transfer rollback
+reserve peak overlapping handlers 2 / 2
+PASS overlapping last-item requests, single reservation, authorized return and replay
+PASS lost response, hard refresh and stable reservation key
+PASS transfer, conflicting key, mobile reserve/return and persisted stock
+LAB RELEASE 64445d28409729bf4ee5e2d12f4a29cfe16ea7daa144188f15b992921d255f39
+PASS GM synthetic QA stock 3b671bda62d88d6f9d6c544b4b68367136f4e16108429f9621ce4d3709f78ded
+PASS
+PASS isolated patch permission and replay rejection without CLI
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+PASS patch contract responses/backend 8
+PASS patch contract responses/ui 6
+PASS 8 clerks, 1 voucher, 7 conflicts, same-key replay and remaining seats
+PASS mobile booking, separate lookup, assigned-only boarding and duplicate confirmation
+PASS two tenants, final availability and persisted vouchers
+LAB RELEASE ef01eb556eae6fd214b86b7fd5e06a1177c63b526a7a8c8e7f033663afdf87f0
+PASS GM synthetic QA transfer 082fed3ea6a07fcc5d9ee59685c59bb3f292fcc3383d674b5d8c20fb64bc7d54
+PASS patch contract responses/v2backend 8
+PASS patch contract responses/v2ui 4
+PASS patch contract responses/v2print 2
+bookings peak overlapping handlers 8 / 8
+PASS FS01 last seat
+bookings peak overlapping handlers 2 / 2
+PASS FS02 discarded response bodies and replay
+bookings peak overlapping handlers 2 / 2
+PASS FS03 shared seats (25, 14)
+bookings peak overlapping handlers 2 / 2
+PASS FS03 shared seats (3, 5)
+PASS FS04 private updates, reports and exports
+PASS FS05 reconnect, draft and revocation
+PASS FS06 board cut before send and after commit, repeat and wrong assignment
+pay peak overlapping handlers 16 / 16
+PASS FS07 16 concurrent payments + replay, stable receipt, split amounts and simulator
+PASS rollback, database restart and independent restore a13d702431a3a2565c62563b50131832da55cc58ea9d60781abc93f6ab95a66f  -
+PASS FS08 expired hold resold, duplicate late notification
+schedule?tenant=a peak overlapping handlers 16 / 16
+PASS FS09 16 public requests with cache hits for both tenants
+FS10 PASS 90 36 digital only
+PASS case11 Athens season boundaries, family offers, replay, independent vehicles and shift exports
+cancel peak overlapping handlers 2 / 2
+PASS cancellation response body discarded, recovery by fresh lookup
+PASS case12 simultaneous cancellation, tenant isolation, single resale and mobile lookup
+START mutant01
+START mutant02
+START mutant03
+START mutant04
+START mutant05
+START mutant06
+START mutant07
+START mutant08
+START mutant09
+LAB RELEASE 9f751334724bac6ddb0d551637ed12eb399f9bde714b57fb984e503497cee059
+PASS GM synthetic QA transfer 0f53f34a6f8b415f17d1aafc5e39d8ccb185fa827e1b9a27bb9cfdc28c7379b4
+PASS
+END unit
+END pair
+END counter
+END intake

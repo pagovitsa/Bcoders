@@ -1,0 +1,73 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {randomUUID} from 'node:crypto'
+import {contractFor} from './office.mjs'
+import {roster} from './exam.mjs'
+
+const encode=JSON.stringify
+const answer=encode({pick:'B'})
+const response={answer,reason:'Η δεύτερη λύση διατηρεί τα δεδομένα.',verdict:'propose'}
+function assignment(role){
+  const {reviewer,version}=roster[role]
+  return {project:'office-'+randomUUID(),attempt:randomUUID(),role,reviewer,version,
+    reviewerVersion:roster[reviewer].version,mode:'author',task:'Choose the safe action',
+    input:'A delete, B preserve, C overwrite',criteria:'Preserve existing data',dossier:''}
+}
+const packet=data=>({office:'roleExam',kind:'project',action:'exec',expected:8,
+  project:data.project,attempt:data.attempt,goal:encode(data)})
+const exam=data=>contractFor(packet(data),{roleExam:true})
+
+test('all 51 pinned roles and their reviewers receive a closed answer contract',()=>{
+  for(let id=1;id<=51;id++){
+    const data=assignment(id)
+    assert.notEqual(id,data.reviewer)
+    const dossier=exam(data).proposal(encode(response))
+    assert.equal(dossier,encode(response))
+    const review=exam({...data,attempt:randomUUID(),mode:'reviewer',dossier})
+    for(const pick of ['A','B','C']){
+      const body={...response,answer:encode({pick}),verdict:'pass'}
+      if(pick==='B')assert.equal(review.proposal(encode(body)),encode(body))
+      else assert.throws(()=>review.proposal(encode(body)),/INVALID_OUTPUT/)
+      body.verdict='hold'
+      assert.equal(review.proposal(encode(body)),encode(body))
+    }
+    assert.throws(()=>review.proposal(dossier),/INVALID_OUTPUT/)
+  }
+})
+
+import {verify} from './isolated.mjs'
+import {createHash} from 'node:crypto'
+test('exam grant is restricted to this campaign and exact actor',()=>{
+  const data={...assignment(15),project:'office-4704d92e-db74-46cc-8a11-e712aea13205'}
+  const request=packet(data)
+  const revision='c'.repeat(40)
+  const digest=createHash('sha256').update(encode(request)).digest('hex')
+  const proof={revision,digest,from:1,until:101,project:data.project,scope:'blind-exam',examiner:15}
+  assert.equal(verify(request,proof,revision,10),digest)
+  for(const change of [{scope:'release'},{examiner:16},{until:9},{project:'other'}])
+    assert.throws(()=>verify(request,{...proof,...change},revision,10),/CONFIG_HOLD/)
+})
+
+test('exam is isolated, pinned to both versions and cannot provide its own identities',()=>{
+  const data=assignment(1)
+  const req=packet(data)
+  for(const options of [{},{patch:true,roleEvidence:true}]){
+    assert.throws(()=>contractFor(req,options),/INVALID_REQUEST/)
+  }
+  for(const change of [{project:'office-'+randomUUID()},{attempt:randomUUID()},{previous:'x'}]){
+    assert.throws(()=>contractFor({...req,...change},{roleExam:true}),/INVALID_REQUEST/)
+  }
+  for(const change of [{role:0},{role:52},{role:'1'},{reviewer:1},{version:'0'.repeat(64)},
+    {reviewerVersion:data.version},{input:''},{task:' '},{criteria:''},{actor:1},{mode:'other'},
+    {dossier:encode(response)},{mode:'reviewer'},{mode:'reviewer',dossier:'bad'},
+    {mode:'reviewer',dossier:encode({...response,role:1})},
+    {mode:'reviewer',dossier:encode({...response,verdict:'pass'})}]){
+    assert.throws(()=>exam({...data,...change}),/INVALID_REQUEST/)
+  }
+  const contract=exam(data)
+  for(const change of [{session:'x'},{actor:1},{role:1},{verdict:'pass'},{edits:[]},
+    {reason:' '},{reason:'x'.repeat(601)},{answer:'A'},{answer:{pick:'B'}},
+    {answer:'{"pick":"A","pick":"B"}'},{answer:'{"pick":"B","role":1}'},{answer:'{"pick":"D"}'}]){
+    assert.throws(()=>contract.proposal(encode({...response,...change})),/INVALID_OUTPUT/)
+  }
+})

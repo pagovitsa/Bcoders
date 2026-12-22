@@ -11,7 +11,7 @@ import {examination} from './assessment.mjs'
 import {isolated} from './isolated.mjs'
 
 const input=JSON.parse(readFileSync(0,'utf8'))
-if(input.office!=='roleEvidence')throw Error('wrong contract')
+if(!['roleExam','roleEvidence'].includes(input.office))throw Error('wrong contract')
 const contract=isolated(input)
 const goal=JSON.parse(input.goal)
 const role=goal.mode==='author'?goal.role:goal.reviewer
@@ -23,7 +23,7 @@ async function guard(c){
     ctrl.next_check>new Date()||ctrl.ai?.reasons?.length)throw Error('control hold')
  const registered=await one(c,'SELECT enabled FROM roles WHERE id=$1 AND version=1 FOR SHARE',[role])
  isolated(input)
- if(!registered||(!registered.enabled&&!examination(input,
+ if(!registered||(input.office==='roleEvidence'&&!registered.enabled&&!examination(input,
     JSON.parse(readFileSync('/etc/bcoders/patch-permit.json','utf8')),role,revision,Date.now())))
    throw Error('inactive role')
 }

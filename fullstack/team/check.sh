@@ -13,3 +13,6 @@ python3 -IB test_cancellation_checks.py
 python3 -IB test_evidence.py
 python3 -IB test_briefing.py
 python3 -IB test_receipts.py
+python3 -IB test_axes.py
+python3 -IB test_exam_cases.py
+python3 -IB test_exams.py

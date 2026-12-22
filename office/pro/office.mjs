@@ -3,6 +3,7 @@ import { requireSafe, validateRequest } from './policy.mjs'
 import * as standard from './protocol.mjs'
 import { readOfficeTurn } from './turn.mjs'
 import {roleSchema,roleInstructions,validateRole,checkRoleResult} from './role.mjs'
+import {examSchema,examInstructions,validateExam,checkExamResult} from './exam.mjs'
 
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 const object = properties => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties })
@@ -13,6 +14,7 @@ const binding = {project:string,attempt:string,step:string,lease:string,base:str
 const target = {path:string,expected:string,action:{...string,enum:['create','update','delete']}}
 const patchGoal = object({...binding,brief:string,allowed:{type:'array',items:object(target)}})
 const schemas = {
+  roleExam:examSchema,
   roleEvidence:roleSchema,
   projectPatch:object({...binding,edits:{type:'array',items:object({...target,content:string})}}),
   conversation: object({
@@ -41,6 +43,7 @@ const schemas = {
 }
 
 const instructions = {
+  roleExam:examInstructions,
   roleEvidence:roleInstructions,
   projectPatch:[
     'Επίστρεψε μόνο το JSON της ανάθεσης. Αντίγραψε ακριβώς project, attempt, step, lease, base, version, author.',
@@ -171,12 +174,13 @@ function validatePlan({ reply, intent, roles, checks, brief, title }) {
   if (intent === 'create' || intent === 'revise') requireSafe(title.trim() && brief.trim() && verified && !pending, 'INVALID_OUTPUT')
 }
 
-function decode(role, text) {
+function decode(role, text, data) {
   requireSafe(typeof text === 'string' && Buffer.byteLength(text) <= 131072, 'INVALID_OUTPUT')
   let body
   try { body = JSON.parse(text) } catch { throw new Error('INVALID_OUTPUT') }
   requireSafe(matches(body, schemas[role]), 'INVALID_OUTPUT')
   if (role === 'author') standard.proposal(text)
+  else if (role === 'roleExam') checkExamResult(body,data)
   else if (role === 'manager') validatePlan(body)
   else if (role === 'director') {
     validatePlan({...body,roles:[]})
@@ -186,7 +190,7 @@ function decode(role, text) {
   return JSON.stringify(body)
 }
 
-export function contractFor(request, {patch=false,roleEvidence=false}={}) {
+export function contractFor(request, {patch=false,roleEvidence=false,roleExam=false}={}) {
   if (!Object.hasOwn(request ?? {}, 'office')) {
     standardRequest(request)
     return standard
@@ -208,6 +212,10 @@ export function contractFor(request, {patch=false,roleEvidence=false}={}) {
   if(office==='critique')requireSafe(!!data.previous&&!!previous&&typeof data.sourceHash==='string'&&data.sourceHash===createHash('sha256').update(previous).digest('hex'),'INVALID_REQUEST')
   if (office === 'panel') requireSafe(Array.isArray(data.entries) && data.entries.length===2 && !Object.hasOwn(data,'previous'),'INVALID_REQUEST')
   if (office === 'decision') requireSafe(Array.isArray(data.proposals) && data.proposals.length === 2, 'INVALID_REQUEST')
+  if (office==='roleExam') {
+    requireSafe(roleExam===true,'INVALID_REQUEST')
+    validateExam(data,base,matches)
+  }
   if (office==='roleEvidence') {
     requireSafe(roleEvidence===true, 'INVALID_REQUEST')
     validateRole(data,base,matches,uuid)
@@ -228,7 +236,7 @@ export function contractFor(request, {patch=false,roleEvidence=false}={}) {
   }
   const prompt = instructions[office].join(' ') + ' ' + boundary + '\n' + JSON.stringify(data)
   const proposal = text => {
-    const result=decode(office,text)
+    const result=decode(office,text,data)
     if(office==='roleEvidence')checkRoleResult(JSON.parse(result),data)
     if(office==='projectPatch'){
       const patch=JSON.parse(result)
