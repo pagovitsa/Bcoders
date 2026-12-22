@@ -13,7 +13,7 @@ import {compare,decisionGate,fingerprint,edition,isBuild} from './procedures.mjs
 import {evolution} from './evolution.mjs'
 import {assurance,validity} from './evidence.mjs'
 import {insights} from './insights.mjs'
-import {organize,board} from './company.mjs'
+import {activeProfile,organize,organizeLegacy,board} from './company.mjs'
 
 assert.match(lab||'',/^lab_[a-z0-9]{6,20}$/)
 assert.equal((await one(pool,"SELECT to_regclass('public.control') missing")).missing,null)
@@ -30,6 +30,8 @@ assert.equal(await enqueue(note,'message'),409)
 assert.equal(await enqueue(note,'other'),400)
 const idle=await board()
 assert.equal(idle.catalog.length,51)
+assert.equal(idle.specialties.length,8)
+assert.equal(idle.specialties.find(r=>r.id===17).available,false)
 assert.equal(idle.project,null)
 assert(!JSON.stringify(idle).includes(note.text))
 const dispatch=()=>enqueue(ticket,'project')
@@ -63,9 +65,21 @@ async function global(action){
  const {version}=await one(pool,'SELECT version FROM control')
  await control({action,project:'all',version,requestId:randomUUID()})
 }
-const plan={intent:'create',reply:'Δοκιμή',teams:[{lead:15,question:'Ροή',workers:[{role:16,task:'Αντίθεση'}]},{lead:26,question:'Διεπαφή',workers:[]}],
+const historical={intent:'create',reply:'Δοκιμή',teams:[{lead:15,question:'Ροή',workers:[{role:16,task:'Αντίθεση'}]},{lead:26,question:'Διεπαφή',workers:[]}],
  mode:'A',reason:'Συνδυασμός',risk:'internal',coordination:'project-lead',title:'Δοκιμή',brief:'Αύξηση μετρητή',checks:[
  {id:'plus',action:'click',value:''},{id:'count',action:'text',value:'1'}]}
+assert.deepEqual(organizeLegacy(historical).route.map(s=>s.id),[1,2,16,15,26,1,27,36,38])
+const plan={...historical,coordination:'gm',teams:[
+ {lead:26,question:'Διεπαφή',workers:[{role:29,task:'Τύποι του μετρητή'}]},
+ {lead:17,question:'Ροή',workers:[]}]}
+const minimal={...plan,teams:[{...plan.teams[0],workers:[]}]}
+const initial=await activeProfile(pool)
+assert.throws(()=>organize(historical,initial,id))
+assert.throws(()=>organize(plan,initial,id),/διαθέσιμη/)
+// This disposable database alone provides a second eligible lead for the comparison.
+assert.equal((await pool.query('UPDATE roles SET enabled=true WHERE id=17 AND version=1 AND NOT enabled')).rowCount,1)
+const active=await activeProfile(pool)
+assert.deepEqual(active.leadIds,[26,17])
 const answer=async(stage,data)=>{
  const j=await take()
  assert.equal(j.stage,stage)
@@ -79,16 +93,17 @@ const answer=async(stage,data)=>{
  assert.equal((await one(pool,'SELECT active_ai FROM control')).active_ai,null)
  await assert.rejects(finish(j,null),/ownership/)
 }
-assert.throws(()=>organize({...plan,risk:'restricted'}))
-assert.throws(()=>organize({...plan,teams:[plan.teams[0],plan.teams[0]]}))
-assert.throws(()=>organize({...plan,mode:'Z'}))
-assert.throws(()=>organize({...plan,teams:[{lead:15,question:'x',workers:[{role:38,task:'self-review'}]}]}))
+assert.throws(()=>organize({...plan,risk:'restricted'},active,id))
+assert.throws(()=>organize({...plan,teams:[plan.teams[0],plan.teams[0]]},active,id))
+assert.throws(()=>organize({...plan,mode:'Z'},active,id))
+assert.throws(()=>organize({...plan,teams:[{lead:26,question:'x',workers:[{role:38,task:'self-review'}]}]},active,id))
 await answer('manager',plan)
 const staffed=await board()
-assert.deepEqual(staffed.project.steps.map(s=>s.key),['manager','project','w0_0','lead0','lead1','synthesis','author','critique','quality'])
+assert.deepEqual(staffed.project.steps.map(s=>s.key),['manager','w0_0','lead0','lead1','synthesis','author','critique','quality'])
+assert.deepEqual(staffed.project.steps.map(s=>s.id),[1,29,26,17,1,27,36,38])
 assert.equal(staffed.project.steps[1].state,'queued')
 assert(!JSON.stringify(staffed).includes('LOCAL-DESIGN-ONLY'))
-for(const stage of ['project','w0_0','lead0','lead1'])await answer(stage,{approach:stage+'-only',evidence:'click and count',risk:'overflow'})
+for(const stage of ['w0_0','lead0','lead1'])await answer(stage,{approach:stage+'-only',evidence:'click and count',risk:'overflow'})
 await answer('synthesis',{alternative:'other',rollback:'regression',reason:'explicit counter',brief:plan.brief})
 const code=`"use client"
 import {useState} from "react"
@@ -161,9 +176,12 @@ assert.equal(delivery.qa,result.qa)
 assert.equal(delivery.review,4)
 assert.equal(delivery.state,'done')
 assert(!JSON.stringify(delivery).includes('export default'))
-const change={...await job(),lease:randomUUID(),stage:'author',context:{file:{...after.context.file,base:id,digest:result.digest},plan:{...plan,intent:'revise'},base:id,decision:{brief:plan.brief}}}
+const revision={...minimal,intent:'revise'}
+const change={...await job(),lease:randomUUID(),stage:'author',context:{...organize(revision,active,id),
+ file:{...after.context.file,base:id,digest:result.digest},plan:revision,base:id,decision:{brief:plan.brief}}}
 assert.equal((await prompt(change)).previous,code)
-await assert.rejects(prompt({...change,context:{...change.context,base:randomUUID()}}),/missing-base/)
+await assert.rejects(prompt({...change,context:{...change.context,base:randomUUID()}}),/βάση/)
+await assert.rejects(prompt({...change,context:{...change.context,file:{...change.context.file,digest:'0'.repeat(64)}}}),/missing-base/)
 await enqueue({id:randomUUID(),text:'Δείξε μου το αποτέλεσμα'})
 assert.equal((await one(pool,'SELECT delivery FROM office_messages ORDER BY seq DESC LIMIT 1')).delivery,id)
 const other=randomUUID()
@@ -264,7 +282,7 @@ assert.equal((await job()).context.plan,undefined)
 assert.equal(await count('office_deliveries'),2)
 id=randomUUID()
 assert.equal(await enqueue({id,text:'Άσκηση αναμονής'},'project'),200)
-await answer('manager',{...plan,teams:[plan.teams[1]],coordination:'gm'})
+await answer('manager',minimal)
 await answer('lead0',{approach:'counter',evidence:'sum',risk:'overflow'})
 await answer('synthesis',{alternative:'other',rollback:'regression',reason:'count',brief:plan.brief})
 await answer('author',{source:code})
@@ -310,7 +328,7 @@ console.log('PASS tie, two directions, opposite ballots, selected source and fin
 // The original passes. A proposed cosmetic change breaks the first click and must be rolled back.
 id=randomUUID()
 assert.equal(await enqueue({id,text:'Βελτίωση μετρητή'},'project'),200)
-await answer('manager',{...plan,teams:[plan.teams[1]],coordination:'gm'})
+await answer('manager',minimal)
 await answer('lead0',{approach:'counter',evidence:'sum',risk:'overflow'})
 await answer('synthesis',{alternative:'other',rollback:'regression',reason:'count',brief:plan.brief})
 await answer('author',{source:code})
@@ -358,7 +376,7 @@ console.log('PASS polish regression, rollback + recheck, metrics, 4 ledger bindi
 async function optionalBaseline(source){
  id=randomUUID()
  assert.equal(await enqueue({id,text:'Δοκιμή πολιτικής'},'project'),200)
- await answer('manager',{...plan,teams:[plan.teams[1]],coordination:'gm'})
+ await answer('manager',minimal)
  await answer('lead0',{approach:'sum',evidence:'counter',risk:'overflow'})
  await answer('synthesis',{alternative:'other',rollback:'regression',reason:'count',brief:plan.brief})
  await answer('author',{source})

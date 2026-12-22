@@ -48,6 +48,11 @@ const plan={mode:'A',brief:'local',title:'local',risk:'internal',coordination:'g
 const source='synthetic local response'
 const context={plan,criteriaHash:fingerprint(plan),reviewed:hash(source),reviewPolicy:edition,author:{source},
  critique:{verdict:'pass'},decision:{reason:'simulated'},team:[]}
+if(!before){
+ const {activeProfile,organize}=await import('./company.mjs')
+ Object.assign(plan,{intent:'create',reason:'Counter',teams:[{lead:26,question:'Counter',workers:[]}]})
+ Object.assign(context,organize(plan,await activeProfile(pool),id))
+}
 await pool.query("UPDATE office_jobs SET stage='quality',context=context||$2::jsonb WHERE id=$1",[id,context])
 const job=await claim()
 assert.equal(job.id,id)

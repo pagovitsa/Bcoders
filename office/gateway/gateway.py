@@ -24,6 +24,7 @@ LISTENER = "/run/bc-office-http.sock"
 LOCAL = "127.0.0.1:39185"
 DESKTOP = ("127.0.0.1", 5909)
 UUID = r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"
+ARCHIVE = re.compile(r"/office/archive/" + UUID + r"/(project\.zip)")
 DELIVERY = re.compile(r"/office/delivery/" + UUID + r"/(desktop\.png|mobile\.png|project\.zip)")
 MAX_BODY = 12000
 KEY = secrets.token_bytes(32)
@@ -171,7 +172,7 @@ async def message(req, host, cookie):
 
 
 async def forward(req, session, host, remote, security):
-    delivery = DELIVERY.fullmatch(req.path)
+    delivery = DELIVERY.fullmatch(req.path) or ARCHIVE.fullmatch(req.path)
     write = req.method == "POST"
     if (write and req.path not in ("/office/message", "/office/design", "/office/project", "/office/control")) or (not write and req.path != "/office/state" and not delivery):
         raise web.HTTPNotFound()

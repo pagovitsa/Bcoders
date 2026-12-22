@@ -19,8 +19,8 @@ export const platforms={
  ios:'iOS · Safari, VoiceOver, περιστροφή, ασφαλείς περιοχές'
 }
 export const handbook={
- version:'R35.9', catalog:hash(JSON.stringify(registry)),
- hierarchy:['Ιδιοκτήτης · στόχος και όρια','GM · κριτήρια και απόφαση','Project Lead · κοινές εξαρτήσεις',
+ version:'D045.1', catalog:hash(JSON.stringify(registry)),
+ hierarchy:['Ιδιοκτήτης · στόχος και όρια','GM · κριτήρια, συντονισμός και απόφαση',
  'Επικεφαλής · χωριστό ερώτημα','Ειδικός · αναπαραγωγή και παραδοτέο'],
  rules:[
  'Μία υπεύθυνη ομάδα ανά αποτέλεσμα. Μην αναθέτεις την κατασκευή του συστήματος Bcoders.',
@@ -31,7 +31,7 @@ export const handbook={
  'Εσωτερικά συνθετικά έργα. Καμία επαφή με πελάτη. Χωρίς αλλαγή πολιτικής, αγορά, εξωτερικό API ή δημοσίευση.'
  ],
  sources:['R09','R19fix','R20','R23','R24fix','R26','Master Prompt §§5–12'],
- limits:{pro:1,apiEUR:0,teams:3,advisors:6,repairs:2,polish:1,blindVotes:2},
+ limits:{pro:1,apiEUR:0,teams:2,advisors:3,repairs:2,polish:1,blindVotes:2},
  comparison
 }
 export const edition=hash(JSON.stringify([handbook,release]))
@@ -44,7 +44,7 @@ export function intake(value={}){
   if(platform!=='web'||base!==null||digest!==null||!request||typeof request!=='object'||Array.isArray(request))return null
   if(Object.keys(request).length!==3||!['mode','suite','digest'].every(k=>Object.hasOwn(request,k)))return null
   const {mode,suite,digest:expected}=request
-  const supported=mode==='create'?['transfer','stock']:mode==='revise'?['transfer','maintenance']:mode==='import'?['maintenance']:[]
+  const supported=mode==='create'?['transfer','stock','eight']:mode==='revise'?['transfer','maintenance','eight']:mode==='import'?['maintenance']:[]
   if(!supported.includes(suite))return null
   if(mode==='create'?expected!==null:typeof expected!=='string'||!/^[a-f0-9]{64}$/.test(expected))return null
   return {platform,base,digest,scope,fullstack:{mode,suite,digest:expected}}

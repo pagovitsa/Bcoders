@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs'
 assert.equal(process.cwd(), '/tmp/study')
 assert.equal(existsSync('/run/bc-db'), false)
 assert.equal(existsSync('/opt/bcoders/current'), false)
-const {organize} = await import('./office/company.mjs')
+const {organizeLegacy:organize} = await import('./office/company.mjs')
 const {handbook} = await import('./office/procedures.mjs')
 const {qualified} = await import('./office/evidence.mjs')
 assert.ok(qualified())

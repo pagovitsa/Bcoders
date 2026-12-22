@@ -132,6 +132,10 @@ RETURNS TABLE(id uuid,kind text) LANGUAGE sql STABLE AS $$
   WHEN c.job IS NULL AND NOT d.evidence ? 'qualification' THEN 'legacy'
   WHEN ok AND c.edition=ed AND c.release=rev AND c.suite=fp AND c.digest=d.digest
     AND d.evidence->>'qualification'=rev AND c.checks->>'passed'='true'
+    AND NOT a.revoked AND a.ended IS NOT NULL AND NOT j.cancelled AND NOT j.context ? 'withdrawn'
+    AND d.evidence->>'edition'=ed AND c.checks->>'fingerprint'=fp AND fp ~ '^[0-9a-f]{64}$'
+    AND d.evidence#>>'{binding,job}'=d.id::text AND d.evidence#>>'{binding,source}'=d.evidence->>'sourceHash'
+    AND d.evidence#>>'{binding,attempt}'=c.attempt::text AND d.evidence#>>'{binding,artifact}'=d.digest
     AND c.evidence_hash=sha256(convert_to(d.evidence::text,'UTF8'))
     AND NOT c.revoked AND c.plan_hash=sha256(convert_to((j.context->'plan')::text,'UTF8'))
     AND a.result->>'checks'=((d.evidence->>'qa')::int+(d.evidence->>'review')::int)::text
