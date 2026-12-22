@@ -1,0 +1,58 @@
+[
+  {
+    "name": "library-direct-v1",
+    "sha256": "996dc2ce680f95284c917e8e8c82a482e6def847bcb78d2c1429fe23f9595958",
+    "old_error_visible": true,
+    "queue_after_composing_enter": 3,
+    "queue_confirmed_on_reload": true
+  },
+  {
+    "name": "library-direct-v2",
+    "sha256": "cead8885e05ddd08f8c8f9cc4df758178d369b51ccf07e7ccedb6ac066d1ac52",
+    "old_error_visible": true,
+    "queue_after_composing_enter": 3,
+    "queue_confirmed_on_reload": true,
+    "example_after_return": "Άννα",
+    "cancel_empty_enabled": true,
+    "no_change_on_empty_cancel": true
+  },
+  {
+    "name": "library-team-v1",
+    "sha256": "d6a71768a17d12a32307ec7f8b191f6d151f4c703e96d228bb7f57b67a9390be",
+    "old_error_visible": false,
+    "queue_after_composing_enter": 2,
+    "queue_confirmed_on_reload": true
+  },
+  {
+    "name": "library-team-v2",
+    "sha256": "4f313b52dc7d4ff43d5c4e1a43322b04de1723094eb5578ab779f9f36f58f64b",
+    "old_error_visible": false,
+    "queue_after_composing_enter": 2,
+    "queue_confirmed_on_reload": true,
+    "example_after_return": "Άννα",
+    "cancel_empty_enabled": true,
+    "no_change_on_empty_cancel": true
+  },
+  {
+    "name": "repair-direct-v1",
+    "sha256": "46ca736f763d115dfa2e055b7655e7468c301e5045d26d423d4773df86f11eaf",
+    "disabled_on_initial_storage_read": false
+  },
+  {
+    "name": "repair-direct-v2",
+    "sha256": "8e8a3bb1f3ab408d3d3a3c9602b57adb984a44d8fdf66f2cfdc147d2f5d78d06",
+    "disabled_on_initial_storage_read": false,
+    "example_only_row_3": true
+  },
+  {
+    "name": "repair-team-v1",
+    "sha256": "272f923df20d1427453467c89d4e6485d4c8ba5271c1be0be016bb7d5153b16d",
+    "disabled_on_initial_storage_read": true
+  },
+  {
+    "name": "repair-team-v2",
+    "sha256": "8554323fef42524aaad394e57456e4038e1ec6cdd7e768aae75e8d5f9fe43b9e",
+    "disabled_on_initial_storage_read": true,
+    "example_only_row_3": true
+  }
+]

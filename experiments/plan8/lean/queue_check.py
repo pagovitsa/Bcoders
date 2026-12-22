@@ -37,9 +37,11 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url='http://127.0.0.1:'+str(server.server_port)
 out={}
 with ZipFile('D047.zip') as z,sync_playwright() as pw:
+ names=sorted(n for n in z.namelist() if n.startswith('library-') and n.endswith('.html'))
+ expected=[f'library-{arm}-v{v}.html' for arm in ('direct','team') for v in (1,2)]
+ if names!=expected:raise ValueError('Expected exactly four library pages, one per arm and version')
  browser=pw.chromium.launch(channel='chromium',chromium_sandbox=True)
- for name in sorted(z.namelist()):
-  if not name.startswith('library-') or not name.endswith('.html'):continue
+ for name in names:
   data=z.read(name)
   out[name]={'sha256':hashlib.sha256(data).hexdigest(),'widths':[]}
   for w,h in [(390,844),(768,1024),(1280,840)]:
