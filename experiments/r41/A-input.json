@@ -1,0 +1,14 @@
+{
+ "a": {
+  "brief": "Build a print workshop order planner as one default-exported Next.js client component (JSX, at most 1700 characters, React imports only). Give the operator a heading, visible labels and keyboard-accessible controls.\n\nUse these exact data-testid values. Number inputs `pages` per copy and `copies` start empty. A native select `sides` offers single-sided (value 1, default) and double-sided (value 2). The visible `result` starts at `Ready`.\n\nClicking the `plan` button replaces the result with exactly `Sheets N`. Each copy starts on fresh paper. Round pages divided by sides up per copy, then multiply by copies. Both number fields require integers from 1 through 999. For any invalid order, clicking Plan must instead show exactly `Invalid` in the result. The `reset` button restores all initial values and the result.\n",
+  "guidance": ""
+ },
+ "b": {
+  "brief": "Build an observatory slot planner as one default-exported Next.js client component in at most 1700 JSX characters. Import only React. Include a heading, visible labels with minutes, and a short explanation of the result.\n\nUse these exact data-testid values. Three number inputs are `window` (available minutes, initially 95), `slot` (minutes per observation, 20), and `gap` (telescope adjustment, 5). Button `plan` calculates the maximum complete observations and unused minutes. Allow a gap only between observations. If none fit, all minutes remain unused.\n\nShow exactly `N slots | M min left` in visible `result`, using digits and always “slots”. Show `Invalid` for blanks, fractions, nonpositive window or slot, or negative gap. Start with `Ready`. Button `reset` restores all defaults and `Ready`.\n",
+  "guidance": ""
+ },
+ "c": {
+  "brief": "Build a hiking club's water packing calculator for a fictional supply order. Give no hydration advice. Return one default-exported Next.js client component in at most 1700 JSX characters. Import only from React.\n\nUse a clear heading, visible labels with units and keyboard-friendly controls. The following identifiers are exact data-testid values. Provide three number inputs `hikers`, `share` (mL ordered per hiker) and `bottle` (bottle capacity in mL), initially 4, 750 and 500. Show `Ready` in visible live output `result` initially and after any edit.\n\nButton `plan` calculates total mL and rounds the group's bottle count up once. Display exactly `3000 mL / 6 bottles` for the defaults. Always use “bottles”. For blank, nonpositive or fractional inputs display exactly `Invalid` on click. Button `reset` restores all defaults and `Ready`.\n",
+  "guidance": ""
+ }
+}
