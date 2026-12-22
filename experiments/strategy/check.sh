@@ -12,6 +12,7 @@ sudo -n systemd-run --quiet --pipe --collect --wait \
   test ! -e /run/bc-db
   test ! -e /opt/bcoders/current
   python3 -ISB /source/experiments/strategy/recheck.py
+  python3 -ISB /source/experiments/strategy/pilot/recheck.py
   mkdir -p /tmp/study/current/runtime
   cd /tmp/study
   bash /source/office/stage.sh /source/runtime "$PWD/office"

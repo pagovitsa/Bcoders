@@ -1,0 +1,739 @@
+[
+  {
+    "project": "repair",
+    "tag": "basis",
+    "report": {
+      "project": "repair",
+      "protocol": "ebacea02d2b891a056b4085fc31731860fa0fbf781f31a106dfe8f68cfe3abe5",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "cases": [
+        {
+          "name": "typical",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 5,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 120,
+          "search_below_px": 200,
+          "action_below_px": 0
+        },
+        {
+          "name": "long_touch",
+          "input": "touch",
+          "steps": 3,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 151,
+          "search_below_px": 200,
+          "action_below_px": 33
+        },
+        {
+          "name": "empty",
+          "input": "keyboard",
+          "steps": 0,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 6
+        },
+        {
+          "name": "no_match",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 5,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 106,
+          "search_below_px": 200
+        },
+        {
+          "name": "boundary",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 5,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 119,
+          "search_below_px": 200,
+          "action_below_px": 0
+        },
+        {
+          "name": "stale",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 5,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 202,
+          "search_below_px": 200,
+          "action_below_px": 0
+        }
+      ],
+      "completed": 6,
+      "attempts": 6,
+      "critical_failures": 0
+    },
+    "lab": {"deps":"PASS","domain":"PASS","lint":"PASS","types":"PASS","strict":"PASS","build":"PASS","server":"PASS","pair":"PASS","pilot":"PASS","axe":"PASS","overall":"PASS"},
+    "contrastIncomplete": [["320","empty"],["320","populated"],["1280","empty"],["1280","populated"]],
+    "calls": []
+  },
+  {
+    "project": "repair",
+    "tag": "m7",
+    "report": {
+      "project": "repair",
+      "protocol": "ebacea02d2b891a056b4085fc31731860fa0fbf781f31a106dfe8f68cfe3abe5",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "cases": [
+        {
+          "name": "typical",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 110,
+          "search_below_px": 244,
+          "action_below_px": 0
+        },
+        {
+          "name": "long_touch",
+          "input": "touch",
+          "steps": 3,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 147,
+          "search_below_px": 244,
+          "action_below_px": 33
+        },
+        {
+          "name": "empty",
+          "input": "keyboard",
+          "steps": 0,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 5
+        },
+        {
+          "name": "no_match",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 98,
+          "search_below_px": 244
+        },
+        {
+          "name": "boundary",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 108,
+          "search_below_px": 244,
+          "action_below_px": 0
+        },
+        {
+          "name": "stale",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 195,
+          "search_below_px": 244,
+          "action_below_px": 0
+        }
+      ],
+      "completed": 6,
+      "attempts": 6,
+      "critical_failures": 0
+    },
+    "lab": {"deps":"PASS","domain":"PASS","lint":"PASS","types":"PASS","strict":"PASS","build":"PASS","server":"PASS","pair":"PASS","pilot":"PASS","axe":"PASS","overall":"PASS"},
+    "contrastIncomplete": [["320","empty"],["320","populated"],["1280","empty"],["1280","populated"]],
+    "labTime": {"start":"2026-12-22T18:19:00.802+00:00","finish":"2026-12-22T18:19:22.039+00:00","ms":21238,"rc":0},
+    "extraUtc": ["2026-12-22T18:28:21Z","2026-12-22T18:28:43Z"],
+    "shortcut": [{"touch":true,"height":44,"contrast":true},{"touch":false,"height":44,"contrast":true}],
+    "calls": [
+      {"stage":"plan","actor":1,"ms":14645,"session":"2da71dcf05dad4e78fb6370fecaf5e94a56ae90136956739c78de28e8cd55b15","request":"770eeac64d71681dd0f4208630fc56a4f997c62bda141f0e08044ca653744ca3","start":"2026-12-22T18:15:38.700+00:00","finish":"2026-12-22T18:15:53.839+00:00"},
+      {"stage":"ux","actor":15,"ms":12619,"session":"a47988f62d5c675b2b5385321227871850e6b56a4622d6092222d451920e3eba","request":"0f48f25dacda6064464e252c49317604949c2db7ba5f8a86f5df4a3c657ec4df","start":"2026-12-22T18:15:53.843+00:00","finish":"2026-12-22T18:16:06.463+00:00"},
+      {"stage":"decision","actor":1,"ms":12845,"session":"d1021e1bec94a7f3cfc3586d5f4fb0a2f882fa94b7a87c118b537a8d09915c1c","request":"fb8768f8758581def8eb80c6fb7b4ba105d1f65444950a6c38e1c9a4377ef882","start":"2026-12-22T18:16:06.466+00:00","finish":"2026-12-22T18:16:19.312+00:00"},
+      {"stage":"ui","actor":27,"ms":18154,"session":"a8f9b75be1c03e6cb2f66b1ad9a6a7299e5f0d3db3d2f6e8d65e87cc6ca63116","request":"df47e97a5221d3e443e860910b46c2c97351fdc12b93b97af2b6e4a4030993f0","start":"2026-12-22T18:16:36.923+00:00","finish":"2026-12-22T18:16:55.592+00:00"},
+      {"stage":"ui-code","actor":36,"ms":13036,"session":"ba9dc7198380d1abe5719aa004bd22791abd4967b8f922b3fabefe13c10309ea","request":"e0441609bbbc2ea88994eff495e210fdb645fa2f392253fde9cc323f816b2d65","start":"2026-12-22T18:18:23.352+00:00","finish":"2026-12-22T18:18:36.790+00:00"},
+      {"stage":"ui-access","actor":40,"ms":12320,"session":"bf0e6a4f62d7d0b104491186bd8f53af2f9eabe9392e24f387e4d65c6b03a95c","request":"3f1a864b77b523680064a9b758ab54823b0374b0e16c13ada2bee1cd0f7e134c","start":"2026-12-22T18:18:36.793+00:00","finish":"2026-12-22T18:18:49.114+00:00"}
+    ],
+    "access": "pass",
+    "sourceHash": "21b972bd94872dd050788428366aade36adc2553d093f6edf2d2a1510c1420cd",
+    "labCommit": "cab759f7173d561158199ca44192c4825667c237",
+    "code": "PASS",
+    "files": {"app/layout.tsx":"4c4ee155686478f5357fba36d418129f0c53ab42a0f124782dafca88240596ee","app/page.tsx":"4c6da375dd9c77104dd58ed0c8362f5f1072a8a25fd42704d0efa2ba022a51e2","app/style.css":"10def72c267c1f4baff966f3a18ec8933d75a763d6a635405c9b125d074eebbe"}
+  },
+  {
+    "project": "repair",
+    "tag": "p4",
+    "report": {
+      "project": "repair",
+      "protocol": "ebacea02d2b891a056b4085fc31731860fa0fbf781f31a106dfe8f68cfe3abe5",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "cases": [
+        {
+          "name": "typical",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 120,
+          "search_below_px": 244,
+          "action_below_px": 0
+        },
+        {
+          "name": "long_touch",
+          "input": "touch",
+          "steps": 3,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 147,
+          "search_below_px": 244,
+          "action_below_px": 33
+        },
+        {
+          "name": "empty",
+          "input": "keyboard",
+          "steps": 0,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 5
+        },
+        {
+          "name": "no_match",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 89,
+          "search_below_px": 244
+        },
+        {
+          "name": "boundary",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 119,
+          "search_below_px": 244,
+          "action_below_px": 0
+        },
+        {
+          "name": "stale",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 195,
+          "search_below_px": 244,
+          "action_below_px": 0
+        }
+      ],
+      "completed": 6,
+      "attempts": 6,
+      "critical_failures": 0
+    },
+    "lab": {"deps":"PASS","domain":"PASS","lint":"PASS","types":"PASS","strict":"PASS","build":"PASS","server":"PASS","pair":"PASS","pilot":"PASS","axe":"PASS","overall":"PASS"},
+    "contrastIncomplete": [["320","empty"],["320","populated"],["1280","empty"],["1280","populated"]],
+    "labTime": {"start":"2026-12-22T18:19:22.617+00:00","finish":"2026-12-22T18:19:44.007+00:00","ms":20887,"rc":0},
+    "extraUtc": ["2026-12-22T18:28:43Z","2026-12-22T18:29:03Z"],
+    "shortcut": [{"touch":true,"height":44,"contrast":true},{"touch":false,"height":44,"contrast":true}],
+    "calls": [
+      {"stage":"plan","actor":1,"ms":13478,"session":"3047790a344952f925f5d118b3701b59cb68423ec2d8104ccd90113b9f28b023","request":"fe647b855e664fef732e683b4ab95a2e546409c6d0e2dd068d0441caa5325277","start":"2026-12-22T18:16:55.595+00:00","finish":"2026-12-22T18:17:09.073+00:00"},
+      {"stage":"responsive","actor":19,"ms":14448,"session":"5afdec8a22fb734ea8a6963ec8a3dca42f11e91bd1139fe22f4179c85c5ec640","request":"7d8883cfb8a42d3037adcd99fa5b7ae7ffb3fe1f983b2122295f151e633eee4b","start":"2026-12-22T18:17:09.076+00:00","finish":"2026-12-22T18:17:23.524+00:00"},
+      {"stage":"ux","actor":15,"ms":14956,"session":"ae86cb79f7362c99fbf66ea21d9d27b3ab228fdc9909725677db5f296dc29cb8","request":"dbe8c1c66b7add0cf5cda39de18723f99c1d45c91556343bbc81528fd1ea9c4b","start":"2026-12-22T18:17:23.528+00:00","finish":"2026-12-22T18:17:39.001+00:00"},
+      {"stage":"decision","actor":1,"ms":14977,"session":"4702753689a9e817de9378d480184bedf7ad787a969c9ca28c7a941970389b12","request":"6f97cd911130ffc1a25ea95fb0e76b01ae9a07d8232f0e711b924fbe25016e6d","start":"2026-12-22T18:17:39.004+00:00","finish":"2026-12-22T18:17:53.981+00:00"},
+      {"stage":"ui","actor":27,"ms":21012,"session":"1132d36e33b9a166e38250de36c7bc958b08b60d110bd32982479b8bba069f5b","request":"b4261a8f323db1ffddcb89676f2e73e69913234662b647b1f3d24d9731b3d51c","start":"2026-12-22T18:17:53.984+00:00","finish":"2026-12-22T18:18:15.505+00:00"},
+      {"stage":"ui-code","actor":36,"ms":12753,"session":"2f484dbab87c9a2b55458220603fe74afd4ae2082a54f2b019e835b1b76861b6","request":"74f26fa4e319180ba3c0a712abb9fcc584af07ad10e0c04ee74e3a20f467a346","start":"2026-12-22T18:18:49.118+00:00","finish":"2026-12-22T18:19:01.871+00:00"},
+      {"stage":"ui-access","actor":40,"ms":11350,"session":"84cf2d785540fab495f5662f5c9d06ec9a15bd3db1636af2ef8bc1423620d34f","request":"916064d3ab19f31bf4bad25d0e491d2d2afe628bb41ee3538f6159d31e960e2a","start":"2026-12-22T18:19:01.874+00:00","finish":"2026-12-22T18:19:13.639+00:00"}
+    ],
+    "access": "pass",
+    "sourceHash": "d8d7ea60bffb597cbd877861550174bcf57202d7dd3c33b58f55fe1888cfde33",
+    "labCommit": "12756291d9dfc756bf55dc929911fe085f6514f2",
+    "code": "PASS",
+    "files": {"app/layout.tsx":"bb73cd0987960f92bd80307e8f8cfcd6048968346045695409e6c092b2918a62","app/page.tsx":"4c6da375dd9c77104dd58ed0c8362f5f1072a8a25fd42704d0efa2ba022a51e2","app/style.css":"38d169cbfecef02ab1bb7ca366e4bdf384a1ccc242468cd8e37eb123a7dec19f"}
+  },
+  {
+    "project": "library",
+    "tag": "basis",
+    "report": {
+      "project": "library",
+      "protocol": "ebacea02d2b891a056b4085fc31731860fa0fbf781f31a106dfe8f68cfe3abe5",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "cases": [
+        {
+          "name": "typical",
+          "input": "keyboard",
+          "steps": 8,
+          "tabs": 6,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 117,
+          "search_below_px": 103,
+          "action_below_px": 26
+        },
+        {
+          "name": "long_touch",
+          "input": "touch",
+          "steps": 3,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 149,
+          "search_below_px": 103,
+          "action_below_px": 395
+        },
+        {
+          "name": "empty",
+          "input": "keyboard",
+          "steps": 0,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 5
+        },
+        {
+          "name": "no_match",
+          "input": "keyboard",
+          "steps": 6,
+          "tabs": 4,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 93,
+          "search_below_px": 103
+        },
+        {
+          "name": "boundary",
+          "input": "keyboard",
+          "steps": 8,
+          "tabs": 6,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 90,
+          "search_below_px": 103,
+          "action_below_px": 2
+        },
+        {
+          "name": "stale",
+          "input": "keyboard",
+          "steps": 8,
+          "tabs": 6,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 180,
+          "search_below_px": 103,
+          "action_below_px": 26
+        }
+      ],
+      "completed": 6,
+      "attempts": 6,
+      "critical_failures": 0
+    },
+    "lab": {"deps":"PASS","domain":"PASS","lint":"PASS","types":"PASS","strict":"PASS","build":"PASS","server":"PASS","pair":"PASS","pilot":"PASS","axe":"PASS","overall":"PASS"},
+    "contrastIncomplete": [["320","empty"],["320","populated"],["1280","empty"],["1280","populated"]],
+    "labTime": {"start":"2026-12-22T18:19:44.429+00:00","finish":"2026-12-22T18:20:06.174+00:00","ms":21745,"rc":0},
+    "calls": []
+  },
+  {
+    "project": "library",
+    "tag": "s8",
+    "report": {
+      "project": "library",
+      "protocol": "ebacea02d2b891a056b4085fc31731860fa0fbf781f31a106dfe8f68cfe3abe5",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "cases": [
+        {
+          "name": "typical",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 4,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 130,
+          "search_below_px": 151,
+          "action_below_px": 0
+        },
+        {
+          "name": "long_touch",
+          "input": "touch",
+          "steps": 3,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 169,
+          "search_below_px": 151,
+          "action_below_px": 395
+        },
+        {
+          "name": "empty",
+          "input": "keyboard",
+          "steps": 0,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 7
+        },
+        {
+          "name": "no_match",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 98,
+          "search_below_px": 151
+        },
+        {
+          "name": "boundary",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 4,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 106,
+          "search_below_px": 151,
+          "action_below_px": 0
+        },
+        {
+          "name": "stale",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 4,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 196,
+          "search_below_px": 151,
+          "action_below_px": 0
+        }
+      ],
+      "completed": 6,
+      "attempts": 6,
+      "critical_failures": 0
+    },
+    "lab": {"deps":"PASS","domain":"PASS","lint":"PASS","types":"PASS","strict":"PASS","build":"PASS","server":"PASS","pair":"PASS","pilot":"PASS","axe":"PASS","overall":"PASS"},
+    "contrastIncomplete": [["320","empty"],["320","populated"],["1280","empty"],["1280","populated"]],
+    "labTime": {"start":"2026-12-22T18:27:06.091+00:00","finish":"2026-12-22T18:27:30.982+00:00","ms":24892,"rc":0},
+    "extraUtc": ["2026-12-22T18:29:03Z","2026-12-22T18:29:28Z"],
+    "shortcut": [{"touch":true,"height":48,"contrast":true},{"touch":false,"height":48,"contrast":true}],
+    "calls": [
+      {"stage":"plan","actor":1,"ms":14470,"session":"11d34650f5cb696441b350ee4f56002312862bb0ec6d79d673c1e7376859ba09","request":"a5675c94b96d2b456186cbbd1df83c23f2d327fdf6c37bff2a901e566916e246","start":"2026-12-22T18:20:12.461+00:00","finish":"2026-12-22T18:20:26.931+00:00"},
+      {"stage":"responsive","actor":19,"ms":14740,"session":"35a9e1dc666e3b5998e9b3aa24d90737278b7b9bdf41e5fd2b0d52c001e89d97","request":"63242d3b2a786d1f6dd96fea02e0ffc4d464fd349d997749af03f40432a8a46f","start":"2026-12-22T18:20:26.935+00:00","finish":"2026-12-22T18:20:41.675+00:00"},
+      {"stage":"ux","actor":15,"ms":13754,"session":"3d0be72c6232f821f5b4b0ae60801dbb4bb2da407cbd640e545414aa68b415c4","request":"2b18fccb8d2ab7273ae931b5327fa47b1f43f5ac2aaec65c201056a72675e342","start":"2026-12-22T18:20:41.678+00:00","finish":"2026-12-22T18:20:55.893+00:00"},
+      {"stage":"decision","actor":1,"ms":13501,"session":"03f7868de5f4b9b95b252518a2389d0a9f5fb2b6c08706dc1ed95a0195d66984","request":"7a129a31c597c1832e43eb1ecd3f7716fa579c3be17db7588cc5f2231069bfa5","start":"2026-12-22T18:20:55.896+00:00","finish":"2026-12-22T18:21:09.398+00:00"},
+      {"stage":"ui","actor":27,"ms":18760,"session":"f0f835c9177b81621b8f4692c5c3d398e34e19698004b5d6b31e5643a5b82601","request":"495f051e93d9bff51ff310e55fce3bab6423cfd587c1bc7950270da44960a0de","start":"2026-12-22T18:26:17.949+00:00","finish":"2026-12-22T18:26:36.710+00:00"},
+      {"stage":"ui-code","actor":36,"ms":14741,"session":"e9bef5471f5e7b94d42faf843b425572cfde42d190cbde476b41c021497674e1","request":"c2258918b8894c1fa416128e630b5fd469efbe8bef9784a65d4f175c43b033fa","start":"2026-12-22T18:27:48.476+00:00","finish":"2026-12-22T18:28:03.217+00:00"},
+      {"stage":"ui-access","actor":40,"ms":11429,"session":"dfe36e552595b6994d54a317f2c55ddb902c3d0a3417b40f4241ee04efe28ca4","request":"384564e680a3c32e83512a6087cb6efe5e27055d67530a1b66ec4b8355482237","start":"2026-12-22T18:28:03.221+00:00","finish":"2026-12-22T18:28:15.075+00:00"}
+    ],
+    "access": "pass",
+    "sourceHash": "098c4b2e976b4cfddeb74f8e63dcb01c6b5eea6738152e67b31875eaf1147f45",
+    "labCommit": "775a0950e344fe3ebcfd9b2ed3b2a00a90c84897",
+    "code": "PASS",
+    "files": {"app/layout.tsx":"05fedcacfb7e681a7bdc5048c2cc98b6d95b56b100bd2c5af1c28bfb7d75bc64","app/page.tsx":"22e10dd1b70185f57bede1c23a97cbbbd32d7910db678252cd0027e3da8f967b","app/style.css":"ce79f1fee5f704a8c2790c56f5f81b6b4c54c3151ef0cdaa4559cba392002fe0"}
+  },
+  {
+    "project": "library",
+    "tag": "v2",
+    "report": {
+      "project": "library",
+      "protocol": "ebacea02d2b891a056b4085fc31731860fa0fbf781f31a106dfe8f68cfe3abe5",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "cases": [
+        {
+          "name": "typical",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 4,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 135,
+          "search_below_px": 163,
+          "action_below_px": 0
+        },
+        {
+          "name": "long_touch",
+          "input": "touch",
+          "steps": 3,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 145,
+          "search_below_px": 163,
+          "action_below_px": 395
+        },
+        {
+          "name": "empty",
+          "input": "keyboard",
+          "steps": 0,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 5
+        },
+        {
+          "name": "no_match",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 103,
+          "search_below_px": 163
+        },
+        {
+          "name": "boundary",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 4,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 107,
+          "search_below_px": 163,
+          "action_below_px": 0
+        },
+        {
+          "name": "stale",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 4,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 211,
+          "search_below_px": 163,
+          "action_below_px": 0
+        }
+      ],
+      "completed": 6,
+      "attempts": 6,
+      "critical_failures": 0
+    },
+    "lab": {"deps":"PASS","domain":"PASS","lint":"PASS","types":"PASS","strict":"PASS","build":"PASS","server":"PASS","pair":"PASS","pilot":"PASS","axe":"PASS","overall":"PASS"},
+    "contrastIncomplete": [["320","empty"],["320","populated"],["1280","empty"],["1280","populated"]],
+    "labTime": {"start":"2026-12-22T18:27:48.169+00:00","finish":"2026-12-22T18:28:11.830+00:00","ms":23166,"rc":0},
+    "calls": [
+      {"stage":"plan","actor":1,"ms":14806,"session":"68ece889dd0ef763ccaf5bdb5698403dac1bd135234ec14f050f202ad9ceff67","request":"b10b12bbff18a1fdbab3cf196513af3baa3bc44a2f2007295a98a7412d506e52","start":"2026-12-22T18:26:36.714+00:00","finish":"2026-12-22T18:26:51.520+00:00"},
+      {"stage":"ux","actor":15,"ms":13715,"session":"ba524a4ae7eb0d78932c96e5614773d9bf49bf44298ed8ac36789223f5ff9adc","request":"16f905859c8e423298ee2e83e7f41f06865e71ce97bc77d72e3689392ba6289d","start":"2026-12-22T18:26:51.524+00:00","finish":"2026-12-22T18:27:05.765+00:00"},
+      {"stage":"decision","actor":1,"ms":13950,"session":"31dc1943c1662df65f3cbce67572da035a50606254152ad937ea2b9418a7d2ea","request":"13ce8d2b845563f94482b76194b829b63c375a6f099018c5049a0e132a094889","start":"2026-12-22T18:27:05.769+00:00","finish":"2026-12-22T18:27:19.718+00:00"},
+      {"stage":"ui","actor":27,"ms":19695,"session":"2344ac9b14830ddb56e7d4f3da57441175acea854aabcb1cffa494eeb24b47e0","request":"87a077bd8738bb450e62d3ab6c78a503e64cedeacfe0eab1d5e49c11a4563c99","start":"2026-12-22T18:27:19.722+00:00","finish":"2026-12-22T18:27:39.912+00:00"},
+      {"stage":"ui-code","actor":36,"ms":11954,"session":"a51113eeac06426587c036db4363cc7a99bbd2d014db6f10386f63af481388ac","request":"654634e27946bc57edd5dd4eb9de0cc0efa94a6bbd70ef099fe0446a88d4a76f","start":"2026-12-22T18:28:15.079+00:00","finish":"2026-12-22T18:28:27.033+00:00"},
+      {"stage":"ui-access","actor":40,"ms":10637,"session":"b30a49ee596bf09bc25fd984fda17323033b865d6d8dfd75e745224357eb6534","request":"c8d675031fd81ac6e51cf71877c80d6c527329bfa78ac307605dad604f1e4614","start":"2026-12-22T18:28:27.036+00:00","finish":"2026-12-22T18:28:37.673+00:00"}
+    ],
+    "access": "repair",
+    "sourceHash": "16952671bc4e738106ed1dd483171f2195c971d3148242e1cab759b1297827b3",
+    "labCommit": "141a18f7c8142f2a1c485c52cf5456c1a2c1a9db",
+    "code": "PASS",
+    "files": {"app/layout.tsx":"ef2b9edf3c1c8dd2b609c876767f1bacf320c5b3fa4e7afea72022e4675bd1bc","app/page.tsx":"4c9ec6309f7756a4718a259bcf15276caa454f36a92e54e9b6f07910ed9640e8","app/style.css":"3ce027d0cc4e9146fe2a41ac9b5dd4b44d6aa2bde745099ccde57c934ad137a3"}
+  },
+  {
+    "project": "library",
+    "tag": "v2fix",
+    "report": {
+      "project": "library",
+      "protocol": "ebacea02d2b891a056b4085fc31731860fa0fbf781f31a106dfe8f68cfe3abe5",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "cases": [
+        {
+          "name": "typical",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 4,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 133,
+          "search_below_px": 163,
+          "action_below_px": 0
+        },
+        {
+          "name": "long_touch",
+          "input": "touch",
+          "steps": 3,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 164,
+          "search_below_px": 163,
+          "action_below_px": 395
+        },
+        {
+          "name": "empty",
+          "input": "keyboard",
+          "steps": 0,
+          "tabs": 0,
+          "search_jump": false,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 5
+        },
+        {
+          "name": "no_match",
+          "input": "keyboard",
+          "steps": 5,
+          "tabs": 2,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 90,
+          "search_below_px": 163
+        },
+        {
+          "name": "boundary",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 4,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 105,
+          "search_below_px": 163,
+          "action_below_px": 0
+        },
+        {
+          "name": "stale",
+          "input": "keyboard",
+          "steps": 7,
+          "tabs": 4,
+          "search_jump": true,
+          "ok": true,
+          "error": null,
+          "phase": "complete",
+          "duration_ms": 218,
+          "search_below_px": 163,
+          "action_below_px": 0
+        }
+      ],
+      "completed": 6,
+      "attempts": 6,
+      "critical_failures": 0
+    },
+    "lab": {"deps":"PASS","domain":"PASS","lint":"PASS","types":"PASS","strict":"PASS","build":"PASS","server":"PASS","pair":"PASS","pilot":"PASS","axe":"PASS","overall":"PASS"},
+    "contrastIncomplete": [["320","empty"],["320","populated"],["1280","empty"],["1280","populated"]],
+    "labTime": {"start":"2026-12-22T18:29:50.173+00:00","finish":"2026-12-22T18:30:13.951+00:00","ms":23778,"rc":0},
+    "shortcut": [{"touch":true,"height":44,"contrast":true},{"touch":false,"height":44,"contrast":true}],
+    "calls": [
+      {"stage":"fix","actor":27,"ms":17245,"session":"9535c7ad3512c043260b470b654b01715b0a86ae9b6717948fd5545b3cd60df0","request":"c34a5fa7babe6b6120684a8a555f1d37778131be4a58c56f5e7c891403150da1","start":"2026-12-22T18:29:04.307+00:00","finish":"2026-12-22T18:29:22.015+00:00"},
+      {"stage":"fix-code","actor":36,"ms":13571,"session":"96be9c6118019c17d77a666132394a2dca47396009b76e894746f88085c43605","request":"4571a41338dfd3911024b988481c52ed5f69c7217a54f3c84f31b7a8530273b6","start":"2026-12-22T18:29:34.234+00:00","finish":"2026-12-22T18:29:47.805+00:00"},
+      {"stage":"fix-access","actor":40,"ms":11757,"session":"56fa9aa8c0901d67b9e7ee070d8c6e2d745389bef0eb419bc80e5126665ba1c0","request":"422def94638c81e50c69e34feecf1663c90218dbafd4671accb34c17249d01b0","start":"2026-12-22T18:29:47.809+00:00","finish":"2026-12-22T18:30:00.031+00:00"}
+    ],
+    "access": "pass",
+    "sourceHash": "fd2fbe824e5101d9792577077d3dde0f69959339147d0718256107d80c0b7322",
+    "labCommit": "018811e944f0f6033d79df6e11b5efcd78881adc",
+    "code": "PASS",
+    "files": {"app/layout.tsx":"ef2b9edf3c1c8dd2b609c876767f1bacf320c5b3fa4e7afea72022e4675bd1bc","app/page.tsx":"4c9ec6309f7756a4718a259bcf15276caa454f36a92e54e9b6f07910ed9640e8","app/style.css":"0729994cd940805bb816ebbe4fe7b8cba6445b89280678e7d105daa5dc3c0f31"}
+  }
+]

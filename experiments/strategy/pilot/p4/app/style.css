@@ -1,0 +1,40 @@
+.repair-search-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #153e60;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.repair-search-link:focus {
+  outline: 3px solid #005fcc;
+  outline-offset: -4px;
+}
+
+.repair-workspace #search:focus {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.repair-workspace #search {
+  scroll-margin-block: 16px;
+}
+
+@media (min-width: 768px) {
+  .repair-search-link {
+    min-height: 32px;
+    padding-block: 4px;
+    font-size: 0.875rem;
+  }
+}
