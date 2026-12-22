@@ -1,5 +1,7 @@
 # Bcoders
 
+[R40 · Πειραματικά πακέτα, εξωτερικές πηγές και Next.js](experiments/r40/README.md)
+
 [R39 · 204 παραδοτέα και τυφλή κρίση](experiments/r39/README.md)
 
 [R38 · Έλεγχος 51 ρόλων και εγκατάσταση Dashboard](experiments/r38/README.md)

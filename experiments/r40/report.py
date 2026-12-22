@@ -6,7 +6,8 @@ def read(n):
 d=read('results')
 order=read('order')
 for g in '123':
-    votes=read('votes'+g)
+    import sys
+    votes=read(('repeat' if '--repeat' in sys.argv else 'votes')+g)
     blind=read('blind'+g)
     assert votes.keys()==blind.keys()
     for k,bits in votes.items():
