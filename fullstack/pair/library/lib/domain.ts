@@ -42,6 +42,18 @@ export function apply(state: State, action: Action): State {
     throw new Error('Μη έγκυρη ενέργεια.');
   }
 
+  const ids = new Set<number>();
+  for (const { id } of state.books) {
+    if (!Number.isSafeInteger(id) || id < 1 || id > state.books.length || ids.has(id)) {
+      throw new Error('Μη έγκυρη αρίθμηση.');
+    }
+    ids.add(id);
+  }
+  for (const field of Reflect.ownKeys(action)) {
+    const descriptor = Object.getOwnPropertyDescriptor(action, field);
+    if (!descriptor || !('value' in descriptor)) throw new Error('Μη έγκυρο πεδίο.');
+  }
+  if (!Object.hasOwn(action, 'type')) throw new Error('Λείπει ο τύπος ενέργειας.');
   switch (action.type) {
     case 'add': {
       checkFields(action, ['type', 'title']);
@@ -87,6 +99,7 @@ export function apply(state: State, action: Action): State {
     };
   } else {
     const member = clean(action.member, 'Μη έγκυρο όνομα μέλους.');
+    if (!normalize(member).trim()) throw new Error('Μη έγκυρο όνομα μέλους.');
     if (action.type === 'loan') {
       if (book.borrower !== null) {
         throw new Error('Το βιβλίο είναι ήδη δανεισμένο.');

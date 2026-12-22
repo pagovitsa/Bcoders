@@ -64,7 +64,7 @@ function getServerSnapshot() { return null; }
 async function dispatch(action: Action) {
   if (!navigator.locks) throw new Error('Δεν υποστηρίζεται ασφαλής αποθήκευση σε αυτό το περιβάλλον.');
   const before = snapshot?.state;
-  await navigator.locks.request(storageKey, () => {
+  return navigator.locks.request(storageKey, () => {
     let latest: State;
     try {
       latest = read();
@@ -83,6 +83,7 @@ async function dispatch(action: Action) {
     }
     snapshot = { state, warning: '' };
     notify();
+    return action.type === 'add' ? state.jobs.length : action.id;
   });
 }
 
@@ -144,9 +145,10 @@ export default function Page() {
 
   async function perform(action: Action) {
     try {
-      await dispatch(action);
+      const number = await dispatch(action);
+      if (action.type !== 'add') document.getElementById(`job-${action.id}`)?.focus();
       setError('');
-      setNotice(action.type === 'add' ? 'Η εργασία καταχωρίστηκε.' : action.type === 'start' ? 'Η επισκευή ξεκίνησε.' : 'Η επισκευή ολοκληρώθηκε. Χρησιμοποιήθηκε ένα ανταλλακτικό.');
+      setNotice(`Εργασία ${number}. ` + (action.type === 'add' ? 'Η εργασία καταχωρίστηκε.' : action.type === 'start' ? 'Η επισκευή ξεκίνησε.' : 'Η επισκευή ολοκληρώθηκε. Χρησιμοποιήθηκε ένα ανταλλακτικό.'));
       return true;
     } catch (reason) {
       setNotice('');
@@ -218,9 +220,9 @@ export default function Page() {
           {error && <p className="alert" role="alert">{error}</p>}
           <p className="sr-only" role="status">{notice}</p>
           {!current ? <div className="empty"><p>Φόρτωση εργασιών…</p></div> : jobs.length === 0 ? <div className="empty">
-            {state.jobs.length === 0 ? <><Workbench/><h3>Ο πάγκος είναι ελεύθερος</h3><p>Συμπληρώστε τη συσκευή και τον τεχνικό στη φόρμα για να καταχωρίσετε την πρώτη επισκευή.</p></> : <><span className="no-results"><Icon name="search"/></span><h3>Δεν βρέθηκε συσκευή</h3><p>Δοκιμάστε διαφορετικό όρο αναζήτησης.</p><button className="clear" type="button" onClick={() => setSearch('')}>Καθαρισμός αναζήτησης</button></>}
+            {state.jobs.length === 0 ? <><Workbench/><h3>Ο πάγκος είναι ελεύθερος</h3><p>Συμπληρώστε τη συσκευή και τον τεχνικό στη φόρμα για να καταχωρίσετε την πρώτη επισκευή.</p></> : <><span className="no-results"><Icon name="search"/></span><h3>Δεν βρέθηκε συσκευή</h3><p>Δοκιμάστε διαφορετικό όρο αναζήτησης.</p><button className="clear" type="button" onClick={() => { setSearch(''); document.getElementById('search')?.focus(); }}>Καθαρισμός αναζήτησης</button></>}
           </div> : <ul className="jobs">
-            {jobs.map(job => <li key={job.id} data-testid={`job-${job.id}`} className="job">
+            {jobs.map(job => <li key={job.id} id={`job-${job.id}`} tabIndex={-1} data-testid={`job-${job.id}`} className="job">
               <div className="identity"><span className="job-number">#{String(job.id).padStart(2, '0')}</span><div><h3>{job.device}</h3><p><Icon name="person"/>{job.tech}</p></div></div>
               <span className={`badge ${job.status}`}><i className={`dot ${job.status}`}/>{statuses[job.status]}</span>
               <div className="action">

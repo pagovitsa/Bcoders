@@ -31,6 +31,19 @@ export function apply(state: State, action: Action): State {
     throw new Error('Μη έγκυρη ενέργεια.');
   }
 
+  if (!Number.isSafeInteger(state.parts) || state.parts < 0) throw new Error('Μη έγκυρο απόθεμα.');
+  const ids = new Set<number>();
+  for (const { id } of state.jobs) {
+    if (!Number.isSafeInteger(id) || id < 1 || id > state.jobs.length || ids.has(id)) {
+      throw new Error('Μη έγκυρη αρίθμηση.');
+    }
+    ids.add(id);
+  }
+  for (const field of Reflect.ownKeys(action)) {
+    const descriptor = Object.getOwnPropertyDescriptor(action, field);
+    if (!descriptor || !('value' in descriptor)) throw new Error('Μη έγκυρο πεδίο.');
+  }
+  if (!Object.hasOwn(action, 'type')) throw new Error('Λείπει ο τύπος ενέργειας.');
   switch (action.type) {
     case 'add': {
       checkFields(action, ['type', 'device', 'tech']);

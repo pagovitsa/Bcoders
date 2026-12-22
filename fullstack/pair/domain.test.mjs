@@ -105,3 +105,28 @@ if (project === 'repair') {
     reject(state, { ...back, id: 2 })
   })
 }
+
+test('reject gaps, duplicate identifiers and changing action properties', () => {
+  const repair = project === 'repair'
+  const add = repair ? {type:'add',device:'D',tech:'T'} : {type:'add',title:'A'}
+  const key = repair ? 'jobs' : 'books'
+  const state = apply(initial(), add)
+  for (const id of [1,3]) {
+    const row = state[key][0]
+    assert.throws(() => apply({...state,[key]:[row,{...row,id}]}, add))
+  }
+  let reads = 0
+  assert.throws(() => apply(state,{...add,get type(){ reads++; return 'add' }}))
+  assert.equal(reads,0)
+})
+
+test('invalid stock and empty normalized identities cannot change state', () => {
+  if (project === 'repair') {
+    const working = apply(apply(initial(),{type:'add',device:'D',tech:'T'}),{type:'start',id:1})
+    for (const parts of [NaN,Infinity,1.5,-1])
+      assert.throws(() => apply({...working,parts},{type:'finish',id:1}))
+  } else {
+    const state = apply(initial(),{type:'add',title:'A'})
+    assert.throws(() => apply(state,{type:'loan',id:1,member:'\u0301'}))
+  }
+})

@@ -33,7 +33,9 @@ def search(page, query, target, other):
     field.fill(query)
     expect(target).to_be_visible()
     expect(other).to_be_hidden()
-    field.fill("")
+    field.fill("xyz-no-match")
+    page.get_by_role("button", name="Καθαρισμός αναζήτησης").press("Enter")
+    expect(field).to_be_focused()
     expect(other).to_be_visible()
 
 
@@ -47,12 +49,16 @@ def repair(page, width):
         tech.fill(person)
         try_invalid(add, width)
         expect(first).to_have_count(0)
+    previous_notice = ""
     for row, name in [(first, "Οθόνη"), (second, "Κινητό"), (third, "Κάμερα")]:
         device.fill(name)
         tech.fill("Ιωάννα")
         activate(add, width)
         for value in (name, "Ιωάννα", "Ανοιχτή"):
             expect(row).to_contain_text(value)
+        live = page.locator('[role="status"].sr-only')
+        expect(live).not_to_have_text(previous_notice)
+        previous_notice = live.inner_text()
     search(page, "Κινητό", second, first)
     try_invalid(first.get_by_test_id("finish"), width)
     expect(first).to_contain_text("Ανοιχτή")
@@ -62,6 +68,7 @@ def repair(page, width):
     expect(parts).to_have_text("2")
     activate(second.get_by_test_id("finish"), width)
     expect(second).to_contain_text("Έτοιμη")
+    expect(second).to_be_focused()
     expect(parts).to_have_text("1")
     fits(page, width)
     page.reload()
@@ -97,6 +104,13 @@ def library(page, width):
     member.fill("Εύα")
     activate(book.get_by_test_id("loan"), width)
     expect(book).to_contain_text("Εύα")
+    page.evaluate("() => { window.savedWrite = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw Error('full') } }")
+    activate(book.get_by_test_id("return"), width)
+    expect(book.get_by_role("alert")).to_be_visible()
+    expect(member).to_have_attribute("aria-invalid", "false")
+    page.evaluate("() => { Storage.prototype.setItem = window.savedWrite }")
+    status = book.get_by_role("status")
+    expect(status).to_have_count(1)
     reserve = book.get_by_test_id("reserve")
     for name, duplicate in [("Εύα", True), ("Νίκος", False), ("Νίκος", True), ("Άννα", False)]:
         member.fill(name)
@@ -104,6 +118,7 @@ def library(page, width):
             try_invalid(reserve, width)
         else:
             activate(reserve, width)
+            expect(status).to_contain_text("Θέση 1." if name == "Νίκος" else "Θέση 2.")
         expect(book).to_contain_text(name)
     fits(page, width)
     page.reload()
@@ -112,6 +127,7 @@ def library(page, width):
     for previous, current in [("Εύα", "Νίκος"), ("Νίκος", "Άννα"), ("Άννα", "Διαθέσιμο")]:
         activate(book.get_by_test_id("return"), width)
         expect(book).not_to_contain_text(previous)
+        expect(book.get_by_test_id("member")).to_be_focused()
         expect(book).to_contain_text(current)
         expect(first).to_contain_text("Διαθέσιμο")
     page.reload()

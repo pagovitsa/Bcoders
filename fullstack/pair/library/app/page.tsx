@@ -128,24 +128,29 @@ function BookRow({ book }: { book: Book }) {
   const [notice, setNotice] = useState('');
   const borrowed = book.borrower !== null;
   const inputId = `member-${book.id}`;
+  const [memberError, setMemberError] = useState(false);
   const errorId = `error-${book.id}`;
 
   async function perform(kind: 'loan' | 'reserve' | 'return') {
+    setMemberError(false);
     setError('');
     setNotice('');
     try {
       if (kind === 'return') {
         await commit({ type: 'return', id: book.id });
+        document.getElementById(inputId)?.focus();
         setNotice(book.queue.length ? `Αυτόματος δανεισμός σε ${book.queue[0]}.` : 'Η επιστροφή ολοκληρώθηκε.');
       } else {
         const name = member.trim();
-        if (!name) throw new Error('Συμπληρώστε το όνομα του μέλους.');
+        setMemberError(true);
+        if (!normalize(name).trim()) throw new Error('Συμπληρώστε το όνομα του μέλους.');
         if (kind === 'reserve') {
           if (book.borrower !== null && normalize(name) === normalize(book.borrower)) throw new Error('Το μέλος έχει ήδη δανειστεί το βιβλίο.');
           if (book.queue.some((queued) => normalize(queued) === normalize(name))) throw new Error('Το μέλος βρίσκεται ήδη στη σειρά αναμονής.');
         }
+        setMemberError(false);
         await commit({ type: kind, id: book.id, member: name });
-        setNotice(kind === 'loan' ? 'Ο δανεισμός καταχωρίστηκε.' : 'Η κράτηση καταχωρίστηκε.');
+        setNotice(kind === 'loan' ? 'Ο δανεισμός καταχωρίστηκε.' : `Η κράτηση καταχωρίστηκε. Θέση ${book.queue.length + 1}.`);
       }
       setMember('');
     } catch (reason) {
@@ -172,12 +177,12 @@ function BookRow({ book }: { book: Book }) {
     <form className="member-form" onSubmit={(event) => { event.preventDefault(); perform(borrowed ? 'reserve' : 'loan'); }}>
       <label htmlFor={inputId}>Όνομα μέλους</label>
       <div className="member-controls">
-        <input id={inputId} data-testid="member" value={member} placeholder="Ονοματεπώνυμο" autoComplete="off" aria-invalid={!!error} aria-describedby={error ? errorId : undefined} onChange={(event) => { setMember(event.target.value); setError(''); setNotice(''); }} />
+        <input id={inputId} data-testid="member" value={member} placeholder="Ονοματεπώνυμο" autoComplete="off" aria-invalid={memberError && !!error} aria-describedby={memberError && error ? errorId : undefined} onChange={(event) => { setMember(event.target.value); setError(''); setNotice(''); }} />
         <button type="submit" data-testid={borrowed ? 'reserve' : 'loan'}>{borrowed ? 'Κράτηση' : 'Δανεισμός'}</button>
         {borrowed && <button className="secondary" type="button" data-testid="return" onClick={() => perform('return')}>Επιστροφή</button>}
       </div>
       {error && <p className="error" role="alert" id={errorId}>{error}</p>}
-      {notice && <p className="notice" role="status">{notice}</p>}
+      <div role="status" aria-atomic="true">{notice && <p className="notice">{notice}</p>}</div>
     </form>
   </li>;
 }
@@ -246,7 +251,7 @@ export default function Page() {
           <button type="submit" id="add" disabled={!ready}>Προσθήκη</button>
         </div>
         {error && <p className="error" id="add-error" role="alert">{error}</p>}
-        {notice && <p className="notice" role="status">{notice}</p>}
+        <div role="status" aria-atomic="true">{notice && <p className="notice">{notice}</p>}</div>
       </form>
     </section>
     <section className="catalog" aria-labelledby="catalog-heading">
@@ -262,7 +267,7 @@ export default function Page() {
         <div className="empty-icon"><BookMark /></div>
         <h3>{query ? 'Δεν βρέθηκε βιβλίο' : 'Η πρώτη σελίδα είναι κενή'}</h3>
         <p>{query ? 'Δοκιμάστε έναν διαφορετικό τίτλο ή λιγότερες λέξεις.' : 'Προσθέστε έναν τίτλο παραπάνω για να ξεκινήσετε τη συλλογή και να καταχωρίσετε τον πρώτο δανεισμό.'}</p>
-        {query ? <button className="secondary" type="button" onClick={() => setSearch('')}>Καθαρισμός αναζήτησης</button> : <button className="text-button" type="button" onClick={() => document.getElementById('title')?.focus()}>Προσθήκη πρώτου βιβλίου <span aria-hidden="true">↑</span></button>}
+        {query ? <button className="secondary" type="button" onClick={() => { setSearch(''); document.getElementById('search')?.focus(); }}>Καθαρισμός αναζήτησης</button> : <button className="text-button" type="button" onClick={() => document.getElementById('title')?.focus()}>Προσθήκη πρώτου βιβλίου <span aria-hidden="true">↑</span></button>}
       </div>}
     </section>
     <footer><span>Δημοτική Βιβλιοθήκη</span><span>Με την επιστροφή, το βιβλίο δανείζεται αυτόματα στο πρώτο μέλος της σειράς αναμονής.</span></footer>
