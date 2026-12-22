@@ -1,0 +1,19 @@
+{
+  "35": {"patterns":["1101-","110-1"],"control":"Submit two simultaneous dispatch requests for the same paid order and verify exactly one fulfillment record."},
+  "36": {"patterns":["0-0-0","0--10","-10-0","-1-10"],"control":"Amend the public contract after signoff and verify approval remains bound to the reviewed revision."},
+  "37": {"patterns":["111--","10-11"],"control":"Replay an authenticated event after removing its account mapping and verify acknowledgment without repeating downstream work."},
+  "38": {"patterns":["111-0","-1110"],"control":"Drop the response after commit, reopen offline, reconnect and count outbound writes across the entire session."},
+  "39": {"patterns":["110--","11-10"],"control":"Inject a one-pixel change just outside a valid mask and confirm the comparison fails."},
+  "40": {"patterns":["110--","11-11"],"control":"Open nested dialogs with the keyboard and verify each Escape restores focus to its own trigger."},
+  "41": {"patterns":["1110-","11-11"],"control":"Tag process startups independently and verify warm requests cannot dilute the cold start latency percentile."},
+  "42": {"patterns":["1--00","-1100"],"control":"Inspect IPv6 routing and resolver configuration inside each guest after restarting the isolated bridge."},
+  "43": {"patterns":["111-0","11-10"],"control":"Revoke a delegated grant while the editor remains open and verify saving leaves stored content unchanged."},
+  "44": {"patterns":["11-01","0-101"],"control":"Resume the guest and inspect effective mount permissions for host shares automatically reattached during startup."},
+  "45": {"patterns":["110-1","11-11"],"control":"Expire the lease between the absence check and commit and verify the destination rejects the stale write."},
+  "46": {"patterns":["11110","11101"],"control":"Compare selected restored records against known values to detect corruption that preserves row totals."},
+  "47": {"patterns":["01-11","0011-"],"control":"Seed a synthetic secret in nested exception metadata and confirm it never reaches retained trace storage."},
+  "48": {"patterns":["11-1-","101-0"],"control":"Repoint the rollback tag after rehearsal and verify the deployed digest still identifies the rehearsed artifact."},
+  "49": {"patterns":["011-0","01-10"],"control":"Check squashed commit coauthor records before accepting the tie-breaking reviewer as independent."},
+  "50": {"patterns":["011-1","0-111"],"control":"Inspect exported filenames and embedded document metadata for author identifiers before distributing blinded copies."},
+  "51": {"patterns":["101--","10-10"],"control":"Replay immediately before and after exception expiry using a fixed clock with the standard rule disabled."}
+}

@@ -1,0 +1,19 @@
+{
+  "18": {"patterns":["111-0","11-10"],"control":"Delay the primary font load and compare decomposed Greek accents before and after the fallback swaps out."},
+  "19": {"patterns":["11-01","0-101"],"control":"Resize across the container breakpoint while the last action has focus and verify focus stays visible."},
+  "20": {"patterns":["11100","10010"],"control":"Inspect every responsive image derivative for GPS metadata after cropping and verify its rendered accessible name."},
+  "21": {"patterns":["11-10","1-110","-1110"],"control":"Print each approved mark at minimum size in grayscale and measure clear space after trimming."},
+  "22": {"patterns":["111-0","11-10","0-110"],"control":"Remove a deprecated alias in a fixture and compare computed focus ring colors across both themes."},
+  "23": {"patterns":["-10-0","0-110"],"control":"Enable reduced motion mid-transition and verify movement stops immediately while the final status remains readable."},
+  "24": {"patterns":["11-00","111-0"],"control":"Read the declined payment notice aloud and verify the Greek title and body distinguish attempts from charges."},
+  "25": {"patterns":["10101","01001"],"control":"Compare canonical links in HTTP headers, initial HTML and rendered DOM after client navigation to a duplicate."},
+  "26": {"patterns":["-10--","0--10"],"control":"Stream two synthetic sessions concurrently and check the Suspense fallback and resolved output for cross-session personalization."},
+  "27": {"patterns":["11111","00110"],"control":"Press Escape inside a nested select and verify only the list closes before testing panel dismissal."},
+  "28": {"patterns":["1--10","-1110"],"control":"Throttle one parallel read and compare keystroke latency during loading against the sequential baseline over repeated runs."},
+  "29": {"patterns":["00--1","--111"],"control":"Replay a previous client mutation without the new input and verify schema rejection occurs before resolver execution."},
+  "30": {"patterns":["110-0","11-10"],"control":"Revoke the synthetic session during the privileged challenge and verify successful challenge completion cannot authorize the operation."},
+  "31": {"patterns":["0---0","111-0","11-10"],"control":"Replay an old writer against the migrated fixture and verify the default stays outside the public Prisma projection."},
+  "32": {"patterns":["111--","11-10"],"control":"Reuse one pooled connection across projects and verify restricted rows remain invisible with only project-wide grants."},
+  "33": {"patterns":["11--0","0-110"],"control":"Expire the lease during a row lock wait and verify the resumed worker commits no changes."},
+  "34": {"patterns":["10--0","01110","001-0"],"control":"Switch projects during a delayed read and verify the old response cannot populate the new project's cache."}
+}

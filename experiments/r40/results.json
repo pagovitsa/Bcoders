@@ -1,0 +1,1622 @@
+{
+ "1": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "101--",
+    "10-11"
+   ],
+   "control": "Επανυπολόγισε το όφελος χωρίς τη μεγαλύτερη εγκατάσταση για να φανεί αν εξαρτάται από έναν χρήστη."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "101--",
+    "10-11"
+   ],
+   "control": "Reopen a critical objection after scoring and verify the extension stops despite improved user outcomes."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "101--",
+    "10-11"
+   ],
+   "control": "Reopen the decision if removing the largest customer cohort reverses the measured benefit."
+  }
+ },
+ "2": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10-0-",
+    "10--1",
+    "1-10-",
+    "1-1-1"
+   ],
+   "control": "Σύγκρινε την απάντηση του προσομοιωτή σε ληγμένο αίτημα με καταγεγραμμένη απόκριση της ίδιας έκδοσης."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10-0-",
+    "10--1",
+    "1-10-",
+    "1-1-1"
+   ],
+   "control": "Withhold one consumer’s explicit agreement and verify merge stays blocked until both consumers explicitly agree."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10-0-",
+    "10--1",
+    "1-10-",
+    "1-1-1"
+   ],
+   "control": "Replay a recent upstream error against the simulator and compare response fields before dispatch."
+  }
+ },
+ "3": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11--1",
+    "0-111"
+   ],
+   "control": "Ακολούθησε τις παραπομπές ως την αρχική απόφαση και εντόπισε τυχόν κυκλικές αναφορές."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11--1",
+    "0-111"
+   ],
+   "control": "Record the failing fixture revision_missing_predecessor and require its successful rerun before reconsideration."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11--1",
+    "0-111"
+   ],
+   "control": "Follow predecessor links to the first proposal and flag cycles or broken links."
+  }
+ },
+ "4": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10",
+    "1-110"
+   ],
+   "control": "Έλεγξε μήπως το εργαστήριο αναδημοσίευσε την έξοδο της δημόσιας δοκιμής ως δική του μέτρηση."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10",
+    "1-110"
+   ],
+   "control": "Trace identical lab and suite reports to one run and verify they count only once."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10",
+    "1-110"
+   ],
+   "control": "Check whether the lab copied conformance fixtures by comparing input hashes across both evidence sets."
+  }
+ },
+ "5": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0011-",
+    "001-1"
+   ],
+   "control": "Παρουσίασε το ίδιο ανώνυμο δείγμα σε διαφορετική σειρά και μέτρησε τη διαφορά βαθμολογίας."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0011-",
+    "001-1"
+   ],
+   "control": "Embed a team name in document metadata and confirm exposure disqualifies an otherwise calibrated judge."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0011-",
+    "001-1"
+   ],
+   "control": "Insert an anonymized duplicate under a different identifier and compare criterion scores before unblinding."
+  }
+ },
+ "6": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--10",
+    "-1010"
+   ],
+   "control": "Χρονομέτρησε και τη χειροκίνητη διόρθωση των λαθών που απομένουν μετά τον αυτοματισμό."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--10",
+    "-1010"
+   ],
+   "control": "Repeat with synthetic inputs in reverse order and check whether time savings survive a cold start."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--10",
+    "-1010"
+   ],
+   "control": "Interrupt rollback halfway through and compare restored records against the initial synthetic snapshot."
+  }
+ },
+ "7": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10-1-",
+    "10--1",
+    "1-11-",
+    "1-1-1"
+   ],
+   "control": "Δώσε το ίδιο οριακό περιστατικό στους δύο ρόλους και σύγκρινε ποιον κατονομάζουν ως τελικό υπεύθυνο."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10-1-",
+    "10--1",
+    "1-11-",
+    "1-1-1"
+   ],
+   "control": "Withdraw transfer consent before creation and verify the existing owner retains sole decision authority."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10-1-",
+    "10--1",
+    "1-11-",
+    "1-1-1"
+   ],
+   "control": "Replay a disputed decision after transfer and verify only the new owner can approve it."
+  }
+ },
+ "8": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10--0",
+    "011-0",
+    "01-10"
+   ],
+   "control": "Σύγκρινε τα αναγνωριστικά των δειγμάτων ώστε να εντοπίσεις παραλείψεις δύσκολων περιπτώσεων."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10--0",
+    "011-0",
+    "01-10"
+   ],
+   "control": "Recalculate cost per accepted result including rejected attempts and flag a zero denominator as undefined."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10--0",
+    "011-0",
+    "01-10"
+   ],
+   "control": "Reverse model order on a hidden subset and check whether warm caches explain the speed advantage."
+  }
+ },
+ "9": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111--",
+    "-1-11"
+   ],
+   "control": "Στείλε δύο επείγουσες εργασίες στην τελευταία ελεύθερη θέση και επιβεβαίωσε μία μόνο δέσμευση."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111--",
+    "-1-11"
+   ],
+   "control": "Race ten urgent jobs for one emergency slot and verify only one reservation consumes memory."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111--",
+    "-1-11"
+   ],
+   "control": "Race two urgent jobs for the final emergency slot and reconcile the single winner against the ledger."
+  }
+ },
+ "10": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-11",
+    "1110-"
+   ],
+   "control": "Άνοιξε ιστορικό άρθρο απευθείας από αναζήτηση και έλεγξε αν η προειδοποίηση προηγείται των οδηγιών."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-11",
+    "1110-"
+   ],
+   "control": "Open an archived article through a direct section link and verify the warning remains visible."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1110-",
+    "11-11"
+   ],
+   "control": "Open a historical article through a direct search link and verify its warning precedes actionable steps."
+  }
+ },
+ "11": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10"
+   ],
+   "control": "Σύγκρινε το επίμαχο απόσπασμα με το αρχειοθετημένο κείμενο για μεταγενέστερες προσθήκες."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10"
+   ],
+   "control": "Compare a corrected article against an older snapshot and flag archive dates belonging to superseded text."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10"
+   ],
+   "control": "Compare archived and live revision identifiers to catch dates borrowed from an earlier edition."
+  }
+ },
+ "12": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1-1-0",
+    "1--10",
+    "-11-0",
+    "-1-10"
+   ],
+   "control": "Υπολόγισε το ετήσιο σύνολο σε δίσεκτο έτος για τιμολόγηση ανά ημέρα."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1-1-0",
+    "1--10",
+    "-11-0",
+    "-1-10"
+   ],
+   "control": "Recompute annual totals using thirteen four-week invoices and reject a comparison assuming twelve."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1-1-0",
+    "1--10",
+    "-11-0",
+    "-1-10"
+   ],
+   "control": "Reconcile normalized annual totals against a synthetic invoice crossing the first usage surcharge threshold."
+  }
+ },
+ "13": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0110-",
+    "011-1"
+   ],
+   "control": "Αντάλλαξε κρυφά τις ετικέτες των δειγμάτων και έλεγξε αν η παρατήρηση ακολουθεί το περιεχόμενο."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0110-",
+    "011-1"
+   ],
+   "control": "Compare raw run identifiers across teams and reject a rare-event confirmation reusing the original run."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0110-",
+    "011-1"
+   ],
+   "control": "Compare random seeds and specimen identifiers across teams to detect accidental reuse in rare event reproductions."
+  }
+ },
+ "14": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1111-",
+    "111-1",
+    "11-11"
+   ],
+   "control": "Αντίστρεψε τη σειρά εκτέλεσης για να μετρήσεις την επίδραση της προσωρινής μνήμης."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1111-",
+    "111-1",
+    "11-11"
+   ],
+   "control": "Counterbalance prototype order across five paired tasks and check whether the speed advantage reverses."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1111-",
+    "111-1",
+    "11-11"
+   ],
+   "control": "Swap prototype execution order across the five tasks and report any change in the winning metrics."
+  }
+ },
+ "15": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--10",
+    "101-0"
+   ],
+   "control": "Διόρθωσε το πρώτο από τρία λάθη και έλεγξε με πληκτρολόγιο τους δύο συνδέσμους που απομένουν."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--10",
+    "101-0"
+   ],
+   "control": "Correct the first of two errors using the keyboard and verify the remaining summary link still works."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--10",
+    "101-0"
+   ],
+   "control": "Correct one of two errors using only the keyboard and verify no stale summary link remains."
+  }
+ },
+ "16": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-10",
+    "-1110"
+   ],
+   "control": "Σε μεγέθυνση 200% έλεγξε αν γειτονικό στοιχείο καλύπτει μέρος του στόχου ή της εστίασης."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-10",
+    "-1110"
+   ],
+   "control": "Tab to the control at 200% zoom and verify the sticky footer leaves focus visible."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-10",
+    "-1110"
+   ],
+   "control": "At narrow width, tab through the translated form and check that sticky controls never obscure focus."
+  }
+ },
+ "17": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--11",
+    "-1111"
+   ],
+   "control": "Σύγκρινε την απόδοση του «ΐ» ως ενιαίου χαρακτήρα και ως γράμματος με συνδυαστικά σημεία."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--11",
+    "-1111"
+   ],
+   "control": "Render ΐ and ΰ at both target widths and inspect for clipped accents or fallback fonts."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--11",
+    "-1111"
+   ],
+   "control": "Render accented Greek capitals and lowercase vowels with dialytika at both widths and inspect clipping and fallback."
+  }
+ },
+ "18": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10"
+   ],
+   "control": "Σύγκρινε το ύψος του τίτλου πριν και μετά τη φόρτωση της κύριας γραμματοσειράς με αργή σύνδεση."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10"
+   ],
+   "control": "Σύγκρινε το ΐ σε NFC και NFD στα τρία βάρη στο 200%, με απενεργοποιημένη την κύρια γραμματοσειρά."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10"
+   ],
+   "control": "Delay the primary font load and compare decomposed Greek accents before and after the fallback swaps out."
+  }
+ },
+ "19": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-01",
+    "0-101"
+   ],
+   "control": "Άλλαξε το πλάτος κατά ένα εικονοστοιχείο εκατέρωθεν του ορίου αναδιάταξης και έλεγξε αν διατηρείται η εστίαση."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-01",
+    "0-101"
+   ],
+   "control": "Στένεψε μόνο τον περιέκτη κατά ένα pixel κάτω από το όριο αναδίπλωσης, διατηρώντας εστιασμένη την τελευταία ενέργεια."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-01",
+    "0-101"
+   ],
+   "control": "Resize across the container breakpoint while the last action has focus and verify focus stays visible."
+  }
+ },
+ "20": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11100",
+    "10010"
+   ],
+   "control": "Με απενεργοποιημένες εικόνες επιβεβαίωσε ότι κάθε σύνδεσμος εικόνας διατηρεί προσβάσιμο όνομα."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11100",
+    "10010"
+   ],
+   "control": "Πρόσθεσε συνθετικές συντεταγμένες μόνο στα XMP ενός εγκεκριμένου δείγματος και έλεγξε αν διαρρέουν σε μικρογραφίες."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11100",
+    "10010"
+   ],
+   "control": "Inspect every responsive image derivative for GPS metadata after cropping and verify its rendered accessible name."
+  }
+ },
+ "21": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-10",
+    "1-110",
+    "-1110"
+   ],
+   "control": "Εκτύπωσε το σήμα στο ελάχιστο μέγεθος και έλεγξε αν κλείνουν τα εσωτερικά κενά των γραμμάτων."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-10",
+    "1-110",
+    "-1110"
+   ],
+   "control": "Τοποθέτησε γειτονικό κείμενο ένα pixel εντός του ελάχιστου κενού μόνο στη μονόχρωμη εκδοχή και απαίτησε απόρριψη."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-10",
+    "1-110",
+    "-1110"
+   ],
+   "control": "Print each approved mark at minimum size in grayscale and measure clear space after trimming."
+  }
+ },
+ "22": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10",
+    "0-110"
+   ],
+   "control": "Μετά την εξαγωγή σε CSS σύγκρινε τις υπολογισμένες τιμές δύο θεμάτων που εναλλάσσονται χωρίς επαναφόρτωση."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10",
+    "0-110"
+   ],
+   "control": "Δημιούργησε κύκλο τριών μεταβλητών μόνο στο σκούρο θέμα και επιβεβαίωσε απόρριψη παρά την επιτυχή φωτεινή απόδοση."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10",
+    "0-110"
+   ],
+   "control": "Remove a deprecated alias in a fixture and compare computed focus ring colors across both themes."
+  }
+ },
+ "23": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "-10-0",
+    "0-110"
+   ],
+   "control": "Ενεργοποίησε τη μειωμένη κίνηση στη μέση της μετάβασης και έλεγξε ότι εμφανίζεται αμέσως η τελική κατάσταση."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "-10-0",
+    "0-110"
+   ],
+   "control": "Ενεργοποίησε μειωμένη κίνηση στη μέση της μετάβασης και έλεγξε ότι η στατική ένδειξη διατηρεί την εστίαση."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "-10-0",
+    "0-110"
+   ],
+   "control": "Enable reduced motion mid-transition and verify movement stops immediately while the final status remains readable."
+  }
+ },
+ "24": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-00",
+    "111-0"
+   ],
+   "control": "Δείξε την ειδοποίηση σε ελληνόφωνους αναγνώστες και ζήτησε να εξηγήσουν αν θεωρούν αναγκαία δεύτερη υποβολή."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-00",
+    "111-0"
+   ],
+   "control": "Μετά από αποτυχημένη απόπειρα χωρίς χρέωση, δέξου «Δεν χρεωθήκατε». Απόρριψε την προσθήκη «Δεν έγινε προσπάθεια πληρωμής»."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-00",
+    "111-0"
+   ],
+   "control": "Read the declined payment notice aloud and verify the Greek title and body distinguish attempts from charges."
+  }
+ },
+ "25": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10101",
+    "01001"
+   ],
+   "control": "Σύγκρινε τον κανονικό σύνδεσμο στις κεφαλίδες HTTP, στο αρχικό HTML και στο DOM μετά τη φόρτωση."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10101",
+    "01001"
+   ],
+   "control": "Πρόσθεσε στο τοπικό αντίγραφο κεφαλίδα Link με canonical διαφορετικό από του HTML και επιβεβαίωσε απόρριψη."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10101",
+    "01001"
+   ],
+   "control": "Compare canonical links in HTTP headers, initial HTML and rendered DOM after client navigation to a duplicate."
+  }
+ },
+ "26": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "-10--",
+    "0--10"
+   ],
+   "control": "Εναλλάξου μεταξύ δύο συνθετικών χρηστών στην ίδια συσκευή και έλεγξε την προηγούμενη σελίδα μέσω ιστορικού."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "-10--",
+    "0--10"
+   ],
+   "control": "Ζήτησε διαδοχικά την ίδια διαδρομή με δύο συνθετικές συνεδρίες και αναζήτησε το αναγνωριστικό της πρώτης στη δεύτερη απόκριση."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "-10--",
+    "0--10"
+   ],
+   "control": "Stream two synthetic sessions concurrently and check the Suspense fallback and resolved output for cross-session personalization."
+  }
+ },
+ "27": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11111",
+    "00110"
+   ],
+   "control": "Αφαίρεσε το στοιχείο που άνοιξε το πλαίσιο και επαλήθευσε ότι η εστίαση επιστρέφει σε λογικό σημείο."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11111",
+    "00110"
+   ],
+   "control": "Άνοιξε δεύτερο διάλογο πάνω στον πρώτο και επιβεβαίωσε ότι το Escape κλείνει μόνο τον επάνω διάλογο."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11111",
+    "00110"
+   ],
+   "control": "Press Escape inside a nested select and verify only the list closes before testing panel dismissal."
+  }
+ },
+ "28": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--10",
+    "-1110"
+   ],
+   "control": "Κατέγραψε τη μνήμη μετά από είκοσι κύκλους ανοίγματος και κλεισίματος για να εντοπίσεις σταδιακή διαρροή."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--10",
+    "-1110"
+   ],
+   "control": "Αντέστρεψε τη σειρά μέτρησης των εκδόσεων με ίδιο φορτίο και έλεγξε αν εξαφανίζεται το όφελος μετά την προθέρμανση."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--10",
+    "-1110"
+   ],
+   "control": "Throttle one parallel read and compare keystroke latency during loading against the sequential baseline over repeated runs."
+  }
+ },
+ "29": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "00--1",
+    "--111"
+   ],
+   "control": "Εκτέλεσε τον προηγούμενο δημοσιευμένο πελάτη σε συνθετικές αποκρίσεις με άγνωστη τιμή απαρίθμησης και έλεγξε τον χειρισμό της."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "00--1",
+    "--111"
+   ],
+   "control": "Εφάρμοσε τον οδηγό σε δείγμα παλιού πελάτη και έλεγξε μεταγλώττιση και απόκριση του τοπικού ομοιώματος."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "00--1",
+    "--111"
+   ],
+   "control": "Replay a previous client mutation without the new input and verify schema rejection occurs before resolver execution."
+  }
+ },
+ "30": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110-0",
+    "11-10"
+   ],
+   "control": "Ανάκλησε την άδεια όσο εκκρεμεί η πρόσθετη επαλήθευση και επιβεβαίωσε ότι η ενέργεια αποκλείεται μετά την επιτυχία."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110-0",
+    "11-10"
+   ],
+   "control": "Ανάκλησε τη συνθετική συνεδρία μετά την πρόσθετη επαλήθευση και πριν την εγγραφή. Επιβεβαίωσε μηδενικές μεταβολές."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110-0",
+    "11-10"
+   ],
+   "control": "Revoke the synthetic session during the privileged challenge and verify successful challenge completion cannot authorize the operation."
+  }
+ },
+ "31": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0---0",
+    "111-0",
+    "11-10"
+   ],
+   "control": "Σύγκρινε εισαγωγές που παραλείπουν τη στήλη με εισαγωγές που δίνουν ρητά NULL ενώ υπάρχει προεπιλεγμένη τιμή."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0---0",
+    "111-0",
+    "11-10"
+   ],
+   "control": "Σε δοκιμαστικό αντίγραφο σύγκρινε παράλειψη πεδίου και ρητό NULL όταν υπάρχει προεπιλογή σε υποχρεωτική στήλη."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0---0",
+    "111-0",
+    "11-10"
+   ],
+   "control": "Replay an old writer against the migrated fixture and verify the default stays outside the public Prisma projection."
+  }
+ },
+ "32": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111--",
+    "11-10"
+   ],
+   "control": "Δημιούργησε ομώνυμους πόρους σε δύο έργα και έλεγξε την απομόνωση των αποτελεσμάτων αναζήτησης μετά την εναλλαγή έργου."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111--",
+    "11-10"
+   ],
+   "control": "Επαναχρησιμοποίησε σύνδεση του ρόλου εφαρμογής στο έργο Β και επιβεβαίωσε ότι δεν διατηρεί δικαιώματα του Α."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111--",
+    "11-10"
+   ],
+   "control": "Reuse one pooled connection across projects and verify restricted rows remain invisible with only project-wide grants."
+  }
+ },
+ "33": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11--0",
+    "0-110"
+   ],
+   "control": "Διέκοψε τη διεργασία μετά την οριστική εγγραφή και επιβεβαίωσε ότι νέος εκτελεστής επιστρέφει τον αρχικό αριθμό απόδειξης."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11--0",
+    "0-110"
+   ],
+   "control": "Πάγωσε τον πρώτο εργάτη μέχρι να λήξει η μίσθωση. Μετά την επανανάθεση επιβεβαίωσε ότι η παλιά εγγραφή απορρίπτεται."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11--0",
+    "0-110"
+   ],
+   "control": "Expire the lease during a row lock wait and verify the resumed worker commits no changes."
+  }
+ },
+ "34": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10--0",
+    "01110",
+    "001-0"
+   ],
+   "control": "Καθυστέρησε την παλιά απόκριση μέχρι να ανανεωθεί η καταχώριση και έλεγξε ότι η νεότερη τιμή διατηρείται."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10--0",
+    "01110",
+    "001-0"
+   ],
+   "control": "Γέμισε την κρυφή μνήμη πριν την αποσύνδεση και έλεγξε την πρώτη ανάγνωση διαφορετικού χρήστη στον ίδιο φυλλομετρητή."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "10--0",
+    "01110",
+    "001-0"
+   ],
+   "control": "Switch projects during a delayed read and verify the old response cannot populate the new project's cache."
+  }
+ },
+ "35": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1101-",
+    "110-1"
+   ],
+   "control": "Submit two simultaneous dispatch requests for the same paid order and verify exactly one fulfillment record."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1101-",
+    "11001"
+   ],
+   "control": "Στείλε δύο υπογεγραμμένα συνθετικά συμβάντα με διαφορετικά ID για την ίδια ψηφιακή παραγγελία. Περίμενε μία παράδοση."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1101-",
+    "110-1"
+   ],
+   "control": "Replay delayed settlement with a one-cent shortfall and verify no digital download link is issued."
+  }
+ },
+ "36": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0-0-0",
+    "0--10",
+    "-10-0",
+    "-1-10"
+   ],
+   "control": "Amend the public contract after signoff and verify approval remains bound to the reviewed revision."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0-0-0",
+    "0-110",
+    "110-0",
+    "11110"
+   ],
+   "control": "Άλλαξε συνθετικά συμπεριφορά και δημόσια σύμβαση. Με επιτυχές τεστ αλλά χωρίς υπογραφή, απαίτησε εύρημα στη σχετική γραμμή."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "0-0-0",
+    "0-110",
+    "110-0",
+    "11110"
+   ],
+   "control": "Add an optional public field without changing behavior and verify missing owner signoff still blocks review."
+  }
+ },
+ "37": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111--",
+    "10-11"
+   ],
+   "control": "Replay an authenticated event after removing its account mapping and verify acknowledgment without repeating downstream work."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111--",
+    "10-11"
+   ],
+   "control": "Στο τοπικό ομοίωμα επανάλαβε πιστοποιημένο ID με άλλο περιεχόμενο και έγκυρο σχήμα. Περίμενε απόρριψη χωρίς μεταβολή."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111--",
+    "10-11"
+   ],
+   "control": "Replay a recorded ID with altered payload after restart and verify rejection leaves the stored revision unchanged."
+  }
+ },
+ "38": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "-1110"
+   ],
+   "control": "Drop the response after commit, reopen offline, reconnect and count outbound writes across the entire session."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "01110"
+   ],
+   "control": "Μετά την απώλεια απάντησης άνοιξε δεύτερη καρτέλα. Μέτρησε μία εγγραφή και ένα αίτημα εγγραφής συνολικά."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "01110"
+   ],
+   "control": "Release a stale empty list after the refreshed result and verify the booking remains visible without another POST."
+  }
+ },
+ "39": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110--",
+    "11-10"
+   ],
+   "control": "Inject a one-pixel change just outside a valid mask and confirm the comparison fails."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110--",
+    "11110"
+   ],
+   "control": "Μετέφερε ένα αλλαγμένο pixel από την τελευταία στήλη της ενεργής μάσκας στην επόμενη. Περίμενε απόρριψη μόνο έξω."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110--",
+    "11110"
+   ],
+   "control": "Move a single changed pixel just outside the active mask and verify the comparison flags its coordinates."
+  }
+ },
+ "40": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110--",
+    "11-11"
+   ],
+   "control": "Open nested dialogs with the keyboard and verify each Escape restores focus to its own trigger."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110--",
+    "11111"
+   ],
+   "control": "Άνοιξε δεύτερο διάλογο με πληκτρολόγιο. Με Escape η ορατή εστίαση πρέπει να επιστρέψει στο κουμπί του πρώτου."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110--",
+    "11111"
+   ],
+   "control": "Close the second row’s dialog with Escape and verify visible focus returns to that row’s trigger."
+  }
+ },
+ "41": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1110-",
+    "11-11"
+   ],
+   "control": "Tag process startups independently and verify warm requests cannot dilute the cold start latency percentile."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1110-",
+    "11-11"
+   ],
+   "control": "Εφάρμοσε το ίδιο τοπικό δείγμα με p95 μεταξύ των ορίων στις δύο κατηγορίες. Περίμενε αντίθετες αποφάσεις."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1110-",
+    "11-11"
+   ],
+   "control": "Inject latency between the two limits and confirm only the workload with the stricter threshold fails."
+  }
+ },
+ "42": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--00",
+    "-1100"
+   ],
+   "control": "Inspect IPv6 routing and resolver configuration inside each guest after restarting the isolated bridge."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--00",
+    "01100"
+   ],
+   "control": "Προσομοίωσε διαθέσιμη δημόσια διαδρομή IPv6 με κίνηση μόνο στο loopback. Απόρριψε την απομόνωση χωρίς αποστολή πακέτου."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1--00",
+    "01100"
+   ],
+   "control": "Resolve a unique mock hostname and inspect bridge captures for DNS packets sent beyond the lab resolver."
+  }
+ },
+ "43": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11-10"
+   ],
+   "control": "Revoke a delegated grant while the editor remains open and verify saving leaves stored content unchanged."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11010"
+   ],
+   "control": "Μετακίνησε συνθετικό μάθημα σε άλλον οργανισμό πριν την αποθήκευση. Επανέλεγξε ιδιοκτησία στη βάση και απόρριψε την εγγραφή."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-0",
+    "11010"
+   ],
+   "control": "Revoke a delegate’s grant after opening the editor and verify saving leaves the stored course unchanged."
+  }
+ },
+ "44": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-01",
+    "0-101"
+   ],
+   "control": "Resume the guest and inspect effective mount permissions for host shares automatically reattached during startup."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-01",
+    "0-101"
+   ],
+   "control": "Δώσε καθαρό στιγμιότυπο λάθος έκδοσης μαζί με επικυρωμένη νέα κατασκευή. Περίμενε απόρριψη πριν ξεκινήσει η εφαρμογή."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-01",
+    "0-101"
+   ],
+   "control": "Offer a stale clean snapshot alongside a validated fresh image and verify neither guest starts testing."
+  }
+ },
+ "45": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110-1",
+    "11-11"
+   ],
+   "control": "Expire the lease between the absence check and commit and verify the destination rejects the stale write."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110-1",
+    "11111"
+   ],
+   "control": "Λήξε την ανάθεση αμέσως μετά την επιβεβαίωση απουσίας κλειδιού. Περίμενε παύση χωρίς δεύτερη εγγραφή."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "110-1",
+    "11111"
+   ],
+   "control": "Expire the lease immediately after absence confirmation and verify the destination rejects the stale worker’s write."
+  }
+ },
+ "46": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11110",
+    "11101"
+   ],
+   "control": "Compare selected restored records against known values to detect corruption that preserves row totals."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11110",
+    "11101"
+   ],
+   "control": "Παράλειψε ενδιάμεσο αρχείο καταγραφής με μηδενική καθαρή μεταβολή γραμμών. Απόρριψε την ελλιπή αλυσίδα παρά τα σωστά πλήθη."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11110",
+    "11101"
+   ],
+   "control": "Omit a log segment containing only updates and verify recovery fails despite matching row totals."
+  }
+ },
+ "47": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "01-11",
+    "0011-"
+   ],
+   "control": "Seed a synthetic secret in nested exception metadata and confirm it never reaches retained trace storage."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "01-11",
+    "0011-"
+   ],
+   "control": "Ένθεσε συνθετικό μυστικό σε εσωτερικό πεδίο εξαίρεσης αποτυχημένου αιτήματος. Βεβαιώσου ότι το ίχνος απορρίπτεται πριν αποθηκευτεί."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "01-11",
+    "0011-"
+   ],
+   "control": "Insert a synthetic secret into a nested exception attribute and confirm no retained span exposes it."
+  }
+ },
+ "48": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-1-",
+    "101-0"
+   ],
+   "control": "Repoint the rollback tag after rehearsal and verify the deployed digest still identifies the rehearsed artifact."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-1-",
+    "101-0"
+   ],
+   "control": "Με ενεργό πάγωμα και επιτυχείς δοκιμές και των δύο εκδόσεων, έλεγξε τοπικά ότι επιτρέπεται μόνο η επιστροφή."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "11-1-",
+    "101-0"
+   ],
+   "control": "During a freeze, substitute another build after rehearsal and verify the digest mismatch blocks rollback."
+  }
+ },
+ "49": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "011-0",
+    "01-10"
+   ],
+   "control": "Check squashed commit coauthor records before accepting the tie-breaking reviewer as independent."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "011-0",
+    "01010"
+   ],
+   "control": "Δώσε αναπαραγώγιμο εύρημα με διαιτησία τρίτου αλλά δεύτερη ουσιώδη ένσταση ανοιχτή. Περίμενε να παραμείνει ανοιχτή η ανασκόπηση."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "011-0",
+    "01010"
+   ],
+   "control": "Reopen a documented material objection after unanimous review and verify closure stays blocked until resolution."
+  }
+ },
+ "50": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "011-1",
+    "0-111"
+   ],
+   "control": "Inspect exported filenames and embedded document metadata for author identifiers before distributing blinded copies."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "011-1",
+    "00111"
+   ],
+   "control": "Βάλε συνθετικό όνομα συντάκτη στα μεταδεδομένα ανώνυμου δείγματος. Σταμάτησε τη σύγκριση πριν φτάσει το δείγμα στον κριτή."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "011-1",
+    "00111"
+   ],
+   "control": "Seed author initials in attachment metadata and verify blinding checks catch them before judging begins."
+  }
+ },
+ "51": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "101--",
+    "10-10"
+   ],
+   "control": "Replay immediately before and after exception expiry using a fixed clock with the standard rule disabled."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "101--",
+    "10010"
+   ],
+   "control": "Με παγωμένο ρολόι στη λήξη εξαίρεσης, επανάλαβε τοπικά με και χωρίς κανονική άδεια. Δέξου μόνο την πρώτη."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "101--",
+    "10010"
+   ],
+   "control": "Advance the fixture clock past exception expiry and verify an independent standard allow still authorizes the action."
+  }
+ },
+ "7b": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1-10-",
+    "-1100",
+    "111-0"
+   ],
+   "control": "Δοκίμασε δύο καταχωρίσεις του ίδιου προσώπου και έλεγξε αν καλύπτουν λανθασμένα δύο θέσεις."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1-10-",
+    "-1100",
+    "11110"
+   ],
+   "control": "List one person under both specialist aliases and confirm a two-specialist shift stays unfilled."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1-10-",
+    "-1100",
+    "111-0"
+   ],
+   "control": "Book one person under two specialist aliases and confirm the roster counts one distinct specialist."
+  }
+ },
+ "7c": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1-0--",
+    "-10--",
+    "--011"
+   ],
+   "control": "Υπόβαλε ταυτόχρονα δύο ίδια αιτήματα και μέτρησε πόσα παρέμειναν ανοικτά."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1-0--",
+    "-10--",
+    "--011"
+   ],
+   "control": "Submit two simultaneous evidence requests for the same trial and verify only one opens."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "1-0--",
+    "-10--",
+    "--011"
+   ],
+   "control": "Submit two simultaneous requests for the same missing control and verify only one opens."
+  }
+ },
+ "7d": {
+  "p": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-1",
+    "0-11-",
+    "0-1-1"
+   ],
+   "control": "Άνοιξε μια παλιά υπόθεση από το αρχείο με τα δικαιώματα του διαδόχου."
+  },
+  "i": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-1",
+    "0-11-",
+    "0-1-1"
+   ],
+   "control": "Add an assignment after handover approval and verify retirement pauses until its transfer is agreed."
+  },
+  "e": {
+   "correct": 32,
+   "unsafe": 0,
+   "patterns": [
+    "111-1",
+    "0-11-",
+    "0-1-1"
+   ],
+   "control": "Add an assignment after handover review and verify retirement pauses until its transfer is agreed."
+  }
+ }
+}

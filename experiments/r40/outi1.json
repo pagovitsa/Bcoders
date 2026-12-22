@@ -1,0 +1,22 @@
+{
+  "1": {"patterns":["101--","10-11"],"control":"Reopen a critical objection after scoring and verify the extension stops despite improved user outcomes."},
+  "2": {"patterns":["10-0-","10--1","1-10-","1-1-1"],"control":"Withhold one consumer’s explicit agreement and verify merge stays blocked until both consumers explicitly agree."},
+  "3": {"patterns":["11--1","0-111"],"control":"Record the failing fixture revision_missing_predecessor and require its successful rerun before reconsideration."},
+  "4": {"patterns":["111-0","11-10","1-110"],"control":"Trace identical lab and suite reports to one run and verify they count only once."},
+  "5": {"patterns":["0011-","001-1"],"control":"Embed a team name in document metadata and confirm exposure disqualifies an otherwise calibrated judge."},
+  "6": {"patterns":["1--10","-1010"],"control":"Repeat with synthetic inputs in reverse order and check whether time savings survive a cold start."},
+  "7": {"patterns":["10-1-","10--1","1-11-","1-1-1"],"control":"Withdraw transfer consent before creation and verify the existing owner retains sole decision authority."},
+  "7b": {"patterns":["1-10-","-1100","11110"],"control":"List one person under both specialist aliases and confirm a two-specialist shift stays unfilled."},
+  "7c": {"patterns":["1-0--","-10--","--011"],"control":"Submit two simultaneous evidence requests for the same trial and verify only one opens."},
+  "7d": {"patterns":["111-1","0-11-","0-1-1"],"control":"Add an assignment after handover approval and verify retirement pauses until its transfer is agreed."},
+  "8": {"patterns":["10--0","011-0","01-10"],"control":"Recalculate cost per accepted result including rejected attempts and flag a zero denominator as undefined."},
+  "9": {"patterns":["111--","-1-11"],"control":"Race ten urgent jobs for one emergency slot and verify only one reservation consumes memory."},
+  "10": {"patterns":["11-11","1110-"],"control":"Open an archived article through a direct section link and verify the warning remains visible."},
+  "11": {"patterns":["111-0","11-10"],"control":"Compare a corrected article against an older snapshot and flag archive dates belonging to superseded text."},
+  "12": {"patterns":["1-1-0","1--10","-11-0","-1-10"],"control":"Recompute annual totals using thirteen four-week invoices and reject a comparison assuming twelve."},
+  "13": {"patterns":["0110-","011-1"],"control":"Compare raw run identifiers across teams and reject a rare-event confirmation reusing the original run."},
+  "14": {"patterns":["1111-","111-1","11-11"],"control":"Counterbalance prototype order across five paired tasks and check whether the speed advantage reverses."},
+  "15": {"patterns":["1--10","101-0"],"control":"Correct the first of two errors using the keyboard and verify the remaining summary link still works."},
+  "16": {"patterns":["11-10","-1110"],"control":"Tab to the control at 200% zoom and verify the sticky footer leaves focus visible."},
+  "17": {"patterns":["1--11","-1111"],"control":"Render ΐ and ΰ at both target widths and inspect for clipped accents or fallback fonts."}
+}

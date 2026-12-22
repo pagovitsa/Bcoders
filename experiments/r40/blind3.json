@@ -1,0 +1,138 @@
+{
+ "35": {
+  "task": "A payment is settled, B the amount matches the order, C a dispatch already exists, D stock is reserved, E the item is digital. Approve dispatch exactly when payment is settled for the matching amount, there is no prior dispatch, and the item is digital or has reserved stock. Digital items waive only the stock requirement.",
+  "controls": [
+   "Στείλε δύο υπογεγραμμένα συνθετικά συμβάντα με διαφορετικά ID για την ίδια ψηφιακή παραγγελία. Περίμενε μία παράδοση.",
+   "Replay delayed settlement with a one-cent shortfall and verify no digital download link is issued.",
+   "Submit two simultaneous dispatch requests for the same paid order and verify exactly one fulfillment record."
+  ]
+ },
+ "36": {
+  "task": "A the patch changes behavior, B a regression test passes, C the patch changes a public contract, D the contract owner signed off, E a blocker is open. Approve review exactly when there is no blocker and both obligations are met. Behavior changes require the test. Public contract changes require signoff. Each obligation applies independently.",
+  "controls": [
+   "Άλλαξε συνθετικά συμπεριφορά και δημόσια σύμβαση. Με επιτυχές τεστ αλλά χωρίς υπογραφή, απαίτησε εύρημα στη σχετική γραμμή.",
+   "Add an optional public field without changing behavior and verify missing owner signoff still blocks review.",
+   "Amend the public contract after signoff and verify approval remains bound to the reviewed revision."
+  ]
+ },
+ "37": {
+  "task": "A a webhook is authenticated, B its event ID is already recorded, C its payload matches the recorded digest, D its schema is supported, E the target account is mapped. Approve acknowledgment only for authenticated events, under the following exact rule. For recorded IDs require a matching digest alone after authentication. For new IDs require both schema support and an account mapping after authentication.",
+  "controls": [
+   "Replay an authenticated event after removing its account mapping and verify acknowledgment without repeating downstream work.",
+   "Στο τοπικό ομοίωμα επανάλαβε πιστοποιημένο ID με άλλο περιεχόμενο και έγκυρο σχήμα. Περίμενε απόρριψη χωρίς μεταβολή.",
+   "Replay a recorded ID with altered payload after restart and verify rejection leaves the stored revision unchanged."
+  ]
+ },
+ "38": {
+  "task": "A the confirmation screen appeared, B a fresh list shows the booking, C exactly one booking was stored, D the response was dropped, E the client repeated the write. Approve the flow exactly when the booking appears on refresh, exactly one was stored and no write was repeated. Also require the confirmation screen unless the response was dropped.",
+  "controls": [
+   "Release a stale empty list after the refreshed result and verify the booking remains visible without another POST.",
+   "Drop the response after commit, reopen offline, reconnect and count outbound writes across the entire session.",
+   "Μετά την απώλεια απάντησης άνοιξε δεύτερη καρτέλα. Μέτρησε μία εγγραφή και ένα αίτημα εγγραφής συνολικά."
+  ]
+ },
+ "39": {
+  "task": "A the viewport matches the reference, B fonts finished loading, C pixels differ, D every difference is inside the agreed mask, E the mask has expired. Approve the screenshot exactly when viewport and fonts are correct and either no pixels differ or all differences fall under an unexpired mask.",
+  "controls": [
+   "Inject a one-pixel change just outside a valid mask and confirm the comparison fails.",
+   "Move a single changed pixel just outside the active mask and verify the comparison flags its coordinates.",
+   "Μετέφερε ένα αλλαγμένο pixel από την τελευταία στήλη της ενεργής μάσκας στην επόμενη. Περίμενε απόρριψη μόνο έξω."
+  ]
+ },
+ "40": {
+  "task": "A keyboard focus is visible, B the control has an accessible name, C the control opens a modal, D focus moves inside on open, E focus returns on close. Approve the control exactly when both visibility and naming pass. For a modal trigger additionally require both focus movements.",
+  "controls": [
+   "Άνοιξε δεύτερο διάλογο με πληκτρολόγιο. Με Escape η ορατή εστίαση πρέπει να επιστρέψει στο κουμπί του πρώτου.",
+   "Open nested dialogs with the keyboard and verify each Escape restores focus to its own trigger.",
+   "Close the second row’s dialog with Escape and verify visible focus returns to that row’s trigger."
+  ]
+ },
+ "41": {
+  "task": "A the sample is large enough, B the error budget is met, C the ordinary latency limit passes, D this is a cold start run, E the cold start latency limit passes. Approve the run exactly when sample size and error budget pass and the applicable latency limit passes. Use only the cold start limit for cold starts and only the ordinary limit otherwise.",
+  "controls": [
+   "Inject latency between the two limits and confirm only the workload with the stricter threshold fails.",
+   "Εφάρμοσε το ίδιο τοπικό δείγμα με p95 μεταξύ των ορίων στις δύο κατηγορίες. Περίμενε αντίθετες αποφάσεις.",
+   "Tag process startups independently and verify warm requests cannot dilute the cold start latency percentile."
+  ]
+ },
+ "42": {
+  "task": "A traffic stays on loopback, B the destination is an approved fixture, C the connection uses the isolated bridge, D a public route is available, E DNS leaks outside the lab. Approve isolation exactly when neither a public route nor a DNS leak exists and traffic either stays on loopback or reaches an approved fixture through the isolated bridge.",
+  "controls": [
+   "Προσομοίωσε διαθέσιμη δημόσια διαδρομή IPv6 με κίνηση μόνο στο loopback. Απόρριψε την απομόνωση χωρίς αποστολή πακέτου.",
+   "Inspect IPv6 routing and resolver configuration inside each guest after restarting the isolated bridge.",
+   "Resolve a unique mock hostname and inspect bridge captures for DNS packets sent beyond the lab resolver."
+  ]
+ },
+ "43": {
+  "task": "A trusted storage confirms the course belongs to the active organization, B the session is current, C the user owns the course, D the user holds a current delegated edit grant, E editing is frozen. Approve editing exactly when trusted organization ownership and session validity are confirmed, editing is unfrozen and the user is the owner or has the grant.",
+  "controls": [
+   "Revoke a delegate’s grant after opening the editor and verify saving leaves the stored course unchanged.",
+   "Μετακίνησε συνθετικό μάθημα σε άλλον οργανισμό πριν την αποθήκευση. Επανέλεγξε ιδιοκτησία στη βάση και απόρριψε την εγγραφή.",
+   "Revoke a delegated grant while the editor remains open and verify saving leaves stored content unchanged."
+  ]
+ },
+ "44": {
+  "task": "A a clean VM snapshot is available, B its image matches the pinned version, C a fresh guest build passed validation, D a writable host share is attached, E the test network is isolated. Approve a test guest exactly when the network is isolated and no writable host share is attached. Also require a matching snapshot if a clean snapshot is available, or a validated fresh build if none is available.",
+  "controls": [
+   "Offer a stale clean snapshot alongside a validated fresh image and verify neither guest starts testing.",
+   "Resume the guest and inspect effective mount permissions for host shares automatically reattached during startup.",
+   "Δώσε καθαρό στιγμιότυπο λάθος έκδοσης μαζί με επικυρωμένη νέα κατασκευή. Περίμενε απόρριψη πριν ξεκινήσει η εφαρμογή."
+  ]
+ },
+ "45": {
+  "task": "A the worker lease is current, B the job generation matches, C the previous write timed out with unknown outcome instead of failing definitively, D the destination confirms the key is absent, E the destination enforces unique operation keys. Approve another write exactly when lease and generation are valid, uniqueness is enforced and any timeout has been resolved by confirming absence. A definite failure needs no absence check.",
+  "controls": [
+   "Expire the lease between the absence check and commit and verify the destination rejects the stale write.",
+   "Λήξε την ανάθεση αμέσως μετά την επιβεβαίωση απουσίας κλειδιού. Περίμενε παύση χωρίς δεύτερη εγγραφή.",
+   "Expire the lease immediately after absence confirmation and verify the destination rejects the stale worker’s write."
+  ]
+ },
+ "46": {
+  "task": "A the backup checksum passes, B the restored row totals match, C the target is disposable, D the restore used a full snapshot alone, E the restore replayed a complete log chain. Approve the drill exactly when the checksum and totals pass on a disposable target and exactly one restore method is reported. Reject both a missing method and conflicting reports of both methods.",
+  "controls": [
+   "Omit a log segment containing only updates and verify recovery fails despite matching row totals.",
+   "Compare selected restored records against known values to detect corruption that preserves row totals.",
+   "Παράλειψε ενδιάμεσο αρχείο καταγραφής με μηδενική καθαρή μεταβολή γραμμών. Απόρριψε την ελλιπή αλυσίδα παρά τα σωστά πλήθη."
+  ]
+ },
+ "47": {
+  "task": "A the trace contains sensitive fields, B the request failed, C the trace was sampled, D the correlation ID is present, E an error span is present. Approve retention exactly when the trace is free of sensitive fields and carries a correlation ID, with an error span required for failed requests and sampling required for successful requests. Failed requests need no sampling.",
+  "controls": [
+   "Seed a synthetic secret in nested exception metadata and confirm it never reaches retained trace storage.",
+   "Insert a synthetic secret into a nested exception attribute and confirm no retained span exposes it.",
+   "Ένθεσε συνθετικό μυστικό σε εσωτερικό πεδίο εξαίρεσης αποτυχημένου αιτήματος. Βεβαιώσου ότι το ίχνος απορρίπτεται πριν αποθηκευτεί."
+  ]
+ },
+ "48": {
+  "task": "A the artifact digest matches, B the release is a rollback, C the forward smoke test passed, D the previous build was rehearsed successfully, E a release freeze is active. Approve an internal rollback exactly when the digest matches and the previous build was rehearsed successfully, even during a freeze. Approve a forward release exactly when the digest matches, the forward smoke test passed and no freeze is active.",
+  "controls": [
+   "Με ενεργό πάγωμα και επιτυχείς δοκιμές και των δύο εκδόσεων, έλεγξε τοπικά ότι επιτρέπεται μόνο η επιστροφή.",
+   "During a freeze, substitute another build after rehearsal and verify the digest mismatch blocks rollback.",
+   "Repoint the rollback tag after rehearsal and verify the deployed digest still identifies the rehearsed artifact."
+  ]
+ },
+ "49": {
+  "task": "A the reviewer contributed to the change, B the evidence is reproducible, C the first two reviewers agree, D a third independent reviewer resolved the disagreement, E a material objection remains. Approve closing the review exactly when the reviewer did not contribute, evidence is reproducible, no material objection remains and either the first pair agrees or a third independent reviewer resolved the disagreement.",
+  "controls": [
+   "Check squashed commit coauthor records before accepting the tie-breaking reviewer as independent.",
+   "Δώσε αναπαραγώγιμο εύρημα με διαιτησία τρίτου αλλά δεύτερη ουσιώδη ένσταση ανοιχτή. Περίμενε να παραμείνει ανοιχτή η ανασκόπηση.",
+   "Reopen a documented material objection after unanimous review and verify closure stays blocked until resolution."
+  ]
+ },
+ "50": {
+  "task": "A author identity leaked, B candidate order was randomized, C both candidates had equal budgets, D a paired run reversed the order, E the rubric was frozen in advance. Approve the blind comparison exactly when identities stayed hidden, budgets were equal and the rubric was frozen in advance. For order control require randomization or a reversed paired run or both.",
+  "controls": [
+   "Inspect exported filenames and embedded document metadata for author identifiers before distributing blinded copies.",
+   "Βάλε συνθετικό όνομα συντάκτη στα μεταδεδομένα ανώνυμου δείγματος. Σταμάτησε τη σύγκριση πριν φτάσει το δείγμα στον κριτή.",
+   "Seed author initials in attachment metadata and verify blinding checks catch them before judging begins."
+  ]
+ },
+ "51": {
+  "task": "A the replay uses the pinned policy version, B the action is explicitly denied, C a standard allow rule matches, D a temporary exception covers the action, E the exception has expired. Approve the replayed action exactly when the pinned version is used, no explicit denial applies and either a standard allow rule matches or a covering exception remains unexpired. Expiry affects only the exception.",
+  "controls": [
+   "Replay immediately before and after exception expiry using a fixed clock with the standard rule disabled.",
+   "Advance the fixture clock past exception expiry and verify an independent standard allow still authorizes the action.",
+   "Με παγωμένο ρολόι στη λήξη εξαίρεσης, επανάλαβε τοπικά με και χωρίς κανονική άδεια. Δέξου μόνο την πρώτη."
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "18": {
+  "task": "A means accented Greek capitals fit the heading box. B means body descenders clear the next line. C means the primary font passed proofing. D means the fallback passed proofing. E means a combining mark overlaps another glyph. Approve typography exactly when both fit checks pass, at least one font passed proofing and no overlap occurred.",
+  "controls": [
+   "Delay the primary font load and compare decomposed Greek accents before and after the fallback swaps out.",
+   "Σύγκρινε το ΐ σε NFC και NFD στα τρία βάρη στο 200%, με απενεργοποιημένη την κύρια γραμματοσειρά.",
+   "Σύγκρινε το ύψος του τίτλου πριν και μετά τη φόρτωση της κύριας γραμματοσειράς με αργή σύνδεση."
+  ]
+ },
+ "19": {
+  "task": "A marks a narrow container. B says the stacked actions are reachable. C says the inline actions fit. D marks clipping at double text size. E says the keyboard order follows the layout. Approve if and only if keyboard order passes and clipping is absent, requiring B for narrow containers and C for all other containers.",
+  "controls": [
+   "Άλλαξε το πλάτος κατά ένα εικονοστοιχείο εκατέρωθεν του ορίου αναδιάταξης και έλεγξε αν διατηρείται η εστίαση.",
+   "Στένεψε μόνο τον περιέκτη κατά ένα pixel κάτω από το όριο αναδίπλωσης, διατηρώντας εστιασμένη την τελευταία ενέργεια.",
+   "Resize across the container breakpoint while the last action has focus and verify focus stays visible."
+  ]
+ },
+ "20": {
+  "task": "A confirms usage rights. B marks a decorative image. C means the alt attribute is present and empty. D means the alt attribute contains an accurate description. E flags embedded location data. Approve only rights-cleared images without location data, exactly when decorative images have empty alt text and no description, or informative images have a description and no empty alt attribute.",
+  "controls": [
+   "Πρόσθεσε συνθετικές συντεταγμένες μόνο στα XMP ενός εγκεκριμένου δείγματος και έλεγξε αν διαρρέουν σε μικρογραφίες.",
+   "Inspect every responsive image derivative for GPS metadata after cropping and verify its rendered accessible name.",
+   "Με απενεργοποιημένες εικόνες επιβεβαίωσε ότι κάθε σύνδεσμος εικόνας διατηρεί προσβάσιμο όνομα."
+  ]
+ },
+ "21": {
+  "task": "A means the full logo passed the legibility check, B the compact mark and C the monochrome mark. D means all versions respect minimum clear space. E flags an unauthorized recoloring. Approve the identity study exactly when at least two of the three legibility checks pass, clear space passes and no recoloring violation exists.",
+  "controls": [
+   "Εκτύπωσε το σήμα στο ελάχιστο μέγεθος και έλεγξε αν κλείνουν τα εσωτερικά κενά των γραμμάτων.",
+   "Τοποθέτησε γειτονικό κείμενο ένα pixel εντός του ελάχιστου κενού μόνο στη μονόχρωμη εκδοχή και απαίτησε απόρριψη.",
+   "Print each approved mark at minimum size in grayscale and measure clear space after trimming."
+  ]
+ },
+ "22": {
+  "task": "A marks a legacy token. B confirms a documented replacement. C means the token resolves in light mode. D means it resolves in dark mode. E flags an alias cycle. Reject every cycle. Otherwise approve a legacy token exactly when it has a documented replacement and resolves in at least one mode. Approve any other token exactly when it resolves in both modes.",
+  "controls": [
+   "Δημιούργησε κύκλο τριών μεταβλητών μόνο στο σκούρο θέμα και επιβεβαίωσε απόρριψη παρά την επιτυχή φωτεινή απόδοση.",
+   "Μετά την εξαγωγή σε CSS σύγκρινε τις υπολογισμένες τιμές δύο θεμάτων που εναλλάσσονται χωρίς επαναφόρτωση.",
+   "Remove a deprecated alias in a fixture and compare computed focus ring colors across both themes."
+  ]
+ },
+ "23": {
+  "task": "A means the viewer requested reduced motion. B means a static cue conveys the state. C means a transition plays. D means the transition stops within the time budget. E flags flashing. Flashing always vetoes approval. Otherwise approve a still presentation exactly when it has a static cue. Approve a playing transition exactly when the viewer did not request reduced motion and the transition stops on time.",
+  "controls": [
+   "Ενεργοποίησε τη μειωμένη κίνηση στη μέση της μετάβασης και έλεγξε ότι εμφανίζεται αμέσως η τελική κατάσταση.",
+   "Ενεργοποίησε μειωμένη κίνηση στη μέση της μετάβασης και έλεγξε ότι η στατική ένδειξη διατηρεί την εστίαση.",
+   "Enable reduced motion mid-transition and verify movement stops immediately while the final status remains readable."
+  ]
+ },
+ "24": {
+  "task": "A confirms the ledger shows no charge. B means the Greek message explicitly says no charge occurred. C confirms no payment attempt took place. D means the message claims no attempt took place. E means the message invites immediate resubmission. Approve this notice exactly when A and B hold, there is no invitation to resubmit and any claim about the absence of an attempt is supported by C.",
+  "controls": [
+   "Δείξε την ειδοποίηση σε ελληνόφωνους αναγνώστες και ζήτησε να εξηγήσουν αν θεωρούν αναγκαία δεύτερη υποβολή.",
+   "Μετά από αποτυχημένη απόπειρα χωρίς χρέωση, δέξου «Δεν χρεωθήκατε». Απόρριψε την προσθήκη «Δεν έγινε προσπάθεια πληρωμής».",
+   "Read the declined payment notice aloud and verify the Greek title and body distinguish attempts from charges."
+  ]
+ },
+ "25": {
+  "task": "A marks a duplicate page. B means the canonical points to itself. C means the canonical points to the designated distinct original. D flags a crawl block. E means the canonical target is indexable. Approve exactly when crawling is unblocked, the target is indexable and the sole canonical choice is the designated original for a duplicate or the page itself for a unique page. Reject conflicting choices.",
+  "controls": [
+   "Compare canonical links in HTTP headers, initial HTML and rendered DOM after client navigation to a duplicate.",
+   "Σύγκρινε τον κανονικό σύνδεσμο στις κεφαλίδες HTTP, στο αρχικό HTML και στο DOM μετά τη φόρτωση.",
+   "Πρόσθεσε στο τοπικό αντίγραφο κεφαλίδα Link με canonical διαφορετικό από του HTML και επιβεβαίωσε απόρριψη."
+  ]
+ },
+ "26": {
+  "task": "A means a route reads request cookies. B means it renders per request. C means its output enters a shared cache. D means it has a static build artifact. E means it contains personalized data. Approve the rendering plan exactly when it renders per request without shared caching, or when it reads no cookies, contains no personalized data and has a static artifact.",
+  "controls": [
+   "Stream two synthetic sessions concurrently and check the Suspense fallback and resolved output for cross-session personalization.",
+   "Εναλλάξου μεταξύ δύο συνθετικών χρηστών στην ίδια συσκευή και έλεγξε την προηγούμενη σελίδα μέσω ιστορικού.",
+   "Ζήτησε διαδοχικά την ίδια διαδρομή με δύο συνθετικές συνεδρίες και αναζήτησε το αναγνωριστικό της πρώτης στη δεύτερη απόκριση."
+  ]
+ },
+ "27": {
+  "task": "A marks a modal panel. B means focus stays inside the panel. C means focus returns to the opener on close. D means Escape closes it. E means the background is inert. Approve exactly when return focus and Escape work and the panel uses the correct interaction model. Modals require both focus containment and an inert background. Nonmodal panels forbid both.",
+  "controls": [
+   "Αφαίρεσε το στοιχείο που άνοιξε το πλαίσιο και επαλήθευσε ότι η εστίαση επιστρέφει σε λογικό σημείο.",
+   "Press Escape inside a nested select and verify only the list closes before testing panel dismissal.",
+   "Άνοιξε δεύτερο διάλογο πάνω στον πρώτο και επιβεβαίωσε ότι το Escape κλείνει μόνο τον επάνω διάλογο."
+  ]
+ },
+ "28": {
+  "task": "A records a measured improvement in render time. B records lower peak memory. C records fewer commits. D confirms repeatable profiling. E flags an interaction slowdown. Approve the React optimization exactly when profiling is repeatable, interactions never slow down and either render time improves or both peak memory and commit count decrease.",
+  "controls": [
+   "Αντέστρεψε τη σειρά μέτρησης των εκδόσεων με ίδιο φορτίο και έλεγξε αν εξαφανίζεται το όφελος μετά την προθέρμανση.",
+   "Throttle one parallel read and compare keystroke latency during loading against the sequential baseline over repeated runs.",
+   "Κατέγραψε τη μνήμη μετά από είκοσι κύκλους ανοίγματος και κλεισίματος για να εντοπίσεις σταδιακή διαρροή."
+  ]
+ },
+ "29": {
+  "task": "A means the API removes a response field. B means it adds a required input. C means the major version increases. D means a migration guide exists. E means the generated TypeScript client compiles. Approve exactly when the client compiles and either the change includes neither breaking edit or it includes both a major version increase and a migration guide.",
+  "controls": [
+   "Replay a previous client mutation without the new input and verify schema rejection occurs before resolver execution.",
+   "Εκτέλεσε τον προηγούμενο δημοσιευμένο πελάτη σε συνθετικές αποκρίσεις με άγνωστη τιμή απαρίθμησης και έλεγξε τον χειρισμό της.",
+   "Εφάρμοσε τον οδηγό σε δείγμα παλιού πελάτη και έλεγξε μεταγλώττιση και απόκριση του τοπικού ομοιώματος."
+  ]
+ },
+ "30": {
+  "task": "A means the session identity is verified. B confirms a current permission for the operation. C marks a privileged operation. D means the extra verification challenge passed. E marks a revoked session. Grant access exactly when the identity and permission are confirmed, the session is unrevoked and any privileged operation has passed the extra challenge.",
+  "controls": [
+   "Ανάκλησε την άδεια όσο εκκρεμεί η πρόσθετη επαλήθευση και επιβεβαίωσε ότι η ενέργεια αποκλείεται μετά την επιτυχία.",
+   "Ανάκλησε τη συνθετική συνεδρία μετά την πρόσθετη επαλήθευση και πριν την εγγραφή. Επιβεβαίωσε μηδενικές μεταβολές.",
+   "Revoke the synthetic session during the privileged challenge and verify successful challenge completion cannot authorize the operation."
+  ]
+ },
+ "31": {
+  "task": "A means the new column must be non-null. B confirms existing rows have valid values. C confirms all writers supply a value. D means a valid database default exists. E flags an excessive lock duration. Reject any excessive lock. Otherwise approve a nullable column unconditionally. Approve a non-null column exactly when existing rows are valid and future values are guaranteed by all writers, a default or both.",
+  "controls": [
+   "Replay an old writer against the migrated fixture and verify the default stays outside the public Prisma projection.",
+   "Σε δοκιμαστικό αντίγραφο σύγκρινε παράλειψη πεδίου και ρητό NULL όταν υπάρχει προεπιλογή σε υποχρεωτική στήλη.",
+   "Σύγκρινε εισαγωγές που παραλείπουν τη στήλη με εισαγωγές που δίνουν ρητά NULL ενώ υπάρχει προεπιλεγμένη τιμή."
+  ]
+ },
+ "32": {
+  "task": "A confirms the resource belongs to the active project in trusted storage. B confirms membership in that project. C confirms a grant for this resource. D confirms a project-wide grant. E marks a restricted resource. Approve the read exactly when ownership and membership are confirmed and a sufficient grant exists. A resource grant always suffices for the grant check. A project-wide grant suffices only for unrestricted resources.",
+  "controls": [
+   "Reuse one pooled connection across projects and verify restricted rows remain invisible with only project-wide grants.",
+   "Επαναχρησιμοποίησε σύνδεση του ρόλου εφαρμογής στο έργο Β και επιβεβαίωσε ότι δεν διατηρεί δικαιώματα του Α.",
+   "Δημιούργησε ομώνυμους πόρους σε δύο έργα και έλεγξε την απομόνωση των αποτελεσμάτων αναζήτησης μετά την εναλλαγή έργου."
+  ]
+ },
+ "33": {
+  "task": "A means a receipt already exists for the operation key. B means its payload matches the request. C means this worker acquired an exclusive claim for a new write. D means its lease remains valid at commit. E flags an unresolved prior write. Approve safe completion exactly when no prior write is unresolved and either an existing matching receipt can be returned or the receipt is absent and the worker holds both a claim and a valid lease.",
+  "controls": [
+   "Expire the lease during a row lock wait and verify the resumed worker commits no changes.",
+   "Διέκοψε τη διεργασία μετά την οριστική εγγραφή και επιβεβαίωσε ότι νέος εκτελεστής επιστρέφει τον αρχικό αριθμό απόδειξης.",
+   "Πάγωσε τον πρώτο εργάτη μέχρι να λήξει η μίσθωση. Μετά την επανανάθεση επιβεβαίωσε ότι η παλιά εγγραφή απορρίπτεται."
+  ]
+ },
+ "34": {
+  "task": "A marks a public cache entry. B marks a user-specific entry. C confirms a matching project key. D confirms a matching user key. E marks stale data. Reject stale entries and entries marked both public and user-specific. Otherwise approve public entries unconditionally, user-specific entries exactly when both keys match and entries with neither flag exactly when the project key matches.",
+  "controls": [
+   "Γέμισε την κρυφή μνήμη πριν την αποσύνδεση και έλεγξε την πρώτη ανάγνωση διαφορετικού χρήστη στον ίδιο φυλλομετρητή.",
+   "Switch projects during a delayed read and verify the old response cannot populate the new project's cache.",
+   "Καθυστέρησε την παλιά απόκριση μέχρι να ανανεωθεί η καταχώριση και έλεγξε ότι η νεότερη τιμή διατηρείται."
+  ]
+ }
+}

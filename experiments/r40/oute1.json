@@ -1,0 +1,22 @@
+{
+  "1": {"patterns":["101--","10-11"],"control":"Reopen the decision if removing the largest customer cohort reverses the measured benefit."},
+  "2": {"patterns":["10-0-","10--1","1-10-","1-1-1"],"control":"Replay a recent upstream error against the simulator and compare response fields before dispatch."},
+  "3": {"patterns":["11--1","0-111"],"control":"Follow predecessor links to the first proposal and flag cycles or broken links."},
+  "4": {"patterns":["111-0","11-10","1-110"],"control":"Check whether the lab copied conformance fixtures by comparing input hashes across both evidence sets."},
+  "5": {"patterns":["0011-","001-1"],"control":"Insert an anonymized duplicate under a different identifier and compare criterion scores before unblinding."},
+  "6": {"patterns":["1--10","-1010"],"control":"Interrupt rollback halfway through and compare restored records against the initial synthetic snapshot."},
+  "7": {"patterns":["10-1-","10--1","1-11-","1-1-1"],"control":"Replay a disputed decision after transfer and verify only the new owner can approve it."},
+  "7b": {"patterns":["1-10-","-1100","111-0"],"control":"Book one person under two specialist aliases and confirm the roster counts one distinct specialist."},
+  "7c": {"patterns":["1-0--","-10--","--011"],"control":"Submit two simultaneous requests for the same missing control and verify only one opens."},
+  "7d": {"patterns":["111-1","0-11-","0-1-1"],"control":"Add an assignment after handover review and verify retirement pauses until its transfer is agreed."},
+  "8": {"patterns":["10--0","011-0","01-10"],"control":"Reverse model order on a hidden subset and check whether warm caches explain the speed advantage."},
+  "9": {"patterns":["111--","-1-11"],"control":"Race two urgent jobs for the final emergency slot and reconcile the single winner against the ledger."},
+  "10": {"patterns":["1110-","11-11"],"control":"Open a historical article through a direct search link and verify its warning precedes actionable steps."},
+  "11": {"patterns":["111-0","11-10"],"control":"Compare archived and live revision identifiers to catch dates borrowed from an earlier edition."},
+  "12": {"patterns":["1-1-0","1--10","-11-0","-1-10"],"control":"Reconcile normalized annual totals against a synthetic invoice crossing the first usage surcharge threshold."},
+  "13": {"patterns":["0110-","011-1"],"control":"Compare random seeds and specimen identifiers across teams to detect accidental reuse in rare event reproductions."},
+  "14": {"patterns":["1111-","111-1","11-11"],"control":"Swap prototype execution order across the five tasks and report any change in the winning metrics."},
+  "15": {"patterns":["1--10","101-0"],"control":"Correct one of two errors using only the keyboard and verify no stale summary link remains."},
+  "16": {"patterns":["11-10","-1110"],"control":"At narrow width, tab through the translated form and check that sticky controls never obscure focus."},
+  "17": {"patterns":["1--11","-1111"],"control":"Render accented Greek capitals and lowercase vowels with dialytika at both widths and inspect clipping and fallback."}
+}

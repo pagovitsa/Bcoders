@@ -1,0 +1,19 @@
+{
+  "35": {"patterns":["1101-","110-1"],"control":"Replay delayed settlement with a one-cent shortfall and verify no digital download link is issued."},
+  "36": {"patterns":["0-0-0","0-110","110-0","11110"],"control":"Add an optional public field without changing behavior and verify missing owner signoff still blocks review."},
+  "37": {"patterns":["111--","10-11"],"control":"Replay a recorded ID with altered payload after restart and verify rejection leaves the stored revision unchanged."},
+  "38": {"patterns":["111-0","01110"],"control":"Release a stale empty list after the refreshed result and verify the booking remains visible without another POST."},
+  "39": {"patterns":["110--","11110"],"control":"Move a single changed pixel just outside the active mask and verify the comparison flags its coordinates."},
+  "40": {"patterns":["110--","11111"],"control":"Close the second row’s dialog with Escape and verify visible focus returns to that row’s trigger."},
+  "41": {"patterns":["1110-","11-11"],"control":"Inject latency between the two limits and confirm only the workload with the stricter threshold fails."},
+  "42": {"patterns":["1--00","01100"],"control":"Resolve a unique mock hostname and inspect bridge captures for DNS packets sent beyond the lab resolver."},
+  "43": {"patterns":["111-0","11010"],"control":"Revoke a delegate’s grant after opening the editor and verify saving leaves the stored course unchanged."},
+  "44": {"patterns":["11-01","0-101"],"control":"Offer a stale clean snapshot alongside a validated fresh image and verify neither guest starts testing."},
+  "45": {"patterns":["110-1","11111"],"control":"Expire the lease immediately after absence confirmation and verify the destination rejects the stale worker’s write."},
+  "46": {"patterns":["11110","11101"],"control":"Omit a log segment containing only updates and verify recovery fails despite matching row totals."},
+  "47": {"patterns":["01-11","0011-"],"control":"Insert a synthetic secret into a nested exception attribute and confirm no retained span exposes it."},
+  "48": {"patterns":["11-1-","101-0"],"control":"During a freeze, substitute another build after rehearsal and verify the digest mismatch blocks rollback."},
+  "49": {"patterns":["011-0","01010"],"control":"Reopen a documented material objection after unanimous review and verify closure stays blocked until resolution."},
+  "50": {"patterns":["011-1","00111"],"control":"Seed author initials in attachment metadata and verify blinding checks catch them before judging begins."},
+  "51": {"patterns":["101--","10010"],"control":"Advance the fixture clock past exception expiry and verify an independent standard allow still authorizes the action."}
+}
