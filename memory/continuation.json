@@ -1,71 +1,71 @@
 {
   "paused": false,
-  "phase": 39,
+  "phase": 40,
   "steps": [
-    "Σενάρια",
-    "Πειραματικά skills",
-    "Κλείδωμα σύγκρισης",
-    "Βασικά παραδοτέα",
-    "Παραδοτέα με οδηγίες",
+    "Σενάρια ρόλου 7",
+    "Ανάλυση απωλειών",
+    "Έρευνα πηγών",
+    "Πακέτα 51 ρόλων",
+    "Έλεγχος πακέτων",
+    "Τρεις συνθήκες",
+    "Εκτέλεση Next.js",
     "Τυφλή κρίση",
-    "Ανεξάρτητος έλεγχος",
-    "Απόφαση και αναίρεση",
-    "Ενσωμάτωση αποτελεσμάτων στην HQ"
+    "Απόφαση και αναίρεση"
   ],
   "completed": [
     {
-      "step": "R39.1",
+      "step": "R40.1",
       "verified": true,
-      "commit": "d5ad4e670549eb67140203943ad126b936918462",
-      "evidence": "experiments/r39/protocol.md"
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
     },
     {
-      "step": "R39.2",
+      "step": "R40.2",
       "verified": true,
-      "commit": "d5ad4e670549eb67140203943ad126b936918462",
-      "evidence": "experiments/r39/protocol.md"
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
     },
     {
-      "step": "R39.3",
+      "step": "R40.3",
       "verified": true,
-      "commit": "d5ad4e670549eb67140203943ad126b936918462",
-      "evidence": "experiments/r39/protocol.md"
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
     },
     {
-      "step": "R39.4",
+      "step": "R40.4",
       "verified": true,
-      "commit": "a3f738851c64f1e91ebef708faf5af44205fbb48",
-      "evidence": "experiments/r39/delivery.md"
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
     },
     {
-      "step": "R39.5",
+      "step": "R40.5",
       "verified": true,
-      "commit": "a3f738851c64f1e91ebef708faf5af44205fbb48",
-      "evidence": "experiments/r39/delivery.md"
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
     },
     {
-      "step": "R39.6",
+      "step": "R40.6",
       "verified": true,
-      "commit": "af5ad602c3f25a8128388dd6fc5fdad0ce269058",
-      "evidence": "experiments/r39/README.md"
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
     },
     {
-      "step": "R39.7",
+      "step": "R40.7",
       "verified": true,
-      "commit": "af5ad602c3f25a8128388dd6fc5fdad0ce269058",
-      "evidence": "experiments/r39/README.md"
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
     },
     {
-      "step": "R39.8",
+      "step": "R40.8",
       "verified": true,
-      "commit": "af5ad602c3f25a8128388dd6fc5fdad0ce269058",
-      "evidence": "experiments/r39/README.md"
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
     },
     {
-      "step": "R39.9",
+      "step": "R40.9",
       "verified": true,
-      "commit": "af5ad602c3f25a8128388dd6fc5fdad0ce269058",
-      "evidence": "experiments/r39/README.md"
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
     }
   ],
   "active": null
