@@ -1,0 +1,55 @@
+{
+  "scope": "original patches, not final reviewed source",
+  "artifacts": [
+    {
+      "project": "office-cc1db05e-d146-4a05-9dcf-1573473d4c47",
+      "actor": 29,
+      "revision": "06bbf58b37fd51a3a58086cccec687ae0def5f53",
+      "session": "eb41564ab1196c27caaeb5ed79044562c6584efd3296a2fbc9de903a170df6c6",
+      "request": "25bf7eb8eeca70a69a1d15559ef1ab735ee64621d49634284f4701edbbfe0fdf",
+      "receipt": "18a6ef97df5eb9f40a9647e8a65963d41170e7b5feda588c0ef3a88b287b7d1e",
+      "files": {
+        "lib/domain.ts": "7ed39fd9210423e0d344316753b969bdbd9b6c3dac2b9f34ef1f3931409b3bcd"
+      }
+    },
+    {
+      "project": "office-cc1db05e-d146-4a05-9dcf-1573473d4c47",
+      "actor": 27,
+      "revision": "06bbf58b37fd51a3a58086cccec687ae0def5f53",
+      "session": "fbcbc002d10f461ef0c9923f06f7dcc2c444f136cf6bad0d83d4cd28b400086f",
+      "request": "83293afdb02c23cae5ec3fe41d2ca0803deb94dcbb510d3e5fb67f956ec8af72",
+      "receipt": "c89d9ba7dc1f80e84137b8b6f02e6492f35c3dcd2f97adf01122022652cab16d",
+      "files": {
+        "lib/domain.ts": "7ed39fd9210423e0d344316753b969bdbd9b6c3dac2b9f34ef1f3931409b3bcd",
+        "app/page.tsx": "51b23c200c52ef834bb9bcb50b10bdaf5111632f0edd08064affffc21e1bbac6",
+        "app/layout.tsx": "a7eab5a54b746f6d669f32a73d1fccbe98feebb0768391ff76dd8afaa29e4b70",
+        "app/style.css": "8e05612af401d701da7759f841776a4cdff5c94f389b4fcafef7778c5f632d81"
+      }
+    },
+    {
+      "project": "office-979050be-36df-48b0-8b77-a51638ea93e9",
+      "actor": 29,
+      "revision": "06bbf58b37fd51a3a58086cccec687ae0def5f53",
+      "session": "f82d5e9f3a7f3aaab7cf1145bee1ae0577509380ab49a63919732e70d65a914d",
+      "request": "5f279b71376e09e1aa458fd27da8010dbf3021c214ecb32cb6be34217f3b4587",
+      "receipt": "51a188a582b4163cd60286e99f188322a0c776ee982db6b5db7d95d6087cb925",
+      "files": {
+        "lib/domain.ts": "0df9c2a0c38a44143dbed5737e46735b9fc09fe9261b4ea7e59f40507f129fc4"
+      }
+    },
+    {
+      "project": "office-979050be-36df-48b0-8b77-a51638ea93e9",
+      "actor": 27,
+      "revision": "06bbf58b37fd51a3a58086cccec687ae0def5f53",
+      "session": "289420f89780f4340f43af54adefecb703f1abe8b112108de4f9cff7bee47c4a",
+      "request": "bb0f2b679b98e2ca94786124c17df4fafe473c9271c13148fc54ca28bd6ea301",
+      "receipt": "bf9aaa60493082315cc16a2fdc6ae8c8e53ad96087cb458504ba3aa08b1567ca",
+      "files": {
+        "lib/domain.ts": "0df9c2a0c38a44143dbed5737e46735b9fc09fe9261b4ea7e59f40507f129fc4",
+        "app/page.tsx": "67200b1f260f3f4cf6e4fc2dd0f8e06a90ccac8cce13f9bc37ed2593c7dc7fcb",
+        "app/layout.tsx": "a8185d16c209a5b4b5ef4b549f8dc795369b8b0b80063cdbb3845ddf14230096",
+        "app/style.css": "9d416b8e3c209dca65b8be052a230547be2447b2f21d8c36b8a536f70d5a7af1"
+      }
+    }
+  ]
+}

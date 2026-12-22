@@ -33,5 +33,9 @@ for phase in baseline first second;do grep -q "^MUSEUM $phase " "$out/maintenanc
 (cd clients && bash check.sh "$deps/java") >"$out/clients.log" 2>&1
 grep -qx PASS "$out/clients.log"
 [[ $(grep -c '^PASS digital voucher ' "$out/clients.log") == 6 ]]
+bash pair/lab.sh "$deps/cache" >"$out/pair.log" 2>&1
+grep -qx 'PASS pair repair' "$out/pair.log"
+grep -qx 'PASS pair library' "$out/pair.log"
+[[ $(grep -c '^PREVIEW ' "$out/pair.log") == 4 ]]
 sha256sum "$out"/*.log >"$out/logs.sha256"
 echo PASS
