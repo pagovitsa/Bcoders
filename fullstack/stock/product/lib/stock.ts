@@ -48,12 +48,18 @@ export async function move(user: Actor, order: Movement) {
       where: { warehouse, sku, available: { gte: quantity } }, data: { available: { decrement: quantity } }
     })
     if (!updated.count) reject(409, 'Δεν επαρκεί το απόθεμα. Ελέγξτε τη διαθεσιμότητα.')
-    if ('warehouse' in order) return tx.reservation.create({ data: { ...order, userId }, select: reservation })
+    if ('warehouse' in order) {
+      const [saved] = await tx.reservation.createManyAndReturn({ data: [{ ...order, userId }], select: reservation })
+      if (!saved) reject(500, 'Η δέσμευση δεν αποθηκεύτηκε.')
+      return saved
+    }
     const incoming = await tx.stock.updateMany({
       where: { warehouse: order.to, sku }, data: { available: { increment: quantity } }
     })
     if (!incoming.count) reject(404, 'Δεν βρέθηκε προορισμός.')
-    return tx.transfer.create({ data: { ...order, userId }, select: transfer })
+    const [saved] = await tx.transfer.createManyAndReturn({ data: [{ ...order, userId }], select: transfer })
+    if (!saved) reject(500, 'Η μεταφορά δεν αποθηκεύτηκε.')
+    return saved
   }, { isolationLevel: 'ReadCommitted' })
 }
 
@@ -66,9 +72,14 @@ export async function restore(user: Actor, id: string) {
     })
     const row = await tx.reservation.findFirst({ where: { warehouse, id }, select: reservation })
     if (!row) reject(404, 'Η δέσμευση δεν βρέθηκε.')
-    if (changed.count) await tx.stock.update({
-      where: { warehouse_sku: { warehouse, sku: row.sku } }, data: { available: { increment: row.quantity } }
-    })
+    // A replay sees a returned row. A suppressed update leaves a live reservation.
+    if (!row.returned) reject(500, 'Η επιστροφή δεν αποθηκεύτηκε.')
+    if (changed.count) {
+      const restored = await tx.stock.updateMany({
+        where: { warehouse, sku: row.sku }, data: { available: { increment: row.quantity } }
+      })
+      if (restored.count !== 1) reject(500, 'Το απόθεμα δεν ενημερώθηκε.')
+    }
     return row
   }, { isolationLevel: 'ReadCommitted' })
 }

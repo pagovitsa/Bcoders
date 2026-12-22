@@ -66,10 +66,15 @@ app node node_modules/eslint/bin/eslint.js app lib
 app node node_modules/typescript/bin/tsc --noEmit
 app node node_modules/next/dist/bin/next build --webpack
 cases=("$phase")
+if [[ $suite == stock && $phase == first ]]; then cases=(writes first); fi
 if [[ $suite == transfer && $phase == second ]]; then cases=({01..12} mutant{01..09}); fi
 failed=0
 for scenario in "${cases[@]}";do
  database=product
+ if [[ $scenario == writes ]];then
+    database=write_test
+    sql -d postgres -c 'CREATE DATABASE write_test TEMPLATE product OWNER nobody'
+ fi
  args=()
  if [[ $suite == transfer && $phase == second ]];then
     database="case$scenario"
@@ -105,6 +110,8 @@ for scenario in "${cases[@]}";do
     fi
  elif [[ $suite == eight ]];then
     source /study/eight/qa.sh
+ elif [[ $scenario == writes ]];then
+    source /study/stock/writes.sh
  else
     qa
  fi
