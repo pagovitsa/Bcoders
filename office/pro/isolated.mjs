@@ -36,7 +36,7 @@ export function verify(request,proof,revision,now){
   if(request.office==='roleEvidence'){
     const goal=JSON.parse(request.goal)
     const actor=goal.mode==='author'?goal.role:goal.reviewer
-    if([15,16,30,33,39,40,43].includes(actor)||proof.scope!==undefined){
+    if([15,16,30,33,39,40,43,46].includes(actor)||proof.scope!==undefined){
       requireSafe(examination(request,proof,actor,revision,now),'CONFIG_HOLD')
     }else{
       requireSafe([2,5,26,27,29,31,36,38,45,48,49].includes(actor),'CONFIG_HOLD')

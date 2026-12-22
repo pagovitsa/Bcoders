@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +12,7 @@ const script = fileURLToPath(new URL("./server.mjs", import.meta.url));
 const date = offset => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
 const stay = { room: "cove", arrival: date(30), departure: date(33), guests: 2, key: "attempt_1" };
 
-async function fixture(t) {
+async function fixture(t, snapshot) {
   const cwd = mkdtempSync(join(tmpdir(), "avlaki-"));
   const children = new Set();
   const stop = async child => {
@@ -64,12 +64,13 @@ async function fixture(t) {
     return { request, session, stop: () => stop(child) };
   }
 
+  if (snapshot) writeFileSync(join(cwd, "hotel.sqlite"), readFileSync(snapshot), { mode: 0o600, flag: "wx" });
   const app = await start();
   for (const file of ["owner.key", "hotel.sqlite"]) {
     assert.equal(statSync(join(cwd, file)).mode & 0o777, 0o600);
   }
   db = new DatabaseSync(join(cwd, "hotel.sqlite"));
-  return { ...app, start, db, owner: readFileSync(join(cwd, "owner.key"), "utf8").trim() };
+  return { ...app, start, db, cwd, owner: readFileSync(join(cwd, "owner.key"), "utf8").trim() };
 }
 
 test("last room across two independent processes, restart, replay, cancellation and adjacency", async t => {
@@ -168,4 +169,34 @@ test("guest boundaries, session expiry, request scope and private files", async 
   app.db.exec("UPDATE guests SET expires=1");
   assert.equal((await app.request("/api/bookings", me)).status, 401);
   assert.equal((await app.request("/api/bookings", me, stay)).status, 401);
+});
+
+test("two hotel installations, concurrent cancellations and replay after clean restore", async t => {
+  const a = await fixture(t);
+  const b = await fixture(t);
+  const [alice, bob] = await Promise.all([a.session(), b.session()]);
+  const created = await a.request("/api/bookings", alice, stay);
+  assert.equal(created.status, 201);
+  const code = created.booking.id;
+  const cancel = "/api/bookings/" + code + "/cancel";
+  const missing = "/api/bookings/00000000-0000-0000-0000-000000000000/cancel";
+  const absent = await b.request(missing, bob, {});
+  assert.equal(absent.status, 404);
+  assert.deepEqual(await b.request(cancel, bob, {}), absent);
+  assert.deepEqual((await b.request("/api/bookings", bob)).bookings, []);
+  assert.equal((await b.request("/api/reconcile", bob, { key: stay.key })).booking, null);
+  assert.equal((await a.request("/api/bookings", alice)).bookings[0].status, "active");
+  assert.equal((await b.request("/api/bookings", bob, stay)).status, 201);
+  const second = await a.start();
+  const replies = await Promise.all([a.request(cancel, alice, {}), second.request(cancel, alice, {})]);
+  assert.deepEqual(replies.map(r => [r.status, r.booking.status]), [[200, "cancelled"], [200, "cancelled"]]);
+  assert.equal((await a.request("/api/reconcile", alice, { key: stay.key })).booking.status, "cancelled");
+  assert.equal((await b.request("/api/bookings", bob)).bookings[0].status, "active");
+  const snapshot = join(a.cwd, "snapshot.sqlite");
+  a.db.prepare("VACUUM INTO ?").run(snapshot);
+  const restored = await fixture(t, snapshot);
+  assert.equal((await restored.request("/api/bookings", alice, { ...stay, key: "after_restore" })).status, 201);
+  assert.equal((await restored.request(cancel, alice, {})).booking.status, "cancelled");
+  assert.equal((await restored.request("/api/bookings", alice, { ...stay, key: "overbooking" })).status, 409);
+  assert.equal(restored.db.prepare("SELECT count(*) n FROM bookings WHERE status='active'").get().n, 1);
 });

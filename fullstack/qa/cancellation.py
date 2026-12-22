@@ -21,7 +21,13 @@ def main():
     assert all(empty[i] == 1 for i in legs)
     ticket = seller.call("bookings", booking(*legs))
     payload = {"code": ticket["code"]}
-    foreign.call("cancel", payload, expected=404)
+    missing = "A" * len(ticket["code"])
+    assert missing != ticket["code"]
+    assert foreign.call("vouchers?code=" + ticket["code"], expected=404) == foreign.call(
+        "vouchers?code=" + missing, expected=404)
+    assert foreign.call("cancel", payload, expected=404) == foreign.call(
+        "cancel", {"code": missing}, expected=404)
+    assert b.call("report") == foreign_before
     assert available(a) == full and lookup(reseller, ticket["code"]) == ticket
     reseller.call("bookings", booking(*legs), expected=409)
 

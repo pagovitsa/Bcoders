@@ -70,7 +70,7 @@ test('isolated permit pins exact role evidence request and expires',()=>{
 import {examination} from './assessment.mjs'
 test('temporary examination binds project, actor, mode, digest and lifetime',()=>{
  const project='office-000eed8d-9437-499b-86e5-939974b64b92'
- const approved={flow:[15],screens:[16,39],access:[30,43],atomic:[33],interface:[40],privacy:[43]}
+ const approved={flow:[15],screens:[16,39],access:[30,43],atomic:[33],interface:[40],privacy:[43],restore:[46]}
  for(const spec of assignments){
   const {author,review}=pair(spec,project)
   for(const item of [author,review]){
