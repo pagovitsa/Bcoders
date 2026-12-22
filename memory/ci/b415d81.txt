@@ -1,0 +1,21 @@
+b415d8163a5d9f2e8459225e3a2e11a401f54331 38e33eb7b409f72181125e2c04960843df6ad1ce
+2026-12-22T08:27:07Z
+2026-12-22T08:32:22Z
+Ubuntu VM · CI PASS · T12 guest reboot BLOCKED (separate acceptance)
+Synthetic fixtures only. No live model or role certification in this CI report.
+5eb17534e1d1004737381044942f0f609221e9048291143c8cc88a53bcd092ad  verified.txt (original VM capture)
+PASS 51 versioned roles, 11 offices, six draft mappings, no promoted skills
+PASS 51 synthetic evidence filters, 306 checks, no live certifications
+324bf149ece702b2b50832bb787c28896433e17ea98167736c4d33a9e4f5e937  p1-evidence.json
+01943837e0cb6ca9908db6e76c1247897c45238d11fdd5e5abffbf9ed8c28566  ../post-b415d8163a5d9f2e8459225e3a2e11a401f54331.log
+b8a99d52ae34b02554f4e336eb1f387d61317033840ddf634394af1733806e6e  clients.log
+57d63794a3ff3f98e73d914b2db61fa689115ac1a8f76744deeec11a66804ecc  maintenance.log
+242fae6781d23e4c669f95749b0b21e25d5161343a22856ccbba1f620fe3225f  pair.log
+d1d3d26911bd24d2d8a1fe7d19d8778a7de8405b21c424e5a2ae306fe7feca83  stock.log
+37895eef9abbe68339eb56bd8d1bf0f5b4dbcd5054f444fb0ee3525fc09115b8  transfer.log
+PASS pair repair
+PASS pair library
+END unit
+END pair
+END counter
+END intake
