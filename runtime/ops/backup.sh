@@ -36,6 +36,9 @@ WHERE n.nspname IN ('public','pgboss') AND relkind IN ('r','p') AND NOT relispar
 ORDER BY n.nspname,c.relname \gexec
 SQL
 schema(){ core -c "SELECT hash||'  db/'||id FROM public.migrations ORDER BY id"; }
+validate(){
+  /opt/bcoders/node/bin/node "$runtime/ops/check-schema.mjs" "$1" "$tmp/catalog"
+}
 if [[ $1 == backup || $1 == scheduled ]]; then
   if [[ $1 == scheduled ]]; then
     paused=$(core -c 'SELECT paused FROM public.control')
@@ -50,7 +53,7 @@ if [[ $1 == backup || $1 == scheduled ]]; then
   cd "$tmp/save"
   cp "$runtime"/{policy.toml,roles.json,revision} .
   if [[ -f $runtime/pro/config.toml ]]; then cp "$runtime/pro/config.toml" pro.toml; fi
-  (cd "$runtime"; sha256sum db/*.sql) > migrations
+  cp "$runtime/catalog.sql" "$tmp/catalog.sql"
   # Export one snapshot to pg_dump and the state comparison. A second query after
   # the dump could already include a new task or receipt.
   sql <<'SQL'
@@ -60,6 +63,9 @@ SELECT pg_export_snapshot() snap \gset
 \setenv SHOT :snap
 SELECT floor(extract(epoch FROM transaction_timestamp())*1000)::bigint \g started
 SELECT hash||'  db/'||id FROM public.migrations ORDER BY id \g applied
+SET LOCAL search_path=public;
+\o ../catalog
+\i ../catalog.sql
 \o state
 \i ../state.sql
 \o
@@ -67,7 +73,8 @@ SELECT hash||'  db/'||id FROM public.migrations ORDER BY id \g applied
 COMMIT;
 SQL
   test -f complete
-  cmp applied migrations
+  validate applied
+  cp applied migrations
   pg_restore -l studio.dump >/dev/null
   sha256sum -- * > ../checks
   mv ../checks SHA256SUMS
@@ -100,13 +107,13 @@ snapshots=([0-9]*Z)
 snapshot=${2:-${snapshots[-1]}}
 [[ $snapshot =~ ^[0-9]{8}T[0-9]{9}Z$ && ! -L $snapshot ]] || { echo 'Δεν υπάρχει ολοκληρωμένο αντίγραφο.' >&2; exit 1; }
 cd "$snapshot"
-live=$(core -c 'SELECT count(*) FROM public.events' 2>/dev/null || true)
-incident=$(date +%s%3N)
 test -f complete
 sha256sum --quiet -c SHA256SUMS
 started=$(<started)
 [[ $started =~ ^[0-9]{13}$ ]]
-rpo=$((incident - started))
+if sql -f "$runtime/ops/inventory.sql" > "$tmp/probe" 2>/dev/null; then
+  mv "$tmp/probe" "$tmp/source"
+fi
 # The private socket cannot be reached by any production worker or coordinator.
 export PGHOST=$tmp PGPORT=55428 PGDATABASE=restore_test
 initdb -D "$tmp/cluster" --locale=C.UTF-8 --auth-local=peer --auth-host=reject --data-checksums >/dev/null
@@ -121,10 +128,12 @@ core -f "$tmp/state.sql" > "$tmp/after"
 cmp state "$tmp/after"
 schema > "$tmp/schema"
 cmp migrations "$tmp/schema"
+cmp applied "$tmp/schema"
+core -c 'SET search_path=public' -f "$runtime/catalog.sql" > "$tmp/catalog"
+validate "$tmp/schema"
 core -f "$runtime/ops/restore-check.sql"
+sql -f "$runtime/ops/inventory.sql" > "$tmp/restored"
 deliveries=$(core -c 'SELECT count(*) FROM public.deliveries')
-lost=null
-if [[ $live =~ ^[0-9]+$ ]]; then lost=$((live - $(core -c 'SELECT count(*) FROM public.events'))); fi
 # Only the disposable cluster can reach this upgrade probe.
 core -c 'UPDATE public.control SET paused=true,ai_paused=true'
 [[ $(core -c 'SELECT paused AND ai_paused FROM public.control') == t ]]
@@ -146,7 +155,7 @@ SQL
   [[ $(sql -c "SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='control' AND column_name='t13_probe'") == 0 ]]
   core -c "INSERT INTO public.migrations(id,hash) VALUES ('999-t13.sql','incompatible')"
   schema > "$tmp/schema"
-  if cmp -s migrations "$tmp/schema"; then exit 1; else test $? -eq 1; fi
+  if validate "$tmp/schema" 2>/dev/null; then exit 1; fi
 fi
 [[ $(core -c 'SELECT paused AND ai_paused FROM public.control') == t ]]
 pg_ctl -D "$tmp/cluster" -m fast -w stop >/dev/null
@@ -156,8 +165,5 @@ if [[ $1 == standby ]]; then
   mv -T "$tmp/cluster" "$target"
   printf '{"standby":"%s","paused":true,"deliveries":%s}\n' "$target" "$deliveries"
 else
-  within=false
-  if [[ $lost != null ]] && (( lost >= 0 && rpo >= 0 && rpo <= 900000 && rto > 0 && rto <= 7200000 )); then within=true; fi
-  printf '{"snapshot":"%s","rpo_ms":%d,"rto_ms":%d,"events_lost":%s,"deliveries":%s,"rollback":true,"incompatible_rejected":true,"paused":true,"within_target":%s}\n' \
-    "$snapshot" "$rpo" "$rto" "$lost" "$deliveries" "$within"
+  python3 -I -B "$runtime/ops/recovery.py" "$tmp" "$snapshot" "$started" "$rto" "$deliveries"
 fi

@@ -1,21 +1,23 @@
 // Run as bc-core inside an empty, disposable database owned by the test operator.
 import assert from 'node:assert/strict'
 import {randomUUID} from 'node:crypto'
-import {pool,one,lab,file,tx,roles} from '../current/runtime/db.mjs'
-import {initialize,enqueue,recover,finish,prompt,buildKey,runBuild} from './manager.mjs'
+import {pool,one,lab} from '../current/runtime/db.mjs'
+import {initLab} from './lab-db.mjs'
+import {command as control} from '../current/runtime/queue.mjs'
+import {reconcile} from './reconcile.mjs'
+import {initialize,enqueue,recover,finish,prompt,buildKey,runBuild,claim} from './manager.mjs'
 import {contractFor} from './pro/office.mjs'
 import {inspectZip} from './quality.mjs'
 import {operate,overview} from './operations.mjs'
-import {compare,decisionGate,edition,isBuild} from './procedures.mjs'
-import {prepare,evolution} from './evolution.mjs'
+import {compare,decisionGate,fingerprint,edition,isBuild} from './procedures.mjs'
+import {evolution} from './evolution.mjs'
 import {assurance,validity} from './evidence.mjs'
 import {insights} from './insights.mjs'
 import {organize,board} from './company.mjs'
 
 assert.match(lab||'',/^lab_[a-z0-9]{6,20}$/)
 assert.equal((await one(pool,"SELECT to_regclass('public.control') missing")).missing,null)
-await pool.query(file('db/001.sql'))
-for(const role of roles)await pool.query('INSERT INTO roles VALUES($1,1,$2,false)',[role.id,role])
+await initLab()
 await initialize(pool)
 await initialize(pool)
 let id=randomUUID()
@@ -50,16 +52,16 @@ assert.equal(await count('office_design_notes'),1)
 assert.equal(await count('office_project_requests'),1)
 const job=()=>one(pool,'SELECT j.*,m.body,m.seq FROM office_jobs j JOIN office_messages m USING(id) WHERE j.id=$1',[id])
 async function take(){
- const lease=randomUUID()
  const j=await job()
  assert.equal(j.state,'queued')
- await tx(async c=>{
-  if(!isBuild(j.stage))await c.query('UPDATE control SET active_ai=$1',[lease])
-  await c.query("UPDATE office_jobs SET state='running',lease=$1,deadline=now()+interval '60 seconds' WHERE id=$2",[lease,id])
-  await c.query('INSERT INTO office_attempts(lease,job,stage) VALUES($1,$2,$3)',[lease,id,j.stage])
-  await prepare(c,{...j,lease})
- })
+ if(!isBuild(j.stage))await pool.query(`UPDATE control SET ai=$1,measured_at=now(),next_check=NULL WHERE active_ai IS NULL`,
+   [{allowed:true,expiresAt:new Date(Date.now()+60000)}])
+ assert.equal((await claim())?.id,id)
  return job()
+}
+async function global(action){
+ const {version}=await one(pool,'SELECT version FROM control')
+ await control({action,project:'all',version,requestId:randomUUID()})
 }
 const plan={intent:'create',reply:'Δοκιμή',teams:[{lead:15,question:'Ροή',workers:[{role:16,task:'Αντίθεση'}]},{lead:26,question:'Διεπαφή',workers:[]}],
  mode:'A',reason:'Συνδυασμός',risk:'internal',coordination:'project-lead',title:'Δοκιμή',brief:'Αύξηση μετρητή',checks:[
@@ -117,7 +119,24 @@ await answer('author',{source:code})
 const afterRepair=await evolution(pool)
 assert(afterRepair.graph.direct>=1&&afterRepair.graph.related>=1)
 await answer('critique',review)
+const stale=await take()
+const building=runBuild(stale)
+await global('pause')
+await global('resume')
+const staleResult=await building
+assert(staleResult.digest)
+await finish(stale,staleResult)
+assert.equal(await count('office_deliveries'),0)
+assert.equal(await count('office_certificates'),0)
+assert.equal((await job()).stage,'quality')
+assert.equal((await one(pool,'SELECT result FROM office_attempts WHERE lease=$1',[stale.lease])).result.revoked,true)
+const scoped=await take()
+assert.equal(await command('pause',scoped.version),200)
+assert.equal(await command('resume',(await version()).version),200)
+await finish(scoped,staleResult)
+assert.equal((await job()).state,'queued')
 const after=await take()
+await global('pro-pause')
 const result=await runBuild(after)
 const otherCriteria=structuredClone(after)
 otherCriteria.context.plan.checks[1].value='100'
@@ -125,11 +144,16 @@ assert.notEqual(buildKey(otherCriteria),result.key)
 assert.notEqual(buildKey({...after,lease:randomUUID()}),result.key)
 assert.equal(result.failure,undefined)
 assert(decisionGate(after.context,result))
+const emptyPlan={...after.context.plan,checks:[]}
+assert(!decisionGate({...after.context,plan:emptyPlan,criteriaHash:fingerprint(emptyPlan)},{...result,qa:12}))
 assert(!decisionGate({...after.context,reviewed:'foreign'},result))
 assert(!decisionGate({...after.context,critique:{verdict:'repair'}},result))
 assert(!decisionGate(after.context,{...result,digest:'wrong'}))
 await assert.rejects(inspectZip(result.archive,'0'.repeat(64),result.sourceHash,[]),/zip-integrity/)
 await finish(after,result)
+await global('pro-resume')
+await assert.rejects(finish(stale,staleResult),/ownership/)
+assert.equal(await count('office_certificates'),1)
 assert.equal(await count('office_deliveries'),1)
 assert.equal((await job()).state,'done')
 const delivery=(await board()).project
@@ -150,17 +174,24 @@ assert.equal(chat.office,'conversation')
 assert(!chat.goal.includes(note.text))
 assert.throws(()=>contractFor(chat).proposal(JSON.stringify({intent:'create',reply:'OK'})),/INVALID_OUTPUT/)
 assert.equal(JSON.parse(contractFor(chat).proposal(JSON.stringify({intent:'reply',reply:'OK'}))).reply,'OK')
-await pool.query("UPDATE office_jobs SET state='running',lease=$1,deadline=now()+interval '60 seconds' WHERE id=$1",[invalid])
-await pool.query('UPDATE control SET active_ai=$1,measured_at=NULL',[invalid])
-await finish({id:invalid,lease:invalid,stage:'manager',context:{}},{allowed:false,started:false,reasons:['INVALID_REQUEST']})
+await pool.query('UPDATE control SET ai=$1,measured_at=now()',[{allowed:true,expiresAt:new Date(Date.now()+60000)}])
+const rejected=await claim()
+assert.equal(rejected.id,invalid)
+await pool.query('UPDATE control SET measured_at=NULL')
+await finish(rejected,{allowed:false,started:false,reasons:['INVALID_REQUEST']})
 assert.equal((await one(pool,'SELECT state FROM office_jobs WHERE id=$1',[invalid])).state,'held')
 assert.deepEqual(await one(pool,'SELECT active_ai, measured_at FROM control'),{active_ai:null,measured_at:null})
 await enqueue({id:other,text:'Διακοπή'})
-await pool.query("UPDATE office_jobs SET state='running',lease=$2 WHERE id=$1",[other,other])
-await pool.query('UPDATE control SET active_ai=$1',[other])
+await pool.query('UPDATE control SET measured_at=now()')
+const crashed=await claim()
+assert.equal(crashed.id,other)
 await recover()
 assert.equal((await one(pool,'SELECT state FROM office_jobs WHERE id=$1',[other])).state,'held')
-assert.equal((await one(pool,'SELECT active_ai FROM control')).active_ai,other)
+assert.equal((await one(pool,'SELECT active_ai FROM control')).active_ai,crashed.lease)
+const operator={operator:true,idle:true}
+const [pending]=await reconcile('list',null,operator)
+assert.equal(pending.lease,crashed.lease)
+assert.equal(await reconcile('apply',{...pending,action:'archive',reason:'simulated restart'},operator),'resolved')
 await pool.query("UPDATE office_jobs SET context=context||'{\"withdrawn\":true}' WHERE state='held'")
 assert.equal((await board()).project.id,id)
 const fresh={id:randomUUID(),text:'Νέο έργο μόνο'}
@@ -179,7 +210,6 @@ assert.equal((await overview()).day.lessons,1)
 const report=await one(pool,"SELECT count(*)::int n FROM office_deliveries")
 assert.equal(report.n,1)
 console.log('PASS isolated office, simulated AI, real build, faulty counter rejected, corrected release',result.qa,result.review)
-await pool.query('UPDATE control SET active_ai=NULL') // isolate the deliberate interrupted call above
 // A second independent project takes the measured Z route. Only the candidate with the extra result wins.
 id=randomUUID()
 const z={...plan,mode:'Z',coordination:'gm',teams:[{...plan.teams[0],workers:[]},plan.teams[1]],checks:[
@@ -335,10 +365,17 @@ async function optionalBaseline(source){
  await answer('critique',{...review,verdict:'polish'})
  return take()
 }
-const broken=await optionalBaseline(code.replace('n+1','n+2'))
-await finish(broken,await runBuild(broken))
+const broken=await optionalBaseline(code.replace('useState(0)','useState(1)').replace('n+1','n'))
+const inert=await runBuild(broken)
+assert.match(inert.failure,/Αμετάβλητο αποτέλεσμα/)
+await finish(broken,inert)
+assert.equal(await count('office_certificates'),4)
 assert.equal((await job()).stage,'author')
 assert.equal((await job()).context.polish,undefined)
+// The failed baseline is legitimately queued for repair. Retire this fixture
+// before submitting an unrelated job with the same priority.
+assert.equal((await job()).state,'queued')
+assert.equal(await operate({id,version:(await job()).version,action:'cancel'}),200)
 const veto=await optionalBaseline(code)
 await finish(veto,await runBuild(veto))
 await answer('author',{source:code.replace('Προσθήκη','Αύξηση')})

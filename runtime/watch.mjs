@@ -8,12 +8,49 @@ export function stamp(){
   boot:readFileSync('/proc/sys/kernel/random/boot_id','utf8').trim(),revision}
 }
 export function interval(a,b){
- const elapsed=Math.max(0,b.utc-a.utc)
- const mono=b.mono-a.mono
- const discontinuity=a.boot!==b.boot||mono<=0||Math.abs(elapsed-mono)>30000||elapsed>360000
- const verified=!discontinuity&&a.ok&&b.ok?Math.min(elapsed,mono,300000):0
+ const clocks=[a,b].every(s=>Number.isSafeInteger(s.mono)&&s.mono>=0)
+ const elapsed=Number.isSafeInteger(a.utc)&&Number.isSafeInteger(b.utc)?Math.max(0,b.utc-a.utc):0
+ const mono=clocks?b.mono-a.mono:0
+ const discontinuity=!clocks||typeof a.boot!=='string'||!a.boot||a.boot!==b.boot||
+   elapsed<=0||mono<=0||Math.abs(elapsed-mono)>30000||elapsed>360000
+ const verified=!discontinuity&&a.ok===true&&b.ok===true?Math.min(elapsed,mono,300000):0
  return {elapsed,discontinuity,unknown:elapsed-verified,verified,
-   ai:verified&&a.ai&&b.ai?verified:0,busy:verified&&a.busy&&b.busy?verified:0}
+   ai:verified&&a.ai===true&&b.ai===true?verified:0,busy:verified&&a.busy===true&&b.busy===true?verified:0}
+}
+export function coverage(rows,revision,start,until,hours){
+ const duration=hours*3600000
+ const elapsed=Math.max(0,Math.min(duration,until-start)),end=start+elapsed
+ let prev=null,cursor=start,confirmed=0,ai=0,longest=0,gap=0,ok=0,uncertain=until<start
+ for(const sample of rows){
+  if(sample.revision!==revision){prev=null;continue}
+  if(!Number.isSafeInteger(sample.utc)||sample.utc<start||sample.utc>end){
+   if(!Number.isSafeInteger(sample.utc)||sample.utc<start)uncertain=true
+   prev=null
+   continue
+  }
+  if(sample.utc<cursor||(sample.utc===cursor&&prev)){
+   uncertain=true
+   prev=null
+   continue
+  }
+  if(sample.ok===true)ok++
+  const d=prev?interval(prev,sample):null
+  if(d?.discontinuity)uncertain=true
+  // Attribute verified milliseconds to the prefix. The unknown suffix joins the next gap.
+  if(d?.verified){
+   longest=Math.max(longest,gap)
+   gap=0
+   confirmed+=d.verified
+   ai+=d.ai
+  }
+  gap+=sample.utc-cursor-(d?.verified||0)
+  cursor=sample.utc
+  prev=sample
+ }
+ longest=Math.max(longest,gap+end-cursor)
+ const expected=Math.floor(elapsed/300000)
+ return {hours,elapsed,expected,ok,gross:expected?Math.min(1,ok/expected):null,
+  confirmed,unknown:elapsed-confirmed,longest,ai,uncertain,complete:elapsed===duration}
 }
 export async function maintain(){
  return tx(async c=>{
@@ -29,6 +66,12 @@ export async function maintain(){
   }
   await boss.complete('maintenance',msg.id,null,{db:db(c)})
  })
+}
+export function pruneWatch(c){
+ // Keep the 720h evidence, including revision boundaries, even during extended pauses.
+ return c.query(`DELETE FROM cycles w WHERE w.kind='watch' AND w.started<now()-interval '95 days'
+  AND NOT EXISTS (SELECT 1 FROM observation o WHERE w.started>=date_trunc('milliseconds',o.started)
+   AND w.started<least(o.closed,o.started+interval '720 hours')+interval '1 millisecond')`)
 }
 export async function watch(){
  const init=await one(pool,'SELECT paused,heartbeat FROM control')
@@ -46,7 +89,7 @@ export async function watch(){
   if(prev&&interval(prev.info,at).discontinuity)await event(c,null,'watch','Ασυνέχεια ρολογιού ή κενό επόπτη',interval(prev.info,at))
   const stalled=await one(c,"SELECT id FROM tasks WHERE state='ready' AND created<now()-interval '10 minutes' LIMIT 1")
   if(stalled)await event(c,null,'watch','Καθυστέρηση έτοιμης εργασίας',{task:stalled.id})
-  await c.query("DELETE FROM cycles WHERE kind='watch' AND started<now()-interval '95 days'")
+  await pruneWatch(c)
   if(!await boss.send('maintenance',{slot},{db:db(c)}))throw Error('enqueue')
   return 'sent'
  })

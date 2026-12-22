@@ -104,7 +104,7 @@ test('GM enforces QA order, data-testid, roles and nested fields, allows chat wi
   check({ intent: 'reply', roles: [], checks: [], brief: '', title: '' })
   check({ intent: 'revise', checks: [{ id: 'a1', action: 'fill', value: '1' }, text] })
   for (const change of [{ roles: [52] }, { roles: [1.1] }, { roles: [1, 1] }, { roles: [0] }, { roles: [1, 2, 3, 4, 5] },
-    { brief: '' }, { title: '' }, { intent: 'deploy' }, { checks: [text, click] }, { checks: [click] },
+    { brief: '' }, { title: '' }, { intent: 'deploy' }, { checks: [] }, { checks: [click,text,click] }, { checks: [click,click,text] }, { checks: [text, click] }, { checks: [click] },
     { checks: [click, { ...text, value: ' ' }] }, { checks: [click, { ...text, id: 'a--b' }] },
     { checks: [click, { ...text, id: 'a'.repeat(49) }] }, { checks: [...Array(12).fill(click), text] },
     { checks: [click, { ...text, value: 'x'.repeat(161) }] }, { checks: [click, { ...text, tool: 1 }] },

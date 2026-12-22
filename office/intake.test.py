@@ -16,9 +16,9 @@ import {pool,lab,file,roles,one} from '../current/runtime/db.mjs'
 import {initialize,http} from './manager.mjs'
 import {createServer} from 'node:http'
 if(!lab || !(await one(pool,"SELECT to_regclass('public.control') IS NULL AS ok")).ok)throw Error('lab')
-await pool.query(file('db/001.sql'))
+import {initLab} from './lab-db.mjs'
+await initLab()
 await initialize(pool)
-for(const role of roles)await pool.query('INSERT INTO roles VALUES ($1,1,$2,false)',[role.id,role])
 createServer(http).listen(process.env.LAB_SOCKET,()=>console.log('READY'))
 """
 

@@ -105,9 +105,16 @@ def ready(run):
     return d
 
 
+def recording(p):
+    if (p.get("revision") != REVISION or p.get("closed") or p.get("pending")
+            or p.get("measurement") not in ("MEASURING", "NOT_RUN")):
+        raise ValueError("Η μέτρηση δεν είναι ενεργή στην αναμενόμενη έκδοση.")
+    return p.get("measurement") == "MEASURING" and p.get("id") and p.get("started")
+
+
 def follow(run):
     p = run("pilot status")
-    if p.get("id"):
+    if recording(p):
         print("Καταγραφή 72 ωρών", p["id"], p["started"], p["deadline"])
         return
     if not p.get("smoke"):
@@ -126,7 +133,7 @@ def follow(run):
         if job["status"] == "done" and job["receipt"]:
             print("Απόδειξη παράδοσης", job["receipt"], job["qa"])
             p = run("pilot status")
-            if p.get("id"):
+            if recording(p):
                 print("Καταγραφή 72 ωρών", p["id"], p["started"], p["deadline"])
             elif not p["rebootVerified"]:
                 print("Το 72ωρο περιμένει κανονική επανεκκίνηση της Ubuntu VM και νέο έλεγχο.")

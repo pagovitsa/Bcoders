@@ -1,0 +1,56 @@
+import re,json,hashlib
+from pathlib import Path
+if not __debug__: raise RuntimeError("CI requires assertions")
+rev,tree=Path("revision").read_text().split()
+assert all(re.fullmatch('[a-f0-9]{40}',x) for x in (rev,tree))
+logs={n:Path(n+'.log').read_text() for n in ('hotel','lab','queue','qa','unit')}
+for k,v in logs.items():
+ assert rev in v.splitlines()
+ assert sorted(re.findall('^START (.*)$',v,re.M))==sorted(re.findall('^END (.*)$',v,re.M)),k
+cases={}
+snapshots=[]
+for line in '\n'.join(logs.values()).splitlines():
+ if not line.startswith('{'):continue
+ try: obj=json.loads(line)
+ except ValueError: continue
+ if 'events_lost' in obj:snapshots.append(obj)
+ if 'samples' in obj:capacity=obj['samples']
+ for k,v in obj.items():
+  if re.fullmatch('T[0-9]{2}',k):
+   assert k not in cases
+   assert v['pass']==(k!='T12'), (k,v)
+   cases[k]=v
+for key,end in dict(hotel='hotel',lab='lab',queue='learn',unit='intake',qa='capacity').items():
+ assert logs[key].rstrip().endswith('END '+end)
+assert 'Εκκρεμεί επανεκκίνηση guest' in cases['T12']['observed']
+assert logs['lab'].count('PASS ')==6
+assert 'T13 · OK' in logs['queue'] and 'columns OK' in logs['queue']
+assert [v['events_lost'] for v in snapshots]==[1,0,1]
+assert all(s['integrity'] and s['within_target'] and s['rollback'] and s['paused'] for s in snapshots)
+assert len(snapshots[1]['office'])==6 and all(v==dict(missing=1,changed=0,backup_only=0) for v in snapshots[1]['office'].values())
+assert [r['accepted'] for r in capacity]==[3,6,12,30]
+u=logs['unit']
+assert 'Pair · OK' in u and 'PASS root CLI' in u and 'staleCertificates: 0' in u
+assert u.count('sends: 10, exec: 9')==3 and u.count('"staleSubmissions":0')==3
+assert 'T13 HQ · OK' in logs['queue'] and 'T13 · OK' in logs['queue']
+assert re.search(r'^# pass 28$',u,re.M) and 'ℹ pass 42' in u
+assert not re.search(r'^(not ok|[#ℹ] (fail|cancelled|skipped|todo) [1-9])',u,re.M)
+assert logs['qa'].count(' PASS ')==24
+cases['T13']={'pass':True,'snapshots':snapshots}
+for i in range(17,23):
+ k='T'+str(i)
+ n=len(re.findall(r'^ok \d+ - '+k+' ',u,re.M))
+ assert n>0
+ cases[k]={'pass':True,'synthetic':n}
+assert set(cases)=={f'T{i:02}' for i in range(1,25)}
+assert all(k in cases['T12']['observed'] for k in ('SIGKILL','νέα ανάθεση','χωρίς επανυποβολή'))
+assert 'PASS Z,' in logs['lab'] and 'PASS isolated office' in logs['lab']
+assert 'PASS design persisted' in u and 'PASS isolated probe' in u and 'PASS worse skill' in u
+assert re.findall(r'^END (.*)$',u,re.M)==['unit','pair','operator','counter','lease-lab','lease-lab','pilot','pilot','pilot','probe-lab','evolution-lab','intake']
+evidence=dict(revision=rev,tree=tree,scope="Isolated. Simulated Pro. T12 guest reboot BLOCKED.",cases=cases,capacity=capacity,qa=24,office=42,guards=28,
+ summaries=[l for l in u.splitlines()+logs['lab'].splitlines() if l.startswith(('PASS','Paired manifest','Pair ·','{"stale'))],
+ logs={k:hashlib.sha256(v.encode()).hexdigest() for k,v in logs.items()})
+Path('p1-evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+print(len(cases),[k for k,v in cases.items() if not v['pass']])
+for s in snapshots:print(s['snapshot'],s['rpo_ms'],s['rto_ms'])
+print(cases['T12'])

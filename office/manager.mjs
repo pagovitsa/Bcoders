@@ -15,7 +15,7 @@ import {policy} from '../current/runtime/policy.mjs'
 import {level} from '../current/runtime/level.mjs'
 import {freshAI,disk} from '../current/runtime/queue.mjs'
 import {hash} from '../current/runtime/rpc.mjs'
-import {installing,inspect} from '../current/runtime/account.mjs'
+import {installing,inspect,retryIn} from '../current/runtime/account.mjs'
 import {exchange,transportTimeout} from '../current/runtime/permit.mjs'
 import {contractFor} from './pro/office.mjs'
 import {build,publish,importApproved} from './quality.mjs'
@@ -24,7 +24,7 @@ import {directory,organize,addPanel,assignment,roster,board,stageName,nextStage}
 const stages={manager:'Ανάλυση εντολής',first:'Πρώτη πρόταση',second:'Δεύτερη πρόταση',decision:'Σύγκριση προτάσεων',author:'Ανάπτυξη Next.js',quality:'Build και ανεξάρτητος έλεγχος'}
 const questions=new Map([['Δείξε μου το αποτέλεσμα','show'],['Τι δουλεύεις τώρα;','status'],['Ποιοι συμμετέχουν;','team']])
 const name=id=>roles.find(r=>r.id===id)?.role
-const configured=s=>!lab&&!installing()&&!s.paused&&!s.ai_paused&&s.profile==='local-pro'&&s.enabled_revision===revision&&level()==='L1'
+const configured=s=>!s.paused&&!s.ai_paused&&(lab?s.profile==='local-test':!installing()&&s.profile==='local-pro'&&s.enabled_revision===revision&&level()==='L1')
 const available=s=>configured(s)&&s.ai.allowed===true&&Date.parse(s.ai.expiresAt)>Date.now()
 const current=c=>one(c,`SELECT stage,state,context->'team' team,context->'plan'->>'title' title,context->'route' route
  FROM office_jobs WHERE state IN ('queued','running') AND NOT paused AND NOT cancelled ORDER BY priority DESC,created LIMIT 1`)
@@ -141,7 +141,7 @@ export async function claim(){
    await record(c,job.id,'version-hold',{})
    return
   }
-  if(!ai&&disk()<1024)return
+  if(!ai&&!lab&&disk()<1024)return
   if(ai){
    if(!configured(s)||s.active_ai||s.next_check>new Date())return
    if(!freshAI(s))return 'refresh'
@@ -150,18 +150,22 @@ export async function claim(){
   }
   job.lease=randomUUID()
   if(ai)await c.query('UPDATE control SET active_ai=$1',[job.lease])
-  await c.query("UPDATE office_jobs SET state='running',lease=$2,deadline=clock_timestamp()+interval '10 minutes' WHERE id=$1",[job.id,job.lease])
-  await c.query("INSERT INTO office_attempts(lease,job,stage) VALUES($1,$2,$3)",[job.lease,job.id,job.stage])
+  const live=await one(c,"UPDATE office_jobs SET state='running',lease=$2,deadline=clock_timestamp()+interval '10 minutes' WHERE id=$1 RETURNING version",[job.id,job.lease])
+  job.version=live.version
+  await c.query("INSERT INTO office_attempts(lease,job,stage,job_version) VALUES($1,$2,$3,$4)",[job.lease,job.id,job.stage,job.version])
   await prepare(c,job)
   return job
  })
 }
-async function authorize(req,ack){
+export async function authorize(req,ack){
  await tx(async c=>{
   policy()
   const s=await one(c,'SELECT * FROM control FOR UPDATE')
-  if(!configured(s)||s.active_ai!==req.attempt)throw Error('disabled')
-  if(!await one(c,"SELECT 1 FROM office_jobs WHERE id=$1 AND NOT paused AND NOT cancelled AND state='running' AND lease=$2 AND deadline>clock_timestamp()+interval '3 seconds' FOR UPDATE",[req.project.slice(7),req.attempt]))throw Error('stale')
+  if(!configured(s)||s.active_ai!==req.attempt||!qualified())throw Error('disabled')
+  if(!await one(c,`SELECT 1 FROM office_jobs j JOIN office_attempts a ON a.job=j.id AND a.lease=j.lease
+    WHERE j.id=$1 AND NOT paused AND NOT cancelled AND state='running' AND j.lease=$2
+    AND a.job_version=j.version AND a.stage=j.stage AND NOT a.revoked AND a.ended IS NULL
+    AND deadline>clock_timestamp()+interval '3 seconds' FOR UPDATE OF j,a`,[req.project.slice(7),req.attempt]))throw Error('stale')
   await ack()
  })
 }
@@ -232,18 +236,35 @@ export async function runBuild(job){
  const author=stage==='quality'?x.author:x['candidate'+stage.at(-1)]
  return {...await build({author,plan:x.plan}),key}
 }
-async function execute(job){
+export async function execute(job,simulation){
  const x=job.context
  if(x.route&&(!x.file||x.file.edition!==edition||fingerprint(x.plan)!==x.criteriaHash))return isBuild(job.stage)?null:{invalid:true}
  if(isBuild(job.stage))return runBuild(job)
  let req
  try{req=await prompt(job)}catch{return {invalid:true}}
- const sock=createConnection('/run/bc-pro.sock')
- sock.setTimeout(transportTimeout,()=>sock.destroy(Error('timeout')))
+ let sock,connected=false,granted=false
  try{
+  sock=lab?simulation():createConnection('/run/bc-pro.sock')
+  sock.setTimeout(transportTimeout,()=>sock.destroy(Error('timeout')))
   await once(sock,'connect')
-  return await exchange(sock,req,authorize)
- }finally{sock.destroy()}
+  connected=true
+  const result=await exchange(sock,req,(input,ack,command)=>authorize(input,async()=>{
+   if(command==='exec')granted=true
+   await ack()
+  }))
+  if(!granted){
+   if(result?.allowed===false&&result.started===false&&Array.isArray(result.reasons)&&result.reasons.length&&
+      result.reasons.every(code=>typeof code==='string'&&/^[A-Z_]{1,48}$/.test(code)))return result
+   return {allowed:false,started:false,reasons:['PRE_EXEC_FAILED']}
+  }
+  if(result?.allowed!==true||result.started!==true||result.phase!=='completed'||result.invalid||
+     !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(result.thread)||
+     !Array.isArray(result.after?.reasons)||result.after.allowed!==(result.after.reasons.length===0))return null
+  contractFor(req).proposal(result.source)
+  return result
+ }catch{
+  return granted?null:{allowed:false,started:false,reasons:[connected?'PRE_EXEC_FAILED':'NOT_CONNECTED']}
+ }finally{sock?.destroy()}
 }
 function rollbackPolish(x,reason){
  const p=x.polish
@@ -258,16 +279,19 @@ function rollbackPolish(x,reason){
 export async function finish(job,result){
  await tx(async c=>{
   const ctrl=await one(c,'SELECT * FROM control FOR UPDATE')
-  const live=await one(c,"SELECT stage,paused,cancelled,context,deadline>clock_timestamp() AS valid FROM office_jobs WHERE id=$1 AND lease=$2 AND state='running' FOR UPDATE",[job.id,job.lease])
+  const live=await one(c,`SELECT j.stage,j.paused,j.cancelled,j.context,deadline>clock_timestamp() AS valid,
+    a.revoked OR a.job_version IS DISTINCT FROM j.version AS revoked
+    FROM office_jobs j JOIN office_attempts a ON a.job=j.id AND a.lease=j.lease AND a.stage=j.stage
+    WHERE id=$1 AND j.lease=$2 AND state='running' AND a.ended IS NULL FOR UPDATE OF j,a`,[job.id,job.lease])
   const local=isBuild(job.stage)
   if(!live||live.stage!==job.stage||(!local&&ctrl.active_ai!==job.lease))throw Error('ownership')
   let state='queued', stage=job.stage, context=live.context
-  const stopped=live.cancelled||live.paused||ctrl.paused||(!local&&ctrl.ai_paused)
+  const stopped=live.revoked||live.cancelled||live.paused||ctrl.paused||(!local&&!configured(ctrl))
   const unsafe=(context.file&&!qualified())||context.route&&(!context.file||context.file.edition!==edition||fingerprint(context.plan)!==context.criteriaHash)
   let receipt={}
   if(local){
    if(live.cancelled||unsafe){state='held';receipt={discarded:true}}
-   else if(!live.valid||stopped)receipt={deferred:true}
+   else if(!live.valid||stopped)receipt={deferred:true,revoked:live.revoked}
    else if(result&&result.key!==buildKey({...job,context})){
     state='held'
     context.hold='Η απόδειξη ανήκει σε διαφορετική δοκιμή.'
@@ -326,25 +350,32 @@ export async function finish(job,result){
     await reply(c,title+' · Πέρασε '+(result.qa-(z?3:0))+' υποχρεωτικούς ελέγχους και '+result.review+' ελέγχους ακεραιότητας.'+extra+' '+[...context.decision.reason].slice(0,750).join(''),job.id)
    }
   }else{
-   const ok=result?.allowed===true&&result.started===true&&typeof result.source==='string'&&typeof result.thread==='string'&&typeof result.after?.allowed==='boolean'&&Array.isArray(result.after.reasons)
+   let value
+   try{value=JSON.parse(result?.source)}catch{}
+   const ok=result?.allowed===true&&result.started===true&&value&&typeof value==='object'&&!Array.isArray(value)&&typeof result.thread==='string'&&!!result.thread&&typeof result.after?.allowed==='boolean'&&Array.isArray(result.after.reasons)
    const rejected=result?.started===false&&result.allowed===false&&Array.isArray(result.reasons)&&result.reasons.length>0
    const invalid=result?.invalid||(rejected&&result.reasons.includes('INVALID_REQUEST'))
    const uncertain=!ok&&!rejected&&!result?.invalid
    const status=ok?result.after:rejected?result:result?.invalid?ctrl.ai:{allowed:false,reason:'Απαιτείται συμφωνία.',reasons:['RECONCILE']}
-   if(invalid)await c.query('UPDATE control SET active_ai=NULL')
-   else await c.query("UPDATE control SET active_ai=$1,ai=$2,measured_at=now(),next_check=CASE WHEN $3 THEN NULL ELSE now()+interval '5 minutes' END",[uncertain?job.lease:null,status,ok])
-   receipt={thread:result?.thread,usage:result?.usage,reasons:status.reasons,failureCode:result?.failureCode}
+   if(invalid)await c.query('UPDATE control SET active_ai=NULL WHERE active_ai=$1',[job.lease])
+   else await c.query("UPDATE control SET active_ai=$1,ai=$2,measured_at=now(),next_check=now()+$3*interval '1 second' WHERE active_ai=$4",
+    [uncertain?job.lease:null,status,ok||uncertain?null:retryIn(status),job.lease])
+   receipt={thread:result?.thread,usage:result?.usage,reasons:rejected?result.reasons:status.reasons,failureCode:result?.failureCode,
+    reconcile:uncertain,revoked:live.revoked}
+   if(rejected){
+    state='held'
+    context.hold='Η εκτέλεση δεν ξεκίνησε. '+result.reasons.join(', ')
+   }
    if(stopped||unsafe){
     receipt.discarded=true
-    if(ok&&!live.cancelled&&!unsafe)context.pending=JSON.parse(result.source)
+    if(ok&&!live.cancelled&&!unsafe)context.pending=value
     if(live.cancelled||uncertain||unsafe||ok||invalid)state='held'
     if(!live.cancelled)context.hold='Παύση κατά την εκτέλεση. Απαιτείται έλεγχος πριν από νέα κλήση.'
    }else if(uncertain||invalid||!live.valid){
     state='held'
-    if(ok)context.pending=JSON.parse(result.source)
+    if(ok)context.pending=value
     await reply(c,'Η εντολή σταμάτησε για έλεγχο. Δεν θα επαναλάβω αυτόματα την κλήση.')
    }else if(ok){
-    const value=JSON.parse(result.source)
     receipt.accepted=true
     receipt.validResponse=true
     if(stage==='manager'){
@@ -413,7 +444,7 @@ export async function finish(job,result){
    if(state==='held'||receipt.discarded)receipt.accepted=false
   }
   await c.query('UPDATE office_attempts SET ended=clock_timestamp(),result=$2 WHERE lease=$1',[job.lease,receipt])
-  if(!local||result&&(result.failure||receipt.checks||receipt.eligible))await remember(c,job,context,receipt)
+  if(!stopped&&!unsafe&&live.valid&&(!local||result&&(result.failure||receipt.checks||receipt.eligible)))await remember(c,job,context,receipt)
   await c.query('UPDATE office_jobs SET state=$2,stage=$3,context=$4,deadline=NULL,lease=NULL WHERE id=$1',[job.id,state,stage,context])
   if(context.file)await record(c,job.id,state,{stage:job.stage,next:stage,attempt:job.lease,criteria:context.criteriaHash,edition,
    failure:receipt.failure,discarded:receipt.discarded,digest:receipt.digest})
@@ -430,7 +461,7 @@ export async function recover(){
   for(const job of jobs.rows){
    const local=isBuild(job.stage)
    await c.query('UPDATE office_jobs SET state=$2,lease=NULL,deadline=NULL WHERE id=$1',[job.id,local&&!job.cancelled?'queued':'held'])
-   await c.query("UPDATE office_attempts SET ended=now(),result=$2 WHERE lease=$1",[job.lease,{interrupted:true}])
+   await c.query("UPDATE office_attempts SET ended=now(),result=$2 WHERE lease=$1 AND ended IS NULL",[job.lease,{interrupted:true,reconcile:!local}])
    if(!local){
     if(s.active_ai===job.lease)await c.query('UPDATE control SET ai=$1',[{allowed:false,reasons:['RECONCILE'],reason:'Αβέβαιη έκβαση'}])
     await reply(c,'Διακόπηκε μια κλήση στο Pro. Διατηρώ το ιστορικό και περιμένω έλεγχο της έκβασης.')
@@ -455,7 +486,7 @@ async function main(){
   }
   const job=await claim()
   if(job==='refresh')await inspect('check',true).catch(()=>delay(10000))
-  else if(job)await finish(job,await execute(job).catch(()=>null))
+  else if(job)await finish(job,isBuild(job.stage)?await execute(job).catch(()=>null):await execute(job))
   else await delay(2400)
  }
 }

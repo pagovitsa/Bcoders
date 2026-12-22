@@ -10,7 +10,8 @@ import {profile} from './development.mjs'
 
 assert.match(lab||'',/^lab_[a-z0-9]{6,20}$/)
 assert.equal((await one(pool,"SELECT to_regclass('public.control') missing")).missing,null)
-await pool.query(file('db/001.sql'))
+import {initLab} from './lab-db.mjs'
+await initLab()
 await initialize(pool)
 await initialize(pool)
 const context=(action='reload',intent='create')=>({file:{edition},route:[{id:27,key:'author'},{id:38,key:'quality'}],

@@ -52,11 +52,47 @@ def check(name, job, ok, passed):
     else:
         assert reply["reason"] and "marker.invalid" not in reply["reason"]
     print(name, "PASS", reply["checks"], flush=True)
+    return reply
+
+
+def transitions(before=False):
+    add, count = STEPS[2], dict(STEPS[3], value="1")
+    remove = dict(add, id="remove", action="keyboard")
+    zero = dict(count, value="0")
+    html = HTML.replace("Αρχή", "0").replace("</main>", '<button data-testid="remove">Μείον</button></main>')
+    html = html.split("<script>")[0] + """<script>
+    const p=document.querySelector('p'), [plus,minus]=document.querySelectorAll('button')
+    function set(n){p.textContent=n;localStorage.n=n}
+    set(localStorage.n||0)
+    plus.onclick=()=>set(1)
+    minus.onclick=()=>set(0)
+    </script></body></html>"""
+    def trial(name, body, steps, bad=None):
+        reply = check(name, dict(package(body), checks=steps), True, not bad or before)
+        if bad and not before:
+            assert reply["reason"].count(f"Αμετάβλητο αποτέλεσμα στο βήμα {bad}.") == 3, reply["reason"]
+    initial = html.replace("n||0", "n||1").replace("()=>set(1)", "()=>{}")
+    trial("inert", initial, [add,count], 2)
+    if before:
+        return
+    trial("invisible difference", initial, [add,dict(count,value="1\u200b")], 2)
+    trial("invisible change", initial.replace("()=>{}", "()=>p.textContent+='\\u200b'"), [add,count], 2)
+    trial("unrelated", initial.replace("()=>{}", "()=>minus.textContent='Αλλαγή'"), [STEPS[1],add,count], 3)
+    trial("second inert", html.replace("()=>set(0)", "()=>{}"), [add,count,remove,count], 4)
+    trial("constant", html, [STEPS[1],add,count,dict(STEPS[1],value="Άλλη"),add,count], 6)
+    trial("tap and Enter", html, [add,count,remove,zero])
+    trial("async", html.replace("()=>set(1)", "()=>setTimeout(()=>set(1),200)"), [add,count])
+    trial("new target", html.replace("()=>set(1)", "()=>{document.querySelector('main').append(p);set(1)}").replace("set(localStorage.n||0)", "p.remove()"), [add,count])
+    trial("read back", html, [zero,add,count,dict(add,action="reload"),count,dict(add,action="second-tab"),count])
+    trial("static", html, [zero])
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit(1)
+    transitions("--before" in sys.argv)
+    if "--before" in sys.argv:
+        sys.exit()
     job = package()
     check("interactions", job, True, True)
     check("empty checks", dict(job, checks=[]), True, True)

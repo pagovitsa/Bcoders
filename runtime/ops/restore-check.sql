@@ -42,3 +42,38 @@ BEGIN
    )
  ) THEN RAISE EXCEPTION 'Ασυμφωνία πακέτου ή εγκρίσεων'; END IF;
 END $$;
+
+
+-- Historical releases need their own bindings, not today's suite or edition.
+DO $$
+BEGIN
+ IF to_regclass('public.office_deliveries') IS NOT NULL THEN
+  IF EXISTS (SELECT FROM office_deliveries WHERE digest IS DISTINCT FROM encode(sha256(archive),'hex'))
+   THEN RAISE EXCEPTION 'HQ archive digest mismatch'; END IF;
+ END IF;
+ IF to_regclass('public.office_certificates') IS NOT NULL THEN
+  IF EXISTS (
+   SELECT FROM office_certificates c FULL JOIN office_deliveries d ON d.id=c.job
+   LEFT JOIN office_attempts a ON a.lease=c.attempt LEFT JOIN office_jobs j ON j.id=c.job
+   WHERE (c.job IS NULL AND d.evidence ? 'qualification')
+    OR (c.job IS NOT NULL AND (
+      d.id IS NULL OR a.job IS DISTINCT FROM c.job OR a.stage IS DISTINCT FROM 'quality'
+      OR a.result->>'digest' IS DISTINCT FROM c.digest OR c.digest IS DISTINCT FROM d.digest
+      OR d.evidence#>>'{binding,attempt}' IS DISTINCT FROM c.attempt::text
+      OR d.evidence#>>'{binding,artifact}' IS DISTINCT FROM c.digest
+      OR d.evidence#>>'{binding,source}' IS DISTINCT FROM d.evidence->>'sourceHash'
+      OR d.evidence->>'sourceHash' IS NULL
+      OR d.evidence->>'sourceHash' IS DISTINCT FROM encode(sha256(convert_to(j.context#>>'{author,source}','UTF8')),'hex')
+      OR d.evidence#>>'{binding,criteria}' IS DISTINCT FROM j.context->>'criteriaHash'
+      OR d.evidence#>>'{binding,criteria}' IS NULL
+      OR a.result->>'checks' IS NULL
+      OR a.result->>'checks' IS DISTINCT FROM ((d.evidence->>'qa')::int+(d.evidence->>'review')::int)::text
+      OR d.evidence->>'qualification' IS DISTINCT FROM c.release
+      OR d.evidence->>'edition' IS DISTINCT FROM c.edition
+      OR c.checks->>'passed' IS DISTINCT FROM 'true'
+      OR c.evidence_hash IS DISTINCT FROM sha256(convert_to(d.evidence::text,'UTF8'))
+      OR c.plan_hash IS DISTINCT FROM sha256(convert_to((j.context->'plan')::text,'UTF8'))
+    ))
+  ) THEN RAISE EXCEPTION 'HQ certificate mismatch'; END IF;
+ END IF;
+END $$;

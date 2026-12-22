@@ -51,7 +51,7 @@ export async function exchange(socket,input,authorize){
     socket.write(JSON.stringify({until:Number(process.hrtime.bigint()/1000000n)+750})+'\n')
     if((await read()).spawned!==true)throw Error('unconfirmed')
    }finally{clearTimeout(limit)}
-  })
+  },row.requestStart)
  }
  throw Error('too many operations')
 }
