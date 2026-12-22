@@ -1,0 +1,70 @@
+{
+ "35": {
+  "role": "Μηχανικός ηλεκτρονικού εμπορίου",
+  "task": "A payment is settled, B the amount matches the order, C a dispatch already exists, D stock is reserved, E the item is digital. Approve dispatch exactly when payment is settled for the matching amount, there is no prior dispatch, and the item is digital or has reserved stock. Digital items waive only the stock requirement."
+ },
+ "36": {
+  "role": "Ελεγκτής κώδικα",
+  "task": "A the patch changes behavior, B a regression test passes, C the patch changes a public contract, D the contract owner signed off, E a blocker is open. Approve review exactly when there is no blocker and both obligations are met. Behavior changes require the test. Public contract changes require signoff. Each obligation applies independently."
+ },
+ "37": {
+  "role": "Μηχανικός διασυνδέσεων",
+  "task": "A a webhook is authenticated, B its event ID is already recorded, C its payload matches the recorded digest, D its schema is supported, E the target account is mapped. Approve acknowledgment only for authenticated events, under the following exact rule. For recorded IDs require a matching digest alone after authentication. For new IDs require both schema support and an account mapping after authentication."
+ },
+ "38": {
+  "role": "Έλεγχος ροών",
+  "task": "A the confirmation screen appeared, B a fresh list shows the booking, C exactly one booking was stored, D the response was dropped, E the client repeated the write. Approve the flow exactly when the booking appears on refresh, exactly one was stored and no write was repeated. Also require the confirmation screen unless the response was dropped."
+ },
+ "39": {
+  "role": "Οπτικές παλινδρομήσεις",
+  "task": "A the viewport matches the reference, B fonts finished loading, C pixels differ, D every difference is inside the agreed mask, E the mask has expired. Approve the screenshot exactly when viewport and fonts are correct and either no pixels differ or all differences fall under an unexpired mask."
+ },
+ "40": {
+  "role": "Προσβασιμότητα",
+  "task": "A keyboard focus is visible, B the control has an accessible name, C the control opens a modal, D focus moves inside on open, E focus returns on close. Approve the control exactly when both visibility and naming pass. For a modal trigger additionally require both focus movements."
+ },
+ "41": {
+  "role": "Επιδόσεις API",
+  "task": "A the sample is large enough, B the error budget is met, C the ordinary latency limit passes, D this is a cold start run, E the cold start latency limit passes. Approve the run exactly when sample size and error budget pass and the applicable latency limit passes. Use only the cold start limit for cold starts and only the ordinary limit otherwise."
+ },
+ "42": {
+  "role": "Έλεγχος δικτύου",
+  "task": "A traffic stays on loopback, B the destination is an approved fixture, C the connection uses the isolated bridge, D a public route is available, E DNS leaks outside the lab. Approve isolation exactly when neither a public route nor a DNS leak exists and traffic either stays on loopback or reaches an approved fixture through the isolated bridge."
+ },
+ "43": {
+  "role": "Ασφάλεια εφαρμογής",
+  "task": "A trusted storage confirms the course belongs to the active organization, B the session is current, C the user owns the course, D the user holds a current delegated edit grant, E editing is frozen. Approve editing exactly when trusted organization ownership and session validity are confirmed, editing is unfrozen and the user is the owner or has the grant."
+ },
+ "44": {
+  "role": "Υποδομή δοκιμών",
+  "task": "A a clean VM snapshot is available, B its image matches the pinned version, C a fresh guest build passed validation, D a writable host share is attached, E the test network is isolated. Approve a test guest exactly when the network is isolated and no writable host share is attached. Also require a matching snapshot if a clean snapshot is available, or a validated fresh build if none is available."
+ },
+ "45": {
+  "role": "Αξιοπιστία",
+  "task": "A the worker lease is current, B the job generation matches, C the previous write has unknown outcome, D the destination confirms the key is absent, E the destination enforces unique operation keys. Approve another write exactly when lease and generation are valid, uniqueness is enforced and any unknown prior outcome has been resolved by confirming absence. A known prior failure needs no absence check."
+ },
+ "46": {
+  "role": "Επαναφορά δεδομένων",
+  "task": "A the backup checksum passes, B the restored row totals match, C the target is disposable, D this is a point in time restore, E the log chain is complete. Approve the restore drill exactly when the checksum and totals pass on a disposable target. Additionally require a complete log chain for point in time restores."
+ },
+ "47": {
+  "role": "Παρατηρησιμότητα",
+  "task": "A the trace contains sensitive fields, B the request failed, C the trace was sampled, D the correlation ID is present, E an error span is present. Approve retention exactly when the trace is free of sensitive fields and carries a correlation ID, with an error span required for failed requests and sampling required for successful requests. Failed requests need no sampling."
+ },
+ "48": {
+  "role": "Εσωτερικές εκδόσεις",
+  "task": "A the artifact digest matches, B the release is a rollback, C the forward smoke test passed, D the previous build was rehearsed successfully, E a release freeze is active. Approve an internal rollback exactly when the digest matches and the previous build was rehearsed successfully, even during a freeze. Approve a forward release exactly when the digest matches, the forward smoke test passed and no freeze is active."
+ },
+ "49": {
+  "role": "Ανεξάρτητη ανασκόπηση",
+  "task": "A the reviewer contributed to the change, B the evidence is reproducible, C the first two reviewers agree, D a third independent reviewer resolved the disagreement, E a material objection remains. Approve closing the review exactly when the reviewer did not contribute, evidence is reproducible, no material objection remains and either the first pair agrees or a third independent reviewer resolved the disagreement."
+ },
+ "50": {
+  "role": "Τυφλή αξιολόγηση",
+  "task": "A author identity leaked, B candidate order was randomized, C both candidates had equal budgets, D a paired run reversed the order, E the rubric was frozen in advance. Approve the blind comparison exactly when identities stayed hidden, budgets were equal and the rubric was frozen in advance. For order control require randomization or a reversed paired run or both."
+ },
+ "51": {
+  "role": "Έλεγχος πολιτικής",
+  "task": "A the replay uses the pinned policy version, B the action is explicitly denied, C a standard allow rule matches, D a temporary exception covers the action, E the exception has expired. Approve the replayed action exactly when the pinned version is used, no explicit denial applies and either a standard allow rule matches or a covering exception remains unexpired. Expiry affects only the exception."
+ }
+}

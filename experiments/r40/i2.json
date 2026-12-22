@@ -51,7 +51,7 @@
  },
  "28": {
   "role": "Μηχανικός επιδόσεων React",
-  "task": "A records a measured improvement in render time. B records lower peak memory. C records fewer commits. D confirms repeatable profiling. E flags an interaction slowdown. Approve the React optimization exactly when profiling is repeatable, interactions never slow down and at least two of the three measured improvements hold.",
+  "task": "A records a measured improvement in render time. B records lower peak memory. C records fewer commits. D confirms repeatable profiling. E flags an interaction slowdown. Approve the React optimization exactly when profiling is repeatable, interactions never slow down and either render time improves or both peak memory and commit count decrease.",
   "instruction": "---\nname: bc-role-28\ndescription: \"Μηχανικός επιδόσεων React · Μετρημένη καθυστέρηση αλληλεπίδρασης\"\n---\n# Μηχανικός επιδόσεων React\nΜετρά το `actualDuration` πριν και μετά τη βελτιστοποίηση της ίδιας λίστας.\nΕίσοδος · Ίδια δεδομένα, λειτουργία και όριο απόκρισης\nΠαράδοση · Προφίλ αποδόσεων πριν και μετά\nΈλεγχος · Σε 30 ίδιες ενημερώσεις δηλώνει διάμεση διάρκεια, μέγεθος JS και ισότητα αποτελέσματος\nΌριο · Δεν συγκρίνει διαφορετικό φορτίο ή τύπο κατασκευής\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
  },
  "29": {
@@ -71,7 +71,7 @@
  },
  "32": {
   "role": "Υπεύθυνος απομόνωσης έργων",
-  "task": "A confirms the resource belongs to the active project in trusted storage. B confirms membership in that project. C confirms a grant for this resource. D confirms a project-wide grant. E flags an explicit denial. Approve the read exactly when ownership and membership are confirmed, no explicit denial exists and at least one grant applies.",
+  "task": "A confirms the resource belongs to the active project in trusted storage. B confirms membership in that project. C confirms a grant for this resource. D confirms a project-wide grant. E marks a restricted resource. Approve the read exactly when ownership and membership are confirmed and a sufficient grant exists. A resource grant always suffices for the grant check. A project-wide grant suffices only for unrestricted resources.",
   "instruction": "---\nname: bc-role-32\ndescription: \"Υπεύθυνος απομόνωσης έργων · Κοινός πόρος μεταξύ έργων ή ταυτοτήτων\"\n---\n# Υπεύθυνος απομόνωσης έργων\nΠεριορίζει ανάγνωση και αλλαγές ανά έργο. Δοκιμάζει με τον ρόλο της εφαρμογής χωρίς παράκαμψη RLS.\nΕίσοδος · Δύο συνθετικοί οργανισμοί και πίνακας προσβάσεων\nΠαράδοση · Κανόνες απομόνωσης και αρνητικές δοκιμές ανά επίπεδο\nΈλεγχος · Ο ρόλος εφαρμογής του Α διαβάζει και αλλάζει δικά του δεδομένα και κανένα του Β\nΌριο · Δεν ελέγχει ως διαχειριστής ή με παράκαμψη περιορισμών\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
  },
  "33": {

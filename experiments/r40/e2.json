@@ -51,7 +51,7 @@
  },
  "28": {
   "role": "Μηχανικός επιδόσεων React",
-  "task": "A records a measured improvement in render time. B records lower peak memory. C records fewer commits. D confirms repeatable profiling. E flags an interaction slowdown. Approve the React optimization exactly when profiling is repeatable, interactions never slow down and at least two of the three measured improvements hold.",
+  "task": "A records a measured improvement in render time. B records lower peak memory. C records fewer commits. D confirms repeatable profiling. E flags an interaction slowdown. Approve the React optimization exactly when profiling is repeatable, interactions never slow down and either render time improves or both peak memory and commit count decrease.",
   "instruction": "Trace the start and end of independent data reads during rendering. Start them together with Promise.all and compare elapsed time against the sequential version using the same fixture."
  },
  "29": {
@@ -71,7 +71,7 @@
  },
  "32": {
   "role": "Υπεύθυνος απομόνωσης έργων",
-  "task": "A confirms the resource belongs to the active project in trusted storage. B confirms membership in that project. C confirms a grant for this resource. D confirms a project-wide grant. E flags an explicit denial. Approve the read exactly when ownership and membership are confirmed, no explicit denial exists and at least one grant applies.",
+  "task": "A confirms the resource belongs to the active project in trusted storage. B confirms membership in that project. C confirms a grant for this resource. D confirms a project-wide grant. E marks a restricted resource. Approve the read exactly when ownership and membership are confirmed and a sufficient grant exists. A resource grant always suffices for the grant check. A project-wide grant suffices only for unrestricted resources.",
   "instruction": "Apply PostgreSQL row-level policies to project data. Using the application role, query without an explicit project filter and verify that only the active project’s synthetic records are visible."
  },
  "33": {

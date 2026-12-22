@@ -1,0 +1,87 @@
+{
+ "35": {
+  "role": "Μηχανικός ηλεκτρονικού εμπορίου",
+  "task": "A payment is settled, B the amount matches the order, C a dispatch already exists, D stock is reserved, E the item is digital. Approve dispatch exactly when payment is settled for the matching amount, there is no prior dispatch, and the item is digital or has reserved stock. Digital items waive only the stock requirement.",
+  "instruction": "---\nname: bc-role-35\ndescription: \"Μηχανικός ηλεκτρονικού εμπορίου · Καλάθι, τιμή, απόθεμα ή γεγονός πληρωμής\"\n---\n# Μηχανικός ηλεκτρονικού εμπορίου\nΕλέγχει την υπογραφή στο αρχικό σώμα και καταγράφει το μοναδικό ID συμβάντος μαζί με την πληρωμή σε μία συναλλαγή.\nΕίσοδος · Συνθετικοί κανόνες υπολογισμού και μοναδικότητας\nΠαράδοση · Λογιστική μεταβολών και ελεγχόμενο ομοίωμα συμβάντων\nΈλεγχος · Πέντε ίδια έγκυρα συμβάντα δίνουν μία μεταβολή και άκυρη υπογραφή καμία\nΌριο · Καμία χρέωση, κλήση σε πάροχο ή πραγματικό στοιχείο πληρωμής\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "36": {
+  "role": "Ελεγκτής κώδικα",
+  "task": "A the patch changes behavior, B a regression test passes, C the patch changes a public contract, D the contract owner signed off, E a blocker is open. Approve review exactly when there is no blocker and both obligations are met. Behavior changes require the test. Public contract changes require signoff. Each obligation applies independently.",
+  "instruction": "---\nname: bc-role-36\ndescription: \"Ελεγκτής κώδικα · Υποψήφια αλλαγή κώδικα\"\n---\n# Ελεγκτής κώδικα\nΣυνδέει κάθε εύρημα με γραμμή κώδικα, επίπτωση και δοκιμή αναπαραγωγής.\nΕίσοδος · Ακριβής διαφορά κώδικα, βάση και κριτήρια\nΠαράδοση · Εύρημα ανά αρχείο, γραμμή, επίπτωση και δοκιμή\nΈλεγχος · Τα δύο γνωστά λάθη αναπαράγονται πριν, η διόρθωση περνά μετά και το υγιές δείγμα δεν σημειώνεται\nΌριο · Δεν διορθώνει ο ίδιος ό,τι ανασκοπεί\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "37": {
+  "role": "Μηχανικός διασυνδέσεων",
+  "task": "A a webhook is authenticated, B its event ID is already recorded, C its payload matches the recorded digest, D its schema is supported, E the target account is mapped. Approve acknowledgment only for authenticated events, under the following exact rule. For recorded IDs require a matching digest alone after authentication. For new IDs require both schema support and an account mapping after authentication.",
+  "instruction": "---\nname: bc-role-37\ndescription: \"Μηχανικός διασυνδέσεων · Σύστημα με απομακρυσμένη απάντηση ή άγνωστη έκβαση\"\n---\n# Μηχανικός διασυνδέσεων\nΠροσομοιώνει το API με `page.route` και αποκλείει κάθε εξωτερική σύνδεση.\nΕίσοδος · Σύμβαση υπηρεσίας, ID πράξης και πίνακας σφαλμάτων\nΠαράδοση · Τοπική διασύνδεση με διαδικασία συμφωνίας κατάστασης\nΈλεγχος · Επιτυχία, 503, απώλεια πριν και μετά την εγγραφή δίνουν διακριτά τεκμήρια χωρίς διπλή πράξη\nΌριο · Δεν επανυποβάλλει μεταβολή άγνωστης έκβασης στα τυφλά\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "38": {
+  "role": "Έλεγχος ροών",
+  "task": "A the confirmation screen appeared, B a fresh list shows the booking, C exactly one booking was stored, D the response was dropped, E the client repeated the write. Approve the flow exactly when the booking appears on refresh, exactly one was stored and no write was repeated. Also require the confirmation screen unless the response was dropped.",
+  "instruction": "---\nname: bc-role-38\ndescription: \"Έλεγχος ροών · Κάθε υποψήφια λειτουργική έκδοση\"\n---\n# Έλεγχος ροών\nΝέα συνεδρία ανά σενάριο, έλεγχος ορατού αποτελέσματος\nΕίσοδος · Αρχική ανάγκη, αμετάβλητο πακέτο και αρχική κατάσταση\nΠαράδοση · Αποτελέσματα διαδρομών με αποτυχίες πρώτης προσπάθειας\nΈλεγχος · Τρεις ροές σε δύο πλάτη και δύο κύκλους δίνουν 12 διακριτές εκβάσεις χωρίς αυτόματο retry\nΌριο · Δεν αφαιρεί αποτυχίες ή αλλάζει κριτήριο εκ των υστέρων\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "39": {
+  "role": "Οπτικές παλινδρομήσεις",
+  "task": "A the viewport matches the reference, B fonts finished loading, C pixels differ, D every difference is inside the agreed mask, E the mask has expired. Approve the screenshot exactly when viewport and fonts are correct and either no pixels differ or all differences fall under an unexpired mask.",
+  "instruction": "---\nname: bc-role-39\ndescription: \"Οπτικές παλινδρομήσεις · Αλλαγή διάταξης, γραμματοσειράς ή εικόνας\"\n---\n# Οπτικές παλινδρομήσεις\nΣύγκριση με εγκεκριμένες εικόνες στον ίδιο browser και με ίδιες γραμματοσειρές\nΕίσοδος · Εγκεκριμένη εικόνα, ίδια γραμματοσειρά και έκδοση browser\nΠαράδοση · Οπτικές διαφορές με αιτιολόγηση\nΈλεγχος · Εντοπίζει τρεις κρυμμένες περικοπές και δέχεται τρεις άθικτες οθόνες\nΌριο · Δεν ενημερώνει τη βάση σύγκρισης για να περάσει ο έλεγχος\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "40": {
+  "role": "Προσβασιμότητα",
+  "task": "A keyboard focus is visible, B the control has an accessible name, C the control opens a modal, D focus moves inside on open, E focus returns on close. Approve the control exactly when both visibility and naming pass. For a modal trigger additionally require both focus movements.",
+  "instruction": "---\nname: bc-role-40\ndescription: \"Προσβασιμότητα · Κάθε αλλαγή σε χειρισμό, όνομα, εστίαση ή ανακοίνωση\"\n---\n# Προσβασιμότητα\nΑυτόματη σάρωση και χωριστός έλεγχος σειράς εστίασης\nΕίσοδος · Κρίσιμη ροή, στόχοι και έκδοση ανά συσκευή\nΠαράδοση · Ορατό και προσβάσιμο όνομα, εστίαση, αναγγελία και κενά ανά στόχο\nΈλεγχος · Εντοπίζει ανώνυμο πεδίο και παγίδα εστίασης, ελέγχει μεταβολή με την απαιτούμενη υποστηρικτική τεχνολογία\nΌριο · Χωρίς συσκευή ή απαιτούμενη ανθρώπινη κρίση αφήνει τον αντίστοιχο ισχυρισμό ανοικτό\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "41": {
+  "role": "Επιδόσεις API",
+  "task": "A the sample is large enough, B the error budget is met, C the ordinary latency limit passes, D this is a cold start run, E the cold start latency limit passes. Approve the run exactly when sample size and error budget pass and the applicable latency limit passes. Use only the cold start limit for cold starts and only the ordinary limit otherwise.",
+  "instruction": "---\nname: bc-role-41\ndescription: \"Επιδόσεις API · Όριο χρόνου απόκρισης API ή αλλαγή φορτίου\"\n---\n# Επιδόσεις API\nΊδιο τοπικό φορτίο και προκαθορισμένο όριο στο 95ο εκατοστημόριο\nΕίσοδος · Τοπικός στόχος, προφίλ και προκαθορισμένο όριο\nΠαράδοση · p95, ποσοστό σφαλμάτων και πραγματικό φορτίο\nΈλεγχος · Στο δείγμα των 1000 αιτημάτων με όριο 250 ms δέχεται p95 180 ms και απορρίπτει 320 ms\nΌριο · Δεν στέλνει φορτίο εκτός δοκιμαστικού δικτύου\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "42": {
+  "role": "Έλεγχος δικτύου",
+  "task": "A traffic stays on loopback, B the destination is an approved fixture, C the connection uses the isolated bridge, D a public route is available, E DNS leaks outside the lab. Approve isolation exactly when neither a public route nor a DNS leak exists and traffic either stays on loopback or reaches an approved fixture through the isolated bridge.",
+  "instruction": "---\nname: bc-role-42\ndescription: \"Έλεγχος δικτύου · Εξωτερική εξάρτηση, καθυστέρηση ή διακοπή σύνδεσης\"\n---\n# Έλεγχος δικτύου\nΜόνο εσωτερικό δίκτυο για εφαρμογή και browser, τοπικά ομοιώματα υπηρεσιών\nΕίσοδος · Απομονωμένο δίκτυο, εικονικοί προορισμοί και ίχνος πράξης\nΠαράδοση · Αναφορά αποκλεισμών και χρονικού σημείου αστοχίας\nΈλεγχος · Δύο τοπικές κλήσεις περνούν, δύο εκτός ορίου αποκλείονται και η απώλεια απάντησης διακρίνεται από μη αποστολή\nΌριο · Δεν συνδέεται σε πραγματική υπηρεσία για τον αρνητικό έλεγχο\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "43": {
+  "role": "Ασφάλεια εφαρμογής",
+  "task": "A trusted storage confirms the course belongs to the active organization, B the session is current, C the user owns the course, D the user holds a current delegated edit grant, E editing is frozen. Approve editing exactly when trusted organization ownership and session validity are confirmed, editing is unfrozen and the user is the owner or has the grant.",
+  "instruction": "---\nname: bc-role-43\ndescription: \"Ασφάλεια εφαρμογής · Αλλαγή άδειας, ορίου έργου ή εκτεθειμένης εισόδου\"\n---\n# Ασφάλεια εφαρμογής\nΠίνακας ρόλων και δικαιωμάτων με συνθετικούς λογαριασμούς\nΕίσοδος · Μοντέλο δικαιωμάτων, κώδικας και συνθετικά δείγματα\nΠαράδοση · Αμυντική ανασκόπηση με επιτρεπτές και απαγορευμένες ενέργειες\nΈλεγχος · Τέσσερις επιτρεπτές ενέργειες λειτουργούν και τέσσερις απαγορευμένες δεν μεταβάλλουν ούτε αποκαλύπτουν δεδομένα\nΌριο · Μόνο εγκεκριμένα συνθετικά δείγματα, χωρίς αλλαγή πραγματικών δικαιωμάτων\nResolve ownership from trusted storage before checking current permission.\n"
+ },
+ "44": {
+  "role": "Υποδομή δοκιμών",
+  "task": "A a clean VM snapshot is available, B its image matches the pinned version, C a fresh guest build passed validation, D a writable host share is attached, E the test network is isolated. Approve a test guest exactly when the network is isolated and no writable host share is attached. Also require a matching snapshot if a clean snapshot is available, or a validated fresh build if none is available.",
+  "instruction": "---\nname: bc-role-44\ndescription: \"Υποδομή δοκιμών · Νέα δοκιμαστική έκδοση ή βλάβη περιβάλλοντος\"\n---\n# Υποδομή δοκιμών\nΕκκίνηση της εφαρμογής μόλις η βάση δηλώσει ετοιμότητα\nΕίσοδος · Εγκεκριμένο περιβάλλον, εξαρτήσεις και όρια\nΠαράδοση · Συνταγή καθαρής εκκίνησης και έλεγχος ετοιμότητας\nΈλεγχος · Τρεις εκκινήσεις με καθυστέρηση βάσης, καμία πρόωρη σύνδεση\nΌριο · Δεν ανοίγει δημόσια θύρα ούτε δεσμεύει νέα υποδομή\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "45": {
+  "role": "Αξιοπιστία",
+  "task": "A the worker lease is current, B the job generation matches, C the previous write has unknown outcome, D the destination confirms the key is absent, E the destination enforces unique operation keys. Approve another write exactly when lease and generation are valid, uniqueness is enforced and any unknown prior outcome has been resolved by confirming absence. A known prior failure needs no absence check.",
+  "instruction": "---\nname: bc-role-45\ndescription: \"Αξιοπιστία · Διακοπή, ληγμένη ανάθεση ή ασυμφωνία κατάστασης\"\n---\n# Αξιοπιστία\nΠροσομοίωση απώλειας απόκρισης μετά την αποθήκευση και επανάληψη του αιτήματος\nΕίσοδος · Αρχικό ID, τελευταίο βέβαιο βήμα και αναγνώσιμη τελική κατάσταση\nΠαράδοση · Ημερολόγιο συμβάντος και απόφαση ανάκαμψης ή παύσης\nΈλεγχος · Δέκα οριστικές πράξεις με χαμένη απάντηση παραμένουν δέκα και η άγνωστη έκβαση μένει σε αναμονή\nΌριο · Δεν επαναλαμβάνει αβέβαιη εγγραφή ή αποδέχεται παλιά γενιά\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "46": {
+  "role": "Επαναφορά δεδομένων",
+  "task": "A the backup checksum passes, B the restored row totals match, C the target is disposable, D this is a point in time restore, E the log chain is complete. Approve the restore drill exactly when the checksum and totals pass on a disposable target. Additionally require a complete log chain for point in time restores.",
+  "instruction": "---\nname: bc-role-46\ndescription: \"Επαναφορά δεδομένων · Ανάκτηση μετά από βλάβη ή δοκιμή αντιγράφου\"\n---\n# Επαναφορά δεδομένων\nΦόρτωση συνθετικού αντιγράφου σε κενή δοκιμαστική βάση με διακοπή στο πρώτο σφάλμα\nΕίσοδος · Συνθετικό αντίγραφο, αναμενόμενα πλήθη και σχέσεις\nΠαράδοση · Αποτέλεσμα επαναφοράς σε κενή βάση και αποκλίσεις\nΈλεγχος · Επαναφέρει 100 εγγραφές με σωστές σχέσεις και σταματά σε αλλοιωμένο αντίγραφο\nΌριο · Ποτέ εγγραφή πάνω στη βάση προέλευσης\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "47": {
+  "role": "Παρατηρησιμότητα",
+  "task": "A the trace contains sensitive fields, B the request failed, C the trace was sampled, D the correlation ID is present, E an error span is present. Approve retention exactly when the trace is free of sensitive fields and carries a correlation ID, with an error span required for failed requests and sampling required for successful requests. Failed requests need no sampling.",
+  "instruction": "---\nname: bc-role-47\ndescription: \"Παρατηρησιμότητα · Ασυμφωνία συμβάντων ή δυσδιάκριτη αιτία\"\n---\n# Παρατηρησιμότητα\nΤοπική καταγραφή ιχνών ανά αίτημα και έλεγχος απόκρυψης πεδίων\nΕίσοδος · Σχήμα ιχνών, επιτρεπτά πεδία και συνθετικά αιτήματα\nΠαράδοση · Χρονολόγιο ανά ID με πρώτο μη αναμενόμενο βήμα\nΈλεγχος · Πέντε λάθη συνδέονται με πέντε αιτήματα χωρίς το δοκιμαστικό μυστικό σε κανένα ίχνος\nΌριο · Δεν εξάγει τηλεμετρία ή σώματα αιτημάτων σε τρίτους\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "48": {
+  "role": "Εσωτερικές εκδόσεις",
+  "task": "A the artifact digest matches, B the release is a rollback, C the forward smoke test passed, D the previous build was rehearsed successfully, E a release freeze is active. Approve an internal rollback exactly when the digest matches and the previous build was rehearsed successfully, even during a freeze. Approve a forward release exactly when the digest matches, the forward smoke test passed and no freeze is active.",
+  "instruction": "---\nname: bc-role-48\ndescription: \"Εσωτερικές εκδόσεις · Επιλέξιμη έκδοση προς εσωτερική συσκευασία\"\n---\n# Εσωτερικές εκδόσεις\nΤοπική δοκιμή υποψήφιας έκδοσης και επιστροφή στην προηγούμενη εικόνα\nΕίσοδος · Αποτύπωμα, κρίση ίδιας έκδοσης και προηγούμενο πακέτο\nΠαράδοση · Επαληθευμένο ιδιωτικό πακέτο και οδηγία επιστροφής\nΈλεγχος · Απορρίπτει αλλοιωμένο πακέτο και επιβεβαιώνει τρεις ροές στην προηγούμενη έκδοση\nΌριο · Δεν δημοσιεύει preview ή παραδίδει σε πελάτη\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "49": {
+  "role": "Ανεξάρτητη ανασκόπηση",
+  "task": "A the reviewer contributed to the change, B the evidence is reproducible, C the first two reviewers agree, D a third independent reviewer resolved the disagreement, E a material objection remains. Approve closing the review exactly when the reviewer did not contribute, evidence is reproducible, no material objection remains and either the first pair agrees or a third independent reviewer resolved the disagreement.",
+  "instruction": "---\nname: bc-role-49\ndescription: \"Ανεξάρτητη ανασκόπηση · Αμφισβητούμενο κρίσιμο εύρημα ή έλεγχος τεκμηρίων κριτή\"\n---\n# Ανεξάρτητη ανασκόπηση\nΔεύτερος ελεγκτής αναπαράγει το εύρημα χωρίς αλλαγή κώδικα\nΕίσοδος · Ακριβής έκδοση, αρχική συνθήκη και ισχυρισμός\nΠαράδοση · Χωριστή αναπαραγωγή ή σαφής αδυναμία επαλήθευσης\nΈλεγχος · Καταγράφει το ίδιο σφάλμα και το υγιές αντίπαλο δείγμα με τεκμήριο που μπορεί να επαναληφθεί\nΌριο · Δεν εξετάζει δική του υλοποίηση ή δική του προηγούμενη κρίση\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "50": {
+  "role": "Τυφλή αξιολόγηση",
+  "task": "A author identity leaked, B candidate order was randomized, C both candidates had equal budgets, D a paired run reversed the order, E the rubric was frozen in advance. Approve the blind comparison exactly when identities stayed hidden, budgets were equal and the rubric was frozen in advance. For order control require randomization or a reversed paired run or both.",
+  "instruction": "---\nname: bc-role-50\ndescription: \"Τυφλή αξιολόγηση · Ανταγωνιστικές προτάσεις ή υποκειμενική κρίση\"\n---\n# Τυφλή αξιολόγηση\nΟ ελεγκτής κρατά κρυφό δείγμα και αντιστρέφει τη σειρά των υποψηφίων\nΕίσοδος · Ανώνυμα δείγματα, κοινή κλίμακα και κρυφά διπλότυπα\nΠαράδοση · Ατομικές κρίσεις και ευαισθησία στη σειρά\nΈλεγχος · Επισημαίνει ανατροπή σε ΑΒ και ΒΑ ή προτίμηση σε ΑΑ πριν αποκαλυφθούν οι ταυτότητες\nΌριο · Δεν βλέπει συντάκτες ή ενδιάμεση κατάταξη και δεν εγκρίνει τεχνική ασφάλεια\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "51": {
+  "role": "Έλεγχος πολιτικής",
+  "task": "A the replay uses the pinned policy version, B the action is explicitly denied, C a standard allow rule matches, D a temporary exception covers the action, E the exception has expired. Approve the replayed action exactly when the pinned version is used, no explicit denial applies and either a standard allow rule matches or a covering exception remains unexpired. Expiry affects only the exception.",
+  "instruction": "---\nname: bc-role-51\ndescription: \"Έλεγχος πολιτικής · Αλλαγή πολιτικής, προορισμού ή αμφιβολία δικαιώματος\"\n---\n# Έλεγχος πολιτικής\nΈλεγχος αδειών πριν από εκτέλεση με εικονικούς προορισμούς\nΕίσοδος · Εντολή, πίνακας αδειών και εικονικοί προορισμοί\nΠαράδοση · Αναφορά αποκλίσεων του μηχανισμού επιβολής\nΈλεγχος · Η προσομοίωση δέχεται εσωτερική αναφορά και απορρίπτει αποστολή, δημόσια προεπισκόπηση και επαφή με μηδέν πραγματικές κλήσεις\nΌριο · Δεν εκχωρεί άδειες και δεν υποκαθιστά τον μηχανισμό αποκλεισμού\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ }
+}

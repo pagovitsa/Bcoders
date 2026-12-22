@@ -41,7 +41,7 @@
  },
  "28": {
   "role": "Μηχανικός επιδόσεων React",
-  "task": "A records a measured improvement in render time. B records lower peak memory. C records fewer commits. D confirms repeatable profiling. E flags an interaction slowdown. Approve the React optimization exactly when profiling is repeatable, interactions never slow down and at least two of the three measured improvements hold."
+  "task": "A records a measured improvement in render time. B records lower peak memory. C records fewer commits. D confirms repeatable profiling. E flags an interaction slowdown. Approve the React optimization exactly when profiling is repeatable, interactions never slow down and either render time improves or both peak memory and commit count decrease."
  },
  "29": {
   "role": "Μηχανικός TypeScript και API",
@@ -57,7 +57,7 @@
  },
  "32": {
   "role": "Υπεύθυνος απομόνωσης έργων",
-  "task": "A confirms the resource belongs to the active project in trusted storage. B confirms membership in that project. C confirms a grant for this resource. D confirms a project-wide grant. E flags an explicit denial. Approve the read exactly when ownership and membership are confirmed, no explicit denial exists and at least one grant applies."
+  "task": "A confirms the resource belongs to the active project in trusted storage. B confirms membership in that project. C confirms a grant for this resource. D confirms a project-wide grant. E marks a restricted resource. Approve the read exactly when ownership and membership are confirmed and a sufficient grant exists. A resource grant always suffices for the grant check. A project-wide grant suffices only for unrestricted resources."
  },
  "33": {
   "role": "Μηχανικός ταυτόχρονων εγγραφών",

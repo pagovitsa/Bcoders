@@ -41,12 +41,12 @@
  },
  "7c": {
   "role": "Σχεδιαστής ρόλων",
-  "task": "A means the role trial lacks a failure case, B the trial lacks a control, C an evidence request is already open, D the trial concerns a permanent position and E the trial lacks a second assessment. Approve opening an evidence request exactly when none is open and a failure case or a control is missing, or a permanent position lacks a second assessment. An existing request always blocks another.",
+  "task": "A means the role trial lacks a failure case, B the trial lacks a control, C an evidence request is already open, D the trial concerns a permanent position and E the trial lacks a second assessment. An existing request always blocks another. Otherwise approve opening a request exactly when the trial lacks a failure case, lacks a control or concerns a permanent position without a second assessment.",
   "instruction": "Specify when to invoke the role and when to abstain. Compare against the baseline using a valid request, two plausible counterexamples and a missing prerequisite that must halt the task."
  },
  "7d": {
   "role": "Σχεδιαστής ρόλων",
-  "task": "A means the role has active assignments, B all active assignments have an agreed handover, C its records are archived, D demand has ceased and E a replacement role is ready. Approve retirement exactly when records are archived and either an idle role has no remaining demand or a replacement is ready to take over. Active assignments always require an agreed handover.",
+  "task": "A means the role has active assignments, B all active assignments have an agreed handover, C its records are archived, D demand has ceased and E a replacement role is ready. Reject retirement unless records are archived. For a role with active assignments approve exactly when both handover and replacement are ready. For a role with no assignments approve exactly when demand has ceased or a replacement is ready.",
   "instruction": "Specify when to invoke the role and when to abstain. Compare against the baseline using a valid request, two plausible counterexamples and a missing prerequisite that must halt the task."
  },
  "8": {
@@ -81,12 +81,12 @@
  },
  "14": {
   "role": "R&D Lead · Καινοτομία",
-  "task": "A means both prototypes used equal resources, B both passed the baseline suite, C the challenger won on task completion, D it won on speed and E it lost on accuracy. Approve advancing the challenger exactly when the comparison used equal resources, both passed the suite and either task completion or speed improved, with no accuracy loss on either route.",
+  "task": "A means both prototypes used equal resources, B both passed the baseline suite, C the challenger won on task completion, D it won on speed and E it won on accuracy. Approve advancing the challenger exactly when the comparison used equal resources, both passed the suite and the challenger won on at least two of the three outcomes.",
   "instruction": "Compare distinct prototypes against the same five synthetic tasks. Record steps, failures and side effects under a predefined rejection rule, and reserve preference claims for actual user evidence."
  },
  "15": {
   "role": "Σχεδιαστής UX",
-  "task": "A means the form preserves typed values, B the error identifies the affected field, C the field receives focus, D the error summary links to it and E the form submits twice. Approve the recovery experience exactly when values survive, the error names the field, submission is never duplicated and users reach the field by focus or a summary link.",
+  "task": "A means the form preserves typed values, B multiple fields are invalid, C focus moves to the first invalid field, D a summary links to every invalid field and E the form submits twice. Approve recovery exactly when values survive, submission is never duplicated and the navigation rule passes. Multiple errors require a linked summary. A single error permits either a linked summary or direct focus.",
   "instruction": "Trace three critical user journeys from the intended action through an error and back. Flag unclear controls, unnecessary steps and any correction that discards valid input."
  },
  "16": {
