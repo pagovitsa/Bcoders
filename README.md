@@ -1,5 +1,7 @@
 # Bcoders
 
+[R42 · Βιβλιοθήκη 45 πρωτοτύπων](experiments/r42/README.md)
+
 [R41 · 36 builds Next.js και έλεγχοι Chromium](experiments/r41/README.md)
 
 [R40 · Πειραματικά πακέτα, εξωτερικές πηγές και Next.js](experiments/r40/README.md)
