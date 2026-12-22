@@ -18,13 +18,13 @@ const summary=r=>r&&[r.approach,r.evidence,r.risk].map(v=>limit(v,420)).join(' �
 const row=(key,id,level,group,label,task='',deps=[],kind='Pro')=>({key,id,level,group,label,task,deps,kind,role:profile(id).role})
 const technical=(key,id,title,deps,kind='Pro')=>row(key,id,4,profile(id).office,title,'',deps,kind)
 const gm=row('manager',1,1,'Διοίκηση','Σχεδιασμός και στελέχωση')
-function compose(p,{catalog,leadIds},order) {
+function compose(p,{catalog,leadIds},order,direct=false) {
  const teams=p.teams
  if(p.mode==='Z'&&p.checks.filter(c=>c.action==='benefit').length!==1)throw Error('Η Ζ απαιτεί μία πρόσθετη λειτουργία για σύγκριση.')
  if(p.mode==='A'&&p.checks.some(c=>c.action==='benefit'))throw Error('Η Α χρησιμοποιεί υποχρεωτικούς ελέγχους.')
  if(!['A','Z'].includes(p.mode)||!['gm','project-lead'].includes(p.coordination))throw Error('Άγνωστη διαδικασία.')
  if(p.risk!=='internal')throw Error('Εκτός ορίων εσωτερικού πρωτοτύπου.')
- if(!p.reason.trim()||!teams.length||teams.length>3)throw Error('Χρειάζεται τεκμηριωμένο σχέδιο στελέχωσης.')
+ if(!p.reason.trim()||(!teams.length&&!direct)||teams.length>3)throw Error('Χρειάζεται τεκμηριωμένο σχέδιο στελέχωσης.')
  if(p.mode==='Z'&&(teams.length!==2||teams[0].workers.length!==teams[1].workers.length))
   throw Error('Η σύγκριση Ζ απαιτεί δύο ομάδες ίσου μεγέθους.')
  const team=teams.flatMap(t=>[t.lead,...t.workers.map(w=>w.role)])
@@ -57,8 +57,8 @@ function compose(p,{catalog,leadIds},order) {
    route.push(technical('trial'+i,38,'Δοκιμή '+(i+1),['candidate'+i],'local'))
   }
  }
- route.push(row('synthesis',1,1,'Διοίκηση','Τεκμηριωμένη απόφαση','',roots))
- if(p.mode==='A')route.push({...technical('author',27,'Υλοποίηση Next.js',['synthesis']),skill:skills[0]})
+ if(!direct)route.push(row('synthesis',1,1,'Διοίκηση','Τεκμηριωμένη απόφαση','',roots))
+ if(p.mode==='A')route.push({...technical('author',27,'Υλοποίηση Next.js',[direct?'manager':'synthesis']),skill:skills[0]})
  route.push(technical('critique',36,'Ανασκόπηση πλήρους κώδικα',[p.mode==='A'?'author':'synthesis']))
  route.push(technical('quality',38,'Build · QA · ακεραιότητα',['critique'],'local'))
  return {team,route,criteriaHash:fingerprint(p)}
@@ -75,7 +75,11 @@ function activeRoute(p,active,order){
   assertAction(active,{key:'lead'+i,id:t.lead})
   for(const [k,w] of t.workers.entries())assertAction(active,{key:'w'+i+'_'+k,id:w.role})
  }
- const result=compose(p,active,order)
+ // No advisory question: the GM's original, bound brief goes straight to the author.
+ const direct=p.mode==='A'&&Array.isArray(p.teams)&&p.teams.length===0
+ if(direct&&!p.brief?.trim())throw Error('Λείπει η τελική οδηγία προς τον συντάκτη.')
+ const result=compose(p,active,order,direct)
+ if(direct)result.decision={brief:p.brief,reason:p.reason}
  for(const step of result.route)assertAction(active,step)
  return result
 }
@@ -96,6 +100,7 @@ export function assertActive(x,projectId,active,stage){
   throw Error('Η βάση συντήρησης δεν αντιστοιχεί στο έργο.')
  // Reconstruct the frozen route with its original blinding order, including any mandatory tie-break.
  const expected=activeRoute(x.plan,active,x.order)
+ if(expected.decision&&!isDeepStrictEqual(x.decision,expected.decision))throw Error('Άλλαξε η απευθείας εντολή του GM.')
  if(x.criteriaHash!==expected.criteriaHash)throw Error('Άλλαξαν τα κριτήρια του έργου.')
  if(x.plan.mode==='Z'&&x.trial0&&x.trial1&&needsPanel(x))addPanel(expected)
  if(!isDeepStrictEqual(x.team,expected.team)||!isDeepStrictEqual(x.route,expected.route))

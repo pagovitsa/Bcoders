@@ -436,7 +436,10 @@ export async function finish(job,result){
        catch(e){state='held';context.hold=e.message;await reply(c,'Η παραγωγή έμεινε σε αναμονή. '+context.hold)}
        if(context.route){
         stage=nextStage(context,'manager')
-        await reply(c,value.reply+'\n'+value.teams.map(t=>[t.lead,...t.workers.map(w=>w.role)].map(name).join(' · ')).join('\n'))
+        const staffing=value.teams.length
+         ?value.teams.map(t=>[t.lead,...t.workers.map(w=>w.role)].map(name).join(' · ')).join('\n')
+         :context.route.slice(1).map(s=>s.role).join(' → ')
+        await reply(c,value.reply+'\n'+staffing)
        }
       }else throw Error('missing-teams')
      }else{

@@ -19,8 +19,8 @@ import {validity} from './evidence.mjs'
 const out='/tmp/eight-demo'
 const socketPath=out+'/manager.sock'
 const projects=['repairs','library']
-const sequence=['manager','lead0','synthesis','author','critique','quality']
-const roles=[1,26,1,27,36,38]
+const sequence=['manager','author','critique','quality']
+const roles=[1,27,36,38]
 const write=(name,data)=>writeFileSync(out+'/'+name,data,{mode:0o600,flag:'wx'})
 const load=name=>readFileSync(out+'/'+name)
 
@@ -64,7 +64,7 @@ async function answer(id,stage,office,reply) {
 async function demonstrate(project,version) {
  assert(projects.includes(project)&&[1,2].includes(version))
  const {assignment,revise}=await import('./demo8/'+project+'.mjs')
- const {command,title,brief,checks,approach,evidence,risk}=assignment(version)
+ const {command,title,brief,checks,evidence}=assignment(version)
  const first=version===2 ? JSON.parse(load(project+'-v1.json')) : null
  const base=first?.id??null, baseDigest=first?.digest??null
  const intent=first?'revise':'create'
@@ -80,8 +80,7 @@ async function demonstrate(project,version) {
  }
  const plan={intent,title,brief,checks,mode:'A',risk:'internal',coordination:'gm',
   reply:'Θα ελέγξω τη ροή σε υπολογιστή, tablet και κινητό.',
-  reason:'Μία οθόνη με εξάρτηση από τοπική αποθήκευση. Ο επικεφαλής ορίζει τον τρόπο ανάκτησης.',
-  teams:[{lead:26,question:'Πώς διατηρείται η επιλογή μετά από ανανέωση;',workers:[]}]}
+  reason:'Μία τοπική οθόνη με γνωστά κριτήρια και χωρίς εξωτερική εξάρτηση.',teams:[]}
  await answer(id,'manager','director',req=>{
   const goal=JSON.parse(req.goal)
   assert.equal(goal.message,command)
@@ -91,11 +90,9 @@ async function demonstrate(project,version) {
   assert(!goal.history)
   return plan
  })
- await answer(id,'lead0','proposal',()=>({approach,evidence,risk}))
- await answer(id,'synthesis','synthesis',()=>({brief,reason:approach,alternative:'Μόνο στη μνήμη χάνεται η αλλαγή με την ανανέωση.',
-  rollback:first?'Διατήρησε το πρώτο ZIP αν αποτύχει η αλλαγή.':'Μην παραδώσεις χωρίς επιτυχή έλεγχο ανάκτησης.'}))
  let sourceHash
  await answer(id,'author','author',req=>{
+  assert.equal(JSON.parse(req.goal).brief,brief)
   if(first)assert.equal(hash(req.previous),first.sourceHash)
   else assert.equal(req.previous,undefined)
   const source=first ? revise(req.previous) : readFileSync('demo8/'+project+'.tsx','utf8')

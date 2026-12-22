@@ -48,6 +48,7 @@ for check in pause_survives_reopen_and_rotation direct_exam_claim_is_not_availab
  grep -Eq "^test_$check .* \.\.\. ok$" "$out/team.log"
 done
 grep -Fq '✔ D045 holds both campaigns at the execution gate before permit access' "$out/unit.log"
+grep -Fq '✔ D047 single-screen A uses the first GM decision without bypassing review or QA' "$out/unit.log"
 grep -qx OK "$out/team.log"
 grep -qx PASS "$out/stack.log"
 grep -qx 'PASS garden verified packages' "$out/garden.log"

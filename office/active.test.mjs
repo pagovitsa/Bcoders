@@ -14,6 +14,34 @@ function fixture(){
  return {rows,query:async()=>({rows})}
 }
 
+test('D047 single-screen A uses the first GM decision without bypassing review or QA',async()=>{
+ const db=fixture()
+ db.rows[25].enabled=false
+ const active=await activeProfile(db)
+ const single={...plan,teams:[]}
+ const x=JSON.parse(JSON.stringify(context(active,single)))
+ assert.deepEqual(x.team,[])
+ assert.deepEqual(x.route.map(r=>[r.key,r.id,r.kind]),[
+  ['manager',1,'Pro'],['author',27,'Pro'],['critique',36,'Pro'],['quality',38,'local']])
+ assert.deepEqual(x.decision,{brief:plan.brief,reason:plan.reason})
+ for(const r of x.route.slice(1))assert.equal(assertActive(x,id,active,r.key).id,r.id)
+ for(const bad of [{mode:'Z'},{coordination:'project-lead'},{risk:'restricted'},{brief:' '},{reason:' '},{checks:[]}]){
+  assert.throws(()=>organize({...single,...bad},active,id))
+ }
+ assert.throws(()=>organizeLegacy(single))
+ assert.throws(()=>organize(plan,active,id))
+ assert.throws(()=>assertActive({...x,decision:{...x.decision,brief:'tampered'}},id,active,'author'))
+ assert.throws(()=>assertActive({...x,route:x.route.filter(s=>s.id!==36)},id,active,'quality'))
+ assert.throws(()=>assertActive(x,id,active,'synthesis'))
+ for(const role of [1,27,36,38]){
+  db.rows[role-1].enabled=false
+  const missing=await activeProfile(db)
+  assert.throws(()=>assertActive(x,id,missing,'author'))
+  assert.throws(()=>organize(single,missing,id))
+  db.rows[role-1].enabled=true
+ }
+})
+
 test('eight candidates use all 51 sources once without inheriting their permissions',async()=>{
  const db=fixture()
  const active=await activeProfile(db)
