@@ -2,7 +2,8 @@ from pathlib import Path
 import json,statistics,hashlib
 root=Path(__file__).parent
 def read(n):
-    return json.loads((root/(n+'.json')).read_text())
+    base=root if n=='records' else root/'masked'
+    return json.loads((base/(n+'.json')).read_text())
 d=read('records')
 order=read('order')
 assert len(d)==len(set(order.values()))==45 and set(order.values())==set(d)

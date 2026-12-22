@@ -1,0 +1,72 @@
+{
+  "paused": false,
+  "phase": 41,
+  "steps": [
+    "Εκφωνήσεις",
+    "Απομόνωση",
+    "Δρομολόγηση",
+    "Συνθήκες",
+    "36 υλοποιήσεις",
+    "Playwright",
+    "Τυφλή κρίση",
+    "Πόροι",
+    "Απόφαση"
+  ],
+  "completed": [
+    {
+      "step": "R41.1",
+      "verified": true,
+      "commit": "cde8422fc845c4eff1cd662da150c977efe16cb8",
+      "evidence": "experiments/r41/README.md"
+    },
+    {
+      "step": "R41.2",
+      "verified": true,
+      "commit": "cde8422fc845c4eff1cd662da150c977efe16cb8",
+      "evidence": "experiments/r41/README.md"
+    },
+    {
+      "step": "R41.3",
+      "verified": true,
+      "commit": "cde8422fc845c4eff1cd662da150c977efe16cb8",
+      "evidence": "experiments/r41/README.md"
+    },
+    {
+      "step": "R41.4",
+      "verified": true,
+      "commit": "cde8422fc845c4eff1cd662da150c977efe16cb8",
+      "evidence": "experiments/r41/README.md"
+    },
+    {
+      "step": "R41.5",
+      "verified": true,
+      "commit": "cde8422fc845c4eff1cd662da150c977efe16cb8",
+      "evidence": "experiments/r41/README.md"
+    },
+    {
+      "step": "R41.6",
+      "verified": true,
+      "commit": "cde8422fc845c4eff1cd662da150c977efe16cb8",
+      "evidence": "experiments/r41/README.md"
+    },
+    {
+      "step": "R41.7",
+      "verified": true,
+      "commit": "cde8422fc845c4eff1cd662da150c977efe16cb8",
+      "evidence": "experiments/r41/README.md"
+    },
+    {
+      "step": "R41.8",
+      "verified": true,
+      "commit": "cde8422fc845c4eff1cd662da150c977efe16cb8",
+      "evidence": "experiments/r41/README.md"
+    },
+    {
+      "step": "R41.9",
+      "verified": true,
+      "commit": "cde8422fc845c4eff1cd662da150c977efe16cb8",
+      "evidence": "experiments/r41/README.md"
+    }
+  ],
+  "active": null
+}
