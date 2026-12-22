@@ -8,7 +8,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from role_exam import ROOT, PIN, GATE, PERMIT, catalog, digest, encode, invoke, save
+from role_exam import ROOT, PIN, GATE, PERMIT, catalog, digest, encode, invoke, require_mass_exams, save
 
 PROJECTS = dict(zip(('repair','library'), ["office-cc1db05e-d146-4a05-9dcf-1573473d4c47","office-979050be-36df-48b0-8b77-a51638ea93e9"], strict=True))
 
@@ -65,6 +65,7 @@ def run(folder, rev, cards, sources, call):
 
 
 def main():
+    require_mass_exams('workSample')
     rev=PIN.read_text().strip()
     if (os.getuid()!=0 or socket.gethostname()!='bcoders-patch' or not sys.flags.isolated
             or ROOT!=Path('/opt/bcoders/exams')/rev or sys.argv[1:]!=list(PROJECTS.values())):

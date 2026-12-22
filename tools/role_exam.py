@@ -32,7 +32,14 @@ def save(path, data):
         os.close(fd)
 
 
+def require_mass_exams(office):
+    # Plan 8. Reopening either campaign needs a new decision and reconciliation.
+    if office in ('roleExam', 'workSample'):
+        raise RuntimeError('mass exams paused')
+
+
 def invoke(req, revision, actor, marker):
+    require_mass_exams(req['office'])
     if PIN.read_text().strip()!=revision or (ROOT/'STOP').exists():
         raise RuntimeError('operator hold')
     if (GATE/'role-client.mjs').read_bytes() != (ROOT/'office/pro/role-client.mjs').read_bytes():
@@ -93,6 +100,7 @@ def campaign(folder,revision,cases,call):
 
 
 def main():
+    require_mass_exams('roleExam')
     if os.getuid()!=0 or socket.gethostname()!='bcoders-patch' or not sys.flags.isolated:
         raise RuntimeError('dedicated operator only')
     os.umask(0o077)
