@@ -12,10 +12,12 @@ from projects import Projects,snapshot,digest,dump
 
 root=Path(__file__).parent
 db=Projects('/tmp/manager/state.db')
-plan=json.loads((root/(sys.argv[2]+'.json')).read_text())
+garden=sys.argv[2]=='eight'
+plan_text=(root/('eight/plan.json' if garden else sys.argv[2]+'.json')).read_text()
+plan=json.loads(plan_text)
 folder=Path('/tmp/manager')
 request=json.loads((folder/'request.json').read_text())
-if request['suite']!=sys.argv[2] or request['plan']!=digest((root/(sys.argv[2]+'.json')).read_text()):
+if request['suite']!=sys.argv[2] or request['plan']!=digest(plan_text):
     raise ValueError('unbound plan')
 project=request['project']
 phase=sys.argv[1]
@@ -58,7 +60,7 @@ else:
     else:
         s=db.change(project,0,'create',files=base,brief=brief)
 steps=[] if phase=='baseline' else release['steps']
-allowed=json.loads((root/'assignments.json').read_text())
+allowed=json.loads((root/('eight/paths.json' if garden else 'assignments.json')).read_text())
 for step,author,reviewer in steps:
     files=snapshot(root/step)
     if set(files)!=set(allowed[step]):

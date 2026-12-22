@@ -2,7 +2,7 @@
 set -euo pipefail
 suite=${2:-transfer}
 case "$suite" in
- transfer) phases=(first second);;
+ transfer|eight) phases=(first second);;
  maintenance) phases=(baseline first second);;
  stock) phases=(first);;
  *) exit 2;;
@@ -55,7 +55,7 @@ else
  SEED_PASSWORD=$cp_password
  if [[ $suite == transfer ]];then
     [[ $(snapshot) == "$before" ]]
- elif [[ $phase == second ]];then
+ elif [[ $suite == maintenance && $phase == second ]];then
     sql -d product -c "UPDATE \"Stop\" SET transcript='Ήχος δοκιμής' WHERE id='hall'"
  fi
 fi
@@ -103,6 +103,8 @@ for scenario in "${cases[@]}";do
         markers=('' 'free[out]' '200, 409,' '== [0, 0]' 'after[1] == before[1]' '401, 200,' 'assert item["createdAt"]' 'assert (receipt["serviceCents"]' 'lookup(clerk, new) == before' 'assert sorted(data["departures"]')
         grep -q '^AssertionError' "$log" && grep -Fq "${markers[10#${scenario#mutant}]}" "$log" || failed=1
     fi
+ elif [[ $suite == eight ]];then
+    source /study/eight/qa.sh
  else
     qa
  fi
@@ -124,4 +126,11 @@ done
 done
 runuser -u bc-core -- python3 -IB /study/assemble.py finish "$suite"
 gm finish
+if [[ $suite == eight ]];then
+ for phase in first second;do
+   printf 'GARDEN_ZIP '
+   base64 -w0 "/tmp/manager/$phase.zip"
+   echo
+ done
+fi
 echo PASS

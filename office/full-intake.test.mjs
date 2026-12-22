@@ -7,7 +7,8 @@ const create={mode:'create',suite:'transfer',digest:null}
 const request={scope:'fullstack',fullstack:create}
 
 test('only explicit synthetic projects produce a held full-stack dossier',()=>{
- for(const fullstack of [create,{...create,suite:'stock'},{mode:'import',suite:'maintenance',digest},
+ for(const fullstack of [create,{...create,suite:'stock'},{...create,suite:'eight'},
+   {mode:'revise',suite:'eight',digest},{mode:'import',suite:'maintenance',digest},
    {mode:'revise',suite:'maintenance',digest},{mode:'revise',suite:'transfer',digest}]){
   const spec=intake({...request,fullstack})
   assert.deepEqual(dossier('test','synthetic',spec).fullstack,fullstack)
@@ -17,7 +18,7 @@ test('only explicit synthetic projects produce a held full-stack dossier',()=>{
  assert.equal(capability(intake()),undefined)
 })
 test('full-stack scope cannot accept shell options, unbound revisions or prototype metadata',()=>{
- for(const fullstack of [null,undefined,[],{}, {...create,path:'/tmp'}, {...create,mode:'revise'},
+ for(const fullstack of [null,undefined,[],{},{mode:'import',suite:'eight',digest},{mode:'revise',suite:'eight',digest:null}, {...create,path:'/tmp'}, {...create,mode:'revise'},
    {...create,mode:'import',digest},{...create,digest},{...create,suite:'../stock'},
    {...create,mode:'revise',digest:[digest]},{...create,mode:'revise',digest:'abc'}]){
   assert.equal(intake({...request,fullstack}),null)

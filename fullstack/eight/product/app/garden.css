@@ -1,0 +1,24 @@
+:root {
+  --ink: #143427;
+  --green: #165640;
+  --rule: #a4baa8;
+  --paper: #f7f6ed;
+  --accent: #9c381e;
+}
+
+body { background: var(--paper); color: var(--ink); margin: 0; font: 1.125rem/1.5 system-ui, sans-serif }
+main { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; overflow-wrap: anywhere }
+header { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink) }
+header p:first-child { font-weight: 650; color: var(--green) }
+h1 { margin: 0; font: bold clamp(2.5rem, 8vw, 4rem)/1.1 Georgia, serif }
+ul { padding: 0; margin: 0; list-style: none }
+li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+     gap: .75rem; border-bottom: 1px solid var(--rule); padding: 1rem 0 }
+strong { display: block }
+span { font-size: 1rem; color: var(--green) }
+button { min-height: 3rem; padding: .5rem 1rem; background: var(--green); color: white;
+         border: 0; border-radius: .375rem; font: inherit; cursor: pointer }
+button:hover { background: var(--ink) }
+button:disabled { cursor: progress }
+a { color: var(--green) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }

@@ -1,0 +1,28 @@
+:root {
+  --ink: #143427;
+  --green: #165640;
+  --rule: #a4baa8;
+  --paper: #f7f6ed;
+  --accent: #9c381e;
+}
+
+body { background: var(--paper); color: var(--ink); margin: 0; font: 1.125rem/1.5 system-ui, sans-serif }
+main { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; overflow-wrap: anywhere }
+header { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink) }
+header p:first-child { font-weight: 650; color: var(--green) }
+h1 { margin: 0; font: bold clamp(2.5rem, 8vw, 4rem)/1.1 Georgia, serif }
+label { display: flex; align-items: center; gap: .75rem; min-height: 3rem; padding: .5rem 0;
+        border-bottom: 1px solid var(--rule); cursor: pointer }
+input { width: 1.5rem; height: 1.5rem; flex-shrink: 0; margin: 0; accent-color: var(--green); cursor: pointer }
+ul { padding: 0; margin: 0; list-style: none }
+li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+     gap: .75rem; border-bottom: 1px solid var(--rule); padding: 1rem 0 }
+strong { display: block }
+span { display: block; font-size: 1rem; color: var(--green) }
+button { min-height: 3rem; max-width: 100%; padding: .5rem 1rem; background: var(--green); color: white;
+         border: 0; border-radius: .375rem; font: inherit; cursor: pointer }
+.undo { color: var(--green); background: transparent; border: 1px solid var(--green) }
+button:hover { background: var(--ink); color: white }
+button:disabled { cursor: progress }
+a { color: var(--green) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }

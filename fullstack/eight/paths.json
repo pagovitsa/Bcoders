@@ -1,0 +1,14 @@
+{
+  "eight/product": [
+    "app/api/plants/route.ts",
+    "app/layout.tsx",
+    "app/page.tsx",
+    "app/garden.css",
+    "lib/db.ts",
+    "prisma/schema.prisma",
+    "prisma/seed.cjs",
+    "prisma/migrations/migration_lock.toml",
+    "prisma/migrations/20261222000000_garden/migration.sql"
+  ],
+  "eight/change": ["app/api/plants/route.ts", "app/page.tsx", "app/garden.css"]
+}

@@ -1,0 +1,6 @@
+CREATE TABLE "Plant" (
+  "id" TEXT PRIMARY KEY,
+  "name" TEXT NOT NULL,
+  "bed" TEXT NOT NULL UNIQUE,
+  "watered" BOOLEAN NOT NULL DEFAULT false
+);

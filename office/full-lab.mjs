@@ -14,8 +14,8 @@ import {initLab} from './lab-db.mjs'
 
 const [, ,action,suite]=process.argv
 assert.equal(lab,'lab_hq0000000099')
-assert.ok(['transfer','maintenance','stock'].includes(suite))
-const plan=readFileSync('/study/'+suite+'.json','utf8')
+assert.ok(['transfer','maintenance','stock','eight'].includes(suite))
+const plan=readFileSync(suite==='eight'?'/study/eight/plan.json':'/study/'+suite+'.json','utf8')
 const config=JSON.parse(plan)
 const file='/tmp/manager/request.json'
 const prior=action==='revise'||(action==='finish'&&config.releases.length>1)
@@ -48,6 +48,10 @@ async function locked(c,id){
  JOIN office_messages m USING(id) WHERE j.id=$1 AND j.state='held' AND NOT j.paused
  AND NOT j.cancelled AND NOT j.context ? 'withdrawn' FOR UPDATE OF j`,[id])
  assert.ok(job)
+ if(suite==='eight'){
+  const {checkProfile}=await import('/study/eight/profile.mjs')
+  await checkProfile(c,job,config,prior?1:0)
+ }
  const f=job.context.file
  assert.equal(f.scope,'fullstack')
  assert.equal(f.id,id)
