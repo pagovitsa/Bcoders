@@ -8,6 +8,7 @@ import {createServer} from 'node:http'
 import {createConnection} from 'node:net'
 import {once} from 'node:events'
 import {randomUUID} from 'node:crypto'
+import {isDeepStrictEqual} from 'node:util'
 import {readFileSync} from 'node:fs'
 import {setTimeout as delay} from 'node:timers/promises'
 import {pool,one,tx,revision,roles,lab} from '../current/runtime/db.mjs'
@@ -192,6 +193,12 @@ export async function authorize(req,ack){
     AND deadline>clock_timestamp()+interval '3 seconds' FOR UPDATE OF j,a`,[req.project.slice(7),req.attempt])
   if(!live||isBuild(live.stage)||req.office!==officeRole(live.stage,!!live.context.file))throw Error('stale')
   verifiedStep(live,profile)
+  contractFor(req)
+  const data=JSON.parse(req.goal)
+  if(req.office==='director'&&(!isDeepStrictEqual(data.catalog,profile.catalog)||
+     !isDeepStrictEqual(data.leadIds,profile.leadIds)||!isDeepStrictEqual(data.file,live.context.file)))throw Error('stale')
+  if(req.office==='proposal'&&!isDeepStrictEqual(data,JSON.parse(JSON.stringify(
+    assignment(live.context,live.stage,profile,live.id)))))throw Error('stale')
   await ack()
  })
 }

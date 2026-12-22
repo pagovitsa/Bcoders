@@ -155,6 +155,13 @@ assert.equal(await control('resume',1),409)
 assert.equal(await control('resume',2),200)
 const running=await take(t.id)
 const req=await prompt(running)
+let issued=0
+await authorize(req,async()=>{issued++})
+// A cached catalog loses validity even if the manager's own ID is unchanged.
+await pool.query('UPDATE roles SET enabled=false WHERE id=29')
+await assert.rejects(authorize(req,async()=>{issued++}),/stale/)
+await pool.query('UPDATE roles SET enabled=true WHERE id=29')
+assert.equal(issued,1)
 assert.equal(await control('cancel',running.version),200)
 await assert.rejects(authorize(req,()=>assert.fail('cancelled permit')),/stale/)
 await finish(running,response(26))
@@ -206,6 +213,8 @@ assert.deepEqual([data.projectId,data.role,data.attempt,data.profileVersion,data
 const request=await prompt(lead)
 let granted=0
 const permit=()=>authorize(request,async()=>{granted++})
+const altered={...request,goal:JSON.stringify({...JSON.parse(request.goal),role:'Archived lead 15'})}
+await assert.rejects(authorize(altered,async()=>{granted++}),/stale/)
 await permit()
 assert.equal(granted,1)
 await authorize(request,async()=>{

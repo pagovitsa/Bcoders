@@ -4,7 +4,7 @@ import {qualify} from './mutations.mjs'
 
 const inputs=['manager.mjs','operations.mjs','reconcile.mjs','operator-lock.mjs','../current/runtime/permit.mjs','../current/runtime/active.mjs','quality.mjs','qa/worker.py','registry.json','procedures.mjs','company.mjs',
  'selection.mjs','selection.test.mjs','mutations.mjs','evidence.mjs','panel.mjs','pro/office.mjs',
- 'pro/gate.mjs','pro/policy.mjs','pro/turn.mjs','pro/protocol.mjs','pro/config.toml',
+ 'pro/gate.mjs','pro/runner.mjs','pro/policy.mjs','pro/turn.mjs','pro/protocol.mjs','pro/config.toml',
  'schema.sql','evolution.mjs','recall.mjs','development.mjs','studies.json','../current/runtime/worker.py','../current/runtime/policy.toml','../current/runtime/revision','../current/runtime/policy.mjs','../current/runtime/roles.json']
 export function manifest(){
  const h=createHash('sha256')
