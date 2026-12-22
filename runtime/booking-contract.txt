@@ -1,3 +1,3 @@
-The booking engine, bilingual UI and backend are already implemented and independently tested. Your role is to design an original and useful short bilingual booking tip for the visitor. Remind them a stay may start on a prior departure day. No marketing claims. Return only this exact shape with new Greek and English text. No markdown, imports or additional content.
+The booking engine, bilingual UI and backend are already implemented and independently tested. Your role is to design an original and useful short bilingual booking tip for the visitor. Remind them a stay may start on a prior departure day. Use only letters, spaces, commas and periods, 10 to 260 characters per paragraph. No marketing claims. Return only this exact shape with new Greek and English text. No markdown, imports or additional content.
 "use client";
 export default function Studio(){return <aside><p>Ελληνική συμβουλή</p><p>English tip</p></aside>}

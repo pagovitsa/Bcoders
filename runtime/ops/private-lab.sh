@@ -53,7 +53,7 @@ for suite in "$@";do
  cd "$rt"
  case "$suite" in
  pair) core bash /study/office/test-pair.sh "$rt";;
- unit) core bash ops/test-pro-login.sh; core node --test --test-reporter=tap pro/*.test.mjs; cd ../../office; core node --test *.test.mjs pro/office.test.mjs;;
+ unit) core node tests/booking-tip.mjs; core bash ops/test-pro-login.sh; core node --test --test-reporter=tap pro/*.test.mjs; cd ../../office; core node --test *.test.mjs pro/office.test.mjs;;
  qa) cd ../../office;core python3 -IB qa/check.py;;
  backup)
     test "${queue_db:-}" != ""

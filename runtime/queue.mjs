@@ -164,7 +164,7 @@ async function execute(t){
    const previous=await one(pool,`SELECT t.step FROM tasks t WHERE project=$1 AND generation=$2 AND state='failed' LIMIT 1`,[t.project,t.generation-1])
    const feedback=previous?.step==='quality'?'Previous build did not meet the external quality contract. Check test ids, default state, dynamic totals and keyboard.':previous?'Previous proposal or compilation failed. Use strict TypeScript with no unchecked array indexes.':''
    const spec=(fixture==='hotel-full'?file('booking-contract.txt'):file('contract.txt'))+'\n'+feedback
-   return sendPro({action:'exec',attempt:t.lease,project:t.project,goal:goal+'\n'+spec+'\nRevision '+t.generation,expected:8,kind:'project'})
+   return sendPro({action:'exec',attempt:t.lease,project:t.project,goal:(fixture==='hotel-full'?'Only the bilingual tip is missing.':goal)+'\n'+spec+'\nRevision '+t.generation,expected:8,kind:'project'})
   }
   return call('author',{fixture,defect:t.generation===1&&fixture==='hotel'})
  }
@@ -219,7 +219,10 @@ export async function finish(t,result){
         const code=real?integrate(j.fixture,result.source):result.source
         data=Buffer.from(code)
       }
-      catch{ok=false}
+      catch(error){
+        info.rejection=error.message==='proposal'?'TIP_FORMAT':'INTEGRATION'
+        ok=false
+      }
     }
   }else if(ok&&t.step==='build'){
     data=Buffer.from(result.artifact,'base64')
