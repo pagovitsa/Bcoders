@@ -1,0 +1,186 @@
+{
+  "https://github.com/AgentSecOps/SecOpsAgentKit/blob/49182029a702a4a4d0f82e3f7f9df58acdff9159/skills/compliance/policy-opa/SKILL.md": {
+    "sha256": "b268437191c9c9b142d3a534533f0ffae69c4a3d852cf64a66d087e9051ad352",
+    "bytes": 14391
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/validate-data/SKILL.md": {
+    "sha256": "1e424822043480375b80aef9416227b1c8083af749ca536568716265f79ca54b",
+    "bytes": 14916
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/skills/design-critique/SKILL.md": {
+    "sha256": "3a4f260eb9f60b431782bf6d90f22afb480c0c67860267a032df58a3e1bd19cd",
+    "bytes": 3923
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/skills/design-handoff/SKILL.md": {
+    "sha256": "38f1efc807928030654218443ad07f6a37ac82de6b4d627a03113a3568d787b7",
+    "bytes": 3953
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/engineering/skills/architecture/SKILL.md": {
+    "sha256": "de7db3170a3ae1a894c70ef6cb555fe15618ed9b9674d20895eda3d2a0a5f9a2",
+    "bytes": 2410
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/enterprise-search/skills/knowledge-synthesis/SKILL.md": {
+    "sha256": "8dc66c66ef0004010bbf2d569251163e90a6675b982e0cb99ef26b4dd1c5a0f6",
+    "bytes": 8526
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/enterprise-search/skills/search-strategy/SKILL.md": {
+    "sha256": "71d5ba2d219a72d696e079885cba2fb5455ba5da6b1404491f8b945bdd8694c6",
+    "bytes": 7198
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/reconciliation/SKILL.md": {
+    "sha256": "aa17e90539f4d4d84130c910c7f527236bfaa71977c4c03493c8e8e515ddeea6",
+    "bytes": 8144
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/operations/skills/risk-assessment/SKILL.md": {
+    "sha256": "82e29810a762c396a56f92bbd5c5afd252f7a07c6be69a246c28f7b82c4086d9",
+    "bytes": 1630
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/product-management/skills/competitive-brief/SKILL.md": {
+    "sha256": "720916695f99a70e723be02d0123908c9c968ce56e1ffdeeb423014587017cd2",
+    "bytes": 14774
+  },
+  "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/product-management/skills/product-brainstorming/SKILL.md": {
+    "sha256": "53ee71b6863b277aba87002d8a5bb58bd2a4172d7cfeb2e282a0161958edc8e7",
+    "bytes": 15944
+  },
+  "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md": {
+    "sha256": "2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4",
+    "bytes": 15815
+  },
+  "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md": {
+    "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+    "bytes": 33168
+  },
+  "https://github.com/checkly/docs/blob/5c6ba744b59c83e6d00232cde4be4de5c47d3e42/skills/playwright-best-practices-for-agents/SKILL.md": {
+    "sha256": "9a5958198ee185164a471639bad246bf3020ca72e98e9150f7b2c4a77466d8ee",
+    "bytes": 9203
+  },
+  "https://github.com/coreyhaines31/marketingskills/blob/52e78c716af775e50b80f72025413872aa0b09b5/skills/copy-editing/SKILL.md": {
+    "sha256": "253b06371fc4d910c9aded8cece9289543cb1819840a346fb4a7ac56f6b814ee",
+    "bytes": 18617
+  },
+  "https://github.com/coreyhaines31/marketingskills/blob/52e78c716af775e50b80f72025413872aa0b09b5/skills/seo-audit/SKILL.md": {
+    "sha256": "050b9f238dc28061f76dc6645cd43b628f3adbc9de53983d6cc1d55a9692fcde",
+    "bytes": 13012
+  },
+  "https://github.com/docker/skills/blob/8dda0341f9789928a2bc94d76b5fa822500ad830/skills/docker-compose-patterns/SKILL.md": {
+    "sha256": "01daf238e386084ecbfbcef4bbc1c17f5a09a24f4a17063f6e3d0b3593a2f489",
+    "bytes": 9829
+  },
+  "https://github.com/grafana/skills/blob/8fb72a527961f05e708f53d2a0500709e12d7970/skills/grafana-k6/k6/SKILL.md": {
+    "sha256": "c8468f53eb36f43cc4ed9f5f16e74247d399a92b517916109ba883998329098f",
+    "bytes": 13025
+  },
+  "https://github.com/lucaswilliameufrasio/agent-skills/blob/5578e4ec440b31f5555e938258bfb643bfc97e56/skills/backup-restore-drills/SKILL.md": {
+    "sha256": "bbcaaaa8ec3b0cbec4376c55b28dfbb7f0b2399171e7a6e8d7c21fe7e9068639",
+    "bytes": 7816
+  },
+  "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md": {
+    "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
+    "bytes": 6078
+  },
+  "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/SKILL.md": {
+    "sha256": "f6c1155d923e6ae3ccc12abfef2266f119f8e9546df2ddeee1f5eb369845a0a1",
+    "bytes": 31711
+  },
+  "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model/SKILL.md": {
+    "sha256": "1283c0dd62a8104d9edda4583569b5d8510b4ddaa45120687c999250fd96bad2",
+    "bytes": 5561
+  },
+  "https://github.com/pbakaus/impeccable/blob/c65dbb6b6fa75df118629698b53190564d2e7843/.agents/skills/impeccable/SKILL.md": {
+    "sha256": "13a9adb502237d409e1341df034d020df6206bd44f6879d80b4ded48d751d20b",
+    "bytes": 7834
+  },
+  "https://github.com/pbakaus/impeccable/blob/c65dbb6b6fa75df118629698b53190564d2e7843/plugin/skills/impeccable/SKILL.md": {
+    "sha256": "3ba2787bff8fb292aae45ce88c47b45b78d800c4d15af0753392fcc8debf0a47",
+    "bytes": 7709
+  },
+  "https://github.com/prisma/skills/blob/76973cd0a86111a590b20fa3a2f7549b2eba0988/prisma-client-api/SKILL.md": {
+    "sha256": "ba094b64a1f27806cc1210b6c217dfc29bd744d7430960e214a82db79627160f",
+    "bytes": 6355
+  },
+  "https://github.com/stripe/ai/blob/071b938af90f59729b516c2ad48b83580341b5c0/skills/stripe-best-practices/SKILL.md": {
+    "sha256": "0b73cc40793e150c6500b79a5f531eff47222d6710f512a1cc2827624d6b59f1",
+    "bytes": 7005
+  },
+  "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md": {
+    "sha256": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855",
+    "bytes": 3231
+  },
+  "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md": {
+    "sha256": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5",
+    "bytes": 7254
+  },
+  "https://github.com/vercel/next.js/blob/40c3657a2d2dd64ab172f9f18701205d61f07220/skills/next-cache-components-adoption/SKILL.md": {
+    "sha256": "5fd26b1b589e2b11c7b5eea9e46af6007c02fe9f1aa05d6d8e91d4f7bc282eed",
+    "bytes": 33779
+  },
+  "https://github.com/vercel/next.js/blob/40c3657a2d2dd64ab172f9f18701205d61f07220/skills/next-cache-components-optimizer/SKILL.md": {
+    "sha256": "437c9c21bc15804050ffc2f423ef041c4b705997a811f9a496ab64e3ceccceec",
+    "bytes": 23768
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md": {
+    "sha256": "753a995bea37d8b883a73c7933310ccccb2d863c360c0b3975ae0037f620e27b",
+    "bytes": 2938
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/agent-teams/skills/multi-reviewer-patterns/SKILL.md": {
+    "sha256": "30a8e067af085d6ddbf4f3775b212b0b24137ecc431a3e8570e3d6a09823a62a",
+    "bytes": 5192
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/backend-development/skills/api-design-principles/SKILL.md": {
+    "sha256": "1f6166c23c0a0f32d703c19d84b3c30c2873daefb9e8732339a009934fa17013",
+    "bytes": 3603
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/backend-development/skills/projection-patterns/SKILL.md": {
+    "sha256": "b05b06b24ea2c6287d4b3957547b263df43c2cc945ea3acdcd58f513a0bda1d5",
+    "bytes": 2666
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/backend-development/skills/saga-orchestration/SKILL.md": {
+    "sha256": "95372f5b8235053557c135d9d8a6d785d2feb9af1187230a72c8285aa38793f5",
+    "bytes": 6045
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/cicd-automation/skills/deployment-pipeline-design/SKILL.md": {
+    "sha256": "9a56bd9401c1dc8ef5a15758d7234f211193097ddb3895d46d1ddcd730687b18",
+    "bytes": 5522
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md": {
+    "sha256": "1fc61d6074ace3d3db9d527ef92a7188118ff305b6ea98e0f9356545c6e15996",
+    "bytes": 2677
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/developer-essentials/skills/code-review-excellence/SKILL.md": {
+    "sha256": "1e264e04e7d2db9f4de3d34576f444650233752ba79396ea96c1f8dc8df486ea",
+    "bytes": 6804
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md": {
+    "sha256": "b59a3d80c852f41bb73d6941410cd0fc98bbdb63a61d2ed0da2415f8dde0e1c7",
+    "bytes": 4231
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/observability-monitoring/skills/distributed-tracing/SKILL.md": {
+    "sha256": "0d1126fba0efea8dba3adfda2ce15b1868b3db29240d8be8388ebc1657ba31a0",
+    "bytes": 2105
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/pptx-deck-creation/skills/pptx-visual-assets/SKILL.md": {
+    "sha256": "01db3d674a92364aea84e9d06faf2046b53cf5360c7926eaee53e94d506bdb1f",
+    "bytes": 1375
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/design-system-patterns/SKILL.md": {
+    "sha256": "618355f0e6c6ba8ca5d231035c9da18302fe6894aedce565743e9181b6c928ee",
+    "bytes": 4003
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/interaction-design/SKILL.md": {
+    "sha256": "87f2765ed1deeef3f1c06f9e4338ff103c391c6c4adcdffc885f3516b7c34ff2",
+    "bytes": 7572
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/responsive-design/SKILL.md": {
+    "sha256": "c8bd56f8fc0f122c4ff392b02617f0e6bb4a353b2d0189235c6ee77cdcfe8690",
+    "bytes": 1989
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/visual-design-foundations/SKILL.md": {
+    "sha256": "0c6970d14f5d5df55c63d1be995205d140489e2d0c39896657fabee6f6a5df84",
+    "bytes": 7218
+  },
+  "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/web-component-design/SKILL.md": {
+    "sha256": "a7978f5e9e3fa7129cf3eb8d607cedece4e207011321893d9a3c5dd92cf32603",
+    "bytes": 7475
+  }
+}

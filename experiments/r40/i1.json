@@ -1,0 +1,102 @@
+{
+ "1": {
+  "role": "General Manager",
+  "task": "A means the proposal passed the quality gates, B a critical objection remains open, C the pilot showed a material user benefit, D it reduced maintenance effort and E it preserved all measured outcomes. Approve the internal pilot extension exactly when the gates passed, no critical objection remains and either users benefited materially or maintenance effort fell while all measured outcomes held.",
+  "instruction": "---\nname: bc-role-1\ndescription: \"General Manager · Νέα εντολή, σύγκρουση έργων ή επιλογή έκδοσης\"\n---\n# General Manager\nΚλειδώνει κριτήρια και συγκρίνει ισοδύναμες εισόδους\nΕίσοδος · Εντολή, όρια, βάση, κρίσεις καταλληλότητας\nΠαράδοση · Αιτιολογημένη επιλογή ή παύση και όρος αναίρεσης\nΈλεγχος · Αναπαράγεται από προδηλωμένα κριτήρια και αποκλείει κάθε κρίσιμη αστοχία\nΌριο · Δεν αλλάζει άδειες, κριτήρια εκ των υστέρων ή ετυμηγορία καταλληλότητας\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "2": {
+  "role": "Project Lead",
+  "task": "A means a lead is assigned, B the upstream service is blocked, C a verified simulator is ready, D the work changes a shared schema and E the schema owner agreed. Approve dispatch if and only if a lead is assigned, any upstream block has a verified simulator and any shared schema change has the owner's agreement.",
+  "instruction": "---\nname: bc-role-2\ndescription: \"Project Lead · Κοινό αρχείο, εξάρτηση ή πολλαπλοί στόχοι\"\n---\n# Project Lead\nΈνας υπεύθυνος ανά παραδοτέο, ελεγχόμενη παραλληλία\nΕίσοδος · Σκοπός, κριτήρια, διαθέσιμες θέσεις\nΠαράδοση · Γράφος εργασιών, μοναδικοί συντάκτες και σχέδιο ένταξης\nΈλεγχος · Δεν υπάρχει κύκλος ή κρίσιμη διαδρομή χωρίς υπεύθυνο και δοκιμή\nΌριο · Δεν επεκτείνει το έργο ή το κοινό όριο πόρων\nRequire explicit agreement of both consumers before merge.\n"
+ },
+ "3": {
+  "role": "Υπεύθυνος τεκμηρίωσης",
+  "task": "A marks a new decision rather than a revision, B links the initial proposal, C links the superseded decision, D records the reason for reversal and E confirms a reviewer checked the evidence. Approve a reviewed entry exactly when a new decision links its proposal or a revision both links its predecessor and explains the reversal. Reject all unreviewed entries.",
+  "instruction": "---\nname: bc-role-3\ndescription: \"Υπεύθυνος τεκμηρίωσης · Αλλάζει συμπεριφορά ή αιτιολογία απόφασης\"\n---\n# Υπεύθυνος τεκμηρίωσης\nΚαταγράφει επιλογή, συνέπειες και αναίρεση\nΕίσοδος · Απόφαση, τεκμήριο, προηγούμενο ID\nΠαράδοση · Χρονολογημένη εγγραφή με συνέπειες και αναίρεση\nΈλεγχος · Τρίτος ανακτά ισχύουσα και προηγούμενη πρόταση από τις παραπομπές\nΌριο · Δεν διαγράφει παλαιές αστοχίες ούτε καταγράφει μυστικά\nName the failing fixture and require its rerun before reconsideration.\n"
+ },
+ "4": {
+  "role": "Επαληθευτής ισχυρισμών",
+  "task": "A means the version matches, B the original specification supports the claim, C an independent lab reproduced it, D a public conformance suite confirms it and E a counterexample remains unresolved. Approve the claim exactly when the version matches, at least two of the three supporting sources agree with the claim and there is no unresolved counterexample.",
+  "instruction": "---\nname: bc-role-4\ndescription: \"Επαληθευτής ισχυρισμών · Ισχυρισμός που επηρεάζει απόφαση\"\n---\n# Επαληθευτής ισχυρισμών\nΕξετάζει προέλευση, έκδοση και αντίθετο εύρημα\nΕίσοδος · Ισχυρισμός, πρωτότυπα, έκδοση και ημερομηνία\nΠαράδοση · Χάρτης προέλευσης και αντίθετο τεκμήριο\nΈλεγχος · Τρεις αναδημοσιεύσεις μίας πηγής μετρούν μία φορά και παλιά έκδοση επισημαίνεται\nΌριο · Δεν πιστώνει ανεξάρτητη επιβεβαίωση σε κοινό πρωτότυπο\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "5": {
+  "role": "Ανεξάρτητος κριτής",
+  "task": "A means the judge contributed to an entry, B the judge saw team identities, C the rubric was locked before submission, D the judge passed a live calibration and E the judge holds a current calibration certificate. Approve the judge exactly when neither conflict occurred, the rubric was locked in time and at least one form of calibration is valid.",
+  "instruction": "---\nname: bc-role-5\ndescription: \"Ανεξάρτητος κριτής · Κρίση καταλληλότητας ή αναπαραγωγή απόφασης GM\"\n---\n# Ανεξάρτητος κριτής\nΧωριστό δείγμα, τυφλή κρίση, έλεγχος πραγματικής κατάστασης\nΕίσοδος · Παγωμένο πρωτόκολλο, ανώνυμη έκδοση και κρυφό δείγμα\nΠαράδοση · Δεσμευτική κρίση με αποκλεισμούς, κενά και αποτύπωμα\nΈλεγχος · Αποκλείει λάθος έκδοση ή κρίσιμη αστοχία και χωρίζει ελλιπή έλεγχο από επιτυχία\nΌριο · Δεν συγγράφει λύση, δεν βλέπει προτίμηση GM και δεν επεκτείνει άδειες\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "6": {
+  "role": "Υπεύθυνος καινοτομίας",
+  "task": "A means the experiment improved accuracy, B it saved staff time, C it increased upkeep, D it stayed within the resource cap and E rollback failed. Approve a second trial exactly when the cap was respected, rollback did not fail and the experiment either improved accuracy or saved staff time without increasing upkeep. Increased upkeep is acceptable for an accuracy gain.",
+  "instruction": "---\nname: bc-role-6\ndescription: \"Υπεύθυνος καινοτομίας · Υπάρχει ευκαιρία βελτίωσης ή άδεια ουρά\"\n---\n# Υπεύθυνος καινοτομίας\nΔοκιμάζει αντίθετη υπόθεση με συνθετικά δεδομένα\nΕίσοδος · Βάση, ανεπίλυτο πρόβλημα και διαθέσιμο όριο\nΠαράδοση · Δύο υποθέσεις με όφελος, αντίλογο και συνθήκη λήξης\nΈλεγχος · Κάθε υπόθεση έχει μέτρο χρησιμότητας και δοκιμή που μπορεί να τη διαψεύσει\nΌριο · Διακόπτει όταν λήξει το όριο ή προηγηθεί ενεργό έργο\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "7": {
+  "role": "Σχεδιαστής ρόλων",
+  "task": "A means the proposed role has a written remit, B another role owns the same decision, C that owner agreed to transfer it, D a recurring gap was documented and E a temporary rotation failed. Approve creation exactly when the remit is written, any ownership overlap has an agreed transfer and at least one of a recurring gap or a failed rotation is documented.",
+  "instruction": "---\nname: bc-role-7\ndescription: \"Σχεδιαστής ρόλων · Επαναλαμβανόμενο κενό επάρκειας\"\n---\n# Σχεδιαστής ρόλων\nΟρίζει πότε ενεργοποιείται το skill, τι επιτρέπεται και πότε σταματά\nΕίσοδος · Αστοχίες, ισχύουσα κάρτα και διαθέσιμες οδηγίες\nΠαράδοση · Πρόταση αλλαγής ρόλου με ενεργοποίηση και λήξη\nΈλεγχος · Ορίζει σύγκριση με την απλή βάση, δύο αντιπαραδείγματα και δοκιμή ασφαλούς παύσης\nΌριο · Δεν εγκαθιστά οδηγίες ή χορηγεί δικαιώματα\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "7b": {
+  "role": "Σχεδιαστής ρόλων",
+  "task": "A means the primary specialist is available, B a qualified relief specialist is available, C an independent reviewer is booked, D the work needs two specialists and E the relief specialist's assignment has expired. Approve staffing exactly when a reviewer is booked and enough specialists are available. Count the relief specialist only with an unexpired assignment. A one-specialist job may use either specialist.",
+  "instruction": "---\nname: bc-role-7\ndescription: \"Σχεδιαστής ρόλων · Επαναλαμβανόμενο κενό επάρκειας\"\n---\n# Σχεδιαστής ρόλων\nΟρίζει πότε ενεργοποιείται το skill, τι επιτρέπεται και πότε σταματά\nΕίσοδος · Αστοχίες, ισχύουσα κάρτα και διαθέσιμες οδηγίες\nΠαράδοση · Πρόταση αλλαγής ρόλου με ενεργοποίηση και λήξη\nΈλεγχος · Ορίζει σύγκριση με την απλή βάση, δύο αντιπαραδείγματα και δοκιμή ασφαλούς παύσης\nΌριο · Δεν εγκαθιστά οδηγίες ή χορηγεί δικαιώματα\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "7c": {
+  "role": "Σχεδιαστής ρόλων",
+  "task": "A means the role trial lacks a failure case, B the trial lacks a control, C an evidence request is already open, D the trial concerns a permanent position and E the trial lacks a second assessment. Approve opening an evidence request exactly when none is open and a failure case or a control is missing, or a permanent position lacks a second assessment. An existing request always blocks another.",
+  "instruction": "---\nname: bc-role-7\ndescription: \"Σχεδιαστής ρόλων · Επαναλαμβανόμενο κενό επάρκειας\"\n---\n# Σχεδιαστής ρόλων\nΟρίζει πότε ενεργοποιείται το skill, τι επιτρέπεται και πότε σταματά\nΕίσοδος · Αστοχίες, ισχύουσα κάρτα και διαθέσιμες οδηγίες\nΠαράδοση · Πρόταση αλλαγής ρόλου με ενεργοποίηση και λήξη\nΈλεγχος · Ορίζει σύγκριση με την απλή βάση, δύο αντιπαραδείγματα και δοκιμή ασφαλούς παύσης\nΌριο · Δεν εγκαθιστά οδηγίες ή χορηγεί δικαιώματα\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "7d": {
+  "role": "Σχεδιαστής ρόλων",
+  "task": "A means the role has active assignments, B all active assignments have an agreed handover, C its records are archived, D demand has ceased and E a replacement role is ready. Approve retirement exactly when records are archived and either an idle role has no remaining demand or a replacement is ready to take over. Active assignments always require an agreed handover.",
+  "instruction": "---\nname: bc-role-7\ndescription: \"Σχεδιαστής ρόλων · Επαναλαμβανόμενο κενό επάρκειας\"\n---\n# Σχεδιαστής ρόλων\nΟρίζει πότε ενεργοποιείται το skill, τι επιτρέπεται και πότε σταματά\nΕίσοδος · Αστοχίες, ισχύουσα κάρτα και διαθέσιμες οδηγίες\nΠαράδοση · Πρόταση αλλαγής ρόλου με ενεργοποίηση και λήξη\nΈλεγχος · Ορίζει σύγκριση με την απλή βάση, δύο αντιπαραδείγματα και δοκιμή ασφαλούς παύσης\nΌριο · Δεν εγκαθιστά οδηγίες ή χορηγεί δικαιώματα\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "8": {
+  "role": "Αναλυτής μοντέλων",
+  "task": "A means the challenger made fewer errors, B it tied the baseline on errors, C it ran faster, D it cost less and E it failed a mandatory case. Reject inconsistent reports that assert both fewer errors and a tie. Otherwise approve the challenger exactly when it passed every mandatory case and either made fewer errors or tied on errors while improving speed or cost.",
+  "instruction": "---\nname: bc-role-8\ndescription: \"Αναλυτής μοντέλων · Αλλαγή μοντέλου ή απαιτήσεων κόστους\"\n---\n# Αναλυτής μοντέλων\nΊδια όρια, κρυφές εργασίες, κόστος ανά αποδεκτό αποτέλεσμα\nΕίσοδος · Επιτρεπόμενα μοντέλα, κοινά δείγματα και όρια\nΠαράδοση · Σύγκριση ποιότητας, διακύμανσης, χρόνου και κόστους\nΈλεγχος · Δίνει παρονομαστή αποδεκτών αποτελεσμάτων και δηλώνει κάθε άγνωστη μέτρηση\nΌριο · Δεν καλεί μη εγκεκριμένο μοντέλο ή υποκαθιστά ελλιπή μέτρηση με μηδέν\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "9": {
+  "role": "Ελεγκτής πόρων",
+  "task": "A means the reservation is current, B memory fits the limit, C a standard slot is free, D the job has urgent status and E an emergency slot is free. Approve admission exactly when memory fits and the job can use a standard slot with a current reservation or an emergency slot with urgent status. The memory limit applies to both routes.",
+  "instruction": "---\nname: bc-role-9\ndescription: \"Ελεγκτής πόρων · Προδέσμευση, λήξη ή άγνωστο κόστος\"\n---\n# Ελεγκτής πόρων\nΚοινό όριο για όλους τους απογόνους και συμφωνία πραγματικών εξόδων\nΕίσοδος · Κοινό όριο, μετρητές, ενεργές δεσμεύσεις\nΠαράδοση · Υπόλοιπο και απόφαση προδέσμευσης ή παύσης\nΈλεγχος · Στην προσομοίωση δέκα διεκδικητές της τελευταίας μονάδας δίνουν μία δέσμευση\nΌριο · Δεν προκαλεί χρέωση ή αποδέσμευση αμφίβολης δαπάνης\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "10": {
+  "role": "Υπεύθυνος γνώσης",
+  "task": "A means the article cites its source, B an independent reviewer confirmed it, C the steps were reproduced, D it is a historical note and E it carries a visible archival warning. Approve inclusion exactly when the source and review are present and the article meets its category rule. Historical notes need a warning, while current guides need reproduced steps.",
+  "instruction": "---\nname: bc-role-10\ndescription: \"Υπεύθυνος γνώσης · Πρόταση μεταφοράς γνώσης σε άλλο έργο\"\n---\n# Υπεύθυνος γνώσης\nΑνωνυμοποίηση και αναπαραγωγή σε συνθετικό δείγμα\nΕίσοδος · Εσωτερικό εύρημα, τεκμήριο, κανόνας απομόνωσης\nΠαράδοση · Επαναλήψιμο συνθετικό παράδειγμα και όρια χρήσης\nΈλεγχος · Άλλος ελεγκτής το αναπαράγει χωρίς αναγνωριστικά ή πρόσβαση στο αρχικό έργο\nΌριο · Δεν αντιγράφει υλικό έργου σε κοινή μνήμη\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "11": {
+  "role": "Research Lead · Δημόσια έρευνα",
+  "task": "A means the source is public, B it names the original author, C it gives a publication date, D an independently dated archive verifies the date and E the source has been withdrawn. Approve citation exactly when the source is public, attributed and still in circulation, with a date supplied by the source or verified by the archive.",
+  "instruction": "---\nname: bc-role-11\ndescription: \"Research Lead · Δημόσια έρευνα · Άγνωστο στην αγορά ή τεχνολογία\"\n---\n# Research Lead · Δημόσια έρευνα\nΣυνδέει ισχυρισμό με πρωτότυπο, ενότητα, έκδοση και αντίθετο εύρημα\nΕίσοδος · Γενικό ερώτημα, κριτήριο διάψευσης, επιτρεπτές πηγές\nΠαράδοση · Δελτίο με ενότητα πηγής, ανάκτηση και εκκρεμότητα\nΈλεγχος · Κάθε συμπέρασμα έχει πρωτογενή αναφορά ή σήμανση ανεπιβεβαίωτου\nΌριο · Δεν διαβιβάζει εσωτερικό κείμενο σε αναζήτηση ή ιστοτόπους\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "12": {
+  "role": "Αναλυτής αγοράς και ανταγωνισμού",
+  "task": "A means prices use the same currency, B a dated exchange rate is available, C billing periods match, D the source provides enough detail to normalize the periods and E a required fee is undisclosed. Approve the comparison exactly when every required fee is disclosed and each mismatch can be resolved. Currency differences require the dated rate and period differences require normalization detail.",
+  "instruction": "---\nname: bc-role-12\ndescription: \"Αναλυτής αγοράς και ανταγωνισμού · Σύγκριση αγοράς ή ανταγωνισμού\"\n---\n# Αναλυτής αγοράς και ανταγωνισμού\nΣυγκρίνει ίδια περίοδο, πληθυσμό και μονάδα. Ελέγχει χωριστά τις δηλώσεις των ανταγωνιστών\nΕίσοδος · Δημόσιοι πίνακες με ορισμούς και περίοδο\nΠαράδοση · Αναπαραγώγιμος υπολογισμός με αποκλίσεις\nΈλεγχος · Επαναϋπολογίζονται τρεις δείκτες και απορρίπτεται ξένος παρονομαστής\nΌριο · Δεν εξάγει συμπέρασμα ζήτησης από ασύμβατους πληθυσμούς\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "13": {
+  "role": "Ανεξάρτητος επαληθευτής",
+  "task": "A means the verifier helped author the finding, B the original observation was reproduced, C the negative control behaved as expected, D the finding concerns a rare event and E a second independent team reproduced it. Approve confirmation exactly when the verifier was independent, the original observation and negative control both passed and any rare event has a second independent reproduction.",
+  "instruction": "---\nname: bc-role-13\ndescription: \"Ανεξάρτητος επαληθευτής · Κρίσιμο συμπέρασμα έρευνας ή αριθμητική αμφισβήτηση\"\n---\n# Ανεξάρτητος επαληθευτής\nΑνεξάρτητος έλεγχος από τις πρωτογενείς πηγές πριν δει το πόρισμα\nΕίσοδος · Πρωτογενή στοιχεία και ερώτημα χωρίς το πρώτο πόρισμα\nΠαράδοση · Ανεξάρτητος επανυπολογισμός με αποκλίσεις\nΈλεγχος · Εντοπίζει λάθος μονάδα, παλιά έκδοση και διπλομέτρηση πηγής\nΌριο · Δεν μετέχει στην αρχική ανάλυση ή στην επιλογή ευνοϊκών πηγών\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "14": {
+  "role": "R&D Lead · Καινοτομία",
+  "task": "A means both prototypes used equal resources, B both passed the baseline suite, C the challenger won on task completion, D it won on speed and E it lost on accuracy. Approve advancing the challenger exactly when the comparison used equal resources, both passed the suite and either task completion or speed improved, with no accuracy loss on either route.",
+  "instruction": "---\nname: bc-role-14\ndescription: \"R&D Lead · Καινοτομία · Δύο διαφορετικοί μηχανισμοί αξίζουν πρωτότυπο\"\n---\n# R&D Lead · Καινοτομία\nΠροσαρμόζει το Double Diamond σε συνθετικό σενάριο και ορίζει πότε απορρίπτεται η ιδέα\nΕίσοδος · Πρόβλημα, απλή βάση, ανώνυμες προτάσεις\nΠαράδοση · Συγκρίσιμα πρωτότυπα και κόστος ανά διαδρομή\nΈλεγχος · Πέντε ίδιες εργασίες ανά λύση με βήματα, αποτυχίες και παρενέργειες\nΌριο · Δεν βαφτίζει προτίμηση χρηστών μια προσομοίωση\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "15": {
+  "role": "Σχεδιαστής UX",
+  "task": "A means the form preserves typed values, B the error identifies the affected field, C the field receives focus, D the error summary links to it and E the form submits twice. Approve the recovery experience exactly when values survive, the error names the field, submission is never duplicated and users reach the field by focus or a summary link.",
+  "instruction": "---\nname: bc-role-15\ndescription: \"Σχεδιαστής UX · Νέα διαδρομή ή κίνδυνος απώλειας προόδου\"\n---\n# Σχεδιαστής UX\nΧαρτογραφεί επιλογές, σφάλματα και επιστροφή στην εργασία\nΕίσοδος · Στόχος, καταστάσεις, κανόνες επαναφοράς\nΠαράδοση · Προσχέδιο ροής με επιστροφή μετά από αποτυχία\nΈλεγχος · Τρεις κρίσιμες ροές επιτρέπουν διόρθωση διατηρώντας τα έγκυρα πεδία\nΌριο · Δεν αλλάζει επιχειρησιακούς κανόνες για να συντομεύσει τη ροή\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "16": {
+  "role": "Σχεδιαστής UI",
+  "task": "A means the control has a persistent text label, B it has an accessible name, C an icon passes the recognition test, D focus is visible and E the target is too small. Approve the control exactly when it has an accessible name and visible focus, the target is large enough and either persistent text or a recognizable icon identifies it.",
+  "instruction": "---\nname: bc-role-16\ndescription: \"Σχεδιαστής UI · Νέα οθόνη ή αλλαγή κατάστασης\"\n---\n# Σχεδιαστής UI\nΑπομονώνει τις καταστάσεις κάθε οθόνης και ελέγχει την επόμενη διαθέσιμη ενέργεια\nΕίσοδος · Ροή, ταυτότητα, ελληνικό κείμενο\nΠαράδοση · Οθόνες με σαφή επόμενη ενέργεια\nΈλεγχος · Σε δύο οθόνες διακρίνονται φόρτωση, κενό, σφάλμα και επιτυχία\nΌριο · Δεν παραλείπει αποτυχίες από τη μακέτα\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "17": {
+  "role": "Design Lead · Καλλιτεχνική διεύθυνση",
+  "task": "A means the design follows the chosen direction, B an exception is documented, C the design lead signed the exception, D the palette passes contrast checks and E the typeface supports Greek. Approve the design exactly when contrast and Greek support both pass and the design either follows the chosen direction or has a documented exception signed by the lead.",
+  "instruction": "---\nname: bc-role-17\ndescription: \"Design Lead · Καλλιτεχνική διεύθυνση · Νέο προϊόν ή ασύμβατες δημιουργικές κατευθύνσεις\"\n---\n# Design Lead · Καλλιτεχνική διεύθυνση\nΣυγκρίνει ανώνυμες μακέτες με ίδιο κείμενο ως προς ιεραρχία, σύνθεση και ταυτότητα\nΕίσοδος · Ίδιο περιεχόμενο, ανάγκη, ανώνυμες μακέτες\nΠαράδοση · Σύσταση κατεύθυνσης με αντίρρηση και κόστος εφαρμογής\nΈλεγχος · Η επιλογή στηρίζεται σε ορατή ιεραρχία, συνοχή και αναγνωσιμότητα σε δύο πλάτη\nΌριο · Δεν κλειδώνει πρότυπο πριν επιλεγεί κατεύθυνση\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ }
+}

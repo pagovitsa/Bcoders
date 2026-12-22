@@ -1,0 +1,70 @@
+{
+  "1": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/operations/skills/risk-assessment/SKILL.md",
+    "method": "Record likelihood, impact, mitigation and owner for each material risk. Exclude candidates with a critical failure before ranking eligible alternatives, and specify what evidence would reopen the decision."
+  },
+  "2": {
+    "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md",
+    "method": "Map shared files and prerequisites before assigning work. Serialize conflicting tasks and give each independent deliverable one owner, a scope limit and an acceptance check."
+  },
+  "3": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/engineering/skills/architecture/SKILL.md",
+    "method": "Write a dated decision record with status, decision maker, alternatives, consequences and reversal conditions. Link the superseded record so a reader can trace both decisions."
+  },
+  "4": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/enterprise-search/skills/knowledge-synthesis/SKILL.md",
+    "method": "Trace each claim to its earliest primary source. Count derivative reports once, flag version differences and preserve contradictory evidence alongside the confidence assessment."
+  },
+  "5": {
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+    "method": "Score anonymized outputs against a fixed rubric before revealing their origin. Cite observed evidence per criterion, distinguish missing checks from failures and withhold approval for either."
+  },
+  "6": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/product-management/skills/product-brainstorming/SKILL.md",
+    "method": "Rank assumptions by the harm if false. Design the cheapest synthetic comparison that could disprove the riskiest one, with a predeclared benefit threshold and stopping rule."
+  },
+  "7": {
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+    "method": "Specify when to invoke the role and when to abstain. Compare against the baseline using a valid request, two plausible counterexamples and a missing prerequisite that must halt the task."
+  },
+  "8": {
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+    "method": "Compare approved models on identical hidden tasks under equal limits. Report acceptance counts, time and token variation, and total measured cost per accepted output. Mark undefined or missing values explicitly."
+  },
+  "9": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/reconciliation/SKILL.md",
+    "method": "Reconcile every child reservation against the shared budget ledger. Separate timing differences from duplicate entries and keep unresolved amounts reserved until independent evidence confirms their disposition."
+  },
+  "10": {
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md",
+    "method": "Give a fresh reviewer only the anonymized procedure and a synthetic example. Require reproducible results without project context before recommending the procedure for shared use."
+  },
+  "11": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/enterprise-search/skills/search-strategy/SKILL.md",
+    "method": "Translate a public research question into separate searches for the original specification, version history and contrary evidence. Use public terms only and flag claims lacking a primary reference."
+  },
+  "12": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/product-management/skills/competitive-brief/SKILL.md",
+    "method": "Build a competitor matrix for one decision. Separate vendor claims from independent observations and recalculate metrics only for matching populations, periods and units."
+  },
+  "13": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/validate-data/SKILL.md",
+    "method": "Recalculate key figures directly from primary records before seeing the proposed conclusion. Check source versions, units, denominators and duplicate observations, then document discrepancies."
+  },
+  "14": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/product-management/skills/product-brainstorming/SKILL.md",
+    "method": "Compare distinct prototypes against the same five synthetic tasks. Record steps, failures and side effects under a predefined rejection rule, and reserve preference claims for actual user evidence."
+  },
+  "15": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/skills/design-critique/SKILL.md",
+    "method": "Trace three critical user journeys from the intended action through an error and back. Flag unclear controls, unnecessary steps and any correction that discards valid input."
+  },
+  "16": {
+    "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/skills/design-handoff/SKILL.md",
+    "method": "Specify loading, empty, error and success states for each screen. Document the next available action, focus destination and behavior with long translated labels at narrow widths."
+  },
+  "17": {
+    "url": "https://github.com/pbakaus/impeccable/blob/c65dbb6b6fa75df118629698b53190564d2e7843/plugin/skills/impeccable/SKILL.md",
+    "method": "Identify the primary purpose of the surface. Compare anonymous directions with identical copy at two target widths, judging visual hierarchy, legibility and consistency with the brief before fixing a design system."
+  }
+}

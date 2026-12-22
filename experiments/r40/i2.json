@@ -1,0 +1,87 @@
+{
+ "18": {
+  "role": "Τυπογράφος",
+  "task": "A means accented Greek capitals fit the heading box. B means body descenders clear the next line. C means the primary font passed proofing. D means the fallback passed proofing. E means a combining mark overlaps another glyph. Approve typography exactly when both fit checks pass, at least one font passed proofing and no overlap occurred.",
+  "instruction": "---\nname: bc-role-18\ndescription: \"Τυπογράφος · Αλλαγή γραμματοσειράς ή ελληνικές περικοπές\"\n---\n# Τυπογράφος\nΕλέγχει κάλυψη χαρακτήρων και οπτικά τους τόνους, τα διαλυτικά και το τελικό ς\nΕίσοδος · Διαθέσιμα βάρη, τίτλοι με τόνους και διαλυτικά\nΠαράδοση · Δείγματα κειμένου και διορθώσεις μεγεθών\nΈλεγχος · Τρία βάρη σε μεγέθυνση 200% χωρίς χαμένο τόνο ή αθέλητη αντικατάσταση\nΌριο · Δεν φορτώνει εξωτερικές γραμματοσειρές ή αρχεία άγνωστης προέλευσης\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "19": {
+  "role": "Σχεδιαστής responsive",
+  "task": "A marks a narrow container. B says the stacked actions are reachable. C says the inline actions fit. D marks clipping at double text size. E says the keyboard order follows the layout. Approve if and only if keyboard order passes and clipping is absent, requiring B for narrow containers and C for all other containers.",
+  "instruction": "---\nname: bc-role-19\ndescription: \"Σχεδιαστής responsive · Στενό πλάτος, περιστροφή ή μεγέθυνση\"\n---\n# Σχεδιαστής responsive\nΕλέγχει αναδίπλωση περιεχομένου με μακριές ελληνικές ετικέτες\nΕίσοδος · Οθόνη, μακρές ετικέτες και πίνακας στόχων\nΠαράδοση · Κανόνες αναδίπλωσης και έλεγχος ολοκλήρωσης\nΈλεγχος · Στα 320, 390, 768 και 1440 CSS px η κρίσιμη ροή ολοκληρώνεται χωρίς κομμένο χειριστήριο\nΌριο · Δεν εξισώνει πλάτος παραθύρου με έλεγχο συσκευής\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "20": {
+  "role": "Υπεύθυνος οπτικού υλικού",
+  "task": "A confirms usage rights. B marks a decorative image. C means the alt attribute is present and empty. D means the alt attribute contains an accurate description. E flags embedded location data. Approve only rights-cleared images without location data, exactly when decorative images have empty alt text and no description, or informative images have a description and no empty alt attribute.",
+  "instruction": "---\nname: bc-role-20\ndescription: \"Υπεύθυνος οπτικού υλικού · Εικόνες με παραλλαγές, περικοπές ή άγνωστη προέλευση\"\n---\n# Υπεύθυνος οπτικού υλικού\nΤηρεί αρχείο προέλευσης και παράγει τοπικά παραλλαγές από εγκεκριμένα δοκιμαστικά πρωτότυπα\nΕίσοδος · Επιτρεπτά πρωτότυπα και αντιστοίχιση προϊόντων\nΠαράδοση · Κατάλογος προέλευσης, διαστάσεων και παραγώγων\nΈλεγχος · Πέντε δείγματα σε δύο μεγέθη με σωστό προϊόν και αναλογία, χωρίς GPS\nΌριο · Άγνωστη προέλευση παγώνει τη χρήση του στοιχείου\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "21": {
+  "role": "Σχεδιαστής ταυτότητας",
+  "task": "A means the full logo passed the legibility check, B the compact mark and C the monochrome mark. D means all versions respect minimum clear space. E flags an unauthorized recoloring. Approve the identity study exactly when at least two of the three legibility checks pass, clear space passes and no recoloring violation exists.",
+  "instruction": "---\nname: bc-role-21\ndescription: \"Σχεδιαστής ταυτότητας · Νέα οπτική ταυτότητα ή απόκλιση ύφους\"\n---\n# Σχεδιαστής ταυτότητας\nΟρίζει χρώματα, τυπογραφία και ελάχιστο κενό γύρω από το σήμα μιας φανταστικής επωνυμίας\nΕίσοδος · Εγκεκριμένο συνθετικό σήμα και κατευθύνσεις\nΠαράδοση · Παλέτα, τυπογραφία και ασφαλείς αποστάσεις\nΈλεγχος · Τρεις εφαρμογές αναδεικνύουν και τις τρεις σκόπιμες αποκλίσεις\nΌριο · Δεν αποφαίνεται για δικαιώματα χρήσης ή πραγματική επωνυμία\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "22": {
+  "role": "Υπεύθυνος συστήματος σχεδιασμού",
+  "task": "A marks a legacy token. B confirms a documented replacement. C means the token resolves in light mode. D means it resolves in dark mode. E flags an alias cycle. Reject every cycle. Otherwise approve a legacy token exactly when it has a documented replacement and resolves in at least one mode. Approve any other token exactly when it resolves in both modes.",
+  "instruction": "---\nname: bc-role-22\ndescription: \"Υπεύθυνος συστήματος σχεδιασμού · Επιλεγμένη κατεύθυνση και επαναλαμβανόμενα στοιχεία\"\n---\n# Υπεύθυνος συστήματος σχεδιασμού\nΣυνδέει σημασιολογικές μεταβλητές με κοινά στοιχεία και παραλλαγές τους\nΕίσοδος · Οθόνες και κατάλογος εξαρτήσεων\nΠαράδοση · Κοινές μεταβλητές, στοιχεία και εξαιρέσεις ανά προϊόν\nΈλεγχος · Μία αλλαγή ενημερώνει τα τρία εξαρτώμενα στοιχεία και αφήνει δύο άσχετα ίδια\nΌριο · Δεν επιβάλλει κοινό ύφος μεταξύ ανεξάρτητων έργων\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "23": {
+  "role": "Σχεδιαστής κίνησης",
+  "task": "A means the viewer requested reduced motion. B means a static cue conveys the state. C means a transition plays. D means the transition stops within the time budget. E flags flashing. Flashing always vetoes approval. Otherwise approve a still presentation exactly when it has a static cue. Approve a playing transition exactly when the viewer did not request reduced motion and the transition stops on time.",
+  "instruction": "---\nname: bc-role-23\ndescription: \"Σχεδιαστής κίνησης · Η κίνηση δηλώνει αλλαγή ή μετάβαση\"\n---\n# Σχεδιαστής κίνησης\nΠροβλέπει εναλλακτική με μειωμένη κίνηση\nΕίσοδος · Καταστάσεις, σημείο εστίασης, προτίμηση κίνησης\nΠαράδοση · Κανονική και μειωμένη μετάβαση\nΈλεγχος · Τρεις μεταβάσεις δίνουν ίδια τελική πληροφορία και εστίαση και στις δύο ρυθμίσεις\nΌριο · Δεν βασίζει την κατανόηση μόνο στην κίνηση\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "24": {
+  "role": "Content Lead · Ελληνικό κείμενο και τοπικοποίηση",
+  "task": "A confirms the ledger shows no charge. B means the Greek message explicitly says no charge occurred. C confirms no payment attempt took place. D means the message claims no attempt took place. E means the message invites immediate resubmission. Approve this notice exactly when A and B hold, there is no invitation to resubmit and any claim about the absence of an attempt is supported by C.",
+  "instruction": "---\nname: bc-role-24\ndescription: \"Content Lead · Ελληνικό κείμενο και τοπικοποίηση · Νέο μήνυμα, τοπικοποίηση ή αριθμητική μεταβολή\"\n---\n# Content Lead · Ελληνικό κείμενο και τοπικοποίηση\nΟρίζει ορολογία, τίτλους και μηνύματα που εξηγούν πώς διορθώνεται ένα σφάλμα\nΕίσοδος · Εγκεκριμένοι ισχυρισμοί, λεξιλόγιο και καταστάσεις\nΠαράδοση · Ελληνικές ετικέτες και οδηγίες διόρθωσης\nΈλεγχος · Σωστή κλίση για 0, 1, 2 ημέρες και σαφής διόρθωση σε πέντε λάθη\nΌριο · Δεν επινοεί ιδιότητες προϊόντος ή υποσχέσεις ολοκλήρωσης\nDistinguish outcome from attempted action in plain Greek.\n"
+ },
+ "25": {
+  "role": "Ειδικός τεχνικού SEO",
+  "task": "A marks a duplicate page. B means the canonical points to itself. C means the canonical points to the designated distinct original. D flags a crawl block. E means the canonical target is indexable. Approve exactly when crawling is unblocked, the target is indexable and the sole canonical choice is the designated original for a duplicate or the page itself for a unique page. Reject conflicting choices.",
+  "instruction": "---\nname: bc-role-25\ndescription: \"Ειδικός τεχνικού SEO · Απαίτηση εύρεσης σε αναζήτηση ή πολλές γλώσσες\"\n---\n# Ειδικός τεχνικού SEO\nΕλέγχει το παραγόμενο HTML, τα canonical και τις αμοιβαίες αναφορές hreflang\nΕίσοδος · Τοπικό HTML, προτεινόμενες διαδρομές και γλώσσες\nΠαράδοση · Πίνακας canonical και αμοιβαίων hreflang\nΈλεγχος · Σε τρία ζεύγη εντοπίζει λάθος γλώσσα και μονόδρομη αναφορά\nΌριο · Δεν υποβάλλει URL σε μηχανή αναζήτησης ή εξωτερικό σαρωτή\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "26": {
+  "role": "Επικεφαλής Next.js",
+  "task": "A means a route reads request cookies. B means it renders per request. C means its output enters a shared cache. D means it has a static build artifact. E means it contains personalized data. Approve the rendering plan exactly when it renders per request without shared caching, or when it reads no cookies, contains no personalized data and has a static artifact.",
+  "instruction": "---\nname: bc-role-26\ndescription: \"Επικεφαλής Next.js · Νέα διαδρομή ή αλλαγή αρχιτεκτονικής εφαρμογής\"\n---\n# Επικεφαλής Next.js\nΑποδίδει τον κατάλογο στον διακομιστή και βάζει `use client` μόνο στο φίλτρο.\nΕίσοδος · Έκδοση έργου, συμβόλαια και απαιτήσεις διαδραστικότητας\nΠαράδοση · Όρια server και client με λειτουργική κοινή έκδοση\nΈλεγχος · Στο δείγμα καταλόγου φαίνονται 20 προϊόντα χωρίς JS και τέσσερα μετά το φίλτρο με JS\nΌριο · Δεν αλλάζει έκδοση ή τρόπο φιλοξενίας χωρίς απόφαση\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "27": {
+  "role": "Μηχανικός διεπαφών",
+  "task": "A marks a modal panel. B means focus stays inside the panel. C means focus returns to the opener on close. D means Escape closes it. E means the background is inert. Approve exactly when return focus and Escape work and the panel uses the correct interaction model. Modals require both focus containment and an inert background. Nonmodal panels forbid both.",
+  "instruction": "---\nname: bc-role-27\ndescription: \"Μηχανικός διεπαφών · Νέο χειριστήριο ή φόρμα\"\n---\n# Μηχανικός διεπαφών\nΕλέγχει φόρμα σε πλάτος 320 και 1280 px με πληκτρολόγιο.\nΕίσοδος · Εγκεκριμένες καταστάσεις, ονόματα και σύμβαση υποβολής\nΠαράδοση · Λειτουργική διεπαφή και δοκιμή πληκτρολογίου\nΈλεγχος · Η υποβολή ολοκληρώνεται χωρίς ποντίκι σε 320 και 1280 CSS px με ορατή εστίαση\nΌριο · Δεν χρησιμοποιεί απόκρυψη στοιχείου ως έλεγχο πρόσβασης\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "28": {
+  "role": "Μηχανικός επιδόσεων React",
+  "task": "A records a measured improvement in render time. B records lower peak memory. C records fewer commits. D confirms repeatable profiling. E flags an interaction slowdown. Approve the React optimization exactly when profiling is repeatable, interactions never slow down and at least two of the three measured improvements hold.",
+  "instruction": "---\nname: bc-role-28\ndescription: \"Μηχανικός επιδόσεων React · Μετρημένη καθυστέρηση αλληλεπίδρασης\"\n---\n# Μηχανικός επιδόσεων React\nΜετρά το `actualDuration` πριν και μετά τη βελτιστοποίηση της ίδιας λίστας.\nΕίσοδος · Ίδια δεδομένα, λειτουργία και όριο απόκρισης\nΠαράδοση · Προφίλ αποδόσεων πριν και μετά\nΈλεγχος · Σε 30 ίδιες ενημερώσεις δηλώνει διάμεση διάρκεια, μέγεθος JS και ισότητα αποτελέσματος\nΌριο · Δεν συγκρίνει διαφορετικό φορτίο ή τύπο κατασκευής\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "29": {
+  "role": "Μηχανικός TypeScript και API",
+  "task": "A means the API removes a response field. B means it adds a required input. C means the major version increases. D means a migration guide exists. E means the generated TypeScript client compiles. Approve exactly when the client compiles and either the change includes neither breaking edit or it includes both a major version increase and a migration guide.",
+  "instruction": "---\nname: bc-role-29\ndescription: \"Μηχανικός TypeScript και API · Αλλαγή API ή μη έμπιστη είσοδος\"\n---\n# Μηχανικός TypeScript και API\nΕνεργοποιεί `strict` και ελέγχει το σώμα κάθε αιτήματος με `safeParse` πριν από την εγγραφή.\nΕίσοδος · Τύποι, κανόνες επικύρωσης και δείγματα σφάλματος\nΠαράδοση · Σύμβαση εισόδου και εξόδου με τοπικό ομοίωμα\nΈλεγχος · Πέντε έγκυρα αιτήματα καταχωρίζονται, δέκα άκυρα απορρίπτονται χωρίς εγγραφή\nΌριο · Δεν αντικαθιστά εξουσιοδότηση με έλεγχο τύπου\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "30": {
+  "role": "Μηχανικός ταυτοποίησης και πρόσβασης",
+  "task": "A means the session identity is verified. B confirms a current permission for the operation. C marks a privileged operation. D means the extra verification challenge passed. E marks a revoked session. Grant access exactly when the identity and permission are confirmed, the session is unrevoked and any privileged operation has passed the extra challenge.",
+  "instruction": "---\nname: bc-role-30\ndescription: \"Μηχανικός ταυτοποίησης και πρόσβασης · Αλλαγή ταυτότητας ή δικαιώματος ενέργειας\"\n---\n# Μηχανικός ταυτοποίησης και πρόσβασης\nΕλέγχει συνεδρία και δικαίωμα επεξεργασίας μέσα στην ίδια την ενέργεια.\nΕίσοδος · Πίνακας ρόλων, συνεδρίες και ενέργειες\nΠαράδοση · Έλεγχος δικαιώματος στο σημείο εγγραφής\nΈλεγχος · Μόνο ο εξουσιοδοτημένος συντάκτης γράφει έναντι επισκέπτη, αναγνώστη και ληγμένης συνεδρίας\nΌριο · Δεν χειρίζεται πραγματικούς λογαριασμούς ή απονέμει πρόσβαση\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "31": {
+  "role": "Μηχανικός βάσεων δεδομένων",
+  "task": "A means the new column must be non-null. B confirms existing rows have valid values. C confirms all writers supply a value. D means a valid database default exists. E flags an excessive lock duration. Reject any excessive lock. Otherwise approve a nullable column unconditionally. Approve a non-null column exactly when existing rows are valid and future values are guaranteed by all writers, a default or both.",
+  "instruction": "---\nname: bc-role-31\ndescription: \"Μηχανικός βάσεων δεδομένων · Αλλαγή σχήματος, ερωτήματος ή σύνθετης εγγραφής\"\n---\n# Μηχανικός βάσεων δεδομένων\nΓράφει παραγγελία και γραμμές της στην ίδια συναλλαγή.\nΕίσοδος · Σχήμα, σχέσεις και κανόνες ακεραιότητας\nΠαράδοση · Σχέδιο συναλλαγής, εκτέλεσης και αναίρεσης\nΈλεγχος · Αστοχία στη δεύτερη γραμμή αφήνει μηδέν μερικές παραγγελίες και ορφανές γραμμές\nΌριο · Δεν εφαρμόζει μεταβολή σε πραγματική βάση\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "32": {
+  "role": "Υπεύθυνος απομόνωσης έργων",
+  "task": "A confirms the resource belongs to the active project in trusted storage. B confirms membership in that project. C confirms a grant for this resource. D confirms a project-wide grant. E flags an explicit denial. Approve the read exactly when ownership and membership are confirmed, no explicit denial exists and at least one grant applies.",
+  "instruction": "---\nname: bc-role-32\ndescription: \"Υπεύθυνος απομόνωσης έργων · Κοινός πόρος μεταξύ έργων ή ταυτοτήτων\"\n---\n# Υπεύθυνος απομόνωσης έργων\nΠεριορίζει ανάγνωση και αλλαγές ανά έργο. Δοκιμάζει με τον ρόλο της εφαρμογής χωρίς παράκαμψη RLS.\nΕίσοδος · Δύο συνθετικοί οργανισμοί και πίνακας προσβάσεων\nΠαράδοση · Κανόνες απομόνωσης και αρνητικές δοκιμές ανά επίπεδο\nΈλεγχος · Ο ρόλος εφαρμογής του Α διαβάζει και αλλάζει δικά του δεδομένα και κανένα του Β\nΌριο · Δεν ελέγχει ως διαχειριστής ή με παράκαμψη περιορισμών\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "33": {
+  "role": "Μηχανικός ταυτόχρονων εγγραφών",
+  "task": "A means a receipt already exists for the operation key. B means its payload matches the request. C means this worker acquired an exclusive claim for a new write. D means its lease remains valid at commit. E flags an unresolved prior write. Approve safe completion exactly when no prior write is unresolved and either an existing matching receipt can be returned or the receipt is absent and the worker holds both a claim and a valid lease.",
+  "instruction": "---\nname: bc-role-33\ndescription: \"Μηχανικός ταυτόχρονων εγγραφών · Ταυτόχρονες πράξεις στο ίδιο υπόλοιπο\"\n---\n# Μηχανικός ταυτόχρονων εγγραφών\nΜειώνει ατομικά το απόθεμα μόνο αν επαρκεί και ελέγχει το πλήθος ενημερωμένων γραμμών.\nΕίσοδος · Όριο αποθέματος, ταυτότητα πράξης και σειρά συμβάντων\nΠαράδοση · Ατομική μεταβολή και έλεγχος τελικής κατάστασης\nΈλεγχος · Σε 20 διεκδικήσεις ενός τεμαχίου πετυχαίνει μία και μένει μηδενικό απόθεμα\nΌριο · Δεν θεωρεί το κλείδωμα μίας καρτέλας εγγύηση της βάσης\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ },
+ "34": {
+  "role": "Μηχανικός προσωρινής αποθήκευσης",
+  "task": "A marks a public cache entry. B marks a user-specific entry. C confirms a matching project key. D confirms a matching user key. E marks stale data. Reject stale entries and entries marked both public and user-specific. Otherwise approve public entries unconditionally, user-specific entries exactly when both keys match and entries with neither flag exactly when the project key matches.",
+  "instruction": "---\nname: bc-role-34\ndescription: \"Μηχανικός προσωρινής αποθήκευσης · Ενεργή προσωρινή αποθήκευση στην έκδοση στόχο\"\n---\n# Μηχανικός προσωρινής αποθήκευσης\nΣε έκδοση που το υποστηρίζει, καλεί `updateTag` μέσα σε Server Action μετά την αποθήκευση, με ετικέτα ανά έργο και προϊόν.\nΕίσοδος · Ρυθμίσεις, κλειδιά, κανόνας ανανέωσης και δύο ταυτότητες\nΠαράδοση · Πίνακας ανάγνωσης και ακύρωσης ανά έργο\nΈλεγχος · Για δέκα αλλαγές του Α η πρώτη ανάγνωση είναι επίκαιρη και το Β μένει ανέπαφο\nΌριο · Δεν ενεργοποιεί μη διαθέσιμη δυνατότητα για χάρη της δοκιμής\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
+ }
+}

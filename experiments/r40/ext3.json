@@ -1,0 +1,70 @@
+{
+  "35": {
+    "url": "https://github.com/stripe/ai/blob/071b938af90f59729b516c2ad48b83580341b5c0/skills/stripe-best-practices/SKILL.md",
+    "method": "For immediate and delayed checkout events, require confirmed payment before fulfillment. Replay a synthetic duplicate and verify one shipment even when the buyer never returns to the success page."
+  },
+  "36": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/developer-essentials/skills/code-review-excellence/SKILL.md",
+    "method": "Trace the changed branch with one ordinary input and one boundary value. Cite the affected line, the expected result and the observed failure before classifying a finding as blocking."
+  },
+  "37": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/backend-development/skills/projection-patterns/SKILL.md",
+    "method": "Persist the last fully applied revision with the projected state. Replay duplicate and interrupted updates from that checkpoint and compare the resulting view with a clean rebuild."
+  },
+  "38": {
+    "url": "https://github.com/checkly/docs/blob/5c6ba744b59c83e6d00232cde4be4de5c47d3e42/skills/playwright-best-practices-for-agents/SKILL.md",
+    "method": "Control response order with intercepted requests. Wait for the relevant response and assert the resulting visible state after reload, without sleeps or test retries."
+  },
+  "39": {
+    "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/SKILL.md",
+    "method": "Capture the affected component at each target viewport before and after interaction. Compare screenshots with bounding boxes and investigate any visible clipping despite passing numeric checks."
+  },
+  "40": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
+    "method": "Pair automated accessibility checks with a keyboard walkthrough. Verify each control has a distinct accessible name and that focus remains visible and meaningful after a state change."
+  },
+  "41": {
+    "url": "https://github.com/grafana/skills/blob/8fb72a527961f05e708f53d2a0500709e12d7970/skills/grafana-k6/k6/SKILL.md",
+    "method": "Set explicit latency and failure thresholds per workload. Use an arrival rate independent of response time and report missed starts alongside successful responses before accepting throughput."
+  },
+  "42": {
+    "url": "https://github.com/docker/skills/blob/8dda0341f9789928a2bc94d76b5fa822500ad830/skills/docker-compose-patterns/SKILL.md",
+    "method": "Separate service groups on isolated networks. For each caller, check one permitted mock and one forbidden mock against destination logs, including redirects and server-side requests."
+  },
+  "43": {
+    "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model/SKILL.md",
+    "method": "Map each protected asset to its authoritative source and trust boundary. Identify the enforcement point in code and document assumptions wherever current authorization lacks evidence."
+  },
+  "44": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md",
+    "method": "Give each concurrent test its own fixtures, database namespace and browser storage. Reset only the owning worker's state and compare parallel results with isolated runs."
+  },
+  "45": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/backend-development/skills/saga-orchestration/SKILL.md",
+    "method": "Persist each completed workflow step and assign a stable key to each effect. Interrupt between steps, restart and verify that replay finishes outstanding work without repeating completed effects."
+  },
+  "46": {
+    "url": "https://github.com/lucaswilliameufrasio/agent-skills/blob/5578e4ec440b31f5555e938258bfb643bfc97e56/skills/backup-restore-drills/SKILL.md",
+    "method": "Restore a synthetic backup into an isolated destination. Measure loss from the latest consistent write and downtime until critical application reads succeed. Compare each measure with its own limit."
+  },
+  "47": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/observability-monitoring/skills/distributed-tracing/SKILL.md",
+    "method": "Propagate trace context across service boundaries and correlate logs by trace ID. Reconstruct the request timeline from spans and flag sampling gaps before drawing conclusions about totals."
+  },
+  "48": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/cicd-automation/skills/deployment-pipeline-design/SKILL.md",
+    "method": "Rehearse rollback locally using data written by the candidate release. Require the previous build to read that state and exercise its critical path before approving internal promotion."
+  },
+  "49": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/agent-teams/skills/multi-reviewer-patterns/SKILL.md",
+    "method": "Collect independent findings by review dimension. Merge duplicate reports of the same defect at the same location, retain distinct findings and reconcile severity using documented impact."
+  },
+  "50": {
+    "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+    "method": "Give an independent evaluator anonymized outputs from the same prompt. Record evidence against shared criteria before revealing which method produced each output and analyzing differences."
+  },
+  "51": {
+    "url": "https://github.com/AgentSecOps/SecOpsAgentKit/blob/49182029a702a4a4d0f82e3f7f9df58acdff9159/skills/compliance/policy-opa/SKILL.md",
+    "method": "Replay paired allow and deny fixtures that vary a single authorization fact. Separate policy rejection from evaluation errors and block approval when required cases are missing."
+  }
+}

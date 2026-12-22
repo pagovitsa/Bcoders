@@ -1,0 +1,70 @@
+{
+  "18": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/visual-design-foundations/SKILL.md",
+    "method": "Set separate line heights for headings and body copy. Proof both with accented Greek capitals and lowercase descenders at each type size, checking for clipped or overlapping marks."
+  },
+  "19": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/responsive-design/SKILL.md",
+    "method": "Resize the component inside its actual parent until a Greek label first wraps or collides. Use that width for a container query and inspect both sides of the breakpoint."
+  },
+  "20": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/pptx-deck-creation/skills/pptx-visual-assets/SKILL.md",
+    "method": "Before placing an image, record its source, usage rights and alternative text. Preserve aspect ratio and check that the crop leaves surrounding labels readable."
+  },
+  "21": {
+    "url": "https://github.com/pbakaus/impeccable/blob/c65dbb6b6fa75df118629698b53190564d2e7843/.agents/skills/impeccable/SKILL.md",
+    "method": "List the approved identity constraints for typography, palette and materials. Compare the proposed screen against each constraint and flag any unapproved substitution."
+  },
+  "22": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/design-system-patterns/SKILL.md",
+    "method": "Map each component color to a semantic token backed by a palette value. Switch themes and verify that the same component preserves its intended foreground and surface contrast."
+  },
+  "23": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/interaction-design/SKILL.md",
+    "method": "Add a reduced-motion variant that removes spatial movement during state changes. Verify that success and failure remain distinguishable with the system motion preference enabled."
+  },
+  "24": {
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/52e78c716af775e50b80f72025413872aa0b09b5/skills/copy-editing/SKILL.md",
+    "method": "Read the Greek flow aloud in a separate consistency pass. Mark shifts between formal and informal address, then align labels and error messages with the agreed voice."
+  },
+  "25": {
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/52e78c716af775e50b80f72025413872aa0b09b5/skills/seo-audit/SKILL.md",
+    "method": "Compare structured data in the initial response with JSON-LD in the rendered page. Report a script as missing only after checking whether client rendering supplies it."
+  },
+  "26": {
+    "url": "https://github.com/vercel/next.js/blob/40c3657a2d2dd64ab172f9f18701205d61f07220/skills/next-cache-components-adoption/SKILL.md",
+    "method": "For an App Router project adopting Cache Components, locate request-dependent reads blocking prerendering. Move each into the smallest practical Suspense boundary and verify both fallback and resolved content."
+  },
+  "27": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/ui-design/skills/web-component-design/SKILL.md",
+    "method": "Compose a reusable select from a trigger, option list and options sharing one selected value. Confirm that replacing the trigger presentation preserves keyboard selection and the change callback."
+  },
+  "28": {
+    "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md",
+    "method": "Trace the start and end of independent data reads during rendering. Start them together with Promise.all and compare elapsed time against the sequential version using the same fixture."
+  },
+  "29": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/backend-development/skills/api-design-principles/SKILL.md",
+    "method": "Define the GraphQL input schema before implementing the TypeScript resolver. Test a malformed field at schema validation and a structurally valid but disallowed value at the resolver."
+  },
+  "30": {
+    "url": "https://github.com/wshobson/agents/blob/9b7e23a38c2224c4e5d04bcda73b690a529f9e97/plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md",
+    "method": "Separate identity verification from permission checks. Exercise the same operation as an anonymous visitor, an authenticated user without the grant and an authorized user, recording the outcome for each."
+  },
+  "31": {
+    "url": "https://github.com/prisma/skills/blob/76973cd0a86111a590b20fa3a2f7549b2eba0988/prisma-client-api/SKILL.md",
+    "method": "Use Prisma select to fetch only fields required by the response contract. Check a fixture containing private columns and confirm they never appear in the returned object."
+  },
+  "32": {
+    "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md",
+    "method": "Apply PostgreSQL row-level policies to project data. Using the application role, query without an explicit project filter and verify that only the active project’s synthetic records are visible."
+  },
+  "33": {
+    "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md",
+    "method": "Acquire all affected PostgreSQL row locks in ascending identifier order before writing. Run two transactions with reversed input lists and verify both finish with consistent final values."
+  },
+  "34": {
+    "url": "https://github.com/vercel/next.js/blob/40c3657a2d2dd64ab172f9f18701205d61f07220/skills/next-cache-components-optimizer/SKILL.md",
+    "method": "On Next.js 16.3+ with Cache Components enabled, leave reads with unspecified freshness uncached behind a focused Suspense boundary. Change the fixture and verify the next render reflects the update."
+  }
+}

@@ -1,0 +1,87 @@
+{
+ "18": {
+  "role": "Τυπογράφος",
+  "task": "A means accented Greek capitals fit the heading box. B means body descenders clear the next line. C means the primary font passed proofing. D means the fallback passed proofing. E means a combining mark overlaps another glyph. Approve typography exactly when both fit checks pass, at least one font passed proofing and no overlap occurred.",
+  "instruction": "Set separate line heights for headings and body copy. Proof both with accented Greek capitals and lowercase descenders at each type size, checking for clipped or overlapping marks."
+ },
+ "19": {
+  "role": "Σχεδιαστής responsive",
+  "task": "A marks a narrow container. B says the stacked actions are reachable. C says the inline actions fit. D marks clipping at double text size. E says the keyboard order follows the layout. Approve if and only if keyboard order passes and clipping is absent, requiring B for narrow containers and C for all other containers.",
+  "instruction": "Resize the component inside its actual parent until a Greek label first wraps or collides. Use that width for a container query and inspect both sides of the breakpoint."
+ },
+ "20": {
+  "role": "Υπεύθυνος οπτικού υλικού",
+  "task": "A confirms usage rights. B marks a decorative image. C means the alt attribute is present and empty. D means the alt attribute contains an accurate description. E flags embedded location data. Approve only rights-cleared images without location data, exactly when decorative images have empty alt text and no description, or informative images have a description and no empty alt attribute.",
+  "instruction": "Before placing an image, record its source, usage rights and alternative text. Preserve aspect ratio and check that the crop leaves surrounding labels readable."
+ },
+ "21": {
+  "role": "Σχεδιαστής ταυτότητας",
+  "task": "A means the full logo passed the legibility check, B the compact mark and C the monochrome mark. D means all versions respect minimum clear space. E flags an unauthorized recoloring. Approve the identity study exactly when at least two of the three legibility checks pass, clear space passes and no recoloring violation exists.",
+  "instruction": "List the approved identity constraints for typography, palette and materials. Compare the proposed screen against each constraint and flag any unapproved substitution."
+ },
+ "22": {
+  "role": "Υπεύθυνος συστήματος σχεδιασμού",
+  "task": "A marks a legacy token. B confirms a documented replacement. C means the token resolves in light mode. D means it resolves in dark mode. E flags an alias cycle. Reject every cycle. Otherwise approve a legacy token exactly when it has a documented replacement and resolves in at least one mode. Approve any other token exactly when it resolves in both modes.",
+  "instruction": "Map each component color to a semantic token backed by a palette value. Switch themes and verify that the same component preserves its intended foreground and surface contrast."
+ },
+ "23": {
+  "role": "Σχεδιαστής κίνησης",
+  "task": "A means the viewer requested reduced motion. B means a static cue conveys the state. C means a transition plays. D means the transition stops within the time budget. E flags flashing. Flashing always vetoes approval. Otherwise approve a still presentation exactly when it has a static cue. Approve a playing transition exactly when the viewer did not request reduced motion and the transition stops on time.",
+  "instruction": "Add a reduced-motion variant that removes spatial movement during state changes. Verify that success and failure remain distinguishable with the system motion preference enabled."
+ },
+ "24": {
+  "role": "Content Lead · Ελληνικό κείμενο και τοπικοποίηση",
+  "task": "A confirms the ledger shows no charge. B means the Greek message explicitly says no charge occurred. C confirms no payment attempt took place. D means the message claims no attempt took place. E means the message invites immediate resubmission. Approve this notice exactly when A and B hold, there is no invitation to resubmit and any claim about the absence of an attempt is supported by C.",
+  "instruction": "Read the Greek flow aloud in a separate consistency pass. Mark shifts between formal and informal address, then align labels and error messages with the agreed voice."
+ },
+ "25": {
+  "role": "Ειδικός τεχνικού SEO",
+  "task": "A marks a duplicate page. B means the canonical points to itself. C means the canonical points to the designated distinct original. D flags a crawl block. E means the canonical target is indexable. Approve exactly when crawling is unblocked, the target is indexable and the sole canonical choice is the designated original for a duplicate or the page itself for a unique page. Reject conflicting choices.",
+  "instruction": "Compare structured data in the initial response with JSON-LD in the rendered page. Report a script as missing only after checking whether client rendering supplies it."
+ },
+ "26": {
+  "role": "Επικεφαλής Next.js",
+  "task": "A means a route reads request cookies. B means it renders per request. C means its output enters a shared cache. D means it has a static build artifact. E means it contains personalized data. Approve the rendering plan exactly when it renders per request without shared caching, or when it reads no cookies, contains no personalized data and has a static artifact.",
+  "instruction": "For an App Router project adopting Cache Components, locate request-dependent reads blocking prerendering. Move each into the smallest practical Suspense boundary and verify both fallback and resolved content."
+ },
+ "27": {
+  "role": "Μηχανικός διεπαφών",
+  "task": "A marks a modal panel. B means focus stays inside the panel. C means focus returns to the opener on close. D means Escape closes it. E means the background is inert. Approve exactly when return focus and Escape work and the panel uses the correct interaction model. Modals require both focus containment and an inert background. Nonmodal panels forbid both.",
+  "instruction": "Compose a reusable select from a trigger, option list and options sharing one selected value. Confirm that replacing the trigger presentation preserves keyboard selection and the change callback."
+ },
+ "28": {
+  "role": "Μηχανικός επιδόσεων React",
+  "task": "A records a measured improvement in render time. B records lower peak memory. C records fewer commits. D confirms repeatable profiling. E flags an interaction slowdown. Approve the React optimization exactly when profiling is repeatable, interactions never slow down and at least two of the three measured improvements hold.",
+  "instruction": "Trace the start and end of independent data reads during rendering. Start them together with Promise.all and compare elapsed time against the sequential version using the same fixture."
+ },
+ "29": {
+  "role": "Μηχανικός TypeScript και API",
+  "task": "A means the API removes a response field. B means it adds a required input. C means the major version increases. D means a migration guide exists. E means the generated TypeScript client compiles. Approve exactly when the client compiles and either the change includes neither breaking edit or it includes both a major version increase and a migration guide.",
+  "instruction": "Define the GraphQL input schema before implementing the TypeScript resolver. Test a malformed field at schema validation and a structurally valid but disallowed value at the resolver."
+ },
+ "30": {
+  "role": "Μηχανικός ταυτοποίησης και πρόσβασης",
+  "task": "A means the session identity is verified. B confirms a current permission for the operation. C marks a privileged operation. D means the extra verification challenge passed. E marks a revoked session. Grant access exactly when the identity and permission are confirmed, the session is unrevoked and any privileged operation has passed the extra challenge.",
+  "instruction": "Separate identity verification from permission checks. Exercise the same operation as an anonymous visitor, an authenticated user without the grant and an authorized user, recording the outcome for each."
+ },
+ "31": {
+  "role": "Μηχανικός βάσεων δεδομένων",
+  "task": "A means the new column must be non-null. B confirms existing rows have valid values. C confirms all writers supply a value. D means a valid database default exists. E flags an excessive lock duration. Reject any excessive lock. Otherwise approve a nullable column unconditionally. Approve a non-null column exactly when existing rows are valid and future values are guaranteed by all writers, a default or both.",
+  "instruction": "Use Prisma select to fetch only fields required by the response contract. Check a fixture containing private columns and confirm they never appear in the returned object."
+ },
+ "32": {
+  "role": "Υπεύθυνος απομόνωσης έργων",
+  "task": "A confirms the resource belongs to the active project in trusted storage. B confirms membership in that project. C confirms a grant for this resource. D confirms a project-wide grant. E flags an explicit denial. Approve the read exactly when ownership and membership are confirmed, no explicit denial exists and at least one grant applies.",
+  "instruction": "Apply PostgreSQL row-level policies to project data. Using the application role, query without an explicit project filter and verify that only the active project’s synthetic records are visible."
+ },
+ "33": {
+  "role": "Μηχανικός ταυτόχρονων εγγραφών",
+  "task": "A means a receipt already exists for the operation key. B means its payload matches the request. C means this worker acquired an exclusive claim for a new write. D means its lease remains valid at commit. E flags an unresolved prior write. Approve safe completion exactly when no prior write is unresolved and either an existing matching receipt can be returned or the receipt is absent and the worker holds both a claim and a valid lease.",
+  "instruction": "Acquire all affected PostgreSQL row locks in ascending identifier order before writing. Run two transactions with reversed input lists and verify both finish with consistent final values."
+ },
+ "34": {
+  "role": "Μηχανικός προσωρινής αποθήκευσης",
+  "task": "A marks a public cache entry. B marks a user-specific entry. C confirms a matching project key. D confirms a matching user key. E marks stale data. Reject stale entries and entries marked both public and user-specific. Otherwise approve public entries unconditionally, user-specific entries exactly when both keys match and entries with neither flag exactly when the project key matches.",
+  "instruction": "On Next.js 16.3+ with Cache Components enabled, leave reads with unspecified freshness uncached behind a focused Suspense boundary. Change the fixture and verify the next render reflects the update."
+ }
+}
