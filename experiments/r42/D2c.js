@@ -13,7 +13,7 @@ export default function App({page,useStore}) {
       <a data-testid="preview" href="#finish">Preview project</a>
     </>:<>
       <p>01 / Private residence · Syros, Greece</p>
-      <h1 data-testid="headline">{title}</h1>
+      <h1 data-testid="headline" style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{title}</h1>
       <svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Plan of two wings around the fig tree" fill="none" stroke="currentColor">
         <path strokeWidth="3" d="M92 79V11H12V99H92V91M208 79V11H288V99H208V91M92 11H208"/>
         <path d="M12 47H92M208 67H288M92 29H208" />

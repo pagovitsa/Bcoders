@@ -3,7 +3,7 @@ export default function App({page,useStore}){
  return <main>
  <header><strong>Clay Room / Workshops</strong>
  <nav>{['home','item','finish'].map((id,i)=><a key={id} data-testid={id} href={'#'+id} aria-current={page===id?'page':undefined}>{['Class','Times','My booking'][i]}</a>)}</nav>
- <output aria-live="polite" data-testid="status">{value||'No booking'}</output>
+ <output tabIndex={-1} aria-live="polite" data-testid="status">{value||'No booking'}</output>
  </header>
  {page==='item'?<section>
  <h1>Pick a session</h1>
@@ -17,7 +17,10 @@ export default function App({page,useStore}){
  </section>:page==='finish'?<section>
  <h1>{value?'Your class':'No session reserved'}</h1>
  {value&&<p>Hand building · {value} · Wear clothes that can get muddy.</p>}
- <button data-testid="cancel" disabled={!value} onClick={()=>save('')}>Cancel booking</button>
+ <button data-testid="cancel" disabled={!value} onClick={e=>{
+   save('')
+   e.currentTarget.closest('main').querySelector('output').focus()
+ }}>Cancel booking</button>
  <p><a href="#item">{value?'Switch times':'Choose a time'} →</a></p>
  </section>:<section>
  <h1>From a pinch of clay</h1>

@@ -9,11 +9,14 @@ export default function App({page,useStore}) {
     <nav>{[["home","Tide Kiln"],["item","Choose"],["finish","Order"]].map(([id,label])=>
       <a key={id} href={"#"+id} data-testid={id} aria-current={page===id?"page":undefined}>{label}</a>
     )}</nav>
-    <p>Basket · <output data-testid="status" aria-live="polite">{value||"Empty"}</output></p>
+    <p>Basket · <output tabIndex={-1} data-testid="status" aria-live="polite">{value||"Empty"}</output></p>
     {page==="finish"?<>
       <h1>{ordered?"Order confirmed":"Review your order"}</h1>
       {value?<p>{pieces.find(([name])=>value.endsWith(name))?.join(" · ")}</p>:<p>Choose a piece first.</p>}
-      <button data-testid="order" disabled={!value||ordered} onClick={()=>save("Ordered "+value)}>
+      <button data-testid="order" disabled={!value||ordered} onClick={e=>{
+        save("Ordered "+value)
+        e.currentTarget.closest("main").querySelector("output").focus()
+      }}>
         {ordered?"Ordered":"Place order"}
       </button>
     </>:<>

@@ -4,7 +4,7 @@ export default function App({page,useStore}){
  return <main>
  <header><strong>Tide Kiln</strong>
  <nav>{['home','item','finish'].map((id,i)=><a key={id} href={'#'+id} data-testid={id} aria-current={page===id?'page':undefined}>{['Collection','Choose','Order'][i]}</a>)}</nav>
- <output data-testid="status" aria-live="polite">{value||'Empty'}</output></header>
+ <output tabIndex={-1} data-testid="status" aria-live="polite">{value||'Empty'}</output></header>
  {page==='item'?<section>
  <h1>Choose a piece</h1>
  <p>{done?'Your order is final.':'Choose again to switch pieces before ordering.'}</p>
@@ -15,7 +15,10 @@ export default function App({page,useStore}){
  </section>:page==='finish'?<section>
  <h1>{done?'Thank you':'Review your order'}</h1>
  <p>{done?'Your piece is reserved.':value?'One '+value+' · Orders are final.':'Choose a piece first.'}</p>
- <button data-testid="order" disabled={!value||done} onClick={()=>save('Ordered '+value)}>Place order</button>
+ <button data-testid="order" disabled={!value||done} onClick={e=>{
+   save('Ordered '+value)
+   e.currentTarget.closest('main').querySelector('output').focus()
+ }}>Place order</button>
  </section>:<section>
  <h1>One firing, two pieces</h1>
  <p>A sea green Mug for slow mornings. A sand speckled Bowl for the first figs of summer.</p>

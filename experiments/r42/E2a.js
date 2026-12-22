@@ -13,13 +13,16 @@ export default function App({page,useStore}) {
         <a data-testid="item" href="#item">Choose</a>
         <a data-testid="finish" href="#finish">Order</a>
       </nav>
-      <output data-testid="status" aria-live="polite">{value||'Empty'}</output>
+      <output tabIndex={-1} data-testid="status" aria-live="polite">{value||'Empty'}</output>
     </header>
     {page==='finish' ? <>
       <h1>{ordered?'Order received':'Review your piece'}</h1>
       <p>{ordered?'Thank you. Your piece is set aside.':value||'Choose a piece first.'}</p>
       <button data-testid="order" disabled={!value||ordered}
-        onClick={()=>save('Ordered '+value)}>Place order</button>
+        onClick={e=>{
+          save('Ordered '+value)
+          e.currentTarget.closest('main').querySelector('output').focus()
+        }}>Place order</button>
     </> : <>
       <h1>{page==='home'?'Two pieces, one firing':'Choose one piece'}</h1>
       <p>Each made once. {ordered?'Your order is final.':'You can switch until you order.'}</p>

@@ -26,7 +26,10 @@ export default function Client({id}){
        localStorage.setItem(key,next);set(next);warn('')
      }catch{warn('Η αποθήκευση απέτυχε.')}
    }
-   if(id.endsWith('a')&&navigator.locks)return navigator.locks.request(key,commit)
+   if(id.endsWith('a')){
+     if(!navigator.locks){warn('Απαιτείται ασφαλές περιβάλλον με Web Locks.');return}
+     return navigator.locks.request(key,commit).catch(()=>warn('Δεν αποκτήθηκε κλείδωμα. Δοκίμασε ξανά.'))
+   }
    commit()
  }
  const App=apps[id]

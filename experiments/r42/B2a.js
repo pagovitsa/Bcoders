@@ -23,7 +23,7 @@ export default function App({page,useStore}) {
       {ordered?"Order complete.":value?<a href="#finish">Review your {value}</a>:"You can switch pieces before ordering."}
     </>:<>
       <h1>{ordered?"Thank you":"Review order"}</h1>
-      <p>{ordered?"Your piece is reserved.":value?"One "+value+". Your order is final.":<a href="#item">Choose a piece first</a>}</p>
+      <p>{ordered?"Your piece is reserved.":value?"One "+value+". Once you place the order, it’s final.":<a href="#item">Choose a piece first</a>}</p>
       <button data-testid="order" disabled={!value||ordered} onClick={()=>save("Ordered "+value)}>Place order</button>
     </>}
   </main>

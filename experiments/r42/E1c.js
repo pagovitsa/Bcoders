@@ -11,7 +11,10 @@ export default function App({page,useStore}){
  <label htmlFor="title">Headline for the cover and project page</label>
  <input id="title" type="text" data-testid="edit" value={value} onChange={e=>save(e.target.value)} placeholder="Courtyard House" aria-describedby="hint"/>
  <p id="hint">Edits are saved on this device. Clear the field to restore the original title.</p>
- <button disabled={!value} onClick={()=>save('')}>Restore title</button>
+ <button disabled={!value} onClick={e=>{
+   save('')
+   e.currentTarget.closest('article').querySelector('input').focus()
+ }}>Restore title</button>
  </article>
  <a data-testid="preview" href="#finish">Preview project →</a>
  </section>:page==='finish'?<section>

@@ -1,0 +1,902 @@
+{
+ "A1a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 79,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "A1b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 89,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "A1c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 78,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "A2a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 65,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "A2b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 63,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "A2c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 65,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "A3a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 55,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "A3b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 51,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "A3c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 55,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "B1a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 56,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "B1b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 61,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "B1c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 59,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "B2a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 63,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "B2b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 56,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "B2c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 53,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "B3a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 64,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "B3b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 62,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "B3c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 56,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "C1a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 58,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "C1b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 58,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "C1c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 55,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "C2a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 66,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "C2b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 70,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "C2c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 60,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "C3a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 61,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "C3b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 68,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "C3c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 62,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D1a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 58,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D1b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 61,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D1c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 53,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D2a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 88,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D2b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 53,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D2c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 51,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D3a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 55,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D3b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 54,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "D3c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 58,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "E1a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 51,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "E1b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 52,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "E1c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 62,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "E2a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 53,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "E2b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 53,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "E2c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 54,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "E3a": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 55,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "E3b": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 58,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "E3c": {
+  "errors": [],
+  "fit": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "load_ms": 71,
+  "tests": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

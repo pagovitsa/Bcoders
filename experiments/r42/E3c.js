@@ -10,7 +10,10 @@ export default function App({page,useStore}) {
         <input data-testid="edit" value={value} onChange={e=>save(e.target.value)} placeholder={title} aria-describedby="hint"/>
       </label>
       <p id="hint">Saved on this device as you type. Leave blank for {title}.</p>
-      <button disabled={!value} onClick={()=>save("")}>Restore original title</button>
+      <button disabled={!value} onClick={e=>{
+        save("")
+        e.currentTarget.closest("main").querySelector("input").focus()
+      }}>Restore original title</button>
       <nav><a data-testid="preview" href="#finish">Preview project →</a></nav>
     </>:<>
       <p>01 / Residential · Syros, Greece</p>

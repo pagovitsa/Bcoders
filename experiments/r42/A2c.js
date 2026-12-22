@@ -1,7 +1,7 @@
 export default function App({page,useStore}) {
   const [value,save]=useStore()
   const title="Courtyard House"
-  const headline=<h1 data-testid="headline">{value||title}</h1>
+  const headline=<h1 data-testid="headline" style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{value||title}</h1>
   return <main>
     <header>Lintel Studio</header>
     {page==="home" ? <>

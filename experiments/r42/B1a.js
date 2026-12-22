@@ -21,7 +21,7 @@ export default function App({page,useStore}) {
         aria-pressed={value.endsWith(piece)} disabled={ordered} onClick={()=>save(piece)}>{piece}</button>)}
       {value&&!ordered&&<button onClick={()=>save("")}>Clear choice</button>}
     </>:<>
-      <p>{ordered?"Thank you. Your piece is set aside.":value?"This order is final.":"Choose a piece first."}</p>
+      <p>{ordered?"Thank you. Your piece is set aside.":value?"You can’t change your choice after you place the order.":"Choose a piece first."}</p>
       <button data-testid="order" disabled={!value||ordered}
         onClick={()=>save("Ordered "+value)}>Place order</button>
     </>}

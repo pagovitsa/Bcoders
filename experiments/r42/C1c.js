@@ -12,7 +12,7 @@ export default function App({page,useStore}) {
       <a href="#finish" data-testid="preview">Preview project</a>
       <a href="#home">Return to portfolio</a>
     </>:<>
-      <h1 id={page} tabIndex={-1} data-testid="headline" dir="auto">{title}</h1>
+      <h1 id={page} tabIndex={-1} data-testid="headline" dir="auto" style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{title}</h1>
       {page==="home"?<>
         <p>Selected work · 01</p>
         <p>On a hillside above the port of Syros, a family home turns inward to find shade.</p>

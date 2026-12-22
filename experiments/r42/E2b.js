@@ -8,7 +8,7 @@ export default function App({page,useStore}) {
         <a data-testid="item" href="#item">Book a seat</a>
         <a data-testid="finish" href="#finish">Manage</a>
       </nav>
-      <output data-testid="status" aria-live="polite">{value||'No booking'}</output>
+      <output tabIndex={-1} data-testid="status" aria-live="polite">{value||'No booking'}</output>
     </header>
     {page==='home' ? <>
       <h1>Throw your first bowl</h1>
@@ -25,7 +25,10 @@ export default function App({page,useStore}) {
     </> : <>
       <h1>Your workshop</h1>
       <p>{value?'To switch times, choose another session under Book a seat.':'You have no upcoming sessions.'}</p>
-      <button data-testid="cancel" disabled={!value} onClick={()=>save('')}>Cancel booking</button>
+      <button data-testid="cancel" disabled={!value} onClick={e=>{
+        save('')
+        e.currentTarget.closest('main').querySelector('output').focus()
+      }}>Cancel booking</button>
     </>}
   </main>
 }

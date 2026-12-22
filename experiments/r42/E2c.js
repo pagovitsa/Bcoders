@@ -16,7 +16,7 @@ export default function App({page,useStore}) {
       <a data-testid="preview" href="#finish">Preview project →</a>
     </> : <>
       <p>01 / Residential · Syros, Greece</p>
-      <h1 data-testid="headline">{value||'Courtyard House'}</h1>
+      <h1 data-testid="headline" style={{whiteSpace:'pre-wrap'}}>{value||'Courtyard House'}</h1>
       {page==='home' ? <>
         <p>Selected work from our island practice.</p>
         <a data-testid="project" href="#item">Explore the house →</a>

@@ -13,7 +13,7 @@ export default function App({page,useStore}) {
       <p id="hint">Saved as you type. Clear the field to restore Courtyard House.</p>
       <a data-testid="preview" href="#finish">Preview project</a>
     </>:<>
-      <h1 data-testid="headline" dir="auto">{title}</h1>
+      <h1 data-testid="headline" dir="auto" style={{overflowWrap:"anywhere",whiteSpace:"pre-wrap"}}>{title}</h1>
       <figure>
         <svg viewBox="0 0 300 128" role="img" aria-label="Plan of three wings around an olive tree">
           <path fill="currentColor" d="M12 8h276v112h-54V48H66v72H12Z"/>

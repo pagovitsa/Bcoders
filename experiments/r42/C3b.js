@@ -4,7 +4,7 @@ export default function App({page,useStore}){
     <nav>{Object.entries({home:'Workshop',item:'Book a time',finish:'Manage booking'}).map(([id,label])=>
       <a key={id} href={'#'+id} data-testid={id} aria-current={page===id?'page':undefined}>{label}</a>
     )}</nav>
-    <p>Pottery class · <output data-testid="status" aria-live="polite">{value||'No booking'}</output></p>
+    <p>Pottery class · <output id="booking" tabIndex={-1} data-testid="status" aria-live="polite">{value||'No booking'}</output></p>
     {page==='home'?<>
       <h1>Your first turn at the wheel</h1>
       <p>Centre a ball of clay, draw up the walls and trim the foot of a small bowl.</p>
@@ -20,7 +20,10 @@ export default function App({page,useStore}){
     </>:<>
       <h1>Your workshop</h1>
       <p>{value?'Cancelling releases your place immediately.':'Choose a session to book a place.'}</p>
-      <button data-testid="cancel" disabled={!value} onClick={()=>save('')}>Cancel booking</button>
+      <button data-testid="cancel" disabled={!value} onClick={()=>{
+        save('')
+        document.getElementById('booking').focus()
+      }}>Cancel booking</button>
       <p><a href="#item">{value?'Move to another time':'See available times'}</a></p>
     </>}
   </main>
