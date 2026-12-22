@@ -11,7 +11,7 @@ import {examination} from './assessment.mjs'
 import {isolated} from './isolated.mjs'
 
 const input=JSON.parse(readFileSync(0,'utf8'))
-if(!['roleExam','roleEvidence'].includes(input.office))throw Error('wrong contract')
+if(!['roleExam','roleEvidence','workSample'].includes(input.office))throw Error('wrong contract')
 const contract=isolated(input)
 const goal=JSON.parse(input.goal)
 const role=goal.mode==='author'?goal.role:goal.reviewer

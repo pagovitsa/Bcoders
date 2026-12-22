@@ -35,6 +35,33 @@ test('all 51 pinned roles and their reviewers receive a closed answer contract',
   }
 })
 
+test('static work samples stay isolated and require exact quotations and a separate reviewer',()=>{
+  const project='office-cc1db05e-d146-4a05-9dcf-1573473d4c47'
+  const output={verdict:'propose',deliverable:'decision',quote:'export type State',test:'replay',limit:'static'}
+  for(let role=1;role<=51;role++){
+    const {reviewer,version}=roster[role]
+    const goal={role,version,reviewer,reviewerVersion:roster[reviewer].version,assignment:'role',
+      source:'export type State = {}',mode:'author',dossier:''}
+    const req={...packet({project,attempt:randomUUID()}),office:'workSample',goal:encode(goal)}
+    const check=q=>contractFor(q,{workSample:true})
+    const revision='b'.repeat(40)
+    const proof={project,scope:'work-sample',examiner:role,revision,
+      digest:createHash('sha256').update(encode(req)).digest('hex'),from:1,until:10}
+    assert.equal(verify(req,proof,revision,2),proof.digest)
+    assert.throws(()=>verify(req,{...proof,examiner:reviewer},revision,2))
+    assert.throws(()=>contractFor(req))
+    assert.throws(()=>check({...req,project:'office-'+randomUUID()}))
+    assert.throws(()=>check({...req,goal:encode({...goal,reviewer:role})}))
+    const work=check(req)
+    for(const delta of [{quote:'invented source'},{verdict:'pass'},{edits:[]},{limit:''}])
+      assert.throws(()=>work.proposal(encode({...output,...delta})))
+    const dossier=work.proposal(encode(output))
+    const result=check({...req,goal:encode({...goal,dossier,mode:'reviewer'})})
+    assert.throws(()=>result.proposal(dossier))
+    result.proposal(encode({...output,verdict:'hold'}))
+  }
+})
+
 test('pair review pins project, independent examiner, source, versions and read-only output',()=>{
   const hash=s=>createHash('sha256').update(s).digest('hex')
   for(const project of ["office-cc1db05e-d146-4a05-9dcf-1573473d4c47","office-979050be-36df-48b0-8b77-a51638ea93e9"])for(const author of [27,29]){

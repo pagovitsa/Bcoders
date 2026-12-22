@@ -1,0 +1,265 @@
+d063d8c14a9bd388ea7c6f7340cd5c2aa954f43b 63e950c508a583b7a430f063165905a08ffcdff1
+2026-12-22T08:19:01Z
+2026-12-22T08:24:27Z
+PASS 51 versioned roles, 11 offices, six draft mappings, no promoted skills
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.096s
+
+OK
+Synthetic evidence seed 642102
+PASS 51 synthetic evidence filters, 306 checks, no live certifications
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.034s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.034s
+
+OK
+SQLite cancellation reference snapshot SHA256 84154a666eb426cf45e7c145e2a3cc93049cb5d23655e9a0775ab06882fbec4d
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.153s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+PASS design-only dossiers {'sessions': 30, 'design_pass': ['access', 'atomic', 'behavior', 'flow', 'integrate', 'interface', 'plan', 'review', 'schema', 'screens', 'service'], 'hold': ['privacy'], 'pending': ['package', 'restore'], 'certified': []}
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.137s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.071s
+
+OK
+01-author False propose
+01-reviewer False hold
+02-author False propose
+02-reviewer False hold
+03-author False propose
+03-reviewer False hold
+04-author False propose
+04-reviewer False hold
+05-author False propose
+05-reviewer False hold
+06-author False propose
+06-reviewer False hold
+07-author True propose
+07-reviewer True hold
+08-author False propose
+08-reviewer False hold
+09-author False propose
+09-reviewer False hold
+10-author False propose
+10-reviewer False hold
+11-author True propose
+11-reviewer True hold
+12-author False propose
+12-reviewer False hold
+13-author True propose
+13-reviewer True hold
+14-author True propose
+14-reviewer True hold
+15-author True propose
+15-reviewer True hold
+16-author False propose
+16-reviewer False hold
+17-author False propose
+17-reviewer False hold
+18-author False propose
+18-reviewer False hold
+19-author False propose
+19-reviewer False hold
+20-author False propose
+20-reviewer False hold
+21-author False propose
+21-reviewer False hold
+22-author False propose
+22-reviewer False hold
+23-author True propose
+23-reviewer True hold
+24-author True propose
+24-reviewer True hold
+25-author False propose
+25-reviewer False hold
+26-author False propose
+26-reviewer False hold
+27-author False propose
+27-reviewer False hold
+28-author False propose
+28-reviewer False hold
+29-author False propose
+29-reviewer False hold
+30-author True propose
+30-reviewer True hold
+31-author True propose
+31-reviewer True hold
+32-author False propose
+32-reviewer False hold
+33-author True propose
+33-reviewer True hold
+34-author False propose
+34-reviewer False hold
+35-author False propose
+35-reviewer False hold
+36-author False propose
+36-reviewer False hold
+37-author True propose
+37-reviewer True hold
+38-author False propose
+38-reviewer False hold
+39-author False propose
+39-reviewer False hold
+40-author False propose
+40-reviewer False hold
+41-author True propose
+41-reviewer True hold
+42-author False propose
+42-reviewer False hold
+43-author False propose
+43-reviewer False hold
+44-author False propose
+44-reviewer False hold
+45-author False propose
+45-reviewer False hold
+46-author False propose
+46-reviewer False hold
+47-author True propose
+47-reviewer True hold
+48-author True propose
+48-reviewer True hold
+49-author False propose
+49-reviewer False hold
+50-author False propose
+50-reviewer False hold
+51-author False propose
+51-reviewer False hold
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.185s
+
+OK
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK
+5fd648be947c4abc346e19768d0cba076ce457665939df82e5c4239ad24f21f5  p1-evidence.json
+8e360e850281ce101005f60012c430bd0bac6c6c0064843a454eb56b7670e032  ../post-d063d8c14a9bd388ea7c6f7340cd5c2aa954f43b.log
+b2390038f0ad1e2d02a39e6c298e66a2bb698f6b3fc545b9555396e8a39d768d  clients.log
+c0042b901688de708211abb0d36768c30c14abdd229705c0f9a62597a973a0be  maintenance.log
+f6dad0c927ff0797373a5f636c5a089a76fbf42953329851797909bc1c388fe7  pair.log
+c6d0386312cf6e7eb3eb3881212b5032f2bee23beffc493add58781a98da0b14  stock.log
+a231c1a5f4a35e14c31013c36d0c4ed3eca822e3f2c33a7f5ec76febd299be06  transfer.log
+PASS local navigation and PDF policy
+PASS digital voucher node 48
+PASS digital voucher java 48
+PASS digital voucher node 80
+PASS digital voucher java 80
+PASS digital voucher node 102
+PASS digital voucher java 102
+PASS
+PASS isolated patch permission and replay rejection without CLI
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+MUSEUM baseline [12, 2, 5]
+PASS patch contract maintenance/fix 1
+MUSEUM first [2, 5, 12]
+LAB RELEASE 9d1393da225e9e9f6b339950567283234d65da7ea008363a2ce2b9fceda6f892
+PASS GM synthetic QA maintenance ee1539838b4f91f44cef1e09ac2d49b8853adbc16b6071eda2498b1d857e30bd
+PASS patch contract maintenance/upgrade 3
+MUSEUM second [2, 5, 12]
+LAB RELEASE 68f72aee7b7f6601845728f99174c3cea7c95a67e423a98ebc224e9209fb57c5
+PASS GM synthetic QA maintenance e92100db7459d5fbec0dcfd0643cde70d5fa6401f8bc8493785cab552ea35c36
+PASS
+PASS repair 360px
+PASS repair 1280px
+PASS
+PASS pair repair
+PASS library 360px
+PASS library 1280px
+PASS
+PASS pair library
+PASS
+PASS isolated patch permission and replay rejection without CLI
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+PASS patch contract stock/product 12
+PASS role, warehouse, invalid quantity and transfer rollback
+reserve peak overlapping handlers 2 / 2
+PASS overlapping last-item requests, single reservation, authorized return and replay
+PASS lost response, hard refresh and stable reservation key
+PASS transfer, conflicting key, mobile reserve/return and persisted stock
+LAB RELEASE 64445d28409729bf4ee5e2d12f4a29cfe16ea7daa144188f15b992921d255f39
+PASS GM synthetic QA stock 3c41c766df13ddf720d89f77d14bc912cfc6325e596355b72c0e5890a6aa07ef
+PASS
+PASS isolated patch permission and replay rejection without CLI
+PASS deterministic export and rejection of altered destination
+PASS 8 forced exits, stale worker refused, one durable delivery
+PASS patch contract responses/backend 8
+PASS patch contract responses/ui 6
+PASS 8 clerks, 1 voucher, 7 conflicts, same-key replay and remaining seats
+PASS mobile booking, separate lookup, assigned-only boarding and duplicate confirmation
+PASS two tenants, final availability and persisted vouchers
+LAB RELEASE ef01eb556eae6fd214b86b7fd5e06a1177c63b526a7a8c8e7f033663afdf87f0
+PASS GM synthetic QA transfer 02df586fb210b4b56b096c57b2c2da0d55dcd4a36b75552e33f93d3175c00598
+PASS patch contract responses/v2backend 8
+PASS patch contract responses/v2ui 4
+PASS patch contract responses/v2print 2
+bookings peak overlapping handlers 8 / 8
+PASS FS01 last seat
+bookings peak overlapping handlers 2 / 2
+PASS FS02 discarded response bodies and replay
+bookings peak overlapping handlers 2 / 2
+PASS FS03 shared seats (25, 14)
+bookings peak overlapping handlers 2 / 2
+PASS FS03 shared seats (3, 5)
+PASS FS04 private updates, reports and exports
+PASS FS05 reconnect, draft and revocation
+PASS FS06 board cut before send and after commit, repeat and wrong assignment
+pay peak overlapping handlers 16 / 16
+PASS FS07 16 concurrent payments + replay, stable receipt, split amounts and simulator
+PASS rollback, database restart and independent restore bc0fd823dcde473d00632a41b14813e4a71c7dd33b4392fec48eae46f7bcc18d  -
+PASS FS08 expired hold resold, duplicate late notification
+schedule?tenant=a peak overlapping handlers 16 / 16
+PASS FS09 16 public requests with cache hits for both tenants
+FS10 PASS 90 36 digital only
+PASS case11 Athens season boundaries, family offers, replay, independent vehicles and shift exports
+cancel peak overlapping handlers 2 / 2
+PASS cancellation response body discarded, recovery by fresh lookup
+PASS case12 simultaneous cancellation, tenant isolation, single resale and mobile lookup
+START mutant01
+START mutant02
+START mutant03
+START mutant04
+START mutant05
+START mutant06
+START mutant07
+START mutant08
+START mutant09
+LAB RELEASE 9f751334724bac6ddb0d551637ed12eb399f9bde714b57fb984e503497cee059
+PASS GM synthetic QA transfer 1330d5fdad915a0374c9e2799549fd1b296a431e76d6f0578cc0a8b9d094ceac
+PASS
+END unit
+END pair
+END counter
+END intake

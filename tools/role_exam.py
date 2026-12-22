@@ -47,6 +47,8 @@ def invoke(req, revision, actor, marker):
     now=int(time.time()*1000)
     proof={'from':now,'until':now+540000,'scope':'blind-exam','examiner':actor,
            'project':PROJECT,'revision':revision,'digest':digest(req),'bundle':bundle.hexdigest()}
+    if req['office']=='workSample':
+        proof.update(scope='work-sample',project=req['project'])
     save(PERMIT,proof)
     try:
         PERMIT.chmod(0o644)
