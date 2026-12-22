@@ -26,12 +26,13 @@ def run(folder,output):
         shutil.copy(HERE/'build.mjs',tmp)
         for v in (1,2,3):
             current=extract(folder,'team',v,records,tmp)
+            original_ui=(current/'index.html').read_bytes()
             patch(current/'lib/domain.ts')
             subprocess.run([sys.executable,'-B',str(HERE/'qa48.py'),str(v)],cwd=tmp,check=True,timeout=140)
             result=tmp/'result'
             q=json.loads((result/'qa.json').read_bytes())
             require(q['ok'] and q['mutationRejected'] and q['recheck'] and q['restoreV1'],'regression')
-            require((result/'index.html').read_bytes()==(current/'index.html').read_bytes(),'ui drift')
+            require((result/'index.html').read_bytes()==original_ui,'ui drift')
             shutil.copy(result/'domain.mjs',current/'domain.mjs')
             name=f'fixed-v{v}'
             archive=output/(name+'.zip')

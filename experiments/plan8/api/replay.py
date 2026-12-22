@@ -46,12 +46,13 @@ def main(folder):
                 tmp = Path(work)
                 for n in range(1,v+1):
                     current = extract(folder,arm,n,by_name,tmp)
+                original = {name:(current/name).read_bytes() for name in ('domain.mjs','index.html')}
                 shutil.copy(HERE/'build.mjs', tmp)
                 subprocess.run([sys.executable,'-B',str(HERE/'qa48.py'),str(v)],cwd=work,check=True,timeout=140)
                 report=json.loads((tmp/'result'/'qa.json').read_bytes())
                 require(report['ok'] and report['restoreV1'] and report['mutationRejected'] and report['recheck'], f'{arm} V{v} checks')
-                for name in ('domain.mjs','index.html'):
-                    require((current/name).read_bytes()==(tmp/'result'/name).read_bytes(), f'{arm} V{v} build drift')
+                for name,content in original.items():
+                    require(content==(tmp/'result'/name).read_bytes(), f'{arm} V{v} {name} build drift')
                 print(arm,v,len(report['cases']),'OK',flush=True)
                 if v==3:
                     subprocess.run([sys.executable,'-B',str(HERE/'stress.py')],cwd=work,check=True,timeout=70)
