@@ -1,0 +1,28 @@
+#!/bin/bash
+# Execute from a clean Git archive, as non-root guest operator.
+set -euo pipefail
+[[ $EUID != 0 && $# == 3 && $1 =~ ^[0-9a-f]{40}$ && $2 =~ ^[0-9a-f]{40}$ ]]
+out=$(realpath -m "$3")
+[[ $out != "$PWD"/* && ! -e $out && $(<runtime/revision) == "$1" ]]
+mkdir -m700 "$out"
+printf '%s %s\n' "$1" "$2" >"$out/revision"
+date -u +%FT%TZ >"$out/start"
+run(){ bash runtime/ops/private-lab.sh "$@" >"$out/$1.log" 2>&1; }
+sudo -n systemd-run --quiet --pipe --collect --wait -p DynamicUser=yes -p PrivateNetwork=yes -p PrivateTmp=yes -p ProtectHome=yes -p ProtectSystem=strict -p TemporaryFileSystem="/run /var/lib /opt" -p BindReadOnlyPaths="$PWD/runtime/ops:/test" -p WorkingDirectory=/tmp -p RuntimeMaxSec=45 bash /test/test-merge.sh >"$out/merge.log" 2>&1
+grep -qx PASS "$out/merge.log"
+run unit pair operator counter lease-lab lease-lab pilot pilot pilot probe-lab evolution-lab intake &
+a=$!
+run queue backup time outage learn &
+b=$!
+run hotel &
+c=$!
+run lab &
+d=$!
+wait "$a"
+run qa isolation capacity
+wait "$b"
+wait "$c"
+wait "$d"
+cd "$out"
+python3 -IB "$OLDPWD/runtime/ops/ci-report.py"
+date -u +%FT%TZ >end
