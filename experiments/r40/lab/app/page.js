@@ -1,5 +1,10 @@
+import first from '../p1.json'
+import second from '../p2.json'
+import third from '../p3.json'
 import rules from '../results.json'
 import {approve} from '../engine.mjs'
+
+const briefs = {...first,...second,...third}
 
 export default async function Page({searchParams}) {
   const {facts='10101'} = await searchParams
@@ -11,7 +16,7 @@ export default async function Page({searchParams}) {
     <div style={{overflowX:'auto'}}><table style={{width:'100%',textAlign:'left',borderSpacing:10}}>
       <thead><tr><th>Περίπτωση</th><th>Βάση</th><th>Εσωτερική</th><th>Εξωτερική</th></tr></thead>
       <tbody>{Object.entries(rules).map(([id,row])=><tr key={id} data-case={id}>
-        <th scope="row">{id}</th>{['p','i','e'].map(k=><td key={k}>
+        <th scope="row"><details><summary>{id} · {briefs[id].role}</summary><p lang="en" style={{fontWeight:400}}>{briefs[id].task}</p></details></th>{['p','i','e'].map(k=><td key={k}>
           {approve(row[k].patterns,facts)?'Περνά':'Αναμονή'} · {row[k].correct}/32
         </td>)}
       </tr>)}</tbody>

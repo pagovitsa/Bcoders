@@ -2,7 +2,7 @@
 set -euo pipefail
 export PATH=/opt/bcoders/node/bin:/usr/bin:/bin NEXT_TELEMETRY_DISABLED=1
 cd "$(dirname "$0")"
-cp ../engine.mjs ../results.json .
+cp ../engine.mjs ../results.json ../p{1,2,3}.json .
 ln -s /opt/bcoders/base/node_modules node_modules
 next=node_modules/next/dist/bin/next
 node "$next" build --webpack >build.log || { tail -30 build.log; exit 1; }
