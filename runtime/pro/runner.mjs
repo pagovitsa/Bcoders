@@ -36,10 +36,15 @@ export function clearInactiveGroup(marker) {
 }
 
 // The process group contains only the CLI launcher and its children. Always wait for close.
-export async function runChild({ bin, args, env, cwd, fd, timeout, fallback, marker }, protocol) {
+export async function runChild({ bin, args, env, cwd, fd, timeout, fallback, marker, record }, protocol) {
   if (marker) clearInactiveGroup(marker)
   const child = spawn(bin, args, { cwd, env, shell: false, detached: true,
     stdio: ['pipe', 'pipe', 'pipe', fd] })
+  // A grant, a spawn error or a preflight command cannot establish execution time.
+  if (record && args[0] === 'exec') child.once('spawn', () => {
+    const start = performance.now()
+    child.once('close', () => { record.executionMs = Math.round(performance.now() - start) })
+  })
   let issue, bytes = 0, diagnostic = ''
   const stop = code => {
     issue ??= code

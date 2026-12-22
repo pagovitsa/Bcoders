@@ -57,10 +57,18 @@ export async function exchange(socket,input,authorize){
 }
 export const transportTimeout=510000
 export async function sendPro(req){
- const sock=createConnection('/run/bc-pro.sock')
- sock.setTimeout(req.action==='exec'?transportTimeout:45000,()=>sock.destroy(Error('timeout')))
+ let sock
  try{
-  await once(sock,'connect')
+  // Only a failure before exchange can prove that no request was written.
+  try{
+   sock=createConnection('/run/bc-pro.sock')
+   sock.setTimeout(req.action==='exec'?transportTimeout:45000,()=>sock.destroy(Error('timeout')))
+   await once(sock,'connect')
+  }catch(error){
+   if(req.action!=='exec')throw error
+   return {started:false,allowed:false,reasons:['NETWORK_HOLD'],failureCode:'NOT_CONNECTED',
+     phase:'connect',reason:'Αποτυχία σύνδεσης με την υπηρεσία Pro. Η εκτέλεση δεν ξεκίνησε.'}
+  }
   return await exchange(sock,req,permission)
- }finally{sock.destroy()}
+ }finally{sock?.destroy()}
 }

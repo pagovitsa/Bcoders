@@ -1,5 +1,9 @@
 import {file,revision,roles} from './db.mjs'
 import {hash} from './rpc.mjs'
+export const demoGoals=Object.freeze({
+ hotel:'Δίγλωσση επιλογή δωματίου και τιμή',
+ 'hotel-full':'Δοκιμή κρατήσεων και ακύρωσης. Στο Pro προστίθεται μόνο δίγλωσση συμβουλή άφιξης.'
+})
 export const steps={
  produce:{actor:'author',role:27,skill:'nextjs-best-practices',next:'build'},
  build:{actor:'build',role:26,skill:'typescript-strict',next:'quality'},
@@ -38,6 +42,7 @@ export function policy(){
 }
 export function allowed(control,job){
  policy()
+ if(!Object.hasOwn(demoGoals,job.fixture)||job.goal!==demoGoals[job.fixture])return false
  if(job.criteria?.revision!==revision||control.paused||job.paused||['done','cancelled','failed'].includes(job.status))return false
  if(job.step==='produce'&&job.profile==='local-pro'&&(control.ai_paused||control.profile!=='local-pro'))return false
  return true

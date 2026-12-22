@@ -111,6 +111,21 @@ function child(code, timeout = 3000, record = {}) {
 }
 const emit = rows => 'process.stdin.resume(); console.log(' + JSON.stringify(rows.map(x => JSON.stringify(x)).join('\n')) + ')'
 
+test('T22 · RV-08 only a spawned exec with an observed close has a measured duration', async () => {
+  const record = {}
+  const run = (bin, command='exec') => runChild({ bin, args:[command], cwd:tmpdir(), env:{}, fd:'ignore',
+    timeout:3000, fallback:'INVALID_OUTPUT', record })
+  await run('/usr/bin/true','login')
+  assert.equal(record.executionMs,undefined)
+  await assert.rejects(run('/proc/self/no-child'), /CONFIG_HOLD/)
+  assert.equal(record.executionMs,undefined)
+  await run('/usr/bin/true')
+  assert.ok(Number.isSafeInteger(record.executionMs) && record.executionMs>=0)
+  delete record.executionMs
+  await assert.rejects(run('/usr/bin/false'), /INVALID_OUTPUT/)
+  assert.ok(Number.isSafeInteger(record.executionMs) && record.executionMs>=0)
+})
+
 test('T06 · real child process, invalid or partial JSONL, late failure, oversized message and timeout', async () => {
   for (const code of [
     'console.log("not JSON")', emit([]), emit([start, turn, answer]), emit([start, turn, done]),

@@ -31,7 +31,7 @@ export async function convene(t){
  const decision=select(t.j.fixture,id,offers)
  await tx(async c=>{
   const ctrl=await one(c,'SELECT * FROM control FOR UPDATE')
-  const cur=await one(c,`SELECT r.*, b.profile,b.criteria FROM tasks t JOIN runs r USING(project,version,generation)
+  const cur=await one(c,`SELECT r.*, b.profile,b.criteria,b.fixture,b.goal FROM tasks t JOIN runs r USING(project,version,generation)
     JOIN briefs b USING(project,version) WHERE t.id=$1 AND t.lease=$2 AND t.deadline>clock_timestamp()
     AND t.state='running' AND r.step='produce' FOR UPDATE OF r`,[t.id,t.lease])
   if(!cur||!allowed(ctrl,cur)||cur.status!=='running')throw Error('stale')

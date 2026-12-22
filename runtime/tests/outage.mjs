@@ -56,7 +56,8 @@ try{
  assert.equal(newLease.project,online)
  assert.notEqual(newLease.lease,pro.lease)
  assert.equal((await ctrl()).active_ai,newLease.lease)
- await finish(newLease,status(['CONTEXT_HOLD'],{started:true}))
+ await finish(newLease,status(['CONTEXT_HOLD'],{started:true,elapsedMs:854,executionMs:734}))
+ assert.equal((await one(pool,'SELECT usage FROM attempts WHERE lease=$1',[newLease.lease])).usage.executionMs,734)
  assert.equal((await one(pool,'SELECT state FROM tasks WHERE id=$1',[newLease.id])).state,'reconcile')
  console.log(JSON.stringify({T06:{pass:true,observed:'12 × 5 min virtual offline checks, durable pause, local production, build and QA during lost login, fresh synthetic measurement then uncertain context kept for reconciliation. Watch read only while paused.'}}))
 }finally{await close()}

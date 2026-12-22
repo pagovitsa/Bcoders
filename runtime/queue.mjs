@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs'
 const availableMiB=()=>Number(readFileSync('/proc/meminfo','utf8').match(/MemAvailable:\s+(\d+)/)[1])/1024
 import {pool,boss,tx,db,one,event,revision,lab,file} from './db.mjs'
 import {hash,call} from './rpc.mjs'
-import {manager,allowed,steps,reviewValid,policy} from './policy.mjs'
+import {manager,allowed,steps,reviewValid,policy,demoGoals} from './policy.mjs'
 import {convene} from './proposals.mjs'
 import {sendPro} from './permit.mjs'
 import {level} from './level.mjs'
@@ -15,6 +15,7 @@ const jobSql='SELECT r.*, b.fixture,b.goal,b.profile,b.criteria FROM runs r JOIN
 const job=(c,id)=>one(c,jobSql+' WHERE project=$1 FOR UPDATE OF r',[id])
 const current=async(c,task)=>one(c,'SELECT *,deadline>clock_timestamp() AS fresh FROM tasks WHERE id=$1 FOR UPDATE',[task])
 const bump=c=>c.query('UPDATE control SET version=version+1')
+const changedRevision='Η έκδοση της υπηρεσίας άλλαξε. Απαιτείται επανέλεγχος.'
 export function disk(){
  const {bavail,bsize}=statfsSync('/var/lib/bc-core')
  return Math.floor(bavail*bsize/1048576)
@@ -32,9 +33,12 @@ async function next(c,j,step,input,depends=null){
  await schedule(c,j,t)
 }
 export async function submit(c,control,req){
- const {fixture='hotel',priority=5}=req
- const goal=req.goal?.trim()||({hotel:'Δίγλωσση επιλογή δωματίου και τιμή','hotel-full':'Συνθετικές διαμονές με κράτηση και ακύρωση'})[fixture]
+ const {fixture:requested='brief',priority=5}=req
+ const demo=Object.hasOwn(demoGoals,requested)?demoGoals[requested]:undefined
+ const goal=req.goal===undefined?demo:req.goal?.trim()
  if(typeof goal!=='string'||!Number.isInteger(priority)||priority<0||priority>9)throw Error('brief')
+ const custom=demo!==undefined&&goal!==demo
+ const fixture=custom?'brief':requested
  const plan=manager(goal,fixture,control.profile)
  const project='p-'+req.requestId
  const criteria={revision,smoke:req.smoke===true,tests:fixture==='hotel'?'hotel-v1':fixture==='hotel-full'?'booking-v1':'custom',approvals:plan.approval,limits:plan.limits}
@@ -42,7 +46,8 @@ export async function submit(c,control,req){
  const j=await one(c,"INSERT INTO runs(project,version,status,priority,plan,step) VALUES ($1,1,'queued',$2,$3,'produce') RETURNING *",[project,priority,plan])
  await event(c,project,'GM',plan.rationale,{limits:plan.limits,structure:plan.structure})
  if(fixture==='brief'){
-   await c.query("UPDATE runs SET status='held',reason='Απαιτείται σύμβαση ελέγχου για νέο τύπο έργου.' WHERE project=$1",[project])
+   const reason=custom?'Ο στόχος διαφέρει από το demo '+requested+'. Απαιτείται ξεχωριστή ανάθεση και λειτουργική δοκιμή.':'Απαιτείται σύμβαση ελέγχου για νέο τύπο έργου.'
+   await c.query("UPDATE runs SET status='held',reason=$2 WHERE project=$1",[project,reason])
  }else await next(c,j,'produce',hash(goal))
  return project
 }
@@ -122,7 +127,7 @@ export async function claim(step){
   const j=await job(c,t.project)
   if(j.criteria.revision!==revision){
     await boss.cancel(step,msg.id,{db:db(c)})
-    await hold(c,t,'Η έκδοση της υπηρεσίας άλλαξε. Απαιτείται επανέλεγχος.')
+    await hold(c,t,changedRevision)
     return
   }
   const real=step==='produce'&&j.profile==='local-pro'&&!(j.criteria.smoke&&j.generation===1)
@@ -164,7 +169,7 @@ async function execute(t){
    const previous=await one(pool,`SELECT t.step FROM tasks t WHERE project=$1 AND generation=$2 AND state='failed' LIMIT 1`,[t.project,t.generation-1])
    const feedback=previous?.step==='quality'?'Previous build did not meet the external quality contract. Check test ids, default state, dynamic totals and keyboard.':previous?'Previous proposal or compilation failed. Use strict TypeScript with no unchecked array indexes.':''
    const spec=(fixture==='hotel-full'?file('booking-contract.txt'):file('contract.txt'))+'\n'+feedback
-   return sendPro({action:'exec',attempt:t.lease,project:t.project,goal:(fixture==='hotel-full'?'Only the bilingual tip is missing.':goal)+'\n'+spec+'\nRevision '+t.generation,expected:8,kind:'project'})
+   return sendPro({action:'exec',attempt:t.lease,project:t.project,goal:goal+'\n'+spec+'\nRevision '+t.generation,expected:8,kind:'project'})
   }
   return call('author',{fixture,defect:t.generation===1&&fixture==='hotel'})
  }
@@ -191,10 +196,13 @@ export async function finish(t,result){
   if(settle.affected!==1)throw Error('queue acknowledgement')
   await bump(c)
   let data=null,info={revision,origin:j.profile==='local-test'||(j.criteria.smoke&&j.generation===1)?'SIMULATED_AI':'CODEX_PRO'}
+  const usage={}
+  let failureReason
   let ok=result?.ok===true
   if(real){
    const probe=result||{}
    const {source,after,thread}=probe
+   if(probe.started===true&&Number.isSafeInteger(probe.executionMs)&&probe.executionMs>=0)usage.executionMs=probe.executionMs
    ok=result?.allowed===true&&result.started===true&&typeof source==='string'&&
      typeof thread==='string'&&after&&typeof after.allowed==='boolean'&&Array.isArray(after.reasons)
    const unconfirmed=!ok&&!(result?.started===false&&result.allowed===false&&Array.isArray(result.reasons)&&result.reasons.length>0)
@@ -204,11 +212,15 @@ export async function finish(t,result){
    await c.query("UPDATE control SET active_ai=$1,ai=$2,measured_at=now(),next_check=CASE WHEN $3 THEN NULL ELSE now()+interval '5 minutes' END",
       [unconfirmed?t.lease:null,status,ok])
    if(!ok){
-     await c.query("UPDATE attempts SET usage=$2,seconds=extract(epoch from clock_timestamp()-started) WHERE lease=$1",
-       [t.lease,{thread:thread||null,reasons:status.reasons||['UNCERTAIN'],
-         failureCode:probe.failureCode,phase:probe.phase,elapsedMs:probe.elapsedMs,resultPresent:probe.resultPresent}])
-     await hold(c,t,status.reason||'Αβέβαιη έκβαση Codex',unconfirmed)
-     return
+     Object.assign(usage,{thread:thread||null,reasons:status.reasons||['UNCERTAIN'],
+       failureCode:probe.failureCode,phase:probe.phase,elapsedMs:probe.elapsedMs,resultPresent:probe.resultPresent})
+     if(unconfirmed||probe.failureCode!=='NOT_CONNECTED'){
+       await c.query("UPDATE attempts SET usage=$2,seconds=extract(epoch from clock_timestamp()-started) WHERE lease=$1",[t.lease,usage])
+       await hold(c,t,status.reason||'Αβέβαιη έκβαση Codex',unconfirmed)
+       return
+     }
+     // A connection failure ends this attempt. Only an explicit review can resubmit it.
+     failureReason=status.reason
    }
    info={...info,thread:thread||null}
   }
@@ -234,7 +246,7 @@ export async function finish(t,result){
     info={...info,checks:result.checks,passed:ok,hash:result.hash,details:result.details||{}}
     await c.query('INSERT INTO reviews VALUES($1,$2,$3,$4,$5,$6)',[t.id,build.task,build.digest,t.actor,ok,info])
   }
-  const done=await one(c,"UPDATE attempts SET finished=clock_timestamp(),outcome=$2,seconds=extract(epoch from clock_timestamp()-started) WHERE lease=$1 AND finished IS NULL RETURNING seconds",[t.lease,ok?'accepted':'failed'])
+  const done=await one(c,"UPDATE attempts SET finished=clock_timestamp(),outcome=$2,usage=usage||$3::jsonb,seconds=extract(epoch from clock_timestamp()-started) WHERE lease=$1 AND finished IS NULL RETURNING seconds",[t.lease,ok?'accepted':'failed',usage])
   if(!done)throw Error('attempt')
   const transient=!ok&&result?.transient===true&&!real&&cur.attempts<3
   const state=ok?'accepted':transient?'retry':'failed'
@@ -249,7 +261,7 @@ export async function finish(t,result){
       await event(c,j.project,'GM','Νέα έκδοση μετά από απόρριψη. Οι προηγούμενες κρίσεις δεν μεταφέρονται.')
       return next(c,{...j,generation:j.generation+1},'produce',hash(j.goal))
     }
-    await c.query("UPDATE runs SET status='failed',reason=$2,updated=now() WHERE project=$1",[j.project,'Αποτυχία ελέγχου '+t.step])
+    await c.query("UPDATE runs SET status='failed',reason=$2,updated=now() WHERE project=$1",[j.project,failureReason||'Αποτυχία ελέγχου '+t.step])
     return
   }
   const digest=hash(data||JSON.stringify(info))
@@ -278,13 +290,15 @@ export async function recover(){
   const list=(await c.query("SELECT * FROM tasks WHERE state='paused' OR (state='running' AND deadline<=clock_timestamp()) ORDER BY created FOR UPDATE")).rows
   for(const t of list){
     const j=await job(c,t.project)
-    if(!allowed(ctrl,j)||j.generation!==t.generation||j.step!==t.step)continue
+    if(j.version!==t.version||j.generation!==t.generation||j.step!==t.step)continue
+    const changed=j.criteria.revision!==revision
+    if(!allowed(ctrl,j)&&!(changed&&t.state==='running'&&j.status==='running'))continue
     const ai=t.step==='produce'&&j.profile==='local-pro'&&!(j.criteria.smoke&&j.generation===1)
     if(t.state==='running'){
      await boss.cancel(t.step,t.message,{db:db(c)})
-     await hold(c,t,ai?'Συμφωνία εκκρεμούς κλήσης':'Ληγμένη ανάθεση',ai)
+     await hold(c,t,ai?'Συμφωνία εκκρεμούς κλήσης':changed?changedRevision:'Ληγμένη ανάθεση',ai)
      await event(c,t.project,'controller','Ανάκτηση ληγμένης ανάθεσης')
-     if(ai)continue
+     if(ai||changed){await bump(c);continue}
     }
     if(ai&&(ctrl.active_ai||!freshAI(ctrl)||ctrl.next_check>new Date()))continue
     if(t.attempts>=3&&!ai){

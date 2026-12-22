@@ -71,7 +71,7 @@ function checkIdentity(session) {
 async function invoke(request, cwd, fd, lines, url, { schema, readTurn, proposal, claim }) {
   const { CODEX_BIN: bin, ...childEnv } = env
   childEnv.HTTPS_PROXY=childEnv.HTTP_PROXY=url
-  const run = async (args, timeout, fallback, handler) => {
+  const run = async (args, timeout, fallback, handler, record) => {
     process.stdout.write(JSON.stringify({requestStart:args[0]})+'\n')
     const grant=(await lines.next()).value
     requireSafe(!existsSync('/etc/bcoders/installer'), 'SLOT_BUSY')
@@ -85,7 +85,7 @@ async function invoke(request, cwd, fd, lines, url, { schema, readTurn, proposal
       requireSafe(now>=Date.parse(before.checkedAt)&&now-Date.parse(before.checkedAt)<=60000,'AUTH_REQUIRED')
       started=true
     }
-    const pending = runChild({ bin, args, env: childEnv, cwd, fd, timeout, fallback, marker }, handler)
+    const pending = runChild({ bin, args, env: childEnv, cwd, fd, timeout, fallback, marker, record }, handler)
     process.stdout.write('{"spawned":true}\n')
     return pending
   }
@@ -118,7 +118,7 @@ async function invoke(request, cwd, fd, lines, url, { schema, readTurn, proposal
   try {
     const fromStream = await run(['exec', '--strict-config', '--json', '--ephemeral', '--no-subagents',
       '--skip-git-repo-check', '--sandbox', 'read-only', '--output-schema', schemaFile,
-      '--output-last-message', resultFile, '-'], turnTimeout, 'INVALID_OUTPUT', io => readTurn(io, request.goal, record))
+      '--output-last-message', resultFile, '-'], turnTimeout, 'INVALID_OUTPUT', io => readTurn(io, request.goal, record), record)
     const stat = lstatSync(resultFile)
     requireSafe(stat.isFile() && stat.size <= 131072, 'INVALID_OUTPUT')
     const fromFile = proposal(readFileSync(resultFile, 'utf8'))
