@@ -29,10 +29,16 @@ function permit(){
 
 export function verify(request,proof,revision,now){
   const digest=createHash('sha256').update(JSON.stringify(request)).digest('hex')
-  requireSafe(['projectPatch','roleEvidence','roleExam'].includes(request.office) && request.action==='exec' &&
+  requireSafe(['projectReview','projectPatch','roleEvidence','roleExam'].includes(request.office) && request.action==='exec' &&
     /^[a-f0-9]{40}$/.test(revision) && proof?.revision===revision &&
     proof.digest===digest && Number.isSafeInteger(proof.from) && Number.isSafeInteger(proof.until) &&
     proof.from<=now && now<proof.until && proof.until-proof.from<=600000,'CONFIG_HOLD')
+  if(request.office==='projectReview'){
+    const goal=JSON.parse(request.goal)
+    requireSafe(proof.scope==='pair-review' && proof.project===request.project &&
+      proof.examiner===goal.reviewer && proof.sourceHash===goal.sourceHash &&
+      proof.commit===goal.commit,'CONFIG_HOLD')
+  }else requireSafe(proof.scope!=='pair-review','CONFIG_HOLD')
   if(request.office==='roleExam'){
     const goal=JSON.parse(request.goal)
     requireSafe(proof.scope==='blind-exam'&&proof.project===request.project&&
@@ -56,7 +62,7 @@ export function reserve(dir,attempt,digest){
 }
 
 export function isolated(request){
-  const contract=contractFor(request,{patch:true,roleEvidence:true,roleExam:true})
+  const contract=contractFor(request,{projectReview:true,patch:true,roleEvidence:true,roleExam:true})
   const check=()=>verify(request,permit(),readFileSync(pin,'utf8').trim(),Date.now())
   const digest=check()
   return {...contract,claim(){

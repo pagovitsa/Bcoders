@@ -35,6 +35,30 @@ test('all 51 pinned roles and their reviewers receive a closed answer contract',
   }
 })
 
+test('pair review pins project, independent examiner, source, versions and read-only output',()=>{
+  const hash=s=>createHash('sha256').update(s).digest('hex')
+  for(const project of ["office-cc1db05e-d146-4a05-9dcf-1573473d4c47","office-979050be-36df-48b0-8b77-a51638ea93e9"])for(const author of [27,29]){
+    const {reviewer,version}=roster[author]
+    const previous='source',commit='a'.repeat(40),sourceHash=hash(previous)
+    const goal={author,reviewer,version,reviewerVersion:roster[reviewer].version,checks:'scope',commit,sourceHash}
+    const req={...packet({project,attempt:randomUUID()}),office:'projectReview',previous,goal:encode(goal)}
+    const proof={project,scope:'pair-review',examiner:reviewer,sourceHash,commit,revision:commit,
+      digest:hash(encode(req)),from:1,until:10}
+    const check=q=>contractFor(q,{projectReview:true})
+    const output={verdict:'hold',finding:'missing',reproduce:'inspect'}
+    assert.equal(verify(req,proof,commit,2),proof.digest)
+    assert.equal(check(req).proposal(encode(output)),encode(output))
+    assert.throws(()=>check(req).proposal(encode({...output,edits:[]})))
+    assert.throws(()=>contractFor(req))
+    for(const delta of [{project:'office-'+randomUUID()},{previous:'other'},{previous:undefined}])
+      assert.throws(()=>check({...req,...delta}))
+    for(const delta of [{reviewer:author},{author:1},{reviewerVersion:version},{checks:''}])
+      assert.throws(()=>check({...req,goal:encode({...goal,...delta})}))
+    for(const delta of [{project:''},{examiner:author},{sourceHash:''},{scope:''},{until:2},{commit:''}])
+      assert.throws(()=>verify(req,{...proof,...delta},commit,2))
+  }
+})
+
 import {verify} from './isolated.mjs'
 import {createHash} from 'node:crypto'
 test('exam grant is restricted to this campaign and exact actor',()=>{
