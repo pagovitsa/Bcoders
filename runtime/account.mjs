@@ -6,6 +6,15 @@ import {status} from './pro/policy.mjs'
 import {freshAI} from './queue.mjs'
 export const installing=()=>existsSync('/etc/bcoders/installer')
 export const retrySeconds=300
+export function connection(ctrl,now=Date.now()){
+ if(ctrl.paused||ctrl.ai_paused)return 'paused'
+ const age=now-ctrl.measured_at
+ if(ctrl.profile!=='local-pro'||ctrl.enabled_revision!==revision||!ctrl.measured_at||!(age>=0&&age<60000))return 'unknown'
+ const {allowed,auth,plan,reasons}=ctrl.ai
+ if(allowed===true&&auth==='chatgpt'&&plan==='pro'&&reasons?.length===0)return 'confirmed'
+ const denial=['AUTH_REQUIRED','ACCOUNT_CHANGED','QUOTA_HOLD','APPROVAL_HOLD']
+ return allowed===false&&Array.isArray(reasons)&&reasons.length&&reasons.every(r=>denial.includes(r))?'denied':'unknown'
+}
 export async function inspect(action='check',auto=false){
  policy()
  if(installing()||lab)throw Error('INSTALLER_ACTIVE')

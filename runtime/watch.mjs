@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs'
 import {setTimeout as delay} from 'node:timers/promises'
 import {one,db,boss,tx,pool,event,revision,startQueue,close} from './db.mjs'
 import {call} from './rpc.mjs'
+import {connection} from './account.mjs'
 
 export function stamp(){
  return {utc:Date.now(),mono:Number(process.hrtime.bigint()/1000000n),
@@ -14,12 +15,17 @@ export function interval(a,b){
  const discontinuity=!clocks||typeof a.boot!=='string'||!a.boot||a.boot!==b.boot||
    elapsed<=0||mono<=0||Math.abs(elapsed-mono)>30000||elapsed>360000
  const verified=!discontinuity&&a.ok===true&&b.ok===true?Math.min(elapsed,mono,300000):0
+ // Old samples contain only the endpoint flags. Never extend a new check past its own validity.
+ const covered=a.connection===undefined&&b.connection===undefined||
+   a.connection==='confirmed'&&b.connection==='confirmed'&&a.measuredAt===b.measuredAt&&
+   Number.isSafeInteger(a.measuredAt)&&a.measuredAt<=a.utc&&b.utc-a.measuredAt<60000
  return {elapsed,discontinuity,unknown:elapsed-verified,verified,
-   ai:verified&&a.ai===true&&b.ai===true?verified:0,busy:verified&&a.busy===true&&b.busy===true?verified:0}
+   ai:verified&&covered&&a.ai===true&&b.ai===true?verified:0,busy:verified&&a.busy===true&&b.busy===true?verified:0}
 }
 export function coverage(rows,revision,start,until,hours){
  const duration=hours*3600000
  const elapsed=Math.max(0,Math.min(duration,until-start)),end=start+elapsed
+ const connectionSamples={confirmed:0,denied:0,unknown:0,paused:0}
  let prev=null,cursor=start,confirmed=0,ai=0,longest=0,gap=0,ok=0,uncertain=until<start
  for(const sample of rows){
   if(sample.revision!==revision){prev=null;continue}
@@ -33,7 +39,10 @@ export function coverage(rows,revision,start,until,hours){
    prev=null
    continue
   }
-  if(sample.ok===true)ok++
+  if(sample.ok===true){
+   ok++
+   connectionSamples[Object.hasOwn(connectionSamples,sample.connection)?sample.connection:'unknown']++
+  }
   const d=prev?interval(prev,sample):null
   if(d?.discontinuity)uncertain=true
   // Attribute verified milliseconds to the prefix. The unknown suffix joins the next gap.
@@ -50,7 +59,7 @@ export function coverage(rows,revision,start,until,hours){
  longest=Math.max(longest,gap+end-cursor)
  const expected=Math.floor(elapsed/300000)
  return {hours,elapsed,expected,ok,gross:expected?Math.min(1,ok/expected):null,
-  confirmed,unknown:elapsed-confirmed,longest,ai,uncertain,complete:elapsed===duration}
+  confirmed,unknown:elapsed-confirmed,longest,ai,connectionSamples,uncertain,complete:elapsed===duration}
 }
 export async function maintain(){
  return tx(async c=>{
@@ -82,7 +91,8 @@ export async function watch(){
   const ctrl=await one(c,'SELECT * FROM control FOR UPDATE')
   if(ctrl.paused)return 'paused'
   const prev=await one(c,"SELECT * FROM cycles WHERE kind='watch' ORDER BY started DESC LIMIT 1")
-  const at={...stamp(),ai:!ctrl.ai_paused&&ctrl.profile==='local-pro'&&ctrl.ai.allowed===true&&Date.now()-ctrl.measured_at<60000,
+  const clock=stamp(),status=connection(ctrl,clock.utc)
+  const at={...clock,connection:status,measuredAt:ctrl.measured_at?.getTime()??null,ai:status==='confirmed',
     busy:!!ctrl.active_ai,holds:ctrl.ai.reasons,pausedAI:ctrl.ai_paused}
   const res=await c.query("INSERT INTO cycles(kind,slot,info) VALUES ('watch',$1,$2) ON CONFLICT DO NOTHING",[slot,at])
   if(!res.rowCount)return 'duplicate'

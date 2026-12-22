@@ -2,9 +2,12 @@ import './coverage.mjs'
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
+import {mock} from 'node:test'
+import {registerHooks} from 'node:module'
 import {setTimeout as delay} from 'node:timers/promises'
-import {lab,one,pool,startQueue,close} from '../db.mjs'
-import {maintain,interval,stamp} from '../watch.mjs'
+import {lab,one,pool,startQueue,close,revision} from '../db.mjs'
+import {state} from '../state.mjs'
+import {maintain,interval,stamp,coverage} from '../watch.mjs'
 import {retrySeconds} from '../account.mjs'
 import {freshAI} from '../queue.mjs'
 const a={...stamp(),ai:false,ok:true}
@@ -33,8 +36,64 @@ const probe=async()=>{
  assert.equal(code,0)
  return out.trim()
 }
+// Exercise the real refresh policy against this disposable DB, with no account socket.
+async function idleRefresh(){
+ const hook=registerHooks({resolve(spec,ctx,next){
+  if(ctx.parentURL?.endsWith('/account.mjs?idle')){
+   const source={
+    './db.mjs':`export * from '${new URL('../db.mjs',import.meta.url)}'; export const lab=undefined`,
+    'node:fs':'export const existsSync=()=>false',
+    './permit.mjs':`export const sendPro=async ({action})=>{
+      if(action!=='check')throw Error('unexpected operation')
+      return {allowed:false,reasons:['QUOTA_HOLD'],reason:'Συνθετική άρνηση'}
+    }`
+   }[spec]
+   if(source)return {shortCircuit:true,url:'data:text/javascript,'+encodeURIComponent(source)}
+  }
+  return next(spec,ctx)
+ }})
+ try{return (await import('../account.mjs?idle')).refresh}finally{hook.deregister()}
+}
 try{
  await startQueue()
+ assert.equal((await one(pool,'select current_database() as name')).name,lab)
+ const refresh=await idleRefresh()
+ const start=Date.now()-1800000
+ mock.timers.enable({apis:['Date'],now:start})
+ await pool.query("update control set profile='local-pro',heartbeat=$1,measured_at=$1,ai=$2,enabled_revision=$3",
+   [new Date(),{...auth,reasons:[],reason:'Οι έλεγχοι Pro πέρασαν.'},revision])
+ const initial=(await state()).ai
+ assert.equal(initial.allowed,true)
+ const samples=[]
+ for(let i=0;i<6;i++){
+  await refresh()
+  const {ai}=await state()
+  assert.equal(ai.checkedAt.getTime(),start)
+  samples.push({...a,utc:Date.now(),mono:i*300000,measuredAt:start,ai:ai.allowed,connection:ai.connection})
+  mock.timers.tick(300000)
+ }
+ await pool.query('update control set heartbeat=$1',[new Date()])
+ const idle=(await state()).ai
+ assert.equal(idle.allowed,false)
+ assert.notEqual(idle.reason,initial.reason,'RV08 stale check still looks confirmed')
+ assert.equal(initial.connection,'confirmed')
+ assert.equal(idle.connection,'unknown')
+ await refresh()
+ mock.timers.reset()
+ const denied=(await state()).ai
+ assert.equal(denied.allowed,false)
+ assert.equal(denied.connection,'denied')
+ samples.push({...a,utc:start+1800000,mono:1800000,ai:false,connection:denied.connection})
+ const window=coverage(samples,revision,start,start+1800000,72)
+ assert.deepEqual(window.connectionSamples,{confirmed:1,denied:1,unknown:5,paused:0})
+ assert.equal(window.ai,0)
+ assert.equal(window.confirmed,1800000)
+ assert.equal((await one(pool,'select count(*)::int as n from runs')).n,0)
+ assert.equal((await one(pool,'select count(*)::int as n from attempts')).n,0)
+ await pool.query("update control set ai=$1,measured_at=now()",[{allowed:false,reasons:['NETWORK_HOLD']}])
+ assert.equal((await state()).ai.connection,'unknown')
+ await pool.query("update control set ai=$1,measured_at=now()+interval '1 minute'",[{...auth,reasons:[]}])
+ assert.equal((await state()).ai.connection,'unknown')
  await pool.query("update control set ai_paused=true")
  await pool.query("insert into cycles(kind,slot,completed,info) values('watch','simulated-boot',now(),$1)",[{...a,boot:'other',utc:a.utc-1200000}])
  if(Date.now()%300000>285000)await delay(16000)
@@ -45,10 +104,13 @@ try{
    if(await one(pool,"select 1 from cycles where kind='watch' and info->>'worker' is not null"))break
  }
  assert.equal(await first,'ok')
+ const sample=await one(pool,"select info from cycles where kind='watch' and info->>'worker' is not null")
+ assert.equal(sample.info.connection,'paused')
+ assert.equal(sample.info.ai,false)
  assert.equal(await probe(),'duplicate')
  assert.equal((await one(pool,"select count(*)::int as n from cycles where kind='watch'")).n,2)
  assert.equal((await one(pool,"select count(*)::int as n from events where actor='watch'")).n,1)
  await pool.query("update control set paused=true")
  assert.equal(await probe(),'paused')
- console.log(JSON.stringify({T24:{pass:true,observed:'Real watch processes and one isolated worker, one accepted probe per slot, duplicate suppressed after restart, paused read only. Synthetic boot gap reported and AI sample duration separated.'}}))
-}finally{await close()}
+ console.log(JSON.stringify({T24:{pass:true,observed:'Real watch processes and one isolated worker, one accepted probe per slot, duplicate suppressed after restart, paused read only. Synthetic boot gap. Simulated 30 min idle, no jobs, one confirmed check, five unknown samples and one denial.',connectionSamples:window.connectionSamples}}))
+}finally{mock.timers.reset();await close()}

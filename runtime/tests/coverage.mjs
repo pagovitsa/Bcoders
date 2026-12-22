@@ -30,6 +30,10 @@ for(const t of [tick,tick-1])check([...series('11'),sample(t),sample(2*tick)],2*
 check([sample(-1),sample(0),sample(tick+1)],tick,tick,tick,true)
 check([sample(0),{...sample(tick),revision:'other'}],tick,tick,tick)
 check([sample(0),{...sample(tick),ai:false}],tick,0,0)
+const recent=utc=>({...sample(utc),connection:'confirmed',measuredAt:utc})
+assert.equal(check([recent(0),recent(tick)],tick,0,0).ai,0)
+assert.equal(check([recent(0),{...recent(59999),measuredAt:0}],59999,0,0).ai,59999)
+assert.equal(check([recent(0),{...recent(60000),measuredAt:0}],60000,0,0).ai,0)
 check([], -1,0,0,true)
 check([sample(0),{...sample(tick/2),revision:'other'},sample(tick)],tick,tick,tick)
 for(const index of [0,1]){
