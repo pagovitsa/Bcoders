@@ -22,7 +22,11 @@ async function provision() {
   need([process.stdin, process.stdout, process.stderr].every(s => s.isTTY))
   need(userInfo().username === 'bc-pro' && Object.keys(networkInterfaces()).join() === 'lo')
   need(existsSync(marker) && !existsSync(env.HOME + '/active-group'))
-  need(readFileSync(root + '/revision','utf8').trim() === '394e6595ba19d3377d36365f5fba7480d71d5765')
+  const pin = '/opt/bcoders/tools/l2-revision'
+  const stat = lstatSync(pin)
+  need(stat.isFile() && stat.uid === 0 && !(stat.mode & 0o022))
+  const revision = readFileSync(pin,'utf8').trim()
+  need(/^[0-9a-f]{40}$/.test(revision) && readFileSync(root + '/revision','utf8').trim() === revision)
   const fd = lockDescriptor(env.HOME + '/cli.lock')
   for (const dir of [env.HOME, env.CODEX_HOME]) {
     const s = lstatSync(dir)

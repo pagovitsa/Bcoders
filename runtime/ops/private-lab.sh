@@ -53,7 +53,7 @@ for suite in "$@";do
  cd "$rt"
  case "$suite" in
  pair) core bash /study/office/test-pair.sh "$rt";;
- unit) core node --test --test-reporter=tap pro/*.test.mjs; cd ../../office; core node --test *.test.mjs pro/office.test.mjs;;
+ unit) core bash ops/test-pro-login.sh; core node --test --test-reporter=tap pro/*.test.mjs; cd ../../office; core node --test *.test.mjs pro/office.test.mjs;;
  qa) cd ../../office;core python3 -IB qa/check.py;;
  backup)
     test "${queue_db:-}" != ""
@@ -86,7 +86,7 @@ for suite in "$@";do
     test "$(seed -c 'SELECT count(*) FROM office_deliveries')" = 1
     pg bash ops/backup.sh restore-test;;
 
- pilot) fresh;core node tests/pilot.mjs --lab="$db";core node tests/coverage.mjs --lab="$db";cd /study/tools;core python3 -IB test_pilot_window.py;core python3 -B -m unittest test_bcoders_l2;;
+ pilot) fresh;core node tests/pilot.mjs --lab="$db";core node tests/coverage.mjs --lab="$db";cd /study/tools;core python3 -IB test_pilot_window.py;core python3 -B -m unittest test_bcoders_l2 test_production_login;;
  operator) fresh;cd ../../office;core node lease-lab.mjs --lab="$db";bash "$rt/ops/test-operator.sh" "$db";;
  lab|lease-lab|probe-lab|evolution-lab) fresh;cd ../../office;core node "$suite.mjs" --lab="$db";;
  intake) fresh;cd ../../office;core python3 -IB intake.test.py "$db";;
