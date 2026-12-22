@@ -63,7 +63,8 @@ def ready(schedule, project):
             continue
         if state['status'] == 'review':
             available.append(Candidate(axis, key, 'review', spec['reviewer'], 'local'))
-        elif (state['status'] in ('ready', 'repair') and state['attempt'] < spec['limit']
+        elif (state['status'] in ('ready', 'repair') and not schedule.claim_paused(key[1])
+              and state['attempt'] < spec['limit']
               and not (busy and spec['kind'] == 'pro')
               and all(states[project, dep]['status'] == 'accepted' for dep in spec['deps'])):
             available.append(Candidate(axis, key, 'claim', spec['role'], spec['kind']))

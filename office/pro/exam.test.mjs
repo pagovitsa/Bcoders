@@ -86,8 +86,13 @@ test('pair review pins project, independent examiner, source, versions and read-
   }
 })
 
-import {verify} from './isolated.mjs'
+import {isolated,verify} from './isolated.mjs'
 import {createHash} from 'node:crypto'
+test('D045 holds both campaigns at the execution gate before permit access',()=>{
+  const request=packet(assignment(1))
+  for(const office of ['roleExam','workSample'])
+    assert.throws(()=>isolated({...request,office}),/^Error: APPROVAL_HOLD$/)
+})
 test('exam grant is restricted to this campaign and exact actor',()=>{
   const data={...assignment(15),project:'office-4704d92e-db74-46cc-8a11-e712aea13205'}
   const request=packet(data)

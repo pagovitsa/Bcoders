@@ -10,17 +10,75 @@ from catalog import catalog
 from schedule import Schedule
 
 
-class AxesTests(unittest.TestCase):
+class ScheduleFixture(unittest.TestCase):
+    scheduler = Schedule
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.path = Path(tmp.name) / 'ledger'
         self.roles = catalog(here.parents[1])
         self.now = 0
-        self.db = Schedule(self.path, self.roles, lambda: self.now)
+        self.db = self.scheduler(self.path, self.roles, lambda: self.now)
         self.addCleanup(self.db.db.close)
         self.base = '1' * 64
         self.db.add('campaign', self.base, plan(self.roles))
+
+
+class PausedExams(ScheduleFixture):
+    def test_pause_survives_reopen_and_rotation(self):
+        peer = Schedule(self.path, self.roles)
+        self.addCleanup(peer.db.close)
+        before = peer.current()
+        self.assertEqual(len([k for k in before if k[1].startswith('b-exam-')]), 51)
+        self.assertIn(('campaign', 'b-exam-51'), before)
+        self.assertNotIn('B', {i.axis for i in ready(peer, 'campaign')})
+        self.assertEqual([i.axis for i in wave(peer, 'campaign', 'B')], ['C', 'D', 'E'])
+        self.assertEqual(wave(peer, 'campaign')[0].key, ('campaign', 'a-gm'))
+        self.assertEqual(peer.current(), before)
+
+    def test_direct_exam_claim_is_not_available(self):
+        before = self.db.current()
+        for key in before:
+            if key[1].startswith('b-exam-'):
+                with self.assertRaisesRegex(ValueError, 'mass exams paused'):
+                    self.db.change(key, 'claim', role=before[key]['spec']['role'], identity='author', session='test')
+        self.assertEqual(self.db.current(), before)
+
+    def test_old_review_preserved_but_repair_frozen_and_uncertain_still_busy(self):
+        old = HistoricalSchedule(self.path, self.roles, lambda: self.now)
+        self.addCleanup(old.db.close)
+        key = ('campaign', 'b-exam-01')
+        author = dict(role=1, identity='old-author', session='session-1')
+        task = old.change(key, 'claim', **author)
+        review = old.change(key, 'submit', **author, lease=task['lease'], base=self.base,
+                            files={task['spec']['paths'][0]: 'synthetic sample'})
+        pending = ('campaign', 'b-exam-02')
+        old.change(pending, 'claim', role=2, identity='old-author', session='session-2')
+        self.now = 121
+        self.db.change(pending, 'expire')
+        handoff, = [i for i in ready(self.db, 'campaign') if i.axis == 'B']
+        self.assertEqual((handoff.key, handoff.event), (key, 'review'))
+        self.db.change(key, 'review', lease=review['lease'], role=handoff.role,
+                       identity='independent', session='judge', artifact=review['artifact'],
+                       test='synthetic', passed=False)
+        with self.assertRaisesRegex(ValueError, 'mass exams paused'):
+            self.db.change(key, 'claim', **author)
+        with self.assertRaisesRegex(ValueError, 'slot'):
+            self.db.change(('campaign', 'a-gm'), 'claim', **author)
+        self.assertEqual(self.db.current()[pending]['status'], 'uncertain')
+        self.assertEqual(self.db.current()[key]['attempt'], 1)
+
+
+class HistoricalSchedule(Schedule):
+    """Reproduce the original offline campaign in tests only."""
+    @staticmethod
+    def claim_paused(task_id):
+        return False
+
+
+class AxesTests(ScheduleFixture):
+    scheduler = HistoricalSchedule
 
     def test_privacy_hold_only_blocks_descendants(self):
         key = ('campaign', 'c-hotel-full-privacy')
@@ -40,7 +98,7 @@ class AxesTests(unittest.TestCase):
 
     def test_global_slot_across_ledgers_and_local_continuation(self):
         self.db.add('other', self.base, plan(self.roles))
-        peer = Schedule(self.path, self.roles, lambda: self.now)
+        peer = self.scheduler(self.path, self.roles, lambda: self.now)
         self.addCleanup(peer.db.close)
         self.assertEqual(sum(i.kind == 'pro' for i in wave(peer, 'other')), 1)
         key = ('campaign', 'a-gm')

@@ -43,6 +43,11 @@ def validate_plan(tasks,roles):
                         raise ValueError('unordered writes')
 
 class Schedule:
+    @staticmethod
+    def claim_paused(task_id):
+        # D045 preserves evidence and open reviews, but never starts another exam attempt.
+        return task_id.startswith('b-exam-')
+
     def __init__(self,path,roles,clock=time.time):
         self.roles=roles
         self.clock=clock
@@ -80,6 +85,8 @@ class Schedule:
             status=s['status']
             now=self.clock()
             if event=='claim' and status in ('ready','repair'):
+                if self.claim_paused(key[1]):
+                    raise ValueError('mass exams paused')
                 parents=[states[key[0],k] for k in task['deps']]
                 if not all(p['status']=='accepted' for p in parents):
                     raise ValueError('dependency')

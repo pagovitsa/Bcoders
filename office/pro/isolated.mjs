@@ -67,7 +67,9 @@ export function reserve(dir,attempt,digest){
 }
 
 export function isolated(request){
-  const contract=contractFor(request,{workSample:true,projectReview:true,patch:true,roleEvidence:true,roleExam:true})
+  // Keep the historical contracts verifiable, without opening a new campaign.
+  requireSafe(request?.office!=='roleExam' && request?.office!=='workSample','APPROVAL_HOLD')
+  const contract=contractFor(request,{projectReview:true,patch:true,roleEvidence:true})
   const check=()=>verify(request,permit(),readFileSync(pin,'utf8').trim(),Date.now())
   const digest=check()
   return {...contract,claim(){
