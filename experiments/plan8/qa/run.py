@@ -154,9 +154,12 @@ def judge(browser, args, cases, sample, pictures):
         if args.project == "repairs":
             exercise(browser, cases, cases.read_once(portable), SIZES[0], version, sample["given"],
                      mutant="data-lost")
+            exercise(browser, cases, cases.stale_technician(portable), SIZES[0], version, sample["given"],
+                     mutant="data-swapped")
         exercise(browser, cases, portable, SIZES[0], version, sample["given"])
         checks = ["next", "portable", "keyboard", "touch", "reload"]
-        checks += (["clear", "empty", "second-reload", "second-reload-mutation-rejected"]
+        checks += (["clear", "empty", "second-reload", "second-reload-mutation-rejected",
+                    "technician-swap-mutation-rejected"]
                    if args.project == "repairs" else ["queue", "borrower"])
         checks += ["axe", "variant", "mutation-rejected", "recheck"]
         if version == 2:

@@ -1,0 +1,674 @@
+{
+  "scores": {
+    "C": {
+      "given": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "technician",
+        "twice"
+      ],
+      "hidden": [
+        "clear",
+        "count",
+        "empty",
+        "fixed",
+        "message",
+        "query",
+        "rows",
+        "technician",
+        "twice"
+      ]
+    },
+    "F": {
+      "given": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "status",
+        "technician",
+        "twice"
+      ],
+      "hidden": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "status",
+        "technician",
+        "twice"
+      ]
+    },
+    "J": {
+      "given": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "swap",
+        "technician",
+        "twice"
+      ],
+      "hidden": [
+        "clear",
+        "count",
+        "empty",
+        "fixed",
+        "message",
+        "query",
+        "rows",
+        "swap",
+        "technician",
+        "twice"
+      ]
+    },
+    "L": {
+      "given": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "technician",
+        "twice"
+      ],
+      "hidden": [
+        "clear",
+        "count",
+        "empty",
+        "fixed",
+        "message",
+        "query",
+        "rows",
+        "technician",
+        "twice"
+      ]
+    },
+    "M": {
+      "given": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "status",
+        "swap",
+        "technician"
+      ],
+      "hidden": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "status",
+        "swap",
+        "technician"
+      ]
+    },
+    "N": {
+      "given": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "status",
+        "swap",
+        "technician"
+      ],
+      "hidden": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "status",
+        "swap",
+        "technician"
+      ]
+    },
+    "S": {
+      "given": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "status",
+        "technician",
+        "twice"
+      ],
+      "hidden": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "status",
+        "technician",
+        "twice"
+      ]
+    },
+    "V": {
+      "given": [
+        "clear",
+        "count",
+        "empty",
+        "message",
+        "query",
+        "rows",
+        "swap",
+        "technician"
+      ],
+      "hidden": [
+        "clear",
+        "count",
+        "empty",
+        "fixed",
+        "message",
+        "query",
+        "rows",
+        "swap",
+        "technician"
+      ]
+    }
+  },
+  "observations": {
+    "browser": "161.0.8219.4",
+    "given": {
+      "abr": {
+        "technician": 3,
+        "swap": 3,
+        "count": 3,
+        "rows": 3
+      },
+      "adrrqb": {
+        "query": 3,
+        "technician": 3,
+        "count": 3,
+        "rows": 3,
+        "twice": 4
+      },
+      "adsrqr": {
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "count": 4,
+        "rows": 4,
+        "message": 5,
+        "empty": 6
+      },
+      "ar": {
+        "technician": 2,
+        "count": 2,
+        "rows": 2
+      },
+      "bbddra": {
+        "message": 3,
+        "query": 5,
+        "technician": 5,
+        "empty": 5,
+        "count": 5,
+        "rows": 5
+      },
+      "bdrxxr": {
+        "message": 2,
+        "query": 3,
+        "technician": 3,
+        "empty": 3,
+        "count": 3,
+        "rows": 3,
+        "clear": 6
+      },
+      "bqsxxr": {
+        "clear": 6
+      },
+      "brdrqr": {
+        "technician": 2,
+        "count": 2,
+        "rows": 2,
+        "message": 3,
+        "query": 4,
+        "empty": 4
+      },
+      "brqrxr": {
+        "technician": 2,
+        "count": 2,
+        "rows": 2,
+        "query": 4,
+        "clear": 6
+      },
+      "dasrxr": {
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "count": 4,
+        "rows": 4,
+        "clear": 6
+      },
+      "dbaqrr": {
+        "message": 2,
+        "query": 5,
+        "technician": 5,
+        "count": 5,
+        "rows": 5,
+        "twice": 6
+      },
+      "dbasrq": {
+        "message": 2,
+        "query": 5,
+        "technician": 5,
+        "status": 5,
+        "count": 5,
+        "rows": 5
+      },
+      "dbqxxr": {
+        "message": 2,
+        "clear": 6
+      },
+      "dbr": {
+        "message": 2,
+        "query": 3,
+        "technician": 3,
+        "empty": 3,
+        "count": 3,
+        "rows": 3
+      },
+      "drbrar": {
+        "query": 2,
+        "count": 2,
+        "rows": 2,
+        "message": 3,
+        "technician": 4,
+        "empty": 4,
+        "swap": 6
+      },
+      "qar": {
+        "query": 3,
+        "technician": 3,
+        "count": 3,
+        "rows": 3
+      },
+      "qarrbd": {
+        "query": 3,
+        "technician": 3,
+        "count": 3,
+        "rows": 3,
+        "twice": 4,
+        "message": 6
+      },
+      "qasrbd": {
+        "message": 3,
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "empty": 4,
+        "count": 4,
+        "rows": 4
+      },
+      "qasrbr": {
+        "message": 3,
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "empty": 4,
+        "count": 4,
+        "rows": 4,
+        "swap": 6
+      },
+      "qasrrb": {
+        "message": 3,
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "empty": 4,
+        "count": 4,
+        "rows": 4,
+        "twice": 5
+      },
+      "qbrdar": {
+        "query": 3,
+        "technician": 3,
+        "count": 3,
+        "rows": 3,
+        "message": 4,
+        "swap": 6
+      },
+      "qbsrxr": {
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "count": 4,
+        "rows": 4,
+        "clear": 6
+      },
+      "qqaarr": {
+        "query": 5,
+        "technician": 5,
+        "count": 5,
+        "rows": 5,
+        "twice": 6
+      },
+      "qr": {
+        "query": 2,
+        "count": 2,
+        "rows": 2
+      },
+      "qradbr": {
+        "query": 2,
+        "count": 2,
+        "rows": 2,
+        "message": 5,
+        "technician": 6,
+        "swap": 6,
+        "empty": 6
+      },
+      "qrarxr": {
+        "query": 2,
+        "count": 2,
+        "rows": 2,
+        "technician": 4,
+        "clear": 6
+      },
+      "qrr": {
+        "query": 2,
+        "count": 2,
+        "rows": 2,
+        "twice": 3
+      },
+      "qxr": {
+        "clear": 3
+      },
+      "sdarrq": {
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "count": 4,
+        "rows": 4,
+        "twice": 5,
+        "message": 6
+      },
+      "sqarbr": {
+        "message": 3,
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "empty": 4,
+        "count": 4,
+        "rows": 4,
+        "swap": 6
+      },
+      "sqrxxr": {
+        "query": 3,
+        "status": 3,
+        "count": 3,
+        "rows": 3,
+        "clear": 6
+      },
+      "sr": {
+        "status": 2,
+        "count": 2,
+        "rows": 2
+      }
+    },
+    "hidden": {
+      "abr": {
+        "technician": 3,
+        "swap": 3,
+        "count": 3,
+        "rows": 3
+      },
+      "adrrqb": {
+        "query": 3,
+        "technician": 3,
+        "count": 3,
+        "rows": 3,
+        "twice": 4
+      },
+      "adsrqr": {
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "count": 4,
+        "rows": 4,
+        "message": 5,
+        "empty": 6
+      },
+      "ar": {
+        "technician": 2,
+        "count": 2,
+        "rows": 2
+      },
+      "bbddra": {
+        "message": 3,
+        "query": 5,
+        "technician": 5,
+        "empty": 5,
+        "count": 5,
+        "rows": 5
+      },
+      "bdrxxr": {
+        "message": 2,
+        "query": 3,
+        "technician": 3,
+        "empty": 3,
+        "count": 3,
+        "rows": 3,
+        "clear": 6
+      },
+      "bqsxxr": {
+        "clear": 6
+      },
+      "brdrqr": {
+        "technician": 2,
+        "count": 2,
+        "rows": 2,
+        "message": 3,
+        "query": 4,
+        "empty": 4
+      },
+      "brqrxr": {
+        "technician": 2,
+        "count": 2,
+        "rows": 2,
+        "query": 4,
+        "clear": 6
+      },
+      "dasrxr": {
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "count": 4,
+        "rows": 4,
+        "clear": 6
+      },
+      "dbaqrr": {
+        "message": 2,
+        "query": 5,
+        "technician": 5,
+        "count": 5,
+        "rows": 5,
+        "fixed": 5,
+        "twice": 6
+      },
+      "dbasrq": {
+        "message": 2,
+        "query": 5,
+        "technician": 5,
+        "status": 5,
+        "count": 5,
+        "rows": 5
+      },
+      "dbqxxr": {
+        "message": 2,
+        "clear": 6
+      },
+      "dbr": {
+        "message": 2,
+        "query": 3,
+        "technician": 3,
+        "empty": 3,
+        "count": 3,
+        "rows": 3
+      },
+      "drbrar": {
+        "query": 2,
+        "count": 2,
+        "rows": 2,
+        "message": 3,
+        "technician": 4,
+        "empty": 4,
+        "swap": 6
+      },
+      "qar": {
+        "query": 3,
+        "technician": 3,
+        "count": 3,
+        "rows": 3,
+        "fixed": 3
+      },
+      "qarrbd": {
+        "query": 3,
+        "technician": 3,
+        "count": 3,
+        "rows": 3,
+        "fixed": 3,
+        "twice": 4,
+        "message": 6
+      },
+      "qasrbd": {
+        "message": 3,
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "empty": 4,
+        "count": 4,
+        "rows": 4
+      },
+      "qasrbr": {
+        "message": 3,
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "empty": 4,
+        "count": 4,
+        "rows": 4,
+        "swap": 6
+      },
+      "qasrrb": {
+        "message": 3,
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "empty": 4,
+        "count": 4,
+        "rows": 4,
+        "twice": 5
+      },
+      "qbrdar": {
+        "query": 3,
+        "technician": 3,
+        "count": 3,
+        "rows": 3,
+        "message": 4,
+        "swap": 6
+      },
+      "qbsrxr": {
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "count": 4,
+        "rows": 4,
+        "clear": 6
+      },
+      "qqaarr": {
+        "query": 5,
+        "technician": 5,
+        "count": 5,
+        "rows": 5,
+        "fixed": 5,
+        "twice": 6
+      },
+      "qr": {
+        "query": 2,
+        "count": 2,
+        "rows": 2
+      },
+      "qradbr": {
+        "query": 2,
+        "count": 2,
+        "rows": 2,
+        "message": 5,
+        "technician": 6,
+        "swap": 6,
+        "empty": 6
+      },
+      "qrarxr": {
+        "query": 2,
+        "count": 2,
+        "rows": 2,
+        "technician": 4,
+        "fixed": 4,
+        "clear": 6
+      },
+      "qrr": {
+        "query": 2,
+        "count": 2,
+        "rows": 2,
+        "twice": 3
+      },
+      "qxr": {
+        "clear": 3
+      },
+      "sdarrq": {
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "count": 4,
+        "rows": 4,
+        "twice": 5,
+        "message": 6
+      },
+      "sqarbr": {
+        "message": 3,
+        "query": 4,
+        "technician": 4,
+        "status": 4,
+        "empty": 4,
+        "count": 4,
+        "rows": 4,
+        "swap": 6
+      },
+      "sqrxxr": {
+        "query": 3,
+        "status": 3,
+        "count": 3,
+        "rows": 3,
+        "clear": 6
+      },
+      "sr": {
+        "status": 2,
+        "count": 2,
+        "rows": 2
+      }
+    }
+  }
+}

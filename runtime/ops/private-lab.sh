@@ -94,7 +94,10 @@ for suite in "$@";do
  skills8)
   cd /study/experiments/plan8/skills
   core python3 -B run.py > /tmp/skills8.json
-  core python3 -B audit.py /tmp/skills8.json;;
+  core python3 -B audit.py /tmp/skills8.json
+  cd ../sickn33/paired
+  core python3 -B replay.py > /tmp/paired8.json
+  core python3 -IB audit.py /tmp/paired8.json;;
  eight-demo)
   fresh
   cd ../../office

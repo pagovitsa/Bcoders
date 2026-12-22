@@ -1,0 +1,246 @@
+{
+  "repo": "sickn33/agentic-awesome-skills",
+  "commit": "c0e36876e87bf399b51a19adbfd9fb903f864b9d",
+  "skillsTree": "47eeb5efb1f987d6d0011b75dd54250ffb8eee3f",
+  "truncated": false,
+  "entries": 20906,
+  "files": 3913,
+  "direct": 3808,
+  "nested": 105,
+  "indexSHA256": "d9d7621c4ae5da5f0423ae613a832945038809e7a1be503dfcae8176dd1cef04",
+  "referenceCounts": {
+    "R40": 46,
+    "conversation": 18
+  },
+  "matchingFileBlobs": 0,
+  "shortlist": [
+    {
+      "role": "gm",
+      "skill": "product-manager-toolkit",
+      "blob": "98062322dc3d85f1f405b840ce67d8bf092ccc39",
+      "sha256": "e35f48d53519ab4877e072c89a45333694213152f597bd933485a0b3ebb43b89",
+      "declaredRisk": "critical",
+      "declaredLicense": "MIT",
+      "licenseSource": "https://github.com/alirezarezvani/claude-skills/blob/77027821ddd74cca56d9989719039ad649bf71c9/LICENSE"
+    },
+    {
+      "role": "lead",
+      "skill": "architecture-decision-records",
+      "blob": "7b6378add49dc31f60c340a3015f40d87de704fa",
+      "sha256": "ea71e9d8d131f8d0fad7494e3784ac22dfa59755a78708eb0b82d45e2d8776cc",
+      "declaredRisk": "critical",
+      "declaredLicense": "MIT",
+      "licenseSource": "https://github.com/rmyndharis/antigravity-skills/blob/a5dc5cf1a5f148e40374cef5d47e7c3b5575fdcf/LICENSE"
+    },
+    {
+      "role": "design",
+      "skill": "ui-from-screenshot",
+      "blob": "d98ffc2cf53a79d4eea299212ea26f24a693c0da",
+      "sha256": "f88cea2b4a4f81d05202f54200b86e7505b5ebb488ca77be1799862a0377bebc",
+      "declaredRisk": "safe",
+      "declaredLicense": "MIT",
+      "licenseSource": "https://github.com/uxkin/agent/blob/main/LICENSE"
+    },
+    {
+      "role": "frontend",
+      "skill": "react-ui-patterns",
+      "blob": "f2395e62868d22cae4d2fc9f1c7af32e6ba02499",
+      "sha256": "63680e84c80fa8431da0282b93aa2548f48a6c1e862c280e92c0ddf3e41a111b",
+      "declaredRisk": "critical",
+      "declaredLicense": "MIT",
+      "licenseSource": "https://github.com/chriswiles/claude-code-showcase/blob/a95518f0cb67e86230119da40429169bc4c35a6f/README.md"
+    },
+    {
+      "role": "backend",
+      "skill": "postgresql",
+      "blob": "b8ea0f659ef70faf93034c3c86d25fc4a5790f62",
+      "sha256": "a23a2fc85094d48a7305e0ed7165cd47d18f2ef49f9f7fde6113d370d73cb2cf",
+      "declaredRisk": "critical",
+      "declaredLicense": "MIT",
+      "licenseSource": "https://github.com/rmyndharis/antigravity-skills/blob/a5dc5cf1a5f148e40374cef5d47e7c3b5575fdcf/LICENSE"
+    },
+    {
+      "role": "qa",
+      "skill": "better-accessibility",
+      "blob": "58cba167a18931d6bcae58316dfe1458a4824230",
+      "sha256": "32770041a9ca1d47b3f57b2dd355a215696d4f4ab6f685348b61d01cee054d3b",
+      "declaredRisk": "critical",
+      "declaredLicense": "MIT",
+      "licenseSource": "https://github.com/jakubkrehel/skills/blob/60bf140e43c98b248e6594487384ec967e89d98a/LICENSE"
+    },
+    {
+      "role": "review",
+      "skill": "code-review-checklist",
+      "blob": "42af9bb779e531de92214f87b972f0202a7604b3",
+      "sha256": "b0dfabd2d9f37561dac8a2c02f109a03a814dd0151110ac38cd4f73010b4fdd3",
+      "declaredRisk": "critical",
+      "declaredLicense": "MIT",
+      "licenseSource": "https://github.com/vudovn/ag-kit/blob/d64d2fcf56908aaf76ed86e124c7616397ea72f5/LICENSE"
+    },
+    {
+      "role": "ops",
+      "skill": "pre-release-review",
+      "blob": "6a961e21365cfd17363aae15ac3f6d745d140d63",
+      "sha256": "0bc88cdbe82adfe35da2a59deccbcc6f7e898d6c1706284564322857b3609f8e",
+      "declaredRisk": "safe",
+      "declaredLicense": "Apache-2.0",
+      "licenseSource": "https://github.com/chaunsin/agent-skills/blob/master/LICENSE"
+    }
+  ],
+  "overlap": [
+    {
+      "reference": "18",
+      "skill": "screen-reader-testing",
+      "blob": "63a268a62f5da09cb48b528a0e5e997aeb20229a",
+      "referenceBlob": "40995c35fad5fe30d6c118bae06d41c66344ef00",
+      "tokenJaccard": 0.098
+    },
+    {
+      "reference": "18",
+      "skill": "improve-ui",
+      "blob": "e4f56585c2c7bc95b59ea60c9bd20d69c0bc4216",
+      "referenceBlob": "c3ed42a578d3c0ca798ddd122fe0886e9c9acbc0",
+      "tokenJaccard": 0.9599
+    },
+    {
+      "reference": "18",
+      "skill": "component-canvas",
+      "blob": "a727e4548580ac1549f8e1af2361f208e962727f",
+      "referenceBlob": "b692a37cc106fb1c42c1377faf405bd7c34a0f17",
+      "tokenJaccard": 0.9702
+    },
+    {
+      "reference": "18",
+      "skill": "prototype",
+      "blob": "381765121e4a578b52890c0eac651b6e97740477",
+      "referenceBlob": "ef68f24204c3062ddf76c6450f7fa0713854f77d",
+      "tokenJaccard": 0.5199
+    },
+    {
+      "reference": "18",
+      "skill": "expo-ui",
+      "blob": "3557a37c1ab1b92c650b137ece4890469e6be1a4",
+      "referenceBlob": "b533c3b5cbe791b3523000e3b21bf7164853e6de",
+      "tokenJaccard": 0.3914
+    },
+    {
+      "reference": "R40",
+      "skill": "architecture",
+      "blob": "203e753e8c9189df53b53d6a519f8e74443c89aa",
+      "referenceBlob": "f316e4661ed267d56c5b5cd0f5025ec4c9024452",
+      "tokenJaccard": 0.0891
+    },
+    {
+      "reference": "R40",
+      "skill": "doc-coauthoring",
+      "blob": "7914c8e868297b9563886278ee868c5155fb0596",
+      "referenceBlob": "a5a69839ef4a161131d80b6daef10037a9686f4a",
+      "tokenJaccard": 0.9569
+    },
+    {
+      "reference": "R40",
+      "skill": "skill-creator",
+      "blob": "79a6a6839ea8515d73fd4f7e895036ffb8d2ade7",
+      "referenceBlob": "65b3a402dbd09b8e83f9d637c6b553875189085c",
+      "tokenJaccard": 0.0287
+    },
+    {
+      "reference": "R40",
+      "skill": "copy-editing",
+      "blob": "506603c1d05ee5bd4291763193b38109cab311bb",
+      "referenceBlob": "24128754156ff455ca336d2017b0715d67b27b79",
+      "tokenJaccard": 0.555
+    },
+    {
+      "reference": "R40",
+      "skill": "seo-audit",
+      "blob": "5f55880a7432a461e1edc43743443df5a87ea060",
+      "referenceBlob": "9089bd523db050ae8355129360ee80abcea914dd",
+      "tokenJaccard": 0.1279
+    },
+    {
+      "reference": "R40",
+      "skill": "dispatching-parallel-agents",
+      "blob": "7c4c4589a987750208a94f9d81241a46fd0b69b7",
+      "referenceBlob": "3fa091b348bbe0a18eaa0e17e9092c97f7005cbe",
+      "tokenJaccard": 0.7571
+    },
+    {
+      "reference": "R40",
+      "skill": "supabase-postgres-best-practices",
+      "blob": "5aa68def0156be86087e42ec0cc607c26f7fe99f",
+      "referenceBlob": "6400792389dfcc82c81953054e546bd72ebcd259",
+      "tokenJaccard": 0.5509
+    },
+    {
+      "reference": "R40",
+      "skill": "react-best-practices",
+      "blob": "b24c1b34b7d73198415c80da960b0521074bb06c",
+      "referenceBlob": "f5a51b96071cb285913badc2376c2aa56d9124a7",
+      "tokenJaccard": 0.6321
+    },
+    {
+      "reference": "R40",
+      "skill": "wcag-audit-patterns",
+      "blob": "60e538241128f279cf3120b00b5700e552d4cee5",
+      "referenceBlob": "bcf7270dc7531db05421ad49761ae404d6be8034",
+      "tokenJaccard": 0.159
+    },
+    {
+      "reference": "R40",
+      "skill": "api-design-principles",
+      "blob": "b3b8fde31d46b12af651e04d5ddb397a58497efb",
+      "referenceBlob": "e914fb423af914a6213a72ea537df179a7768233",
+      "tokenJaccard": 0.2044
+    },
+    {
+      "reference": "R40",
+      "skill": "projection-patterns",
+      "blob": "7b1ee99e34cf87dd465b7c2619af33737157663d",
+      "referenceBlob": "8b1f1e42c95666f6436d4fb95ac1aa8c51934556",
+      "tokenJaccard": 0.1928
+    },
+    {
+      "reference": "R40",
+      "skill": "saga-orchestration",
+      "blob": "b2c7fb2bb3b4eaca64707ef86b4f024844935bb4",
+      "referenceBlob": "831ae993509bda63e0b720f2d464b7db29dbb398",
+      "tokenJaccard": 0.1132
+    },
+    {
+      "reference": "R40",
+      "skill": "deployment-pipeline-design",
+      "blob": "aae974a6eca7888eab6e23a052c38b5ace005513",
+      "referenceBlob": "af677b4ff576edd4bfc9db9d0b4326be3c81eeae",
+      "tokenJaccard": 0.1512
+    },
+    {
+      "reference": "R40",
+      "skill": "auth-implementation-patterns",
+      "blob": "78c2a916fb09f753d7c683d10b3ced2cbb6b9d52",
+      "referenceBlob": "e002769ebf44a7b3f135a57f72231666760ecf81",
+      "tokenJaccard": 0.1641
+    },
+    {
+      "reference": "R40",
+      "skill": "code-review-excellence",
+      "blob": "2a27e830c10f9aab975e94f301977631e32f6494",
+      "referenceBlob": "7ffef3d96996eaaa6ee7e1d17dd5ed7681969bb1",
+      "tokenJaccard": 0.0833
+    },
+    {
+      "reference": "R40",
+      "skill": "e2e-testing-patterns",
+      "blob": "058871f3d0ee57cb6b122d3ee526e5614d586225",
+      "referenceBlob": "b3f258d2afc635866a7d264d6f817b467c037e2b",
+      "tokenJaccard": 0.1703
+    },
+    {
+      "reference": "R40",
+      "skill": "distributed-tracing",
+      "blob": "a177691cbed1d7bb888bd317b70aef3dabc60bc6",
+      "referenceBlob": "2ae052f1f640f4302eefda0720243af477f99781",
+      "tokenJaccard": 0.1274
+    }
+  ]
+}

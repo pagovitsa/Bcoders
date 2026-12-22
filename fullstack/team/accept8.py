@@ -13,7 +13,8 @@ ROUTE = [('manager', 1), ('lead0', 26), ('synthesis', 1),
          ('author', 27), ('critique', 36), ('quality', 38)]
 COMMON = {'next', 'portable', 'keyboard', 'touch', 'reload', 'axe',
           'variant', 'mutation-rejected', 'recheck'}
-CASES = {'repairs': ('qa', {'clear', 'empty', 'second-reload', 'second-reload-mutation-rejected'}, 'status'),
+CASES = {'repairs': ('qa', {'clear', 'empty', 'second-reload', 'second-reload-mutation-rejected',
+                            'technician-swap-mutation-rejected'}, 'status'),
          'library': ('library-qa', {'queue', 'borrower'}, 'cancel')}
 
 

@@ -39,6 +39,29 @@ def read_once(portable):
     return {"index.html": body.replace(b"<body>", b"<body>" + script)}
 
 
+def stale_technician(portable):
+    """Show the new technician but persist the previous non-empty selection."""
+    script = b"""<script>
+        const write = Storage.prototype.setItem;
+        Storage.prototype.setItem = function(key, raw) {
+            if (this === localStorage) {
+                const previous = JSON.parse(this.getItem(key));
+                const next = JSON.parse(raw);
+                if (previous?.technician && next.technician && previous.technician !== next.technician) {
+                    next.technician = previous.technician;
+                    raw = JSON.stringify(next);
+                    sessionStorage.swapped = "yes";
+                }
+            }
+            write.call(this, key, raw);
+        };
+        if (sessionStorage.swapped === "yes") document.documentElement.dataset.swapped = "yes";
+    </script>"""
+    body = portable["index.html"]
+    assert body.count(b"<body>") == 1
+    return {"index.html": body.replace(b"<body>", b"<body>" + script)}
+
+
 def check(page, version, data, touch, audit):
     find = page.get_by_test_id
     records = {r["id"]: r for r in data["records"]}
@@ -63,6 +86,8 @@ def check(page, version, data, touch, audit):
                 and actual["count"] == str(len(records))
                 and sorted(actual["ids"]) == sorted(f"row-{i}" for i in records)):
             raise MutantDetected("filters lost on second reload")
+        if reload and tech == data["other"] and actual["values"][1] == data["technician"]:
+            raise MutantDetected("previous technician restored")
         assert actual["values"] == [query, tech, status][:len(fields)], "filter values"
         assert sorted(actual["ids"]) == sorted(f"row-{i}" for i in ids), "visible set"
         assert actual["count"] == str(len(ids)), "count"
@@ -132,7 +157,7 @@ def check(page, version, data, touch, audit):
     persisted(data["pairIds"], query, tech)
     search(data["missing"])
     choose("technician", other)
-    state([], data["missing"], other)
+    persisted([], data["missing"], other)
     audit()
     clear()
     if version == 2:
