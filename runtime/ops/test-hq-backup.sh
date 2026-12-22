@@ -96,6 +96,7 @@ done
 sql -d postgres -c 'ALTER DATABASE studio RENAME TO unavailable'
 compare offline
 sql -d postgres -c 'ALTER DATABASE unavailable RENAME TO studio'
+source "$rt/ops/test-retention.sh"
 backup standby
 core -c "UPDATE office_certificates SET checks='{}'"
 backup backup

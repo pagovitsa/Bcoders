@@ -13,6 +13,74 @@ mkdir -p "$root"
 cd "$root"
 exec 9>.lock
 flock -n 9 || { echo 'Η διαδικασία αντιγράφου είναι ήδη ενεργή.' >&2; exit 75; }
+sql(){ psql -XqAtw -v ON_ERROR_STOP=1 "$@"; }
+core(){ sql -c 'SET ROLE "bc-core"' "$@"; }
+snapshot_name(){
+  local stamp=$1
+  [[ $stamp =~ ^[0-9]{13}$ ]] || return 1
+  date -u -d "@${stamp:0:10}.${stamp:10}" +%Y%m%dT%H%M%S%3NZ
+}
+
+# Verify the complete, known file set without following paths from a damaged manifest.
+intact_snapshot() (
+  cd "$1" || exit 1
+  shopt -s dotglob
+  local files=(applied complete migrations policy.toml) entries=(*) file stamp
+  if [[ -f pro.toml ]]; then files+=(pro.toml); fi
+  files+=(revision roles.json started state studio.dump)
+  (( ${#entries[@]} == ${#files[@]} + 1 )) || exit 1
+  for file in "${files[@]}" SHA256SUMS; do
+    [[ -f $file && ! -L $file ]] || exit 1
+  done
+  read -r stamp <started || exit 1
+  [[ $(snapshot_name "$stamp") == "$1" ]] || exit 1
+  sha256sum -- "${files[@]}" | cmp -s - SHA256SUMS || exit 1
+  pg_restore -l studio.dump >/dev/null
+)
+prune(){
+  local snapshots=([0-9]*Z) i old keep=0 now modified
+  (( ${#snapshots[@]} >= 3 )) || return 0
+  now=$(date +%s)
+  for ((i=${#snapshots[@]}-1;i>=0;i--)); do
+    old=${snapshots[i]}
+    [[ $old =~ ^[0-9]{8}T[0-9]{9}Z$ && -d $old && ! -L $old ]] || continue
+    if (( keep >= 2 )); then
+      modified=$(stat -c %Y "$old")
+      (( now - modified > 86400 )) || continue
+    fi
+    # mountpoint returns 32 for a regular directory. Stop on inspection errors.
+    if mountpoint -q "$old"; then continue; else test $? -eq 32; fi
+    if ! intact_snapshot "$old"; then
+      echo "BACKUP_UNVERIFIED snapshot=$old" >&2
+      continue
+    fi
+    if (( keep < 2 )); then
+      keep=$((keep+1))
+      continue
+    fi
+    rm -- "$old"/*
+    rmdir -- "$old"
+  done
+}
+
+# Pruning does not need the database or free space for a working directory.
+if [[ $1 == prune ]]; then prune; exit 0; fi
+if [[ $1 == backup || $1 == scheduled ]]; then
+  if [[ $1 == scheduled ]]; then
+    paused=$(core -c 'SELECT paused FROM public.control')
+    if [[ $paused == t ]]; then exit 0; fi
+    [[ $paused == f ]]
+  fi
+  size=$(sql -c "SELECT pg_database_size('studio')")
+  reserve=$((size * 2 + 2147483648))
+  initial=$(df -B1 --output=avail . | tail -1)
+  if (( initial <= reserve )); then
+    echo "BACKUP_LOW_SPACE available=$initial reserve=$reserve" >&2
+    prune
+    available=$(df -B1 --output=avail . | tail -1)
+    (( available > reserve )) || { echo 'Ανεπαρκής χώρος αντιγράφου.' >&2; exit 1; }
+  fi
+fi
 tmp=$(mktemp -d "$root/.work.XXXXXXXX")
 cleanup(){
   cd "$root"
@@ -23,8 +91,6 @@ cleanup(){
 }
 trap cleanup EXIT
 trap 'exit 1' INT TERM
-sql(){ psql -XqAtw -v ON_ERROR_STOP=1 "$@"; }
-core(){ sql -c 'SET ROLE "bc-core"' "$@"; }
 # Hash complete rows without persisting payloads in the comparison report.
 cat > "$tmp/state.sql" <<'SQL'
 SET search_path=pg_catalog;
@@ -40,15 +106,6 @@ validate(){
   /opt/bcoders/node/bin/node "$runtime/ops/check-schema.mjs" "$1" "$tmp/catalog"
 }
 if [[ $1 == backup || $1 == scheduled ]]; then
-  if [[ $1 == scheduled ]]; then
-    paused=$(core -c 'SELECT paused FROM public.control')
-    if [[ $paused == t ]]; then exit 0; fi
-    [[ $paused == f ]]
-  fi
-  # Leave a reserve for the running database even if the dump does not compress.
-  available=$(df -B1 --output=avail . | tail -1)
-  size=$(sql -c "SELECT pg_database_size('studio')")
-  (( available > size * 2 + 2147483648 )) || { echo 'Ανεπαρκής χώρος αντιγράφου.' >&2; exit 1; }
   mkdir "$tmp/save"
   cd "$tmp/save"
   cp "$runtime"/{policy.toml,roles.json,revision} .
@@ -79,7 +136,7 @@ SQL
   sha256sum -- * > ../checks
   mv ../checks SHA256SUMS
   started=$(<started)
-  snapshot=$(date -u -d "@$((started/1000))" +%Y%m%dT%H%M%S)$(printf '%03d' "$((started%1000))")Z
+  snapshot=$(snapshot_name "$started")
   test ! -e "$root/$snapshot"
   sync -f .
   cd ..
@@ -87,15 +144,11 @@ SQL
   cd "$root"
   sync -f .
   [[ $(core -c "UPDATE public.control SET backup=to_timestamp($started/1000.0) RETURNING singleton") == t ]]
-  # Only rotate complete snapshots produced here, keeping at least two.
-  snapshots=([0-9]*Z)
-  for ((i=0;i<${#snapshots[@]}-2;i++)); do
-    old=${snapshots[i]}
-    if [[ $old =~ ^[0-9]{8}T[0-9]{9}Z$ && -f $old/complete && -f $old/SHA256SUMS && ! -L $old ]] &&
-       (( $(date +%s) - $(stat -c %Y "$old") > 86400 )); then
-      rm -rf -- "$old"
-    fi
-  done
+  if (( initial <= reserve )); then
+    echo "BACKUP_SPACE_RECOVERED snapshot=$snapshot" >&2
+  else
+    prune
+  fi
   printf '{"snapshot":"%s"}\n' "$snapshot"
   exit 0
 fi
