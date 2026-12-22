@@ -18,7 +18,7 @@ function permit(){
   }
   const proof=JSON.parse(readFileSync(file,'utf8'))
   const hash=createHash('sha256')
-  for(const name of ['isolated.mjs','gate.mjs','office.mjs','protocol.mjs','policy.mjs','runner.mjs','turn.mjs','egress.mjs','config.toml']){
+  for(const name of ['isolated.mjs','gate.mjs','office.mjs','role.mjs','protocol.mjs','policy.mjs','runner.mjs','turn.mjs','egress.mjs','config.toml']){
     const data=readFileSync(new URL(name,import.meta.url))
     hash.update(name+'|'+data.length+'|').update(data)
   }
@@ -28,7 +28,7 @@ function permit(){
 
 export function verify(request,proof,revision,now){
   const digest=createHash('sha256').update(JSON.stringify(request)).digest('hex')
-  requireSafe(request.office==='projectPatch' && request.action==='exec' &&
+  requireSafe(['projectPatch','roleEvidence'].includes(request.office) && request.action==='exec' &&
     /^[a-f0-9]{40}$/.test(revision) && proof?.revision===revision &&
     proof.digest===digest && Number.isSafeInteger(proof.from) && Number.isSafeInteger(proof.until) &&
     proof.from<=now && now<proof.until && proof.until-proof.from<=600000,'CONFIG_HOLD')
@@ -40,7 +40,7 @@ export function reserve(dir,attempt,digest){
 }
 
 export function isolated(request){
-  const contract=contractFor(request,{patch:true})
+  const contract=contractFor(request,{patch:true,roleEvidence:true})
   const check=()=>verify(request,permit(),readFileSync(pin,'utf8').trim(),Date.now())
   const digest=check()
   return {...contract,claim(){

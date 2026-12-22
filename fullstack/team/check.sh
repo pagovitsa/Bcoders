@@ -9,3 +9,5 @@ python3 -IB test_schedule.py
 python3 -IB test_probes.py
 python3 -IB test_owner_memory.py
 python3 -IB test_portfolio.py
+python3 -IB test_cancellation_checks.py
+python3 -IB test_evidence.py

@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto'
 import { requireSafe, validateRequest } from './policy.mjs'
 import * as standard from './protocol.mjs'
 import { readOfficeTurn } from './turn.mjs'
+import {roleSchema,roleInstructions,validateRole,checkRoleResult} from './role.mjs'
 
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 const object = properties => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties })
@@ -12,6 +13,7 @@ const binding = {project:string,attempt:string,step:string,lease:string,base:str
 const target = {path:string,expected:string,action:{...string,enum:['create','update','delete']}}
 const patchGoal = object({...binding,brief:string,allowed:{type:'array',items:object(target)}})
 const schemas = {
+  roleEvidence:roleSchema,
   projectPatch:object({...binding,edits:{type:'array',items:object({...target,content:string})}}),
   conversation: object({
     intent: { ...string, enum:['reply','show','status','team'] }, reply:string,
@@ -39,6 +41,7 @@ const schemas = {
 }
 
 const instructions = {
+  roleEvidence:roleInstructions,
   projectPatch:[
     'Επίστρεψε μόνο το JSON της ανάθεσης. Αντίγραψε ακριβώς project, attempt, step, lease, base, version, author.',
     'Δώσε μία αλλαγή ανά επιτρεπόμενο αρχείο με την ίδια διαδρομή, ενέργεια και αρχικό αποτύπωμα.',
@@ -183,7 +186,7 @@ function decode(role, text) {
   return JSON.stringify(body)
 }
 
-export function contractFor(request, {patch=false}={}) {
+export function contractFor(request, {patch=false,roleEvidence=false}={}) {
   if (!Object.hasOwn(request ?? {}, 'office')) {
     standardRequest(request)
     return standard
@@ -205,6 +208,10 @@ export function contractFor(request, {patch=false}={}) {
   if(office==='critique')requireSafe(!!data.previous&&!!previous&&typeof data.sourceHash==='string'&&data.sourceHash===createHash('sha256').update(previous).digest('hex'),'INVALID_REQUEST')
   if (office === 'panel') requireSafe(Array.isArray(data.entries) && data.entries.length===2 && !Object.hasOwn(data,'previous'),'INVALID_REQUEST')
   if (office === 'decision') requireSafe(Array.isArray(data.proposals) && data.proposals.length === 2, 'INVALID_REQUEST')
+  if (office==='roleEvidence') {
+    requireSafe(roleEvidence===true, 'INVALID_REQUEST')
+    validateRole(data,base,matches,uuid)
+  }
   if (office==='projectPatch') {
     requireSafe(patch===true, 'INVALID_REQUEST')
     const safePath=p=>/^[a-zA-Z0-9_@()\[\]./-]{1,200}$/.test(p) &&
@@ -222,6 +229,7 @@ export function contractFor(request, {patch=false}={}) {
   const prompt = instructions[office].join(' ') + ' ' + boundary + '\n' + JSON.stringify(data)
   const proposal = text => {
     const result=decode(office,text)
+    if(office==='roleEvidence')checkRoleResult(JSON.parse(result),data)
     if(office==='projectPatch'){
       const patch=JSON.parse(result)
       const pending=new Map(data.allowed.map(x=>[x.path,x]))
