@@ -1,5 +1,6 @@
 """Separate guest-loopback and authenticated Tailscale Serve entrances."""
 import asyncio
+import base64
 import grp
 import hashlib
 import hmac
@@ -208,7 +209,24 @@ async def forward(req, session, host, remote, security):
         return response
 
 
+def gallery_assets(folder):
+    # Only the reviewed static export. No URL-to-filesystem mapping at request time.
+    assets = {}
+    for path in folder.rglob("*"):
+        rel = path.relative_to(folder).as_posix()
+        if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(folder.resolve()):
+            continue
+        if re.fullmatch(r"(?:[ABCDE][123][abc]/)?index\.html", rel):
+            scripts = re.findall(rb"<script[^>]*>(.*?)</script>", path.read_bytes(), re.S)
+            hashes = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(s).digest()).decode() + "'" for s in scripts if s})
+            assets["/r42/" + rel[:-10]] = (path, " ".join(hashes))
+        elif re.fullmatch(r"_next/static/[a-zA-Z0-9_./\[\]-]+\.(?:css|js)", rel):
+            assets["/r42/" + rel] = (path, "")
+    return assets
+
+
 async def application(remote):
+    gallery = gallery_assets(ROOT.parent / "gallery")
     assets = dict(STATIC)
     if remote:
         assets.update({"/vm/": ROOT / "vm.html", "/vm/vm.js": ROOT / "vm.js", "/vm/vm.css": ROOT / "vm.css"})
@@ -222,6 +240,15 @@ async def application(remote):
     async def handle(req):
         try:
             host = authorize(req, remote)
+            if req.method == "GET" and req.path in gallery and req.raw_path in (
+                    req.path, req.path.replace("[id]", "%5Bid%5D")):
+                path, hashes = gallery[req.path]
+                policy = headers(host)
+                policy["Content-Security-Policy"] = (
+                    "default-src 'none'; script-src 'self' " + hashes +
+                    "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                    "connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+                return web.FileResponse(path, headers=policy)
             if req.raw_path != req.path or req.method not in ("GET", "POST"):
                 raise web.HTTPNotFound()
             security = headers(host, req.path.startswith("/vm/"))
