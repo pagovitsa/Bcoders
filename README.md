@@ -1,5 +1,7 @@
 # Bcoders
 
+[R41 · 36 builds Next.js και έλεγχοι Chromium](experiments/r41/README.md)
+
 [R40 · Πειραματικά πακέτα, εξωτερικές πηγές και Next.js](experiments/r40/README.md)
 
 [R39 · 204 παραδοτέα και τυφλή κρίση](experiments/r39/README.md)
