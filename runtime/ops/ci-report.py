@@ -40,7 +40,8 @@ u=logs['unit']
 assert 'Pair · OK' in u and 'PASS root CLI' in u and 'staleCertificates: 0' in u
 assert u.count('sends: 10, exec: 9')==3 and u.count('"staleSubmissions":0')==3
 assert 'T13 HQ · OK' in logs['queue'] and 'T13 · OK' in logs['queue']
-assert re.search(r'^# pass 29$',u,re.M) and 'ℹ pass 50' in u
+office_tests=51
+assert re.search(r'^# pass 29$',u,re.M) and f'ℹ pass {office_tests}' in u.splitlines()
 assert not re.search(r'^(not ok|[#ℹ] (fail|cancelled|skipped|todo) [1-9])',u,re.M)
 assert logs['qa'].count(' PASS ')==30
 cases['T13']={'pass':True,'snapshots':snapshots}
@@ -55,7 +56,7 @@ assert 'PASS Z,' in logs['lab'] and 'PASS isolated office' in logs['lab']
 assert 'PASS design persisted' in u and 'PASS isolated probe' in u and 'PASS worse skill' in u
 assert re.findall(r'^END (.*)$',u,re.M)==['unit','pair','operator','counter','lease-lab','lease-lab','pilot','pilot','pilot','probe-lab','evolution-lab','rv09-lab','transition8-lab','intake']
 assert 'PASS RV09' in u and 'PASS Plan8 fresh' in u and 'PASS Plan8 duplicate' in u
-evidence=dict(revision=rev,tree=tree,scope="Isolated. Simulated Pro. T12 guest reboot BLOCKED.",cases=cases,capacity=capacity,qa=30,office=50,guards=29,
+evidence=dict(revision=rev,tree=tree,scope="Isolated. Simulated Pro. T12 guest reboot BLOCKED.",cases=cases,capacity=capacity,qa=30,office=office_tests,guards=29,
  summaries=[l for l in u.splitlines()+logs['lab'].splitlines() if l.startswith(('PASS','Paired manifest','Pair ·','{"stale'))],
  logs={k:hashlib.sha256(v.encode()).hexdigest() for k,v in logs.items()})
 garden=json.loads(Path('garden/proof.json').read_text())
