@@ -7,6 +7,7 @@ import {tx,one,revision,close} from '../../current/runtime/db.mjs'
 import {level} from '../../current/runtime/level.mjs'
 import {policy} from '../../current/runtime/policy.mjs'
 import {exchange} from '../../current/runtime/permit.mjs'
+import {examination} from './assessment.mjs'
 import {isolated} from './isolated.mjs'
 
 const input=JSON.parse(readFileSync(0,'utf8'))
@@ -20,8 +21,11 @@ async function guard(c){
  if(existsSync('/etc/bcoders/installer')||level()!=='L1'||ctrl.enabled_revision!==revision||
     ctrl.paused||ctrl.ai_paused||ctrl.profile!=='local-pro'||ctrl.active_ai||
     ctrl.next_check>new Date()||ctrl.ai?.reasons?.length)throw Error('control hold')
- if(!await one(c,'SELECT 1 FROM roles WHERE id=$1 AND enabled FOR SHARE',[role]))throw Error('inactive role')
+ const registered=await one(c,'SELECT enabled FROM roles WHERE id=$1 AND version=1 FOR SHARE',[role])
  isolated(input)
+ if(!registered||(!registered.enabled&&!examination(input,
+    JSON.parse(readFileSync('/etc/bcoders/patch-permit.json','utf8')),role,revision,Date.now())))
+   throw Error('inactive role')
 }
 const socket=createConnection('/run/bc-patch.sock')
 socket.setTimeout(460000,()=>socket.destroy(Error('timeout')))

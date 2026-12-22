@@ -14,7 +14,7 @@ attempt=str(uuid.uuid4())
 goal=dict(project=project,attempt=attempt,version=1,author=27,step='source',lease='0'*32,base='1'*64,brief='Fixture',allowed=[dict(path=p,action='create',expected='') for p in ['a.ts','b.ts']])
 packet=encode(dict(action='exec',kind='project',expected=8,project=project,attempt=attempt,office='projectPatch',goal=encode(goal).decode()))
 bundle=hashlib.sha256()
-for name in 'isolated.mjs gate.mjs office.mjs role.mjs protocol.mjs policy.mjs runner.mjs turn.mjs egress.mjs config.toml'.split():
+for name in 'isolated.mjs gate.mjs office.mjs role.mjs assessment.mjs protocol.mjs policy.mjs runner.mjs turn.mjs egress.mjs config.toml'.split():
     buf=pathlib.Path(name).read_bytes()
     bundle.update(f'{name}|{len(buf)}|'.encode()+buf)
 now=int(time.time()*1000)

@@ -1,0 +1,52 @@
+{
+  "revision": "c943f27bfcfffb508588b43761a6226664e25985",
+  "sessions": 4,
+  "provider": "ChatGPT Pro",
+  "scope": "design only, same provider, model diversity unverified",
+  "records": [
+    {
+      "session": "153166e992590a3e677a2a5d1a568da862f10468edc62e3ec5728fdc8143a1d6",
+      "body": "cdffb9829f0b0493ffa3f1aa0164ca5a07e8a50999a5139c2271534ebe9af65a",
+      "reviewed": null,
+      "step": "plan",
+      "actor": 2,
+      "mode": "author",
+      "verdict": "propose",
+      "digest": "1f7de43eef6bfdf1951c3b9be9e004a4edb9944fbeae40654dbd5a06b537bef4",
+      "prompt": "4138431100e324f91ecd48b509834f41066beb1211ec7be8580d3a9d46e31d06"
+    },
+    {
+      "session": "7a44cc0eac1e549f53b6b114a727f508673ad6d96067cfdbe1a9b904032ebf8a",
+      "body": "06c75e3706ddbcafaad41a1e90c6cd02db13322af92fce434e62b4ef272e4cd2",
+      "reviewed": "cdffb9829f0b0493ffa3f1aa0164ca5a07e8a50999a5139c2271534ebe9af65a",
+      "step": "plan",
+      "actor": 5,
+      "mode": "reviewer",
+      "verdict": "pass",
+      "digest": "b20cadda3ec1b870805534959c97e85b3e2e62bc1e918157d7f41512a31d9101",
+      "prompt": "9bdd788f0bc775ad57a676d494abe050d5b65d83fc9cbc2e21a11ffe85e73e35"
+    },
+    {
+      "session": "0b757bcdb0633b0ebf0095c372b99c2c2d00ccc69b703bd19132f64036b3f9a8",
+      "body": "9684116409fcc837a33b138778646c09afa488cd2814a307487c5acfaf240541",
+      "reviewed": null,
+      "step": "schema",
+      "actor": 31,
+      "mode": "author",
+      "verdict": "propose",
+      "digest": "f930768da349090f69e9ebef6ddad411a61c17778270cc02391e91e747f18075",
+      "prompt": "32322b40c535ba00940d50ff1f31275a1011b51b181d8a97857a152e9c68089d"
+    },
+    {
+      "session": "1d34a07f9ad809c8ba73e800c5c2c67e2b3171f7eec32f0db1b7195f0d35ece6",
+      "body": "25e2428350279b68ade22a61853ba83d6e17da97938d6c856ebf8a28b5af17b1",
+      "reviewed": "9684116409fcc837a33b138778646c09afa488cd2814a307487c5acfaf240541",
+      "step": "schema",
+      "actor": 49,
+      "mode": "reviewer",
+      "verdict": "pass",
+      "digest": "2c0fc902610ca66fed55e8737f187baf022693ea1a35ca40b4a6bf58adfa942d",
+      "prompt": "c115b4af79aa4e03c857f26f50889c4c41ec1affdc591c503edbcef9b777894c"
+    }
+  ]
+}

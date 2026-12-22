@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 install -d -m755 "$dst" "$dst"/{pro,qa,ui,gateway,clock}
 install -m644 "$rt"/pro/{protocol,runner,egress}.mjs "$rt"/pro/config.toml "$dst/pro/"
 install -m644 "$rt"/pro/policy.mjs "$dst/pro/"
-install -m644 pro/{gate,turn,office,office.test,role,role.test,role-client,isolated}.mjs "$dst/pro/"
+install -m644 pro/{gate,turn,office,office.test,role,role.test,role-client,assessment,isolated}.mjs "$dst/pro/"
 install -m644 qa/worker.py "$dst/qa/"
 install -m644 ui/* "$dst/ui/"
 install -m644 gateway/* "$dst/gateway/"

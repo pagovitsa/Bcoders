@@ -12,8 +12,8 @@ const packet=({project,attempt,...fields})=>({
   goal:JSON.stringify({project,attempt,...fields})
 })
 const contract=data=>contractFor(packet(data),{roleEvidence:true})
-const project='office-'+randomUUID()
-function pair([id,role,reviewer,criteria]) {
+const defaultProject='office-'+randomUUID()
+function pair([id,role,reviewer,criteria],project=defaultProject) {
   const identity={project,id,role,reviewer,attempt:randomUUID(),mode:'author'}
   const author={...identity,criteria,evidence:'One cancellation',corroboration:'One seat restored',dossier:''}
   const result={...identity,verdict:'propose',finding:'Atomic transition',evidence:'One seat',risk:'Double update'}
@@ -65,4 +65,32 @@ test('isolated permit pins exact role evidence request and expires',()=>{
   assert.equal(verify(request,proof,revision,1),digest)
   assert.throws(()=>verify(packet(review),proof,revision,2),/CONFIG_HOLD/)
   assert.throws(()=>verify(request,proof,revision,10),/CONFIG_HOLD/)
+})
+
+import {examination} from './assessment.mjs'
+test('temporary examination binds project, actor, mode, digest and lifetime',()=>{
+ const project='office-000eed8d-9437-499b-86e5-939974b64b92'
+ const approved={flow:[15],screens:[16,39],access:[30,43],atomic:[33],interface:[40],privacy:[43]}
+ for(const spec of assignments){
+  const {author,review}=pair(spec,project)
+  for(const item of [author,review]){
+   const req=packet(item)
+   contract(item)
+   const actor=item.mode==='author'?item.role:item.reviewer
+   const proof={project,scope:'cancellation-exam',examiner:actor,from:1,until:101,revision:'v',
+     digest:createHash('sha256').update(JSON.stringify(req)).digest('hex')}
+   const check=(patch={},now=1)=>examination(req,{...proof,...patch},actor,'v',now)
+   assert.equal(check(),approved[item.id]?.includes(actor)??false)
+   const revision='b'.repeat(40)
+   const signed={...proof,revision}
+   if(check()){
+    assert.equal(verify(req,signed,revision,2),proof.digest)
+    assert.throws(()=>verify(req,{...signed,scope:undefined},revision,2),/CONFIG_HOLD/)
+   }else assert.throws(()=>verify(req,signed,revision,2),/CONFIG_HOLD/)
+   for(const patch of [{scope:'release'},{examiner:1},{digest:'x'},{project:'wrong'},{revision:'other'},{until:600002}])
+    assert.equal(check(patch),false)
+   assert.equal(check({},101),false)
+   assert.equal(examination({...req,office:'projectPatch'},proof,actor,'v',2),false)
+  }
+ }
 })

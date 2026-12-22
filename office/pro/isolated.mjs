@@ -2,6 +2,7 @@
 import {hostname} from 'node:os'
 import {createHash} from 'node:crypto'
 import {lstatSync,readFileSync,realpathSync,writeFileSync} from 'node:fs'
+import {examination} from './assessment.mjs'
 import {serve} from './gate.mjs'
 import {contractFor} from './office.mjs'
 import {requireSafe} from './policy.mjs'
@@ -18,7 +19,7 @@ function permit(){
   }
   const proof=JSON.parse(readFileSync(file,'utf8'))
   const hash=createHash('sha256')
-  for(const name of ['isolated.mjs','gate.mjs','office.mjs','role.mjs','protocol.mjs','policy.mjs','runner.mjs','turn.mjs','egress.mjs','config.toml']){
+  for(const name of ['isolated.mjs','gate.mjs','office.mjs','role.mjs','assessment.mjs','protocol.mjs','policy.mjs','runner.mjs','turn.mjs','egress.mjs','config.toml']){
     const data=readFileSync(new URL(name,import.meta.url))
     hash.update(name+'|'+data.length+'|').update(data)
   }
@@ -32,6 +33,15 @@ export function verify(request,proof,revision,now){
     /^[a-f0-9]{40}$/.test(revision) && proof?.revision===revision &&
     proof.digest===digest && Number.isSafeInteger(proof.from) && Number.isSafeInteger(proof.until) &&
     proof.from<=now && now<proof.until && proof.until-proof.from<=600000,'CONFIG_HOLD')
+  if(request.office==='roleEvidence'){
+    const goal=JSON.parse(request.goal)
+    const actor=goal.mode==='author'?goal.role:goal.reviewer
+    if([15,16,30,33,39,40,43].includes(actor)||proof.scope!==undefined){
+      requireSafe(examination(request,proof,actor,revision,now),'CONFIG_HOLD')
+    }else{
+      requireSafe([2,5,26,27,29,31,36,38,45,48,49].includes(actor),'CONFIG_HOLD')
+    }
+  }
   return digest
 }
 
