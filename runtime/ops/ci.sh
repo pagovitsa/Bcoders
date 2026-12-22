@@ -44,6 +44,10 @@ wait "$garden" || rc=1
 bash fullstack/team/check.sh >"$out/team.log" 2>&1
 grep -q '^PASS 51 versioned roles' "$out/team.log"
 grep -Fxq 'PASS 51 synthetic evidence filters, 306 checks, no live certifications' "$out/team.log"
+for check in pause_survives_reopen_and_rotation direct_exam_claim_is_not_available old_review_preserved_but_repair_frozen_and_uncertain_still_busy; do
+ grep -Eq "^test_$check .* \.\.\. ok$" "$out/team.log"
+done
+grep -Fq '✔ D045 holds both campaigns at the execution gate before permit access' "$out/unit.log"
 grep -qx OK "$out/team.log"
 grep -qx PASS "$out/stack.log"
 grep -qx 'PASS garden verified packages' "$out/garden.log"
