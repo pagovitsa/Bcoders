@@ -8,7 +8,9 @@ source=$2
 candidate=$3
 url=$4
 ci=$5
-[[ $url == https://github.com/pagovitsa/Bcoders.git || ( $url == "$PWD/fixture.git" && -f .fixture ) ]]
+# This harness accepts simulated CI and is therefore restricted to file transport.
+[[ $url == "$PWD/fixture.git" && -f .fixture && ! -L fixture.git ]]
+export GIT_ALLOW_PROTOCOL=file
 [[ $(git remote get-url origin) == "$url" && $(git remote get-url --push --all origin) == "$url" ]]
 remote(){ git ls-remote --exit-code origin "$target" | cut -f1; }
 for sha in "$base" "$source" "$candidate"; do

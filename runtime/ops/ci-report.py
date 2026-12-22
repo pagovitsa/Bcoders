@@ -1,6 +1,8 @@
 import re,json,hashlib
 from pathlib import Path
-rev=Path('runtime/revision').read_text().split()[0]
+if not __debug__: raise RuntimeError("CI requires assertions")
+rev,tree=Path("revision").read_text().split()
+assert all(re.fullmatch('[a-f0-9]{40}',x) for x in (rev,tree))
 logs={n:Path(n+'.log').read_text() for n in ('hotel','lab','queue','qa','unit')}
 for k,v in logs.items():
  assert rev in v.splitlines()
@@ -40,8 +42,12 @@ for i in range(17,23):
  n=len(re.findall(r'^ok \d+ - '+k+' ',u,re.M))
  assert n>0
  cases[k]={'pass':True,'synthetic':n}
-assert len(cases)==24
-evidence=dict(revision=rev,scope="Isolated. Simulated Pro. T12 guest reboot BLOCKED.",cases=cases,capacity=capacity,qa=24,office=42,guards=28,
+assert set(cases)=={f'T{i:02}' for i in range(1,25)}
+assert all(k in cases['T12']['observed'] for k in ('SIGKILL','νέα ανάθεση','χωρίς επανυποβολή'))
+assert 'PASS Z,' in logs['lab'] and 'PASS isolated office' in logs['lab']
+assert 'PASS design persisted' in u and 'PASS isolated probe' in u and 'PASS worse skill' in u
+assert re.findall(r'^END (.*)$',u,re.M)==['unit','pair','operator','counter','lease-lab','lease-lab','pilot','pilot','pilot','probe-lab','evolution-lab','intake']
+evidence=dict(revision=rev,tree=tree,scope="Isolated. Simulated Pro. T12 guest reboot BLOCKED.",cases=cases,capacity=capacity,qa=24,office=42,guards=28,
  summaries=[l for l in u.splitlines()+logs['lab'].splitlines() if l.startswith(('PASS','Paired manifest','Pair ·','{"stale'))],
  logs={k:hashlib.sha256(v.encode()).hexdigest() for k,v in logs.items()})
 Path('p1-evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2,sort_keys=True)+'\n')

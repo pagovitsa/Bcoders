@@ -18,11 +18,13 @@ run hotel &
 c=$!
 run lab &
 d=$!
-wait "$a"
-run qa isolation capacity
-wait "$b"
-wait "$c"
-wait "$d"
+rc=0
+wait "$a" || rc=1
+run qa isolation capacity || rc=1
+wait "$b" || rc=1
+wait "$c" || rc=1
+wait "$d" || rc=1
+((rc == 0)) || exit 1
 cd "$out"
 python3 -IB "$OLDPWD/runtime/ops/ci-report.py"
 date -u +%FT%TZ >end
