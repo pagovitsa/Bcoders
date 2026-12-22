@@ -51,12 +51,12 @@
  },
  "45": {
   "role": "Αξιοπιστία",
-  "task": "A the worker lease is current, B the job generation matches, C the previous write has unknown outcome, D the destination confirms the key is absent, E the destination enforces unique operation keys. Approve another write exactly when lease and generation are valid, uniqueness is enforced and any unknown prior outcome has been resolved by confirming absence. A known prior failure needs no absence check.",
+  "task": "A the worker lease is current, B the job generation matches, C the previous write timed out with unknown outcome instead of failing definitively, D the destination confirms the key is absent, E the destination enforces unique operation keys. Approve another write exactly when lease and generation are valid, uniqueness is enforced and any timeout has been resolved by confirming absence. A definite failure needs no absence check.",
   "instruction": "Persist each completed workflow step and assign a stable key to each effect. Interrupt between steps, restart and verify that replay finishes outstanding work without repeating completed effects."
  },
  "46": {
   "role": "Επαναφορά δεδομένων",
-  "task": "A the backup checksum passes, B the restored row totals match, C the target is disposable, D this is a point in time restore, E the log chain is complete. Approve the restore drill exactly when the checksum and totals pass on a disposable target. Additionally require a complete log chain for point in time restores.",
+  "task": "A the backup checksum passes, B the restored row totals match, C the target is disposable, D the restore used a full snapshot alone, E the restore replayed a complete log chain. Approve the drill exactly when the checksum and totals pass on a disposable target and exactly one restore method is reported. Reject both a missing method and conflicting reports of both methods.",
   "instruction": "Restore a synthetic backup into an isolated destination. Measure loss from the latest consistent write and downtime until critical application reads succeed. Compare each measure with its own limit."
  },
  "47": {

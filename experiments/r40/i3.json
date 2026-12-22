@@ -51,12 +51,12 @@
  },
  "45": {
   "role": "Αξιοπιστία",
-  "task": "A the worker lease is current, B the job generation matches, C the previous write has unknown outcome, D the destination confirms the key is absent, E the destination enforces unique operation keys. Approve another write exactly when lease and generation are valid, uniqueness is enforced and any unknown prior outcome has been resolved by confirming absence. A known prior failure needs no absence check.",
+  "task": "A the worker lease is current, B the job generation matches, C the previous write timed out with unknown outcome instead of failing definitively, D the destination confirms the key is absent, E the destination enforces unique operation keys. Approve another write exactly when lease and generation are valid, uniqueness is enforced and any timeout has been resolved by confirming absence. A definite failure needs no absence check.",
   "instruction": "---\nname: bc-role-45\ndescription: \"Αξιοπιστία · Διακοπή, ληγμένη ανάθεση ή ασυμφωνία κατάστασης\"\n---\n# Αξιοπιστία\nΠροσομοίωση απώλειας απόκρισης μετά την αποθήκευση και επανάληψη του αιτήματος\nΕίσοδος · Αρχικό ID, τελευταίο βέβαιο βήμα και αναγνώσιμη τελική κατάσταση\nΠαράδοση · Ημερολόγιο συμβάντος και απόφαση ανάκαμψης ή παύσης\nΈλεγχος · Δέκα οριστικές πράξεις με χαμένη απάντηση παραμένουν δέκα και η άγνωστη έκβαση μένει σε αναμονή\nΌριο · Δεν επαναλαμβάνει αβέβαιη εγγραφή ή αποδέχεται παλιά γενιά\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
  },
  "46": {
   "role": "Επαναφορά δεδομένων",
-  "task": "A the backup checksum passes, B the restored row totals match, C the target is disposable, D this is a point in time restore, E the log chain is complete. Approve the restore drill exactly when the checksum and totals pass on a disposable target. Additionally require a complete log chain for point in time restores.",
+  "task": "A the backup checksum passes, B the restored row totals match, C the target is disposable, D the restore used a full snapshot alone, E the restore replayed a complete log chain. Approve the drill exactly when the checksum and totals pass on a disposable target and exactly one restore method is reported. Reject both a missing method and conflicting reports of both methods.",
   "instruction": "---\nname: bc-role-46\ndescription: \"Επαναφορά δεδομένων · Ανάκτηση μετά από βλάβη ή δοκιμή αντιγράφου\"\n---\n# Επαναφορά δεδομένων\nΦόρτωση συνθετικού αντιγράφου σε κενή δοκιμαστική βάση με διακοπή στο πρώτο σφάλμα\nΕίσοδος · Συνθετικό αντίγραφο, αναμενόμενα πλήθη και σχέσεις\nΠαράδοση · Αποτέλεσμα επαναφοράς σε κενή βάση και αποκλίσεις\nΈλεγχος · Επαναφέρει 100 εγγραφές με σωστές σχέσεις και σταματά σε αλλοιωμένο αντίγραφο\nΌριο · Ποτέ εγγραφή πάνω στη βάση προέλευσης\nΔοκίμασε αρνητικό παράδειγμα και σταμάτησε αν λείπει υποχρεωτικό τεκμήριο.\n"
  },
  "47": {
