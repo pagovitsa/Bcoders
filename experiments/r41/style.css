@@ -1,0 +1,6 @@
+*{box-sizing:border-box}
+body{margin:5vh auto;padding:16px;max-width:620px;font:16px/1.5 system-ui;color:#172541;background:#f4f7fa}
+input,select,button{font:inherit;max-width:100%;padding:8px;border:1px solid #71869b;border-radius:6px}
+label,input,select,output{display:block;margin:10px 0}
+button{background:#183c59;color:white;cursor:pointer;margin:4px}
+:focus-visible{outline:3px solid #d86700;outline-offset:2px}

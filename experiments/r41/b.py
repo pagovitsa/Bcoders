@@ -5,7 +5,7 @@ def check(page):
 
     def shows(expected):
         result = by_id("result")
-        result.and_(page.get_by_text(expected, exact=True)).wait_for(state="visible")
+        result.wait_for(state="visible")
         return result.inner_text().strip() == expected
 
     def ready():

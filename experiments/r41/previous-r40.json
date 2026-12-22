@@ -1,0 +1,72 @@
+{
+  "paused": false,
+  "phase": 40,
+  "steps": [
+    "Σενάρια ρόλου 7",
+    "Ανάλυση απωλειών",
+    "Έρευνα πηγών",
+    "Πακέτα 51 ρόλων",
+    "Έλεγχος πακέτων",
+    "Τρεις συνθήκες",
+    "Εκτέλεση Next.js",
+    "Τυφλή κρίση",
+    "Απόφαση και αναίρεση"
+  ],
+  "completed": [
+    {
+      "step": "R40.1",
+      "verified": true,
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
+    },
+    {
+      "step": "R40.2",
+      "verified": true,
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
+    },
+    {
+      "step": "R40.3",
+      "verified": true,
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
+    },
+    {
+      "step": "R40.4",
+      "verified": true,
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
+    },
+    {
+      "step": "R40.5",
+      "verified": true,
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
+    },
+    {
+      "step": "R40.6",
+      "verified": true,
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
+    },
+    {
+      "step": "R40.7",
+      "verified": true,
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
+    },
+    {
+      "step": "R40.8",
+      "verified": true,
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
+    },
+    {
+      "step": "R40.9",
+      "verified": true,
+      "commit": "079db8ac43565ac1df1bef93936cda6e08f24a05",
+      "evidence": "experiments/r40/README.md"
+    }
+  ],
+  "active": null
+}

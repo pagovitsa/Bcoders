@@ -1,0 +1,1694 @@
+{
+ "A1a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1433,
+  "perf": [
+   5.52,
+   6.43,
+   1.24,
+   465968.0
+  ]
+ },
+ "A1b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1473,
+  "perf": [
+   4.66,
+   6.06,
+   0.64,
+   455964.0
+  ]
+ },
+ "A1c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1446,
+  "perf": [
+   5.43,
+   6.48,
+   1.24,
+   481600.0
+  ]
+ },
+ "A2a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1458,
+  "perf": [
+   5.0,
+   6.47,
+   0.71,
+   461524.0
+  ]
+ },
+ "A2b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1504,
+  "perf": [
+   4.94,
+   6.48,
+   0.67,
+   462192.0
+  ]
+ },
+ "A2c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1484,
+  "perf": [
+   4.95,
+   6.45,
+   0.69,
+   456712.0
+  ]
+ },
+ "A3a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1373,
+  "perf": [
+   4.97,
+   6.61,
+   0.6,
+   448224.0
+  ]
+ },
+ "A3b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1325,
+  "perf": [
+   4.97,
+   6.52,
+   0.62,
+   450384.0
+  ]
+ },
+ "A3c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1350,
+  "perf": [
+   4.97,
+   6.56,
+   0.61,
+   457656.0
+  ]
+ },
+ "B1a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1446,
+  "perf": [
+   4.8,
+   6.22,
+   0.62,
+   472068.0
+  ]
+ },
+ "B1b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1456,
+  "perf": [
+   4.66,
+   6.16,
+   0.62,
+   451764.0
+  ]
+ },
+ "B1c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1431,
+  "perf": [
+   4.83,
+   6.24,
+   0.63,
+   453600.0
+  ]
+ },
+ "B2a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1465,
+  "perf": [
+   4.86,
+   6.33,
+   0.58,
+   455880.0
+  ]
+ },
+ "B2b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1406,
+  "perf": [
+   4.85,
+   6.33,
+   0.63,
+   454400.0
+  ]
+ },
+ "B2c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1443,
+  "perf": [
+   4.79,
+   6.2,
+   0.64,
+   449500.0
+  ]
+ },
+ "B3a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1586,
+  "perf": [
+   4.86,
+   6.35,
+   0.67,
+   462636.0
+  ]
+ },
+ "B3b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1496,
+  "perf": [
+   4.81,
+   6.26,
+   0.7,
+   476104.0
+  ]
+ },
+ "B3c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1476,
+  "perf": [
+   4.88,
+   6.4,
+   0.71,
+   482328.0
+  ]
+ },
+ "C1a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1542,
+  "perf": [
+   4.73,
+   6.15,
+   0.6,
+   439200.0
+  ]
+ },
+ "C1b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1556,
+  "perf": [
+   4.71,
+   6.15,
+   0.68,
+   478780.0
+  ]
+ },
+ "C1c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1491,
+  "perf": [
+   4.73,
+   6.21,
+   0.6,
+   451168.0
+  ]
+ },
+ "C2a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1345,
+  "perf": [
+   4.93,
+   6.46,
+   0.66,
+   447340.0
+  ]
+ },
+ "C2b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1436,
+  "perf": [
+   4.87,
+   6.37,
+   0.59,
+   442952.0
+  ]
+ },
+ "C2c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1298,
+  "perf": [
+   4.95,
+   6.51,
+   0.65,
+   455920.0
+  ]
+ },
+ "C3a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1265,
+  "perf": [
+   4.82,
+   6.22,
+   0.63,
+   454104.0
+  ]
+ },
+ "C3b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1354,
+  "perf": [
+   4.81,
+   6.19,
+   0.61,
+   446488.0
+  ]
+ },
+ "C3c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1246,
+  "perf": [
+   4.8,
+   6.26,
+   0.56,
+   450848.0
+  ]
+ },
+ "D1a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1374,
+  "perf": [
+   4.86,
+   6.31,
+   0.67,
+   447896.0
+  ]
+ },
+ "D1b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1413,
+  "perf": [
+   4.95,
+   6.46,
+   0.62,
+   460064.0
+  ]
+ },
+ "D1c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1305,
+  "perf": [
+   4.89,
+   6.4,
+   0.65,
+   462652.0
+  ]
+ },
+ "D2a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1470,
+  "perf": [
+   5.11,
+   6.71,
+   0.73,
+   473216.0
+  ]
+ },
+ "D2b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1405,
+  "perf": [
+   5.11,
+   6.69,
+   0.7,
+   449624.0
+  ]
+ },
+ "D2c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1364,
+  "perf": [
+   5.09,
+   6.7,
+   0.64,
+   442588.0
+  ]
+ },
+ "D3a": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1347,
+  "perf": [
+   4.82,
+   6.35,
+   0.62,
+   460108.0
+  ]
+ },
+ "D3b": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1328,
+  "perf": [
+   4.87,
+   6.38,
+   0.6,
+   455540.0
+  ]
+ },
+ "D3c": {
+  "1280": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "320": {
+   "errors": [],
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ui": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "chars": 1277,
+  "perf": [
+   4.84,
+   6.3,
+   0.61,
+   456240.0
+  ]
+ }
+}
