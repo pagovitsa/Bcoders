@@ -1,0 +1,35 @@
+{
+  "revision": "06bbf58b37fd51a3a58086cccec687ae0def5f53",
+  "sessions": 2,
+  "pairs": 1,
+  "matches": 1,
+  "pending": [],
+  "certified": [],
+  "rows": [
+    {
+      "role": 9,
+      "screen": true,
+      "caseHash": "42313aaec068dc3db81ba9b93104c0e5ebc2638e6468a27e6f9863f8303150b6",
+      "pair": [
+        {
+          "role": 9,
+          "session": "a065f85e65a4dbc685fafe8b3f488d03598b1075204f1420f261d97781429299",
+          "matched": true,
+          "packetHash": "6d59fd6d78f2e36fca04b1e8bd8fd004cf23a4760c2eb67d4ff4d9cbd460b640",
+          "reviewed": null,
+          "receipt": "0bed0f3d695e3b063649697166ede193869e54e939a7b3fc24fdefb9befee25d",
+          "verdict": "propose"
+        },
+        {
+          "role": 51,
+          "session": "3128fb5a35b309e137519314381037940bc302725998132c928556f47713bb1c",
+          "matched": true,
+          "packetHash": "926068ef2691444c86aa6095b4f25c88ce0fad881c65c7165414c7e5af2c02fa",
+          "reviewed": "0bed0f3d695e3b063649697166ede193869e54e939a7b3fc24fdefb9befee25d",
+          "receipt": "a4a5688ec413bd7cae47638dee89577bd4c74ebb64329fff277092b0a53f3e8b",
+          "verdict": "pass"
+        }
+      ]
+    }
+  ]
+}

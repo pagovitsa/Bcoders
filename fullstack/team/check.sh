@@ -16,3 +16,4 @@ python3 -IB test_receipts.py
 python3 -IB test_axes.py
 python3 -IB test_exam_cases.py
 python3 -IB test_exams.py
+python3 -IB test_screen_snapshot.py

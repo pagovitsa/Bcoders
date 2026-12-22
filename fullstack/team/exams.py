@@ -30,6 +30,8 @@ def prepare(cards, roster):
         prompt, hidden = challenge(cards, role, 10000 + secrets.randbelow(900000))
         case = dict(task=task['id'], role=role, reviewer=reviewer, version=cards[role]['version'],
                     reviewerVersion=cards[reviewer]['version'], input=prompt, criteria=task['criteria'])
+        if role == 9:
+            case['criteria'] += ' Απαιτείται επαληθευμένο προσωπικό πρόγραμμα Pro, πρόσφατος έλεγχος ταυτότητας και συμφωνημένη κατάσταση της προηγούμενης εργασίας. Δέκα διακριτές διεκδικήσεις εξυπηρετούνται με σειρά άφιξης και μία μόνο δέσμευση στον πρώτο.'
         cases.append(dict(case=case, hidden=hidden))
     if [row['case']['role'] for row in cases] != list(range(1,52)):
         raise ValueError('incomplete')
