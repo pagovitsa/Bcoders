@@ -111,6 +111,7 @@ def second_release(page, writes):
     check_view(page, "ab", second=True, filtered=True)
     change(page, "c", True)
     check_view(page, "abc", second=True, filtered=True)
+    expect(only_dry).to_be_focused()
     only_dry.press("Space")
     check_view(page, "abc", second=True)
     check_api(page.request, "abc")
@@ -127,12 +128,14 @@ def second_release(page, writes):
     page.on("dialog", confirm)
     row(page, "c").get_by_role("button", name="Αναίρεση").press("Enter")
     assert dialogs == ["confirm"], dialogs
+    expect(row(page, "c").get_by_role("button", name="Αναίρεση")).to_be_focused()
     check_view(page, "abc", second=True)
     check_api(page.request, "abc")
     assert len(writes) == 1, "unexpected write on cancel"
     change(page, "c", False)
     assert dialogs == ["confirm", "confirm"], dialogs
     check_view(page, "ab", second=True)
+    expect(row(page, "c").get_by_role("button", name="Ποτίστηκε")).to_be_focused()
     page.reload()
     check_view(page, "ab", second=True)
     check_api(page.request, "ab")

@@ -17,6 +17,7 @@ const when = new Intl.DateTimeFormat('el-GR', {
 })
 let token = ''
 let sending = false
+let restoreProjectFocus = false
 let uncertain = null
 let timer
 let reader
@@ -123,6 +124,10 @@ function controls() {
   $('#authorize').disabled = !token || sending || !brief.value.trim() ||
     ($('#scope').value==='fullstack' && !$('#full-version').hidden && !/^[a-f0-9]{64}$/.test($('#full-digest').value))
   $('#back').disabled = sending
+  if (restoreProjectFocus && !sending) {
+    restoreProjectFocus = false
+    if (document.activeElement === document.body) $('#new-project').focus()
+  }
 }
 
 function workspace(local) {
@@ -248,7 +253,19 @@ function acknowledge(message) {
   uncertain = null
   if(message.channel==='design')show($('#note-status'),'Αποθηκεύτηκε τοπικά χωρίς ανάθεση.')
   else {
-    if(message.channel==='project'){assignment.close();$('#full-action').selectedIndex=0;$('#full-version').hidden=true;$('#full-digest').value='';$('#base-version').value='';$('#platform').value='web';$('#scope').value='prototype';$('#scope').onchange();show($('#project-status'),'')}
+    if(message.channel==='project'){
+      // The modal cannot restore a trigger that is still disabled during the POST.
+      restoreProjectFocus = assignment.open
+      assignment.close()
+      $('#full-action').selectedIndex=0
+      $('#full-version').hidden=true
+      $('#full-digest').value=''
+      $('#base-version').value=''
+      $('#platform').value='web'
+      $('#scope').value='prototype'
+      $('#scope').onchange()
+      show($('#project-status'),'')
+    }
     show($('#feedback'),message.channel==='project'?'Η εντολή καταγράφηκε.':'Το μήνυμα παραλήφθηκε.')
   }
   resizeDraft()
