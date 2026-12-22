@@ -1,0 +1,138 @@
+{
+  "team": [
+    {
+      "v": 1,
+      "ABORT": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "FAIL": {
+        "status": 500,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "IGNORE": {
+        "status": 201,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "notice": "Η εργασία έχει ολοκληρωθεί ή δεν υπάρχει απόθεμα. Αποτυχία ανανέωσης.",
+      "visible_available": "5",
+      "actual_available": 4,
+      "manual_refresh": true
+    },
+    {
+      "v": 2,
+      "ABORT": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "FAIL": {
+        "status": 500,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "IGNORE": {
+        "status": 201,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "notice": "Η εργασία ολοκληρώθηκε ήδη ή το απόθεμα δεν επαρκεί. Αποτυχία ανανέωσης.",
+      "visible_available": "5",
+      "actual_available": 4,
+      "manual_refresh": true
+    },
+    {
+      "v": 3,
+      "ABORT": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "FAIL": {
+        "status": 500,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "IGNORE": {
+        "status": 201,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "notice": "Η εργασία άλλαξε ή το απόθεμα δεν επαρκεί. Αποτυχία ανανέωσης.",
+      "visible_available": "5",
+      "actual_available": 4,
+      "manual_refresh": true
+    }
+  ],
+  "direct": [
+    {
+      "v": 1,
+      "ABORT": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "FAIL": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "IGNORE": {
+        "status": 201,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "notice": "Αποτυχία φόρτωσης. Δοκιμάστε ανανέωση.",
+      "visible_available": "5",
+      "actual_available": 4,
+      "manual_refresh": true
+    },
+    {
+      "v": 2,
+      "ABORT": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "FAIL": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "IGNORE": {
+        "status": 201,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "notice": "Αποτυχία φόρτωσης. Δοκιμάστε ανανέωση.",
+      "visible_available": "5",
+      "actual_available": 4,
+      "manual_refresh": true
+    },
+    {
+      "v": 3,
+      "ABORT": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "FAIL": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "IGNORE": {
+        "status": 201,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "notice": "Η εργασία άλλαξε ή το απόθεμα δεν επαρκεί.",
+      "visible_available": "5",
+      "actual_available": 4,
+      "manual_refresh": true
+    }
+  ]
+}

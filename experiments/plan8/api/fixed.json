@@ -1,0 +1,95 @@
+{
+  "results": [
+    {
+      "name": "fixed-v1",
+      "tests": 15,
+      "sha256": "91b81adf7346759525dce86a7da25d63693daa8cdd6ef81ee1770a62ce5ce588"
+    },
+    {
+      "name": "fixed-v2",
+      "tests": 16,
+      "sha256": "488cd5a9ac6305d893c507076605aa6a3014c5420f3ffa8cb4ada7beb770f7e1"
+    },
+    {
+      "name": "fixed-v3",
+      "tests": 19,
+      "sha256": "988fcc92a1ac538418129dd8e6c1932201c286ccccbb850cb8bc760cfd8ab8cd"
+    }
+  ],
+  "fault": [
+    {
+      "v": 1,
+      "ABORT": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "FAIL": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "IGNORE": {
+        "status": 201,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "notice": "Η εργασία έχει ολοκληρωθεί ή δεν υπάρχει απόθεμα. Αποτυχία ανανέωσης.",
+      "visible_available": "5",
+      "actual_available": 4,
+      "manual_refresh": true
+    },
+    {
+      "v": 2,
+      "ABORT": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "FAIL": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "IGNORE": {
+        "status": 201,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "notice": "Η εργασία ολοκληρώθηκε ήδη ή το απόθεμα δεν επαρκεί. Αποτυχία ανανέωσης.",
+      "visible_available": "5",
+      "actual_available": 4,
+      "manual_refresh": true
+    },
+    {
+      "v": 3,
+      "ABORT": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "FAIL": {
+        "status": 500,
+        "persisted": 0,
+        "after_retry": 1
+      },
+      "IGNORE": {
+        "status": 201,
+        "persisted": 1,
+        "after_retry": 2
+      },
+      "notice": "Η εργασία άλλαξε ή το απόθεμα δεν επαρκεί. Αποτυχία ανανέωσης.",
+      "visible_available": "5",
+      "actual_available": 4,
+      "manual_refresh": true
+    }
+  ],
+  "stress": {
+    "duels": 40,
+    "concurrent_replays": 20,
+    "conflicts": 20,
+    "recovery": 4,
+    "replay_after_unread_response": true,
+    "integrity": true
+  }
+}
