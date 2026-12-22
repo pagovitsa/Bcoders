@@ -409,6 +409,11 @@ function chart(catalog) {
   add(content, 'h4', 'Οργανόγραμμα · ' + catalog.length + ' ρόλοι')
   add(content, 'p', 'R38 · 51/51 σωστές επιλογές με και χωρίς οδηγίες. Δεν αποδείχθηκε βελτίωση. Καμία νέα ενεργοποίηση.', 'note')
   add(content, 'p', 'R39 · 102 σύντομες εργασίες · πρώτη τυφλή κρίση. Τα έξι κριτήρια ανά ρόλο αφορούν δύο δείγματα. Καμία νέα πιστοποίηση.', 'note')
+  const study = add(content, 'details', '')
+  add(study, 'summary', 'R41 · 36 εφαρμογές Next.js · 576/576 λειτουργικοί έλεγχοι')
+  add(study, 'p', 'Τρία μικρά έργα, τρεις επαναλήψεις ανά συνθήκη, δύο πλάτη οθόνης. Η κρίση αφορά παρουσίαση και πρόσθετη χρησιμότητα αντίστοιχα.')
+  for (const row of ['Α · Βάση · 7/9 και 8/9', 'Β · Εσωτερικές οδηγίες · 8/9 και 5/9', 'Γ · Εξωτερικές μέθοδοι · 8/9 και 0/9', 'Δ · Δυναμική επιλογή · 8/9 και 0/9']) add(study, 'p', row)
+  add(study, 'p', 'Η ενεργή πολιτική παραμένει αμετάβλητη.')
   const query=page==='catalog'?normalize($('#role-search').value):''
   const matches=catalog.filter(r=>!query||normalize([r.name,r.candidate,r.office,r.method,...r.skills].join(' ')).includes(query))
   if(query)add(content,'p',matches.length+' αποτελέσματα')
