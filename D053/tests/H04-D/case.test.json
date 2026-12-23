@@ -1,0 +1,22 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "17804191391e71536bd7b75b2868c0a59faa5dc68923e299a979857ca2555da7",
+  "briefHash": "9bdb74a2b96e419372ab0fa87e52609097cdcc3af26ec1566f9b65a42f6ecc98",
+  "reviewHash": "3297cdc15af27b41300518eed7afdc0e419877e85567743c14103b68e712a265",
+  "verdict": "pass",
+  "primary": {
+    "input": {
+      "row": "..#..R",
+      "gap": 1
+    },
+    "expected": 1,
+    "predicted": 1
+  },
+  "control": {
+    "input": {
+      "row": "..#...R",
+      "gap": 1
+    },
+    "expected": 2
+  }
+}

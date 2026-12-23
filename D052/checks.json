@@ -1,0 +1,53 @@
+{
+  "commit": "be3833c09941421d0ad80f9677260c9b7aca69a2",
+  "tree": "599db850fd8c226bb4e129903f27bd5258a2e625",
+  "cli": "Codex · ChatGPT Pro · medium",
+  "startUTC": "2026-12-23T11:42:06.596+00:00",
+  "endUTC": "2026-12-23T11:45:51.630+00:00",
+  "requests": 20,
+  "overlap": 0,
+  "timingsSeconds": {
+    "Bcoders": 111.455,
+    "Codex": 99.632
+  },
+  "runChecks": {
+    "protocol.md": "3EDBBFE53AEB21A4D282B73777E5D2E52CE5B6000F36BD93A1D629692F2C3A07",
+    "private/plan.json": "6D9BB51F9922A508257E441132C3EF0326D02658E573B98030EED4D2E0905605",
+    "run.py": "6319DDD21005FE62E7F6D6E8ED679A2CD115D8BF4ED12F3FCAE7C70CD113D493",
+    "prep.mjs": "53DF17250A43CC2E2CDF3398B826B879A8831F181B5CFD2120E83A531E445777",
+    "account.py": "5F751C2AF32BCFC7B484E80C3FFDB56E484536A7CC5C3B0063A6D97726A0039B",
+    "schema.json": "AF64CDB76D70114090C337BD67079001F425393CE2AB1DB7D98FC08D63C38C5F",
+    "validate.mjs": "D51B3BC016E9B427E99FE7C5FE3E4E461977F82AE8BB112CCD0248FA2DC15B7D",
+    "independent/packets.json": "0103B08381CFDF744CCF6A045F10AC6C6FD9CADF937E935759A7E7383A90055B",
+    "independent/key.json": "BE798DD7A0791FA4264E22AA5BE142F7D75A44C5F3E01A99DF633911F5FDDBF6",
+    "independent/oracle.mjs": "3702B0D5EFD07585F87914E8245D46D0A98F005259179D41B03E5E6116A805C7",
+    "independent/oracle.log": "E856A51E2D26D024984C88616D16D5E84EA986968D626CE2CE464F43123C6657",
+    "office/pro/office.mjs": "5966DF516EE69977C17B4D0C5B1DFB50442F2138207EEA419E4904380F525610"
+  },
+  "labResults": [
+    "ℹ pass 5",
+    "ℹ fail 0",
+    "PASS booking tip",
+    "PASS private Pro terminal",
+    "# pass 29",
+    "# fail 0",
+    "ℹ pass 11",
+    "ℹ fail 0",
+    "ℹ pass 51",
+    "ℹ fail 0",
+    "END unit",
+    "PASS isolated office, simulated AI, real build, faulty counter rejected, corrected release 18 4",
+    "PASS Z, two candidates and final build, keyboard, reload, second tab, advantage on three sizes 33 4",
+    "PASS out-of-scope hold, cancellation during a call and binding reviewer hold",
+    "PASS tie, two directions, opposite ballots, selected source and final QA",
+    "PASS polish regression, rollback + recheck, metrics, 4 ledger bindings and stale archive/edition",
+    "PASS failed baseline repair budget, binding veto, rejected prior job replay",
+    "END lab",
+    "PASS repairs-v1 SIMULATED_AI create 39 4 f7bfd8c2ee75729557c584078a1beef207b8a14c2910a5b99392447d31e40025 ecea730b2ca6c1bd246d86173c365f743b92251d1e3086ace3171369714fa602",
+    "PASS repairs-v2 SIMULATED_AI revise 39 4 2047cc20997c6d60d8dd50ba7a08326de530cc804f7b5c05a8866a592f6cfc67 66ba0017883e4afe69852a4dd6a757f2ddedd7265fca35f8ceddaad5ea925e20",
+    "PASS library-v1 SIMULATED_AI create 42 4 046e4ad9cfe81e9318f1ea14372ed527bb252513b3acb808bd59a3b54401a07a 7f82cd03a0bc107adc94bdf29687cb852d18444214a80861e5f2e16e97839f81",
+    "PASS library-v2 SIMULATED_AI revise 42 4 148d307ac8d86e0a52a1f67309d86ffd547a6a8beb6235617f31c7fa0c46e44b c5f80a35f2cbd571297878aedcf051e3663bc653ecd8f22a5ece877cfdc0b15c",
+    "PASS 8 synthetic technical acceptance",
+    "END eight-demo"
+  ]
+}

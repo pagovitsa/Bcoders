@@ -1,0 +1,71 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "1f8a012971943d26409e4b2d02580715e615e8a0ea457f0b7b1bbc35cb47ff69",
+  "briefHash": "ac22c019ba94e6c7f221a19a08af5c6cc31ba08f8fb3e21fef257d90fffc2611",
+  "reviewHash": "14289fde1beaaf6ad798771268a8f6520a3fd92d6ddcdad896c0c315980a9fa3",
+  "verdict": "pass",
+  "primary": {
+    "input": {
+      "priority": [
+        "el",
+        "en",
+        "de"
+      ],
+      "edits": [
+        {
+          "lang": "el",
+          "layer": 1,
+          "text": "ALPHA"
+        },
+        {
+          "lang": "el",
+          "layer": 3,
+          "text": "   "
+        },
+        {
+          "lang": "en",
+          "layer": 2,
+          "text": " BETA "
+        }
+      ]
+    },
+    "expected": {
+      "lang": "en",
+      "text": "BETA"
+    },
+    "predicted": {
+      "lang": "en",
+      "text": "BETA"
+    }
+  },
+  "control": {
+    "input": {
+      "priority": [
+        "el",
+        "en",
+        "de"
+      ],
+      "edits": [
+        {
+          "lang": "el",
+          "layer": 1,
+          "text": "ALPHA"
+        },
+        {
+          "lang": "el",
+          "layer": 3,
+          "text": null
+        },
+        {
+          "lang": "en",
+          "layer": 2,
+          "text": " BETA "
+        }
+      ]
+    },
+    "expected": {
+      "lang": "el",
+      "text": "ALPHA"
+    }
+  }
+}

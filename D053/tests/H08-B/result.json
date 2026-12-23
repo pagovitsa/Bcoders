@@ -1,0 +1,42 @@
+{
+  "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+  "format": "solve-json-v1",
+  "sourceHash": "52b5bf6e46766a7388272299040a955f36926e604da1dfabd89efb4f7f55915f",
+  "testHash": "7478abdc9d312751151d1e4a2b23acace5afaf78689e08389839619b07e0179a",
+  "referenceHash": "6a5601e29681ec0661a85d3203a752ee21d6558eee6668501ecf76264ce7bf9e",
+  "primary": {
+    "reference": {
+      "kind": "ok",
+      "value": [
+        0,
+        2,
+        1
+      ]
+    },
+    "actual": [
+      0,
+      1,
+      2
+    ]
+  },
+  "control": {
+    "reference": {
+      "kind": "ok",
+      "value": [
+        0,
+        1,
+        2
+      ]
+    },
+    "actual": [
+      0,
+      1,
+      2
+    ]
+  },
+  "predictionCorrect": true,
+  "expectationCorrect": true,
+  "classification": "confirmed",
+  "reason": "repeated-discrepancy",
+  "bundleHash": "056d67957f0550ebea4bd49696367e9de5e4de646ca3d110d3dfcb1478edcb43"
+}

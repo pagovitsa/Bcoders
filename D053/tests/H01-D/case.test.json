@@ -1,0 +1,28 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "16b7b1ecfb75eb642440e08aaba65fa9907a45015a3a7950b986796326e706f1",
+  "briefHash": "aac0aacb89ef107a4a8177f7c1cf30f4e6e38ccaf0d86c3b8dbfaac501c01f30",
+  "reviewHash": "494b5636544ec09ab704eafb30af78629666f860f4fe5f836af8b110aa7e58de",
+  "verdict": "repair",
+  "primary": {
+    "input": {
+      "code": "AAB",
+      "panels": [
+        "AACAB"
+      ]
+    },
+    "expected": [],
+    "predicted": [
+      4
+    ]
+  },
+  "control": {
+    "input": {
+      "code": "AAB",
+      "panels": [
+        "AAXAB"
+      ]
+    },
+    "expected": []
+  }
+}

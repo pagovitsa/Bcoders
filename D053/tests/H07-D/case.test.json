@@ -1,0 +1,31 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "ca142f8bfdea49503a8aea814daae9ed60af3656d98b6082b2fb5e1afd3e99c5",
+  "briefHash": "526cb8abbc7cd00fcc0fd3c0ade8ab8f7ea2591497fe8a6a4fab51ecbb9a1511",
+  "reviewHash": "0798930f2c28f46279d9b8e8c961e76900fba28775311ac025019c167251f1c9",
+  "verdict": "repair",
+  "primary": {
+    "input": {
+      "trail": "ABACCC",
+      "limit": 2
+    },
+    "expected": {
+      "start": 2,
+      "length": 4
+    },
+    "predicted": {
+      "start": 0,
+      "length": 3
+    }
+  },
+  "control": {
+    "input": {
+      "trail": "ABACC",
+      "limit": 2
+    },
+    "expected": {
+      "start": 0,
+      "length": 3
+    }
+  }
+}

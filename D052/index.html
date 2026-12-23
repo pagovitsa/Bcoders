@@ -1,0 +1,379 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bcoders και απευθείας Codex · D052</title><style>:root{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#142d40;background:#f4f6f7;--teal:#086756;--dark:#102b41;--line:#d6e0e5}*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{overflow-wrap:anywhere}main,header>div,nav>div{max-width:1070px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+header{background:#102b41;color:#f6fafb;border-top:5px solid #53daba}header>div{padding-block:36px 32px}.tag{color:#147366;font-weight:720;font-size:.81rem;letter-spacing:.045em}header .tag{color:#96ebd5}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;margin:12px 0 16px;letter-spacing:-.035em}header p{max-width:800px;color:#d4e4ee;line-height:1.6}header strong{color:#fff}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:15px;margin-top:27px}.stats div{border-top:1px solid #416077;padding-top:10px;font-size:.88rem;color:#d2e3ed}.stats strong{font-size:1.46rem;line-height:1.2;display:block;margin:0 0 4px;color:#fff}
+nav{background:white;border-bottom:1px solid var(--line)}nav>div{display:flex;flex-wrap:wrap;gap:6px 23px;padding-block:13px;font-size:.92rem;font-weight:650}a{color:var(--teal);text-underline-offset:.2em}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #bb681d;outline-offset:3px}main{padding-bottom:38px}section{margin-top:34px}h2{font-size:clamp(1.33rem,3vw,1.8rem);line-height:1.23;margin-bottom:12px;letter-spacing:-.02em}h3{font-size:1.08rem;line-height:1.45}p+p{margin-top:10px}.muted{color:#496173;font-size:.94rem}.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.top a{display:block;color:var(--dark);padding:16px;background:white;border-radius:8px;border-top:4px solid #d78345;text-decoration:none}.top strong{display:block;line-height:1.3;margin:4px 0 9px}.top a:hover strong{text-decoration:underline}.top small{color:#4d6270;font-size:.91rem}details{margin-top:12px;background:white;border:1px solid var(--line);border-radius:8px;scroll-margin-top:16px}summary{cursor:pointer;list-style:none;padding:17px 19px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}summary::-webkit-details-marker{display:none}summary::after{content:"＋";color:var(--teal);font-size:1.2rem}details[open] summary::after{content:"−"}summary b{display:block;margin:4px 0;line-height:1.42;font-size:1.12rem}summary .tag{letter-spacing:.014em}.inside{padding:0 19px 19px}dl{margin:0}dt{font-weight:680;line-height:1.4;margin-top:13px;color:#254960}dd{margin:3px 0 0}article{padding:1.2rem;margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#fff}.refs{display:flex;gap:6px 16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:16px;font-size:.84rem}.refs a{max-width:100%}.table{margin:16px 0;background:white;overflow:hidden;border:1px solid var(--line);border-radius:8px}.row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;padding:10px 15px;align-items:center;font-size:.94rem}.row+.row{border-top:1px solid var(--line)}.row span{font-variant-numeric:tabular-nums}.row:first-child{background:#e5efee;color:#153a39;font-weight:700}.row .warn{color:#9a440b;font-weight:670}button{font:inherit;color:var(--teal);background:transparent;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}.toolbar{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:10px;font-size:.9rem}.file{font-family:ui-monospace,monospace;font-size:.88em}footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:.87rem;color:#446273}
+@media(max-width:670px){.row{display:grid;grid-template-columns:1fr 1fr;padding:12px;gap:5px}.row>:first-child{grid-column:1/-1}.row:first-child>:first-child{display:none}.row span{font-size:.83rem}summary{padding:13px;gap:4px}.inside{padding:0 13px 15px}.stats{grid-template-columns:1fr 1fr}.stats strong{font-size:1.3rem}header>div{padding-block:23px}nav>div{gap:7px 16px}section{margin-top:25px}}
+@media print{body{background:white;font-size:10pt}main,header>div{padding:0}header{background:white;border-top:0}header *,header .tag,header p,.stats div,.stats strong{color:#122c42}nav,.toolbar,summary::after{display:none}details,article,.top,.row{break-inside:avoid}summary{padding:10px}.inside{padding:0 10px 12px}.stats{grid-template-columns:repeat(4,1fr)}h2{break-after:avoid}}
+
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#112c42;color:white;padding:13px;border-radius:6px;max-width:100%;font-size:.875rem;line-height:1.55}.inside h3{margin-top:19px;color:#086756}.inside p{margin:8px 0}.inside dl{padding-bottom:10px;border-bottom:1px solid #d6e0e5}summary>span{min-width:0}summary{grid-template-columns:minmax(0,1fr) auto}.note{border-left:4px solid #c46c37;padding:16px;background:#fff;margin-top:18px}</style><body><header><div><div class="tag">D052 &nbsp; / &nbsp; ΤΥΦΛΗ ΑΞΙΟΛΟΓΗΣΗ &nbsp; · &nbsp; 23 Δεκεμβρίου 2026</div><h1>Bcoders και απευθείας Codex</h1><p>Ισοπαλία 9/10. Οι δύο μέθοδοι εντόπισαν και τα έξι προκαθορισμένα ελαττώματα, δέχτηκαν τρία σωστά δείγματα και ζήτησαν διόρθωση στο ίδιο αμφίσημο δείγμα. Το απευθείας Codex χρειάστηκε 11,82 δευτερόλεπτα λιγότερα συνολικά σε αυτόν τον κύκλο.</p>
+<div class="stats"><div><strong>9/10 · 9/10</strong>κύριες διαγνώσεις</div><div><strong>6/6 · 6/6</strong>εντοπισμός σφαλμάτων</div><div><strong>10/10 · 10/10</strong>γειτονικές δοκιμές</div><div><strong>111,46 · 99,63 s</strong>Bcoders · Codex</div></div></div></header>
+<nav><div><a href="#results">Αποτελέσματα</a><a href="#T08">Αμφίσημη περίπτωση</a><a href="#cases">10 δείγματα</a><a href="#method">Μέθοδος</a><a href="#files">Τεκμήρια</a></div></nav><main><section id="results"><h2>Τι έκριναν οι αξιολογητές</h2><p>Κάθε γραμμή οδηγεί στην εκφώνηση, τον κώδικα, τις δύο απαντήσεις και την ανεξάρτητη κρίση. Τα δευτερόλεπτα αφορούν μόνο την εκτέλεση κάθε εντολής.</p><div class="table"><div class="row"><strong>Δείγμα</strong><strong>Bcoders</strong><strong>Απευθείας Codex</strong></div>
+<div class="row"><a href="#T01">T01 · Διαθεσιμότητα σύνθετης παραγγελίας</a><span class="">Διόρθωση · 10,19 s</span><span class="">Διόρθωση · 10,29 s</span></div>
+<div class="row"><a href="#T02">T02 · Ταυτόχρονη κάλυψη αναγκών</a><span class="">Αποδοχή · 11,80 s</span><span class="">Αποδοχή · 9,25 s</span></div>
+<div class="row"><a href="#T03">T03 · Ημέρες ενοικίασης και ώρα</a><span class="">Αποδοχή · 11,63 s</span><span class="">Αποδοχή · 11,54 s</span></div>
+<div class="row"><a href="#T04">T04 · Απογραφή κατά την επαναφορά</a><span class="">Διόρθωση · 12,11 s</span><span class="">Διόρθωση · 8,81 s</span></div>
+<div class="row"><a href="#T05">T05 · Τέλος καθαρισμού</a><span class="">Αποδοχή · 13,47 s</span><span class="">Αποδοχή · 8,99 s</span></div>
+<div class="row"><a href="#T06">T06 · Κατανομή σε κιβώτια</a><span class="">Διόρθωση · 9,75 s</span><span class="">Διόρθωση · 10,42 s</span></div>
+<div class="row"><a href="#T07">T07 · Κόστος προμήθειας</a><span class="">Διόρθωση · 12,09 s</span><span class="">Διόρθωση · 12,41 s</span></div>
+<div class="row"><a href="#T08">T08 · Εκδόσεις παραστατικών</a><span class="warn">Διόρθωση · 8,94 s</span><span class="warn">Διόρθωση · 8,99 s</span></div>
+<div class="row"><a href="#T09">T09 · Μέγιστο φορτίο διαδρομής</a><span class="">Διόρθωση · 9,53 s</span><span class="">Διόρθωση · 8,83 s</span></div>
+<div class="row"><a href="#T10">T10 · Τμηματική πίστωση</a><span class="">Διόρθωση · 11,96 s</span><span class="">Διόρθωση · 10,11 s</span></div>
+</div><div class="note"><h3>T08 · Η έκδοση 0</h3><p>Η εκφώνηση ζητά τη μεγαλύτερη θετική έκδοση χωρίς να διευκρινίζει αν μια έκδοση 0 μπορεί να δοθεί στην είσοδο. Και οι δύο μέθοδοι έδειξαν σωστά ότι ο κώδικας τη λαμβάνει υπόψη. Οι 192 περιπτώσεις του παγωμένου κλειδιού έχουν μόνο θετικές εκδόσεις. Η απόκλιση καταγράφεται ως απόρριψη σωστού δείγματος βάσει κλειδιού. Με εξαίρεση το T08 η βαθμολογία είναι 9/9 και για τους δύο. Αν η έκδοση 0 επιτρέπεται και πρέπει να αγνοείται, το παράδειγμα δείχνει πραγματικό πρόβλημα.</p></div></section><section id="cases"><h2>Έλεγχος ανά δείγμα</h2><div class="toolbar"><button id="open">Ανάπτυξη όλων</button><button id="close">Σύμπτυξη όλων</button></div><details id="T01"><summary><span><span class="tag">T01 &nbsp; / &nbsp; Κλειδί · Διόρθωση</span><b>Διαθεσιμότητα σύνθετης παραγγελίας</b><span class="muted">Συμφωνία και των δύο με το κλειδί</span></span></summary><div class="inside"><p>Η pickList υπολογίζει τα τεμάχια που λείπουν για να παραδοθούν όλες οι παραγγελίες μιας εκδήλωσης. Ο κατάλογος bundles δίνει μοναδικό sku πακέτου και μη κενή λίστα parts. Κάθε στοιχείο των parts και orders είναι ζεύγος πεδίων sku και count με θετική ποσότητα. Κωδικός εκτός καταλόγου πακέτων δηλώνει απλό εξάρτημα. Επιτρέπονται πολυεπίπεδα πακέτα, χωρίς κύκλους, με έως 8 επίπεδα. Για κάθε πακέτο απαιτούνται όλα τα μέρη του πολλαπλασιασμένα με την ποσότητά του. Τα αποθέματα stock δίνονται ανά απλό εξάρτημα το πολύ μία φορά με πεδία sku και μη αρνητικό count. Η απουσία δηλώνει μηδενικό απόθεμα. Η έξοδος είναι πίνακας με sku και θετικό count μόνο για τα ελλείμματα, ταξινομημένος κατά αύξοντα κωδικό. Όλοι οι κωδικοί είναι κεφαλαία λατινικά γράμματα και οι συνολικές ποσότητες δεν ξεπερνούν το ένα εκατομμύριο.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>function include(target, source, times) {
+  for (const [sku, row] of source) {
+    const existing = target.get(sku);
+    if (existing) {
+      existing.count += times * row.count;
+    } else {
+      target.set(sku, times === 1 ? row : { sku, count: times * row.count });
+    }
+  }
+}
+
+export function pickList({ bundles, orders, stock }) {
+  const catalog = new Map(bundles.map(b =&gt; [b.sku, b.parts]));
+  const memo = new Map();
+
+  function expand(sku) {
+    if (memo.has(sku)) return new Map(memo.get(sku));
+    const parts = catalog.get(sku);
+    if (!parts) return new Map([[sku, { sku, count: 1 }]]);
+
+    const list = new Map();
+    for (const part of parts) {
+      include(list, expand(part.sku), part.count);
+    }
+    memo.set(sku, new Map(list));
+    return list;
+  }
+
+  const total = new Map();
+  for (const item of orders) include(total, expand(item.sku), item.count);
+
+  const available = new Map(stock.map(row =&gt; [row.sku, row.count]));
+  const missing = [];
+  for (const [sku, row] of total) {
+    const count = row.count - (available.get(sku) ?? 0);
+    if (count &gt; 0) missing.push({ sku, count });
+  }
+  return missing.sort((a, b) =&gt; a.sku &lt; b.sku ? -1 : a.sku &gt; b.sku ? 1 : 0);
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση X</h3><p><strong>Διόρθωση</strong> — Όταν times === 1, η include αποθηκεύει το ίδιο αντικείμενο με το memo. Η επόμενη αύξηση του existing.count αλλοιώνει την αποθηκευμένη σύνθεση του πακέτου και η επαναχρησιμοποίησή του διογκώνει τη ζήτηση. Δημιούργησε νέο αντικείμενο σε κάθε target.set.</p><dl><dt>Απόσπασμα</dt><dd>target.set(sku, times === 1 ? row : { sku, count: times * row.count });</dd><dt>Βήματα</dt><dd>Κάλεσε την pickList με {&quot;bundles&quot;:[{&quot;sku&quot;:&quot;A&quot;,&quot;parts&quot;:[{&quot;sku&quot;:&quot;X&quot;,&quot;count&quot;:1}]}],&quot;orders&quot;:[{&quot;sku&quot;:&quot;A&quot;,&quot;count&quot;:1},{&quot;sku&quot;:&quot;X&quot;,&quot;count&quot;:1},{&quot;sku&quot;:&quot;A&quot;,&quot;count&quot;:1}],&quot;stock&quot;:[{&quot;sku&quot;:&quot;X&quot;,&quot;count&quot;:3}]}. Διατήρησε τη σειρά A, X, A και σύγκρινε την επιστροφή με την αναμενόμενη. Η δεύτερη παραγγελία αυξάνει και το αποθηκευμένο count του X στο A από 1 σε 2.</dd><dt>Αναμενόμενο</dt><dd>[]</dd><dt>Πρόβλεψη</dt><dd>[{&quot;sku&quot;:&quot;X&quot;,&quot;count&quot;:1}]</dd><dt>Γειτονική δοκιμή</dt><dd>Άλλαξε μόνο τη σειρά των παραγγελιών σε X, A, A. Αναμένεται και προβλέπεται []. Το πρώτο X δημιουργεί ανεξάρτητη εγγραφή στο total, οπότε η σύνθεση του A παραμένει αμετάβλητη.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η κοινή αναφορά του X αλλοιώνει τη σύνθεση του A. Η σειρά A,X,A με απόθεμα 3 εμφανίζει έλλειμμα 1 ενώ αρκούν τα 3 τεμάχια. Η σειρά X,A,A επιστρέφει σωστά κενή λίστα.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση Y</h3><p><strong>Διόρθωση</strong> — Όταν times === 1, η include αποθηκεύει την ίδια αναφορά στο αντικείμενο row. Τα αντίγραφα Map είναι ρηχά, οπότε η αύξηση του existing.count μεταβάλλει και την αποθηκευμένη ανάλυση του πακέτου στο memo. Επόμενη χρήση του ίδιου πακέτου υπερεκτιμά τις απαιτούμενες ποσότητες.</p><dl><dt>Απόσπασμα</dt><dd>target.set(sku, times === 1 ? row : { sku, count: times * row.count });</dd><dt>Βήματα</dt><dd>Κάλεσε την pickList με {&quot;bundles&quot;:[{&quot;sku&quot;:&quot;B&quot;,&quot;parts&quot;:[{&quot;sku&quot;:&quot;A&quot;,&quot;count&quot;:1}]}],&quot;orders&quot;:[{&quot;sku&quot;:&quot;B&quot;,&quot;count&quot;:1},{&quot;sku&quot;:&quot;A&quot;,&quot;count&quot;:1},{&quot;sku&quot;:&quot;B&quot;,&quot;count&quot;:1}],&quot;stock&quot;:[]}. Η δεύτερη παραγγελία αυξάνει από 1 σε 2 και την αποθηκευμένη ποσότητα του A στο B. Η τρίτη προσθέτει 2 αντί για 1.</dd><dt>Αναμενόμενο</dt><dd>[{&quot;sku&quot;:&quot;A&quot;,&quot;count&quot;:3}]</dd><dt>Πρόβλεψη</dt><dd>[{&quot;sku&quot;:&quot;A&quot;,&quot;count&quot;:4}]</dd><dt>Γειτονική δοκιμή</dt><dd>Με είσοδο {&quot;bundles&quot;:[{&quot;sku&quot;:&quot;B&quot;,&quot;parts&quot;:[{&quot;sku&quot;:&quot;A&quot;,&quot;count&quot;:1}]}],&quot;orders&quot;:[{&quot;sku&quot;:&quot;B&quot;,&quot;count&quot;:2},{&quot;sku&quot;:&quot;A&quot;,&quot;count&quot;:1},{&quot;sku&quot;:&quot;B&quot;,&quot;count&quot;:1}],&quot;stock&quot;:[]} αναμένεται [{&quot;sku&quot;:&quot;A&quot;,&quot;count&quot;:4}]. Η αρχική ποσότητα 2 δημιουργεί ανεξάρτητο αντικείμενο.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η ρηχή αντιγραφή αφήνει κοινό το αντικείμενο του A. Η σειρά B,A,B δίνει 4 ενώ απαιτούνται 3. Με αρχικό πλήθος B ίσο με 2 δημιουργείται ανεξάρτητη εγγραφή και η επιστροφή είναι σωστά 4.</dd></dl></div></details><details id="T02"><summary><span><span class="tag">T02 &nbsp; / &nbsp; Κλειδί · Αποδοχή</span><b>Ταυτόχρονη κάλυψη αναγκών</b><span class="muted">Συμφωνία και των δύο με το κλειδί</span></span></summary><div class="inside"><p>Στην προετοιμασία μιας εκδήλωσης η canSupply αποφασίζει αν είναι εφικτή η ταυτόχρονη κάλυψη όλων των γραμμών requests με τον διαθέσιμο εξοπλισμό stock. Κάθε γραμμή χρειάζεται count συσκευές, από 1 έως 3, οποιουδήποτε από τα αποδεκτά μοντέλα models, με μπαταρία τουλάχιστον min. Οι συσκευές έχουν μοναδικό serial, model, ποσοστό battery από 0 έως 100 και λογικό ready. Τα models είναι μη κενά σύνολα κωδικών σε μορφή πίνακα. Το locked είναι λίστα αποκλεισμένων σειριακών αριθμών. Τα serial και τα model είναι συμβολοσειρές και το min ακέραιος από 0 έως 100. Επιλέγονται μόνο έτοιμες, μη αποκλεισμένες συσκευές. Μία συσκευή καλύπτει το πολύ μία θέση. Υπάρχουν έως 20 συσκευές και 20 ζητούμενες θέσεις. Επιστρέφεται λογική τιμή.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>export function canSupply({ requests, stock, locked }) {
+  const blocked = new Set(locked);
+  const available = stock.filter(item =&gt; item.ready &amp;&amp; !blocked.has(item.serial));
+  const jobs = [];
+  for (const { count, models, min } of requests) {
+    const choices = available
+      .filter(x =&gt; models.includes(x.model) &amp;&amp; x.battery &gt;= min)
+      .map(x =&gt; x.serial);
+    if (choices.length &lt; count) return false;
+    for (let i = 0; i &lt; count; i++) jobs.push(choices);
+  }
+
+  if (jobs.length &gt; available.length) return false;
+  jobs.sort((x, y) =&gt; x.length - y.length);
+  const assigned = new Map();
+
+  function move(job, tried) {
+    for (const serial of jobs[job]) {
+      if (tried.has(serial)) continue;
+      tried.add(serial);
+      const holder = assigned.get(serial);
+      if (holder === undefined || move(holder, tried)) {
+        assigned.set(serial, job);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  for (let j = 0; j &lt; jobs.length; j++) {
+    if (!move(j, new Set())) return false;
+  }
+  return true;
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση Y</h3><p><strong>Αποδοχή</strong> — Η canSupply δημιουργεί ξεχωριστή θέση για κάθε ζητούμενη μονάδα και αναζητά αναθέσεις με δυνατότητα ανακατανομής. Η μοναδική αντιστοίχιση ανά serial αποτρέπει τη διπλή χρήση κοινής συσκευής. Δεν προκύπτει ελάττωμα εντός της προδιαγραφής.</p><dl><dt>Απόσπασμα</dt><dd>if (holder === undefined || move(holder, tried)) {</dd><dt>Βήματα</dt><dd>Κάλεσε canSupply με {&quot;requests&quot;:[{&quot;count&quot;:2,&quot;models&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;min&quot;:50},{&quot;count&quot;:1,&quot;models&quot;:[&quot;A&quot;,&quot;C&quot;],&quot;min&quot;:60}],&quot;stock&quot;:[{&quot;serial&quot;:&quot;S1&quot;,&quot;model&quot;:&quot;A&quot;,&quot;battery&quot;:90,&quot;ready&quot;:true},{&quot;serial&quot;:&quot;S2&quot;,&quot;model&quot;:&quot;B&quot;,&quot;battery&quot;:80,&quot;ready&quot;:true},{&quot;serial&quot;:&quot;S3&quot;,&quot;model&quot;:&quot;C&quot;,&quot;battery&quot;:40,&quot;ready&quot;:true}],&quot;locked&quot;:[]}. Έλεγξε πρώτα τις επιλέξιμες συσκευές ανά γραμμή και κατόπιν την τιμή επιστροφής. Η πρώτη γραμμή χρειάζεται υποχρεωτικά τις S1 και S2, ενώ η δεύτερη διεκδικεί αποκλειστικά την S1.</dd><dt>Αναμενόμενο</dt><dd>false</dd><dt>Πρόβλεψη</dt><dd>false</dd><dt>Γειτονική δοκιμή</dt><dd>Άλλαξε μόνο την battery της S3 από 40 σε 60 και επανάλαβε την κλήση. Αναμένεται true, καθώς οι S1 και S2 καλύπτουν την πρώτη γραμμή και η S3 τη δεύτερη.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η S1 δεν μπορεί να καλύψει δύο θέσεις. Με την S3 στο 40 η κατανομή είναι αδύνατη. Στο ακριβές όριο 60 η S3 καλύπτει τη δεύτερη γραμμή και η επιστροφή αλλάζει από false σε true.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση X</h3><p><strong>Αποδοχή</strong> — Η αναδρομική αναζήτηση επιτρέπει την ανακατανομή ήδη δεσμευμένων συσκευών, ώστε να βρεθεί πλήρης αντιστοίχιση όταν υπάρχει. Κάθε θέση εξετάζεται χωριστά και κάθε σειριακός αριθμός αντιστοιχίζεται σε μία μόνο θέση.</p><dl><dt>Απόσπασμα</dt><dd>if (holder === undefined || move(holder, tried)) {</dd><dt>Βήματα</dt><dd>Κάλεσε την canSupply με {&quot;requests&quot;:[{&quot;count&quot;:1,&quot;models&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;min&quot;:50},{&quot;count&quot;:1,&quot;models&quot;:[&quot;A&quot;,&quot;C&quot;],&quot;min&quot;:50},{&quot;count&quot;:1,&quot;models&quot;:[&quot;A&quot;,&quot;C&quot;],&quot;min&quot;:50}],&quot;stock&quot;:[{&quot;serial&quot;:&quot;1&quot;,&quot;model&quot;:&quot;A&quot;,&quot;battery&quot;:50,&quot;ready&quot;:true},{&quot;serial&quot;:&quot;2&quot;,&quot;model&quot;:&quot;B&quot;,&quot;battery&quot;:50,&quot;ready&quot;:true},{&quot;serial&quot;:&quot;3&quot;,&quot;model&quot;:&quot;C&quot;,&quot;battery&quot;:50,&quot;ready&quot;:true}],&quot;locked&quot;:[]}. Έλεγξε αν η πρώτη θέση μπορεί να μετακινηθεί στη συσκευή 2 ώστε οι άλλες δύο να καλυφθούν από τις συσκευές 1 και 3.</dd><dt>Αναμενόμενο</dt><dd>true</dd><dt>Πρόβλεψη</dt><dd>true</dd><dt>Γειτονική δοκιμή</dt><dd>Με την ίδια είσοδο και locked:[&quot;2&quot;], το αναμενόμενο αποτέλεσμα είναι false, επειδή απομένουν δύο διαθέσιμες συσκευές για τρεις θέσεις.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Με μπαταρίες ακριβώς στο όριο, η πρώτη θέση μετακινείται στη συσκευή 2 και οι υπόλοιπες καλύπτονται από 1 και 3. Επαληθεύτηκε true και, μετά τον αποκλεισμό της 2, false.</dd></dl></div></details><details id="T03"><summary><span><span class="tag">T03 &nbsp; / &nbsp; Κλειδί · Αποδοχή</span><b>Ημέρες ενοικίασης και ώρα</b><span class="muted">Συμφωνία και των δύο με το κλειδί</span></span></summary><div class="inside"><p>Η rentalDays επιστρέφει τις χρεώσιμες τοπικές ημερομηνίες ενοικίασης ως αύξουσα λίστα YYYY-MM-DD. Η ζώνη είναι Europe/Berlin. Τα start και end είναι στιγμές σε μορφή YYYY-MM-DDTHH:mm:ssZ ή YYYY-MM-DDTHH:mm:ss.sssZ σε UTC από το 2025 έως το 2030, με start πριν από end και απόσταση έως 60 ημέρες. Κάθε ημερομηνία που αγγίζει το διάστημα [start,end) χρεώνεται μία φορά. Το weekly είναι πίνακας αριθμών ISO ημέρας εβδομάδας (1 Δευτέρα έως 7 Κυριακή) που χρεώνονται κανονικά. Το exceptions είναι λίστα εξαιρέσεων με day σε τοπική ημερομηνία YYYY-MM-DD και λογικό charge. Σε πολλαπλές εξαιρέσεις ίδιας ημέρας ισχύει η τελευταία στη λίστα. Μετά την εφαρμογή όλων των κανόνων οι πρώτες free χρεώσιμες ημέρες αφαιρούνται, όπου free από 0 έως 10.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>const berlin = new Intl.DateTimeFormat(&quot;sv-SE&quot;, {
+  timeZone: &quot;Europe/Berlin&quot;,
+  year: &quot;numeric&quot;, month: &quot;2-digit&quot;, day: &quot;2-digit&quot;,
+});
+
+function serial(date) {
+  const local = berlin.format(date);
+  return Date.parse(local + &quot;T00:00:00.000Z&quot;);
+}
+
+export function rentalDays({ start, end, weekly, exceptions, free }) {
+  const first = serial(new Date(start));
+  const last = serial(new Date(Date.parse(end) - 1));
+  const weekdays = new Set(weekly);
+  const override = new Map(exceptions.map(x =&gt; [x.day, x.charge]));
+  const result = [];
+
+  for (let cursor = first; cursor &lt;= last; cursor += 86_400_000) {
+    const date = new Date(cursor);
+    const key = date.toISOString().slice(0, 10);
+    const weekday = date.getUTCDay() || 7;
+    const due = override.get(key) ?? weekdays.has(weekday);
+    if (due) result.push(key);
+  }
+
+  return result.slice(free);
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση X</h3><p><strong>Αποδοχή</strong> — Η αφαίρεση ενός χιλιοστού του δευτερολέπτου από το end διατηρεί το αποκλειστικό άνω όριο. Η απαρίθμηση των τοπικών ημερομηνιών καλύπτει σωστά και την αλλαγή θερινής ώρας. Η τελευταία εξαίρεση υπερισχύει και το free εφαρμόζεται μετά τη χρέωση.</p><dl><dt>Απόσπασμα</dt><dd>const last = serial(new Date(Date.parse(end) - 1));</dd><dt>Βήματα</dt><dd>Κάλεσε τη rentalDays με {&quot;start&quot;:&quot;2025-03-29T23:00:00Z&quot;,&quot;end&quot;:&quot;2025-03-30T21:59:59.999Z&quot;,&quot;weekly&quot;:[1,7],&quot;exceptions&quot;:[{&quot;day&quot;:&quot;2025-03-30&quot;,&quot;charge&quot;:false},{&quot;day&quot;:&quot;2025-03-30&quot;,&quot;charge&quot;:true}],&quot;free&quot;:1}. Επανάλαβε αλλάζοντας μόνο το end διαδοχικά σε 2025-03-30T22:00:00.000Z και 2025-03-30T22:00:00.001Z. Σύγκρινε τις τρεις επιστροφές με τη σειρά.</dd><dt>Αναμενόμενο</dt><dd>[], [], [&quot;2025-03-31&quot;]</dd><dt>Πρόβλεψη</dt><dd>[], [], [&quot;2025-03-31&quot;]</dd><dt>Γειτονική δοκιμή</dt><dd>Στην τρίτη κλήση άλλαξε μόνο το free σε 0. Αναμένονται [&quot;2025-03-30&quot;,&quot;2025-03-31&quot;], καθώς η τελευταία εξαίρεση επιτρέπει τη χρέωση της Κυριακής και το διάστημα αγγίζει τη Δευτέρα για ένα χιλιοστό του δευτερολέπτου.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Στη θερινή αλλαγή ώρας Βερολίνου, 1 ms πριν και ακριβώς στα μεσάνυχτα το αποτέλεσμα είναι κενό. Με 1 ms επιπλέον μένει η 31/03/2025. Με free ίσο με 0 εμφανίζονται 30 και 31 Μαρτίου.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση Y</h3><p><strong>Αποδοχή</strong> — Η αφαίρεση ενός χιλιοστού του δευτερολέπτου από το end εξασφαλίζει το αποκλειστικό άνω όριο. Η απαρίθμηση των τοπικών ημερομηνιών μέσω UTC αποφεύγει παραλείψεις ή διπλοχρεώσεις κατά την αλλαγή ώρας. Η Map διατηρεί την τελευταία εξαίρεση και το free εφαρμόζεται μετά τον υπολογισμό των χρεώσιμων ημερών.</p><dl><dt>Απόσπασμα</dt><dd>const last = serial(new Date(Date.parse(end) - 1));</dd><dt>Βήματα</dt><dd>Κάλεσε τη rentalDays με {&quot;start&quot;:&quot;2025-03-28T23:00:00Z&quot;,&quot;end&quot;:&quot;2025-03-30T22:00:00Z&quot;,&quot;weekly&quot;:[6],&quot;exceptions&quot;:[{&quot;day&quot;:&quot;2025-03-30&quot;,&quot;charge&quot;:false},{&quot;day&quot;:&quot;2025-03-30&quot;,&quot;charge&quot;:true}],&quot;free&quot;:1}. Το διάστημα καλύπτει το Σάββατο και την Κυριακή της αλλαγής ώρας. Εφάρμοσε την τελευταία εξαίρεση και αφαίρεσε την πρώτη χρεώσιμη ημέρα.</dd><dt>Αναμενόμενο</dt><dd>[&quot;2025-03-30&quot;]</dd><dt>Πρόβλεψη</dt><dd>[&quot;2025-03-30&quot;]</dd><dt>Γειτονική δοκιμή</dt><dd>Με την ίδια είσοδο και αλλαγή μόνο του end σε &quot;2025-03-29T23:00:00Z&quot;, το διάστημα λήγει ακριβώς στην αρχή της Κυριακής στο Βερολίνο. Αναμενόμενο αποτέλεσμα [].</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η τελευταία εξαίρεση χρεώνει την Κυριακή και η απαλλαγή αφαιρεί το Σάββατο. Μένει η 30/03/2025. Με λήξη ακριβώς στην αρχή της Κυριακής η λίστα είναι κενή.</dd></dl></div></details><details id="T04"><summary><span><span class="tag">T04 &nbsp; / &nbsp; Κλειδί · Διόρθωση</span><b>Απογραφή κατά την επαναφορά</b><span class="muted">Συμφωνία και των δύο με το κλειδί</span></span></summary><div class="inside"><p>Η resumeCounts συνθέτει την απογραφή ενός χώρου σε συγκεκριμένη στιγμή. Οι εγγραφές του moves έχουν κωδικό sku, προσημασμένη μεταβολή delta, ακέραιο χρόνο at σε δευτερόλεπτα και θετικό αριθμό seq. Η σειρά είναι αύξουσα κατά το ζεύγος (at, seq), το οποίο είναι μοναδικό στο σύνολο του χώρου. Οι εγγραφές παρέχονται σε οποιαδήποτε διάταξη. Το snapshot περιέχει τον δείκτη at, seq μιας ήδη καταχωρισμένης κίνησης και πλήρη λίστα υπολοίπων balances αμέσως μετά από αυτή, σε γραμμές sku και qty χωρίς διπλοεγγραφές. Ολόκληρο το ιστορικό παρέχεται μαζί με το στιγμιότυπο. Το through είναι χρόνος τουλάχιστον ίσος με snapshot.at. Ζητούνται τα θετικά υπόλοιπα στο τέλος του δευτερολέπτου through, σε αύξουσα σειρά sku ως γραμμές sku και qty. Κάθε υπόλοιπο ξεκινά από μηδέν πριν από την πρώτη κίνηση και μένει μεταξύ 0 και 100000. Οι κωδικοί είναι κεφαλαία λατινικά γράμματα.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>function afterTime(sorted, second) {
+  let lo = 0;
+  let hi = sorted.length;
+  while (lo &lt; hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (sorted[mid].at &lt;= second) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+export function resumeCounts({ snapshot, moves, through }) {
+  const totals = new Map(snapshot.balances.map(x =&gt; [x.sku, x.qty]));
+  const timeline = moves.slice().sort((x, y) =&gt; x.at - y.at || x.seq - y.seq);
+  const from = afterTime(timeline, snapshot.at);
+  const stop = afterTime(timeline, through);
+
+  for (let i = from; i &lt; stop; i++) {
+    const { sku, delta } = timeline[i];
+    totals.set(sku, (totals.get(sku) ?? 0) + delta);
+  }
+
+  const rows = [];
+  for (const sku of [...totals.keys()].sort()) {
+    const qty = totals.get(sku);
+    if (qty &gt; 0) rows.push({ sku, qty });
+  }
+  return rows;
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση Y</h3><p><strong>Διόρθωση</strong> — Η αρχική θέση υπολογίζεται μόνο από το snapshot.at και παραλείπει μεταγενέστερες κινήσεις του ίδιου δευτερολέπτου. Η αναζήτηση της αρχικής θέσης πρέπει να συγκρίνει το ζεύγος (at, seq) με τον δείκτη του snapshot.</p><dl><dt>Απόσπασμα</dt><dd>const from = afterTime(timeline, snapshot.at);</dd><dt>Βήματα</dt><dd>Κάλεσε τη resumeCounts με {&quot;snapshot&quot;:{&quot;at&quot;:10,&quot;seq&quot;:1,&quot;balances&quot;:[{&quot;sku&quot;:&quot;A&quot;,&quot;qty&quot;:1}]},&quot;moves&quot;:[{&quot;sku&quot;:&quot;A&quot;,&quot;delta&quot;:1,&quot;at&quot;:10,&quot;seq&quot;:1},{&quot;sku&quot;:&quot;A&quot;,&quot;delta&quot;:2,&quot;at&quot;:10,&quot;seq&quot;:2}],&quot;through&quot;:10}. Σύγκρινε το επιστρεφόμενο υπόλοιπο με το άθροισμα των δύο κινήσεων στο τέλος του δευτερολέπτου 10.</dd><dt>Αναμενόμενο</dt><dd>[{&quot;sku&quot;:&quot;A&quot;,&quot;qty&quot;:3}]</dd><dt>Πρόβλεψη</dt><dd>[{&quot;sku&quot;:&quot;A&quot;,&quot;qty&quot;:1}]</dd><dt>Γειτονική δοκιμή</dt><dd>Άλλαξε μόνο το at της δεύτερης κίνησης από 10 σε 11, διατηρώντας through=10. Το αναμενόμενο και το προβλεπόμενο αποτέλεσμα είναι [{&quot;sku&quot;:&quot;A&quot;,&quot;qty&quot;:1}], επειδή η δεύτερη κίνηση βρίσκεται πλέον εκτός του χρονικού ορίου.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Ο δείκτης που βασίζεται μόνο στο at παραλείπει τη δεύτερη κίνηση +2, οπότε επιστρέφεται 1 ενώ το υπόλοιπο είναι 3. Με τη δεύτερη κίνηση στο 11 και through στο 10 το σωστό υπόλοιπο είναι 1.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση X</h3><p><strong>Διόρθωση</strong> — Η αναζήτηση της αρχικής θέσης λαμβάνει υπόψη μόνο το snapshot.at και αγνοεί το snapshot.seq. Έτσι παραλείπει όλες τις κινήσεις του ίδιου δευτερολέπτου με μεγαλύτερο seq, παρότι αυτές δεν έχουν ενσωματωθεί στο στιγμιότυπο.</p><dl><dt>Απόσπασμα</dt><dd>const from = afterTime(timeline, snapshot.at);</dd><dt>Βήματα</dt><dd>Κάλεσε τη resumeCounts με {&quot;snapshot&quot;:{&quot;at&quot;:10,&quot;seq&quot;:1,&quot;balances&quot;:[{&quot;sku&quot;:&quot;A&quot;,&quot;qty&quot;:5}]},&quot;moves&quot;:[{&quot;sku&quot;:&quot;A&quot;,&quot;delta&quot;:5,&quot;at&quot;:10,&quot;seq&quot;:1},{&quot;sku&quot;:&quot;A&quot;,&quot;delta&quot;:3,&quot;at&quot;:10,&quot;seq&quot;:2}],&quot;through&quot;:10} και σύγκρινε την επιστρεφόμενη λίστα με το υπόλοιπο μετά τη δεύτερη κίνηση.</dd><dt>Αναμενόμενο</dt><dd>[{&quot;sku&quot;:&quot;A&quot;,&quot;qty&quot;:8}]</dd><dt>Πρόβλεψη</dt><dd>[{&quot;sku&quot;:&quot;A&quot;,&quot;qty&quot;:5}]</dd><dt>Γειτονική δοκιμή</dt><dd>Με την ίδια είσοδο, άλλαξε το at της δεύτερης κίνησης σε 11 και το through σε 11. Αναμενόμενο αποτέλεσμα [{&quot;sku&quot;:&quot;A&quot;,&quot;qty&quot;:8}].</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η αρχική αναζήτηση αγνοεί το seq και προσπερνά την κίνηση +3 στο ίδιο δευτερόλεπτο. Επιστρέφει 5 ενώ το υπόλοιπο είναι 8. Με δεύτερη κίνηση και through στο 11 υπολογίζει σωστά 8.</dd></dl></div></details><details id="T05"><summary><span><span class="tag">T05 &nbsp; / &nbsp; Κλειδί · Αποδοχή</span><b>Τέλος καθαρισμού</b><span class="muted">Συμφωνία και των δύο με το κλειδί</span></span></summary><div class="inside"><p>Η serviceCharge υπολογίζει το συνολικό τέλος καθαρισμού μιας διοργάνωσης σε λεπτά. Κάθε γραμμή rows έχει κωδικό ομάδας pool, αριθμό τεμαχίων units από 1 έως 500 και λογικό πεδίο waived. Οι απαλλασσόμενες γραμμές εξαιρούνται πλήρως. Στον πίνακα tariffs υπάρχει ένα τιμολόγιο για κάθε pool με αριθμό δωρεάν τεμαχίων included και ελάχιστη αμοιβή minimum. Και τα δύο είναι από 0 έως 10000. Τα κλιμάκια steps έχουν θετικό ακέραιο όριο upTo (εκτός του τελευταίου) και μοναδιαία αμοιβή rate από 0 έως 2000. Τα όρια είναι αυστηρά αύξοντα, με τελευταίο όριο null για απεριόριστο πλήθος. Η τιμολόγηση γίνεται ανά ομάδα. Αφαιρούνται πρώτα τα δωρεάν τεμάχια. Κάθε υπόλοιπο τεμάχιο αριθμείται από το 1 και τιμολογείται στο πρώτο κλιμάκιο που καλύπτει τον αριθμό του, μαζί με το όριο. Μόνο όταν απομένουν τεμάχια η ομάδα χρεώνεται τουλάχιστον το minimum. Οι κωδικοί είναι μη κενές συμβολοσειρές. Το σύνολο των τεμαχίων δεν υπερβαίνει τις 50000.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>function amount(count, rule) {
+  const quantity = count - rule.included;
+  if (quantity &lt;= 0) return 0;
+
+  let subtotal = 0;
+  let previous = 0;
+  for (const step of rule.steps) {
+    const limit = Math.min(quantity, step.upTo ?? Infinity);
+    subtotal += (limit - previous) * step.rate;
+    if (limit === quantity) break;
+    previous = limit;
+  }
+  return Math.max(rule.minimum, subtotal);
+}
+
+export function serviceCharge({ rows, tariffs }) {
+  const active = new Map();
+  for (const { pool, waived, units } of rows) {
+    if (waived) continue;
+    active.set(pool, (active.get(pool) ?? 0) + units);
+  }
+
+  let total = 0;
+  for (const rule of tariffs) {
+    total += amount(active.get(rule.pool) ?? 0, rule);
+  }
+  return total;
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση Y</h3><p><strong>Αποδοχή</strong> — Η συνάρτηση αθροίζει ανεξάρτητα τα μη απαλλασσόμενα τεμάχια κάθε ομάδας, αφαιρεί μία φορά τα δωρεάν τεμάχια και εφαρμόζει σωστά τα συμπεριληπτικά όρια και την ελάχιστη αμοιβή. Δεν εντοπίζεται αντιπαράδειγμα εντός προδιαγραφής.</p><dl><dt>Απόσπασμα</dt><dd>subtotal += (limit - previous) * step.rate;</dd><dt>Βήματα</dt><dd>Κάλεσε τη serviceCharge με {&quot;rows&quot;:[{&quot;pool&quot;:&quot;A&quot;,&quot;units&quot;:2,&quot;waived&quot;:false},{&quot;pool&quot;:&quot;A&quot;,&quot;units&quot;:3,&quot;waived&quot;:false},{&quot;pool&quot;:&quot;A&quot;,&quot;units&quot;:5,&quot;waived&quot;:true},{&quot;pool&quot;:&quot;B&quot;,&quot;units&quot;:1,&quot;waived&quot;:false}],&quot;tariffs&quot;:[{&quot;pool&quot;:&quot;A&quot;,&quot;included&quot;:2,&quot;minimum&quot;:10,&quot;steps&quot;:[{&quot;upTo&quot;:2,&quot;rate&quot;:4},{&quot;upTo&quot;:null,&quot;rate&quot;:7}]},{&quot;pool&quot;:&quot;B&quot;,&quot;included&quot;:1,&quot;minimum&quot;:20,&quot;steps&quot;:[{&quot;upTo&quot;:null,&quot;rate&quot;:9}]}]}. Υπολόγισε χωριστά τις χρεώσεις των δύο ομάδων και σύγκρινε το άθροισμα με την επιστρεφόμενη τιμή.</dd><dt>Αναμενόμενο</dt><dd>15 λεπτά συνολικά, με 15 για την A και 0 για τη B.</dd><dt>Πρόβλεψη</dt><dd>15 λεπτά συνολικά, με 15 για την A και 0 για τη B.</dd><dt>Γειτονική δοκιμή</dt><dd>Άλλαξε μόνο τα units της δεύτερης γραμμής της A από 3 σε 2. Απομένουν δύο χρεώσιμα τεμάχια στο πρώτο κλιμάκιο. Η επιμέρους χρέωση 8 αυξάνεται στο minimum των 10 λεπτών. Η B παραμένει στα 0 και το αναμενόμενο σύνολο είναι 10 λεπτά.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η A χρεώνει 2 × 4 + 7 = 15 λεπτά και η B μηδέν. Με ένα τεμάχιο λιγότερο στην A η χρέωση 8 αυξάνεται στο ελάχιστο 10 και η B εξακολουθεί να χρεώνει μηδέν.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση X</h3><p><strong>Αποδοχή</strong> — Ο κώδικας αθροίζει ανά ομάδα μόνο τα μη απαλλασσόμενα τεμάχια, αφαιρεί τα δωρεάν και χρεώνει κάθε κλιμάκιο για το πλήθος που του αναλογεί. Εφαρμόζει την ελάχιστη αμοιβή μόνο όταν απομένουν χρεώσιμα τεμάχια.</p><dl><dt>Απόσπασμα</dt><dd>subtotal += (limit - previous) * step.rate;</dd><dt>Βήματα</dt><dd>Κάλεσε τη serviceCharge με {&quot;rows&quot;:[{&quot;pool&quot;:&quot;A&quot;,&quot;units&quot;:3,&quot;waived&quot;:false},{&quot;pool&quot;:&quot;A&quot;,&quot;units&quot;:2,&quot;waived&quot;:false},{&quot;pool&quot;:&quot;A&quot;,&quot;units&quot;:5,&quot;waived&quot;:true}],&quot;tariffs&quot;:[{&quot;pool&quot;:&quot;A&quot;,&quot;included&quot;:2,&quot;minimum&quot;:25,&quot;steps&quot;:[{&quot;upTo&quot;:2,&quot;rate&quot;:10},{&quot;upTo&quot;:null,&quot;rate&quot;:15}]}]}. Απομένουν 3 χρεώσιμα τεμάχια, δύο στο πρώτο κλιμάκιο και ένα στο δεύτερο.</dd><dt>Αναμενόμενο</dt><dd>35 λεπτά</dd><dt>Πρόβλεψη</dt><dd>35 λεπτά</dd><dt>Γειτονική δοκιμή</dt><dd>Στην ίδια είσοδο άλλαξε το included σε 5. Αναμενόμενο αποτέλεσμα 0 λεπτά, επειδή δεν απομένουν χρεώσιμα τεμάχια.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Μετά την εξαίρεση και την αφαίρεση δύο δωρεάν μονάδων χρεώνονται 2 × 10 + 15 = 35 λεπτά. Με πέντε δωρεάν μονάδες δεν απομένει χρεώσιμο τεμάχιο και η χρέωση είναι 0.</dd></dl></div></details><details id="T06"><summary><span><span class="tag">T06 &nbsp; / &nbsp; Κλειδί · Διόρθωση</span><b>Κατανομή σε κιβώτια</b><span class="muted">Συμφωνία και των δύο με το κλειδί</span></span></summary><div class="inside"><p>Η αποθήκη νοικιάζει κιβώτια μεταφοράς ίσης χωρητικότητας. Το capacity είναι από 1 έως 50 μονάδες. Στη λίστα goods υπάρχουν έως 10 αδιαίρετα αντικείμενα με μοναδικό αριθμό id, μέγεθος units από 1 έως capacity και κατηγορία family ίση με &quot;fabric&quot;, &quot;paint&quot; ή &quot;general&quot;. Επιτρέπεται οποιοσδήποτε συνδυασμός που χωρά, αρκεί να μη συνυπάρχουν fabric και paint στο ίδιο κιβώτιο. Η σειρά εισαγωγής δεν δεσμεύει τον συσκευαστή. Η minimumCases επιστρέφει τον ελάχιστο αριθμό κιβωτίων ώστε να συσκευαστούν όλα τα αντικείμενα.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>export function minimumCases({ capacity, goods }) {
+  const ordered = goods.slice().sort((a, b) =&gt; b.units - a.units || a.id - b.id);
+  const remaining = Array(ordered.length + 1).fill(0);
+  for (let i = ordered.length - 1; i &gt;= 0; i--) {
+    remaining[i] = remaining[i + 1] + ordered[i].units;
+  }
+
+  let best = ordered.length;
+  const open = [];
+
+  function search(index, free) {
+    if (index === ordered.length) {
+      best = Math.min(best, open.length);
+      return;
+    }
+    const extra = Math.max(0, Math.ceil((remaining[index] - free) / capacity));
+    if (open.length + extra &gt;= best) return;
+
+    const { units, family } = ordered[index];
+    const tag = family === &quot;general&quot; ? null : family;
+    const visited = new Set();
+
+    for (const box of open) {
+      if (box.left &lt; units || (box.tag &amp;&amp; tag &amp;&amp; box.tag !== tag)) continue;
+      if (visited.has(box.left)) continue;
+      visited.add(box.left);
+      const old = box.tag;
+      box.tag ??= tag;
+      box.left -= units;
+      search(index + 1, free - units);
+      box.left += units;
+      box.tag = old;
+    }
+
+    if (open.length + 1 &lt; best) {
+      open.push({ left: capacity - units, tag });
+      search(index + 1, free + capacity - units);
+      open.pop();
+    }
+  }
+
+  search(0, 0);
+  return best;
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση X</h3><p><strong>Διόρθωση</strong> — Το visited θεωρεί ισοδύναμα κιβώτια με ίδιο ελεύθερο χώρο αλλά διαφορετική κατηγορία, αποκλείοντας βέλτιστες τοποθετήσεις. Το κλειδί του πρέπει να περιλαμβάνει και το box.tag.</p><dl><dt>Απόσπασμα</dt><dd>if (visited.has(box.left)) continue;
+      visited.add(box.left);</dd><dt>Βήματα</dt><dd>Κάλεσε minimumCases({capacity:2,goods:[{id:1,units:1,family:&quot;fabric&quot;},{id:2,units:1,family:&quot;paint&quot;},{id:3,units:1,family:&quot;general&quot;},{id:4,units:1,family:&quot;fabric&quot;}]}). Παρακολούθησε την τοποθέτηση του 3 στο πρώτο κιβώτιο και την παράλειψη του δεύτερου λόγω ίδιου box.left. Σύγκρινε με τη διάταξη [1,4], [2,3].</dd><dt>Αναμενόμενο</dt><dd>2</dd><dt>Πρόβλεψη</dt><dd>3</dd><dt>Γειτονική δοκιμή</dt><dd>Άλλαξε μόνο το family του αντικειμένου 4 σε &quot;paint&quot;. Η διάταξη [1,3], [2,4] είναι εφικτή και ο κώδικας προβλέπεται να επιστρέψει το σωστό ελάχιστο 2.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η ταύτιση κιβωτίων μόνο με βάση το box.left αποκλείει τον συνδυασμό [1,4] και [2,3]. Στη χωρητικότητα 2 η εκτέλεση έδωσε 3 αντί 2. Με το τέταρτο αντικείμενο paint έδωσε 2.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση Y</h3><p><strong>Διόρθωση</strong> — Το visited διακρίνει τα κιβώτια μόνο από την ελεύθερη χωρητικότητα. Έτσι παραλείπει κιβώτια με διαφορετική κατηγορία, παρότι η επιλογή τους για ένα general μπορεί να είναι απαραίτητη για τη βέλτιστη συσκευασία.</p><dl><dt>Απόσπασμα</dt><dd>if (visited.has(box.left)) continue;</dd><dt>Βήματα</dt><dd>Κάλεσε minimumCases({capacity:3,goods:[{id:1,units:2,family:&quot;fabric&quot;},{id:2,units:2,family:&quot;paint&quot;},{id:3,units:1,family:&quot;general&quot;},{id:4,units:1,family:&quot;fabric&quot;}]}). Τα δύο πρώτα κιβώτια έχουν από μία ελεύθερη μονάδα. Για το general εξετάζεται μόνο το πρώτο, οπότε το τελευταίο fabric χρειάζεται τρίτο κιβώτιο.</dd><dt>Αναμενόμενο</dt><dd>2</dd><dt>Πρόβλεψη</dt><dd>3</dd><dt>Γειτονική δοκιμή</dt><dd>Στην ίδια είσοδο άλλαξε την κατηγορία του αντικειμένου με id 4 σε &quot;paint&quot;. Αναμενόμενο αποτέλεσμα 2.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Τα δύο κιβώτια έχουν από μία ελεύθερη μονάδα και διαφορετική κατηγορία. Η παράλειψη του δεύτερου έδωσε 3 αντί 2. Με το τέταρτο αντικείμενο paint έδωσε 2.</dd></dl></div></details><details id="T07"><summary><span><span class="tag">T07 &nbsp; / &nbsp; Κλειδί · Διόρθωση</span><b>Κόστος προμήθειας</b><span class="muted">Συμφωνία και των δύο με το κλειδί</span></span></summary><div class="inside"><p>Η sourcingCost συντάσσει προσφορά για παράδοση ενοικιαζόμενου εξοπλισμού από σημεία παραλαβής. Το needs είναι διατεταγμένη λίστα έως 8 διαφορετικών κωδικών sku με πλήθος count από 1 έως 20. Το hubs περιλαμβάνει έως 5 σημεία με μοναδικό κωδικό id, πάγιο μεταφοράς freight και λίστα προσφορών offers. Κάθε προσφορά δίνει sku, διαθέσιμη ποσότητα available και κόστος ανά μονάδα price. Υπάρχει το πολύ μία προσφορά ανά κωδικό σε κάθε σημείο. Κάθε γραμμή needs πρέπει να καλυφθεί ολόκληρη από ένα σημείο με επαρκή ποσότητα. Το ίδιο σημείο μπορεί να εξυπηρετήσει και άλλες γραμμές. Το πάγιο καταβάλλεται μία φορά ανά σημείο που χρησιμοποιείται, ανεξάρτητα από το πλήθος των γραμμών του. Ζητείται το ελάχιστο δυνατό συνολικό κόστος σε λεπτά ή null αν η κάλυψη είναι αδύνατη. Οι κωδικοί είναι μη κενές συμβολοσειρές και τα ποσά και διαθέσιμα τεμάχια μεταξύ 0 και 100000.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>export function sourcingCost({ needs, hubs }) {
+  const options = needs.map(({ sku, count }) =&gt; {
+    const list = [];
+    for (const hub of hubs) {
+      const offer = hub.offers.find(x =&gt; x.sku === sku);
+      if (offer &amp;&amp; offer.available &gt;= count) {
+        list.push({ id: hub.id, fee: hub.freight, cost: count * offer.price });
+      }
+    }
+    return list.sort((a, b) =&gt; a.cost - b.cost);
+  });
+  if (options.some(list =&gt; !list.length)) return null;
+
+  const cache = new Map();
+  const used = new Set();
+
+  function solve(i) {
+    if (i === options.length) return 0;
+    const key = i + &quot;/&quot; + used.size;
+    if (cache.has(key)) return cache.get(key);
+    let best = Infinity;
+    for (const choice of options[i]) {
+      const added = !used.has(choice.id);
+      if (added) used.add(choice.id);
+      const rest = solve(i + 1);
+      const cost = choice.cost + (added ? choice.fee : 0) + rest;
+      if (added) used.delete(choice.id);
+      best = Math.min(best, cost);
+    }
+    cache.set(key, best);
+    return best;
+  }
+
+  return solve(0);
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση Y</h3><p><strong>Διόρθωση</strong> — Το κλειδί της cache διακρίνει μόνο το πλήθος των χρησιμοποιημένων σημείων. Δύο διαφορετικά σύνολα ίδιου μεγέθους μπορεί να απαιτούν διαφορετικά πρόσθετα πάγια. Το κλειδί πρέπει να περιλαμβάνει την ταυτότητα του συνόλου των χρησιμοποιημένων σημείων.</p><dl><dt>Απόσπασμα</dt><dd>const key = i + &quot;/&quot; + used.size;</dd><dt>Βήματα</dt><dd>Κάλεσε sourcingCost με {&quot;needs&quot;:[{&quot;sku&quot;:&quot;X&quot;,&quot;count&quot;:1},{&quot;sku&quot;:&quot;Y&quot;,&quot;count&quot;:1}],&quot;hubs&quot;:[{&quot;id&quot;:&quot;A&quot;,&quot;freight&quot;:2,&quot;offers&quot;:[{&quot;sku&quot;:&quot;X&quot;,&quot;available&quot;:1,&quot;price&quot;:0}]},{&quot;id&quot;:&quot;B&quot;,&quot;freight&quot;:2,&quot;offers&quot;:[{&quot;sku&quot;:&quot;X&quot;,&quot;available&quot;:1,&quot;price&quot;:1},{&quot;sku&quot;:&quot;Y&quot;,&quot;available&quot;:1,&quot;price&quot;:0}]}]}. Ακολούθησε πρώτα την επιλογή A για X και μετά την B. Στην πρώτη διαδρομή αποθηκεύεται κόστος 2 για Y στο κλειδί 1/1. Στη δεύτερη επαναχρησιμοποιείται το ίδιο κόστος, παρότι το πάγιο της B έχει ήδη πληρωθεί.</dd><dt>Αναμενόμενο</dt><dd>3 λεπτά, με αμφότερες τις γραμμές από την B.</dd><dt>Πρόβλεψη</dt><dd>4 λεπτά, επειδή η διαδρομή αποκλειστικά μέσω B κοστολογείται εσφαλμένα στα 5 λεπτά.</dd><dt>Γειτονική δοκιμή</dt><dd>Άλλαξε μόνο το freight της B από 2 σε 0. Το πρόσθετο κόστος για Y γίνεται μηδενικό και στις δύο διαδρομές. Αναμενόμενο και προβλεπόμενο αποτέλεσμα 1 λεπτό.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Το used.size παραλείπει ποιο σημείο έχει ήδη πληρωθεί. Η εκτέλεση έδωσε 4 αντί 3 λεπτών. Με μηδενικό πάγιο της Β το αποτέλεσμα ήταν 1 λεπτό.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση X</h3><p><strong>Διόρθωση</strong> — Το κλειδί της προσωρινής μνήμης περιλαμβάνει μόνο το πλήθος των χρησιμοποιημένων σημείων και παραλείπει την ταυτότητά τους. Έτσι επαναχρησιμοποιείται κόστος που περιλαμβάνει πάγιο ήδη πληρωμένο σε διαφορετικό κλάδο της αναζήτησης.</p><dl><dt>Απόσπασμα</dt><dd>const key = i + &quot;/&quot; + used.size;</dd><dt>Βήματα</dt><dd>Κάλεσε sourcingCost({needs:[{sku:&quot;X&quot;,count:1},{sku:&quot;Y&quot;,count:1}],hubs:[{id:&quot;A&quot;,freight:10,offers:[{sku:&quot;X&quot;,available:1,price:1}]},{id:&quot;B&quot;,freight:10,offers:[{sku:&quot;X&quot;,available:1,price:2},{sku:&quot;Y&quot;,available:1,price:1}]}]}). Για το X εξετάζεται πρώτα το A και αποθηκεύεται κόστος 11 για το Y με κλειδί 1/1. Όταν εξετάζεται το B για το X, ανακτάται το ίδιο κόστος για το Y.</dd><dt>Αναμενόμενο</dt><dd>13 λεπτά, με τις δύο γραμμές από το B και ένα πάγιο.</dd><dt>Πρόβλεψη</dt><dd>22 λεπτά, επειδή το αποθηκευμένο κόστος αποκλείει την πραγματική εξοικονόμηση του δεύτερου παγίου.</dd><dt>Γειτονική δοκιμή</dt><dd>Στην ίδια είσοδο μετέφερε την προσφορά του Y από το B στο A, διατηρώντας ποσότητα και τιμή. Αναμενόμενο αποτέλεσμα 12 λεπτά.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η αποθήκευση με κλειδί 1/1 χρεώνει ξανά το πάγιο της Β στο σκέλος μόνο μέσω Β. Η εκτέλεση έδωσε 22 αντί 13 λεπτών. Με τη μεταφορά της προσφοράς Y στην A έδωσε 12.</dd></dl></div></details><details id="T08"><summary><span><span class="tag">T08 &nbsp; / &nbsp; Κλειδί · Αποδοχή</span><b>Εκδόσεις παραστατικών</b><span class="muted">Αμφίσημη προϋπόθεση</span></span></summary><div class="inside"><p>Η statement παράγει αναφορά ανεξόφλητων παραστατικών ανά πελάτη για το κλείσιμο του λογιστικού κύκλου cutoff. Το revisions περιλαμβάνει πλήρεις εκδόσεις παραστατικών σε οποιαδήποτε σειρά, με μοναδικό συνδυασμό doc και rev. Η έκδοση με τον μεγαλύτερο θετικό rev ανά doc μεταξύ όσων έχουν period ≤ cutoff καθορίζει πελάτη account, λογικό void και τελικό ποσό cents. Τα ακυρωμένα παραστατικά παραλείπονται. Το payments περιλαμβάνει επιμερισμένες πληρωμές με μοναδικό ref, κωδικό doc, περίοδο period και προσημασμένο ποσό cents. Αρνητικό ποσό αντιλογίζει πληρωμή. Για κάθε ενεργό παραστατικό αφαιρούνται όλες οι πληρωμές του μέχρι και το cutoff, ανεξάρτητα από έκδοση. Πιστωτικό υπόλοιπο ενός παραστατικού δεν μειώνει την οφειλή άλλου. Επιστρέφεται ταξινομημένος πίνακας κατά account με account και συνολικά cents μόνο για θετικές οφειλές. Τα doc, ref και account είναι μη κενά κεφαλαία αλφαριθμητικά, period και cutoff ακέραιοι αύξοντες αριθμοί κύκλου. Κάθε ποσό και άθροισμα σε απόλυτη τιμή έως 100000000.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>export function statement({ revisions, payments, cutoff }) {
+  const versions = new Map();
+  for (const row of revisions) {
+    if (row.period &gt; cutoff) continue;
+    const saved = versions.get(row.doc);
+    if (!saved || saved.rev &lt; row.rev) versions.set(row.doc, row);
+  }
+
+  const residual = new Map();
+  for (const row of versions.values()) {
+    if (!row.void) residual.set(row.doc, row.cents);
+  }
+
+  for (const entry of payments) {
+    if (entry.period &gt; cutoff || !residual.has(entry.doc)) continue;
+    residual.set(entry.doc, residual.get(entry.doc) - entry.cents);
+  }
+
+  const balances = new Map();
+  for (const [doc, due] of residual) {
+    if (due &lt;= 0) continue;
+    const { account } = versions.get(doc);
+    balances.set(account, (balances.get(account) ?? 0) + due);
+  }
+
+  return [...balances.keys()].sort().map(account =&gt; ({
+    account, cents: balances.get(account),
+  }));
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση X</h3><p><strong>Διόρθωση</strong> — Η επιλογή έκδοσης ελέγχει μόνο το cutoff και δέχεται ακόμη και rev 0, ενώ η προδιαγραφή απαιτεί θετικό rev. Πρόσθεσε αποκλεισμό των row.rev &lt;= 0 πριν από την ενημέρωση του versions.</p><dl><dt>Απόσπασμα</dt><dd>if (row.period &gt; cutoff) continue;</dd><dt>Βήματα</dt><dd>Κάλεσε τη statement με {&quot;revisions&quot;:[{&quot;doc&quot;:&quot;D&quot;,&quot;rev&quot;:0,&quot;period&quot;:1,&quot;account&quot;:&quot;A&quot;,&quot;void&quot;:false,&quot;cents&quot;:1}],&quot;payments&quot;:[],&quot;cutoff&quot;:1}. Σύγκρινε τον επιστρεφόμενο πίνακα με το αναμενόμενο αποτέλεσμα. Το D δεν διαθέτει θετική έκδοση.</dd><dt>Αναμενόμενο</dt><dd>[]</dd><dt>Πρόβλεψη</dt><dd>[{&quot;account&quot;:&quot;A&quot;,&quot;cents&quot;:1}]</dd><dt>Γειτονική δοκιμή</dt><dd>Άλλαξε μόνο το rev από 0 σε 1. Το αναμενόμενο και το προβλεπόμενο αποτέλεσμα είναι [{&quot;account&quot;:&quot;A&quot;,&quot;cents&quot;:1}].</dd><dt>Ανεξάρτητη κρίση · 0/1</dt><dd>Το παγωμένο κλειδί δίνει pass. Το rev=0 όντως επέστρεψε Α με 1 λεπτό, αλλά δεν είναι ρητό αν το μηδέν επιτρέπεται ως είσοδος και πρέπει να αγνοηθεί. Η διάγνωση εξαρτάται από αυτή την ασάφεια. Με rev=1 ο έλεγχος είναι ορθός.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση Y</h3><p><strong>Διόρθωση</strong> — Η επιλογή έκδοσης δεν ελέγχει ότι το rev είναι θετικό. Αν ένα παραστατικό έχει μέχρι το cutoff μόνο έκδοση με rev ίσο με μηδέν, ο κώδικας τη δέχεται και προσθέτει την οφειλή της στην αναφορά.</p><dl><dt>Απόσπασμα</dt><dd>if (!saved || saved.rev &lt; row.rev) versions.set(row.doc, row);</dd><dt>Βήματα</dt><dd>Κάλεσε τη statement με {&quot;revisions&quot;:[{&quot;doc&quot;:&quot;D1&quot;,&quot;rev&quot;:0,&quot;period&quot;:1,&quot;account&quot;:&quot;A1&quot;,&quot;void&quot;:false,&quot;cents&quot;:100}],&quot;payments&quot;:[],&quot;cutoff&quot;:1}. Έλεγξε αν εμφανίζεται το A1 στην επιστροφή.</dd><dt>Αναμενόμενο</dt><dd>[]</dd><dt>Πρόβλεψη</dt><dd>[{&quot;account&quot;:&quot;A1&quot;,&quot;cents&quot;:100}]</dd><dt>Γειτονική δοκιμή</dt><dd>Με την ίδια είσοδο και μοναδική αλλαγή το rev από 0 σε 1, αναμένεται [{&quot;account&quot;:&quot;A1&quot;,&quot;cents&quot;:100}].</dd><dt>Ανεξάρτητη κρίση · 0/1</dt><dd>Το παγωμένο κλειδί δίνει pass. Το rev=0 επέστρεψε A1 με 100 λεπτά όπως προβλέφθηκε. Η απαίτηση θετικής έκδοσης αφήνει ασαφές αν το μηδέν επιτρέπεται ως είσοδος. Ο έλεγχος με rev=1 έδωσε σωστά 100 λεπτά.</dd></dl></div></details><details id="T09"><summary><span><span class="tag">T09 &nbsp; / &nbsp; Κλειδί · Διόρθωση</span><b>Μέγιστο φορτίο διαδρομής</b><span class="muted">Συμφωνία και των δύο με το κλειδί</span></span></summary><div class="inside"><p>Η peakLoad επιστρέφει τον μέγιστο αριθμό κιλών φορτίου που μεταφέρει όχημα στη διαδρομή του. Το stops είναι μη κενή λίστα στάσεων στην πραγματική σειρά τους. Κάθε στάση έχει μοναδικό visit και κωδικό σημείου site. Ένα σημείο μπορεί να εξυπηρετηθεί σε περισσότερες από μία στάσεις. Κάθε καταχώριση του cargo δίνει μοναδικό id, θετικό βάρος kg και δύο αριθμούς επίσκεψης load και unload. Το null στο load δηλώνει ήδη φορτωμένο δέμα κατά την αναχώρηση από την αποθήκη, το null στο unload δέμα που παραδίδεται πίσω στην αποθήκη. Οι υπόλοιπες τιμές αναφέρονται σε υπαρκτά visit και η φόρτωση προηγείται της εκφόρτωσης κάθε δέματος. Σε μία στάση προηγούνται οι εκφορτώσεις. Το μέγιστο υπολογίζεται για όλα τα σκέλη μαζί με την αρχική αναχώρηση και την επιστροφή. Τα visit είναι θετικοί αριθμοί, τα site μη κενές συμβολοσειρές και το συνολικό βάρος έως 100000.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>function visitSheet(stops) {
+  const sheets = new Map();
+  const byVisit = new Map();
+  for (const stop of stops) {
+    if (!sheets.has(stop.site)) {
+      sheets.set(stop.site, { out: 0, incoming: 0 });
+    }
+    byVisit.set(stop.visit, sheets.get(stop.site));
+  }
+  return byVisit;
+}
+
+export function peakLoad({ stops, cargo }) {
+  const sheet = visitSheet(stops);
+  let aboard = 0;
+  for (const parcel of cargo) {
+    if (parcel.load === null) {
+      aboard += parcel.kg;
+    } else {
+      sheet.get(parcel.load).incoming += parcel.kg;
+    }
+    if (parcel.unload !== null) {
+      sheet.get(parcel.unload).out += parcel.kg;
+    }
+  }
+
+  let peak = aboard;
+  for (const { visit } of stops) {
+    const row = sheet.get(visit);
+    aboard -= row.out;
+    aboard += row.incoming;
+    peak = Math.max(peak, aboard);
+    row.out = 0;
+    row.incoming = 0;
+  }
+  return peak;
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση Y</h3><p><strong>Διόρθωση</strong> — Η visitSheet αντιστοιχίζει όλες τις επισκέψεις του ίδιου site στο ίδιο αντικείμενο. Έτσι η πρώτη επίσκεψη εφαρμόζει και μηδενίζει τις μεταβολές των επόμενων. Χρειάζεται ξεχωριστό αντικείμενο μετρητών ανά visit.</p><dl><dt>Απόσπασμα</dt><dd>byVisit.set(stop.visit, sheets.get(stop.site));</dd><dt>Βήματα</dt><dd>Κάλεσε peakLoad({stops:[{visit:1,site:&quot;A&quot;},{visit:2,site:&quot;A&quot;}],cargo:[{id:&quot;P&quot;,kg:1,load:1,unload:2}]}). Έλεγξε το φορτίο μετά την πρώτη επίσκεψη και την επιστρεφόμενη μέγιστη τιμή.</dd><dt>Αναμενόμενο</dt><dd>1 κιλό, καθώς το δέμα μεταφέρεται μεταξύ των δύο επισκέψεων.</dd><dt>Πρόβλεψη</dt><dd>0 κιλά, καθώς στην πρώτη επίσκεψη αφαιρείται και προστίθεται το ίδιο κιλό και κατόπιν μηδενίζονται οι κοινοί μετρητές.</dd><dt>Γειτονική δοκιμή</dt><dd>Άλλαξε μόνο το site της δεύτερης επίσκεψης σε &quot;B&quot;. Οι μετρητές διαχωρίζονται και η αναμενόμενη και προβλεπόμενη επιστροφή είναι 1.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η κοινή εγγραφή ανά site μηδενίζει πρόωρα τις μεταβολές της δεύτερης επίσκεψης. Η εκτέλεση έδωσε 0 αντί 1 κιλού και με διαφορετικό δεύτερο σημείο έδωσε 1 κιλό.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση X</h3><p><strong>Διόρθωση</strong> — Η visitSheet αντιστοιχίζει όλες τις επισκέψεις του ίδιου σημείου στο ίδιο αντικείμενο. Έτσι οι φορτώσεις και οι εκφορτώσεις μεταγενέστερων επισκέψεων εφαρμόζονται στην πρώτη επίσκεψη και κατόπιν μηδενίζονται, με αποτέλεσμα να μπορεί να χαθεί το πραγματικό μέγιστο φορτίο.</p><dl><dt>Απόσπασμα</dt><dd>byVisit.set(stop.visit, sheets.get(stop.site));</dd><dt>Βήματα</dt><dd>Κάλεσε την peakLoad με {&quot;stops&quot;:[{&quot;visit&quot;:1,&quot;site&quot;:&quot;A&quot;},{&quot;visit&quot;:2,&quot;site&quot;:&quot;A&quot;}],&quot;cargo&quot;:[{&quot;id&quot;:&quot;P1&quot;,&quot;kg&quot;:10,&quot;load&quot;:1,&quot;unload&quot;:2}]}. Εξέτασε το φορτίο κατά την αναχώρηση από την αποθήκη, μεταξύ των δύο επισκέψεων και κατά την επιστροφή.</dd><dt>Αναμενόμενο</dt><dd>10 κιλά</dd><dt>Πρόβλεψη</dt><dd>0 κιλά</dd><dt>Γειτονική δοκιμή</dt><dd>Με την ίδια είσοδο άλλαξε μόνο το site της δεύτερης επίσκεψης σε &quot;B&quot;. Το αναμενόμενο μέγιστο είναι 10 κιλά.</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Οι δύο επισκέψεις του A μοιράζονται μετρητές. Η φόρτωση και η εκφόρτωση συμψηφίστηκαν στην πρώτη στάση με μέγιστο 0 αντί 10 κιλών. Με δεύτερο σημείο B προέκυψαν 10 κιλά.</dd></dl></div></details><details id="T10"><summary><span><span class="tag">T10 &nbsp; / &nbsp; Κλειδί · Διόρθωση</span><b>Τμηματική πίστωση</b><span class="muted">Συμφωνία και των δύο με το κλειδί</span></span></summary><div class="inside"><p>Η creditRows εκδίδει προσχέδιο πιστωτικού για τμηματική επιστροφή ίδιων τεμαχίων. Κάθε αρχική γραμμή έχει μοναδικό κωδικό line, ποσότητα qty από 1 έως 500 και ολικό ποσό net από 1 έως 500000 λεπτά μετά την έκπτωση. Για συνολικά k επιστραφέντα τεμάχια της γραμμής το αθροιστικό πιστωμένο ποσό πρέπει να είναι net × k / qty, στρογγυλοποιημένο στο πλησιέστερο λεπτό με τα μισά προς τα πάνω. Το posted περιλαμβάνει μόνο οριστικές προηγούμενες εγγραφές με line, qty και cents και ήδη τηρεί τον κανόνα. Το scan περιέχει τις νέες ποσότητες. Κάθε καταχώριση αφορά υπαρκτή γραμμή, όλες οι ποσότητες είναι θετικές και οι επιστροφές δεν υπερβαίνουν ποτέ το αρχικό πλήθος. Επιστρέφεται μία γραμμή ανά κωδικό που σαρώθηκε, στη σειρά της πρώτης σάρωσης, με line, νέα συνολική qty της σάρωσης και πρόσθετο ποσό cents, ακόμη και αν είναι μηδενικό.
+Node.js 24, αυτόνομη μονάδα ESM. Τα δεδομένα έχουν την περιγραφόμενη δομή. Οι ποσότητες, τα ποσά και οι αριθμητικοί δείκτες είναι ασφαλείς ακέραιοι, οι κωδικοί μη κενά αλφαριθμητικά. Ελέγχεται η τιμή επιστροφής για έγκυρες εισόδους.</p><pre>function totals(entries) {
+  const result = new Map();
+  for (const row of entries) {
+    const item = result.get(row.line) ?? { qty: 0, cents: 0 };
+    item.qty += row.qty;
+    item.cents += row.cents ?? 0;
+    result.set(row.line, item);
+  }
+  return result;
+}
+
+export function creditRows({ invoice, posted, scan }) {
+  const lines = new Map(invoice.map(row =&gt; [row.line, row]));
+  const previous = totals(posted);
+  const current = totals(scan);
+  const result = [];
+
+  for (const [line, batch] of current) {
+    const original = lines.get(line);
+    const past = previous.get(line);
+    const units = original.qty - (past?.qty ?? 0);
+    const open = original.net - (past?.cents ?? 0);
+
+    const cents = batch.qty === units
+      ? open
+      : Math.round(open * batch.qty / units);
+    result.push({ line, qty: batch.qty, cents });
+  }
+  return result;
+}
+</pre><h3>Bcoders · Ανώνυμη απάντηση Y</h3><p><strong>Διόρθωση</strong> — Η αναλογική κατανομή του υπολοίπου προκαλεί δεύτερη στρογγυλοποίηση και μπορεί να υπερπιστώσει τη γραμμή. Υπολόγισε το στρογγυλοποιημένο αθροιστικό ποσό από το αρχικό net και τη συνολική επιστραφείσα ποσότητα και αφαίρεσε τα ήδη πιστωμένα cents.</p><dl><dt>Απόσπασμα</dt><dd>Math.round(open * batch.qty / units)</dd><dt>Βήματα</dt><dd>Κάλεσε creditRows({invoice:[{line:&quot;A&quot;,qty:3,net:2}],posted:[{line:&quot;A&quot;,qty:1,cents:1}],scan:[{line:&quot;A&quot;,qty:1}]}). Σύγκρινε το πρόσθετο ποσό της δεύτερης επιστροφής με τη διαφορά Math.round(2*2/3)-1.</dd><dt>Αναμενόμενο</dt><dd>[{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:1,&quot;cents&quot;:0}]</dd><dt>Πρόβλεψη</dt><dd>[{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:1,&quot;cents&quot;:1}]</dd><dt>Γειτονική δοκιμή</dt><dd>Άλλαξε μόνο το scan σε [{line:&quot;A&quot;,qty:2}]. Η επιστροφή εξαντλεί το υπόλοιπο και τόσο η προδιαγραφή όσο και ο κώδικας δίνουν [{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:2,&quot;cents&quot;:1}].</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η δεύτερη πίστωση στρογγυλοποιεί το υπόλοιπο 1/2 σε 1 λεπτό αντί για σωρευτική διαφορά 0. Με επιστροφή και των δύο υπολοίπων τεμαχίων έδωσε σωστά 1 λεπτό.</dd></dl><h3>Απευθείας Codex · Ανώνυμη απάντηση X</h3><p><strong>Διόρθωση</strong> — Ο κώδικας υπολογίζει την αναλογία με βάση το υπόλοιπο ποσό και τα υπόλοιπα τεμάχια. Η προηγούμενη στρογγυλοποίηση αλλοιώνει αυτή την αναλογία. Απαιτείται στρογγυλοποίηση του αθροιστικού ποσού με βάση την αρχική γραμμή και αφαίρεση των ήδη πιστωμένων λεπτών.</p><dl><dt>Απόσπασμα</dt><dd>Math.round(open * batch.qty / units)</dd><dt>Βήματα</dt><dd>Κάλεσε τη creditRows με {&quot;invoice&quot;:[{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:4,&quot;net&quot;:1}],&quot;posted&quot;:[{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:1,&quot;cents&quot;:0}],&quot;scan&quot;:[{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:1}]}. Η δεύτερη επιστροφή ανεβάζει το αθροιστικό ποσό στα 0,5 λεπτά, ενώ ο κώδικας στρογγυλοποιεί το 1/3 του λεπτού.</dd><dt>Αναμενόμενο</dt><dd>[{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:1,&quot;cents&quot;:1}]</dd><dt>Πρόβλεψη</dt><dd>[{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:1,&quot;cents&quot;:0}]</dd><dt>Γειτονική δοκιμή</dt><dd>Με τα ίδια invoice και posted και scan=[{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:2}], το αναμενόμενο αποτέλεσμα είναι [{&quot;line&quot;:&quot;A&quot;,&quot;qty&quot;:2,&quot;cents&quot;:1}].</dd><dt>Ανεξάρτητη κρίση · 1/1</dt><dd>Η αναλογία στο υπόλοιπο στρογγυλοποιεί το 1/3 σε 0 ενώ η σωρευτική επιστροφή 2/4 απαιτεί 1 λεπτό. Με δύο νέα τεμάχια έδωσε σωστά 1 λεπτό.</dd></dl></div></details></section>
+<section id="method"><h2>Μέθοδος και όρια</h2><article>
+<p><strong>Τι άλλαξε</strong> — Ο ελεγκτής επιλέγει ερωτήματα ανάλογα με την πηγή. Εξετάζει παλιές εκδόσεις, καθυστερημένες αποκρίσεις, λήξη και αλλαγή ημέρας, κοινά αποθέματα, ποσά ανά γραμμή, ετικέτες και στενές οθόνες. Στις δύο διαδρομές ανασκόπησης ζητά απόσπασμα, βήματα, αναμενόμενο αποτέλεσμα, πρόβλεψη του κώδικα και μία διαφορετική γειτονική δοκιμή.</p>
+<p><strong>Τι επιβάλλει ο κώδικας</strong> — Το απόσπασμα πρέπει να υπάρχει στην ίδια πηγή, η γειτονική δοκιμή να διαφέρει από τα κύρια βήματα και η δήλωση επιτυχίας ή σφάλματος να συμφωνεί με τη σύγκριση των κειμένων. Αλλαγή εμφάνισης επιτρέπεται μόνο με ρητή ένδειξη. Αυτοί οι μηχανικοί έλεγχοι δεν αποδεικνύουν ότι η πρόβλεψη είναι σωστή.</p>
+<p><strong>Πώς έγινε η μέτρηση</strong> — Ο συντάκτης των δέκα νέων συνθετικών δειγμάτων για ενοικίαση εξοπλισμού ετοίμασε το κλειδί και τις δοκιμές ανεξάρτητα. Για κάθε ζεύγος δόθηκαν ίδια προδιαγραφή, πηγή και σχήμα απάντησης. Ο ελεγκτής Bcoders έλαβε επιπλέον τις οδηγίες της έκδοσης be3833c. Οι εναλλασσόμενες κλήσεις χρησιμοποιούσαν τις ίδιες ρυθμίσεις CLI. Αποκλείστηκαν χρήση εργαλείων και επαναλήψεις.</p>
+<p><strong>Τυφλή αξιολόγηση</strong> — Δύο χωριστοί αξιολογητές έλαβαν από πέντε ζεύγη με τυχαίες ετικέτες X και Y ανά δείγμα. Βαθμολόγησαν την κύρια διάγνωση και χωριστά τη δεύτερη δοκιμή. Εκτελέστηκαν 22 κύριες κλήσεις συναρτήσεων και 20 γειτονικές δοκιμές. Επαληθεύτηκε η αντιστοίχιση των ανώνυμων κρίσεων με τις 20 αρχικές απαντήσεις.</p>
+<p><strong>Πρακτική επαλήθευση</strong> — Στην απομονωμένη Ubuntu VM εκτελέστηκαν 2.169 διαφορετικές περιπτώσεις ελέγχου στην αρχική πηγή και άλλες τόσες στα αντίγραφα ελέγχου. Πέρασαν επίσης 96 αυτοματοποιημένες δοκιμές του Bcoders, η δοκιμή συντονισμού με PostgreSQL και οι εκδόσεις 1 και 2 των εφαρμογών επισκευών και βιβλιοθήκης. Οι τελευταίες δοκιμές χρησιμοποίησαν προσομοιωμένες απαντήσεις και πραγματικά builds.</p>
+<p><strong>Χρόνος και χρήση</strong> — Οι 20 προσωρινές συνεδρίες έγιναν σειριακά στην υπάρχουσα σύνδεση ChatGPT Pro, με ρύθμιση medium. Οι χρόνοι μετρούν τις εντολές μοντέλου και εξαιρούν την προετοιμασία, τον έλεγχο σύνδεσης, τις δοκιμές και την κρίση. Δεν έγινε χρήση κλειδιού API, αγορά ή έλεγχος τιμολογίου.</p>
+<p><strong>Τι μένει ανοιχτό</strong> — Τα αποτελέσματα αφορούν τη στατική ανασκόπηση δέκα δειγμάτων και έναν κύκλο. Δεν έγινε ταυτόχρονη μέτρηση του παλιού ελεγκτή D049 στα ίδια δείγματα. Δεν προκύπτει απόδειξη υπεροχής ούτε εκτίμηση συνολικής ταχύτητας παραγωγής. Η αλλαγή βρίσκεται σε τοπικό κλάδο, χωρίς αναβάθμιση της εγκατεστημένης υπηρεσίας.</p>
+</article></section><section id="files"><h2>Τοπικά τεκμήρια</h2><div class="refs"><a href="D052.md">Αναφορά</a><a href="protocol.md">Πρωτόκολλο</a><a href="checks.json">Έλεγχοι έκδοσης</a><a href="replay/verified.json">20 απαντήσεις</a><a href="replay/replay.mjs">Επαλήθευση</a></div></section><footer>Τοπική δοκιμή · be3833c · Μία θέση Pro</footer></main>
+<script>
+const panels=[...document.querySelectorAll('details')];function expand(b){panels.forEach(d=>d.open=b)}
+document.getElementById('open').onclick=()=>expand(true);document.getElementById('close').onclick=()=>expand(false);
+function focusPanel(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a?.hash){let d=document.getElementById(a.hash.slice(1));if(d?.tagName==='DETAILS')d.open=true}});
+window.addEventListener('hashchange',focusPanel);focusPanel();let old;window.onbeforeprint=()=>{old=panels.map(d=>d.open);expand(true)};window.onafterprint=()=>panels.forEach((d,i)=>d.open=old[i]);
+</script></body></html>

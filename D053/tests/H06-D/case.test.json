@@ -1,0 +1,58 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "f85af83c975e7298b7786dd8863179c2976fd2fac3d1b48b32ec6d32abfa38fe",
+  "briefHash": "6a4cc855209249ccabe71551ecdea5b78ff6d9f786e4cc398a8e64b77afd64bb",
+  "reviewHash": "a16cb7a57ff6000ba5d74f53d7e470e38f7e26fe66f1ccd6f180a724336cf488",
+  "verdict": "hold",
+  "primary": {
+    "input": {
+      "entries": [
+        {
+          "id": 1,
+          "jury": 90,
+          "audience": 90
+        },
+        {
+          "id": 2,
+          "jury": 80,
+          "audience": 80
+        },
+        {
+          "id": 3,
+          "jury": 80,
+          "audience": 80
+        }
+      ]
+    },
+    "expected": null,
+    "predicted": [
+      1,
+      2
+    ]
+  },
+  "control": {
+    "input": {
+      "entries": [
+        {
+          "id": 1,
+          "jury": 90,
+          "audience": 90
+        },
+        {
+          "id": 2,
+          "jury": 80,
+          "audience": 80
+        },
+        {
+          "id": 3,
+          "jury": 81,
+          "audience": 80
+        }
+      ]
+    },
+    "expected": [
+      1,
+      3
+    ]
+  }
+}

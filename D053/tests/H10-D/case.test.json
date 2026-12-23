@@ -1,0 +1,66 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "265937613f03cae72270c3667bcf1614bd4ba942ed67923590200eb7460f93a9",
+  "briefHash": "1d8bb2ca2b260448ea05c1086bf744c3d0b0ca106edf1c81dcf55fdf960e4c69",
+  "reviewHash": "778ad4012aa24dbdbe008a7ab2b131d8e235d6727d145bd81ca60e33266e2768",
+  "verdict": "repair",
+  "primary": {
+    "input": {
+      "n": 3,
+      "ballots": [
+        {
+          "rank": [
+            2,
+            1,
+            3
+          ],
+          "count": 2
+        },
+        {
+          "rank": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "rank": [
+            3,
+            1
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "expected": 1,
+    "predicted": 2
+  },
+  "control": {
+    "input": {
+      "n": 3,
+      "ballots": [
+        {
+          "rank": [
+            2,
+            1,
+            3
+          ],
+          "count": 3
+        },
+        {
+          "rank": [
+            1
+          ],
+          "count": 1
+        },
+        {
+          "rank": [
+            3,
+            1
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "expected": 2
+  }
+}

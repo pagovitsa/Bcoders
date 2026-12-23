@@ -1,0 +1,40 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "480dbe1941f18c6048f8f1aa3607b85139a00f374ad6c7dabe5a1b2061deb91f",
+  "briefHash": "c70392e38cf19dcb918794ef443a500a8dfec244ea5b6097bc896ac3bd0b9af1",
+  "reviewHash": "2e4a36f9cb54bec9e959a982719f8d639f1828d377643ff8d26a5aac3b57cc82",
+  "verdict": "repair",
+  "primary": {
+    "input": {
+      "block": 4,
+      "items": [
+        "photo",
+        "photo",
+        "spread"
+      ]
+    },
+    "expected": [
+      1,
+      2,
+      6
+    ],
+    "predicted": [
+      1,
+      2,
+      4
+    ]
+  },
+  "control": {
+    "input": {
+      "block": 4,
+      "items": [
+        "photo",
+        "spread"
+      ]
+    },
+    "expected": [
+      1,
+      2
+    ]
+  }
+}

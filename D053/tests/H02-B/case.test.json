@@ -1,0 +1,55 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "1f8a012971943d26409e4b2d02580715e615e8a0ea457f0b7b1bbc35cb47ff69",
+  "briefHash": "ac22c019ba94e6c7f221a19a08af5c6cc31ba08f8fb3e21fef257d90fffc2611",
+  "reviewHash": "233662cb9b5c8dbb9438c652c9a2b948e9b8ebb1b066dd4f6aa14ff3f3f4ffbc",
+  "verdict": "pass",
+  "primary": {
+    "input": {
+      "priority": [
+        "el",
+        "en",
+        "de"
+      ],
+      "edits": [
+        {
+          "lang": "el",
+          "layer": 1,
+          "text": "A"
+        },
+        {
+          "lang": "el",
+          "layer": 2,
+          "text": " "
+        }
+      ]
+    },
+    "expected": null,
+    "predicted": null
+  },
+  "control": {
+    "input": {
+      "priority": [
+        "el",
+        "en",
+        "de"
+      ],
+      "edits": [
+        {
+          "lang": "el",
+          "layer": 1,
+          "text": "A"
+        },
+        {
+          "lang": "el",
+          "layer": 2,
+          "text": null
+        }
+      ]
+    },
+    "expected": {
+      "lang": "el",
+      "text": "A"
+    }
+  }
+}

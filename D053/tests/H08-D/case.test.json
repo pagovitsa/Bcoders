@@ -1,0 +1,66 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "52b5bf6e46766a7388272299040a955f36926e604da1dfabd89efb4f7f55915f",
+  "briefHash": "f783e2c42462a50994e32961d4fe68a44ca6724738c04cbc2f835bb0b2d9cc9d",
+  "reviewHash": "0bfe87e27b76f1794c408bd5ba77cff9b36a8f7c9312885fa171cbb12e7782e4",
+  "verdict": "repair",
+  "primary": {
+    "input": {
+      "lanes": 1,
+      "visitors": [
+        {
+          "at": 0,
+          "duration": 3,
+          "fast": false
+        },
+        {
+          "at": 1,
+          "duration": 1,
+          "fast": false
+        },
+        {
+          "at": 2,
+          "duration": 1,
+          "fast": true
+        }
+      ]
+    },
+    "expected": [
+      0,
+      4,
+      3
+    ],
+    "predicted": [
+      0,
+      3,
+      4
+    ]
+  },
+  "control": {
+    "input": {
+      "lanes": 1,
+      "visitors": [
+        {
+          "at": 0,
+          "duration": 3,
+          "fast": false
+        },
+        {
+          "at": 1,
+          "duration": 1,
+          "fast": false
+        },
+        {
+          "at": 1,
+          "duration": 1,
+          "fast": true
+        }
+      ]
+    },
+    "expected": [
+      0,
+      4,
+      3
+    ]
+  }
+}

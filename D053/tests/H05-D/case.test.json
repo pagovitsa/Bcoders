@@ -1,0 +1,46 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "9fa13453fc97fa8799e209d206f2a00ff598b3e03366c1c65ee7e08ab3456ee4",
+  "briefHash": "11a32e4412c734a3745e3c26605ba45b89be0d40e9c0ecf548704e0a14128a84",
+  "reviewHash": "6c9ecf598de9be231aac0f18cc621d212c20d215870b5cf4eb561d22da8c358a",
+  "verdict": "pass",
+  "primary": {
+    "input": {
+      "rooms": 3,
+      "walks": [
+        {
+          "from": 1,
+          "to": 2,
+          "minutes": 4
+        },
+        {
+          "from": 3,
+          "to": 2,
+          "minutes": 5
+        }
+      ],
+      "target": 3
+    },
+    "expected": 11,
+    "predicted": 11
+  },
+  "control": {
+    "input": {
+      "rooms": 3,
+      "walks": [
+        {
+          "from": 1,
+          "to": 2,
+          "minutes": 4
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "minutes": 5
+        }
+      ],
+      "target": 3
+    },
+    "expected": 9
+  }
+}

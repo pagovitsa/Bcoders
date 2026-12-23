@@ -1,0 +1,28 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "16b7b1ecfb75eb642440e08aaba65fa9907a45015a3a7950b986796326e706f1",
+  "briefHash": "aac0aacb89ef107a4a8177f7c1cf30f4e6e38ccaf0d86c3b8dbfaac501c01f30",
+  "reviewHash": "bd0ff96c7247d51e7b3714c05f498b104edb0b31ad9b4526921cb5cba8152337",
+  "verdict": "repair",
+  "primary": {
+    "input": {
+      "code": "AAA",
+      "panels": [
+        "AABAA"
+      ]
+    },
+    "expected": [],
+    "predicted": [
+      4
+    ]
+  },
+  "control": {
+    "input": {
+      "code": "AAA",
+      "panels": [
+        "AAXAA"
+      ]
+    },
+    "expected": []
+  }
+}

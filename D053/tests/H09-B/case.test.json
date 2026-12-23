@@ -1,0 +1,24 @@
+{
+  "format": "solve-json-v1",
+  "sourceHash": "5fa5f74af5e0fae23f72322477bb14c796befd48a6c6c8315d200634b1747d9c",
+  "briefHash": "75b8579407ed4c2f0dd6f1c0acf5eea7d69dc7156564950a94fe34e8940c6bad",
+  "reviewHash": "776923998fd5492bbc41aa4b0704a248cd0e19144e171a905ff90649ea31075d",
+  "verdict": "hold",
+  "primary": {
+    "input": {
+      "adults": 10,
+      "ages": [],
+      "members": 0
+    },
+    "expected": null,
+    "predicted": 9600
+  },
+  "control": {
+    "input": {
+      "adults": 11,
+      "ages": [],
+      "members": 0
+    },
+    "expected": 10560
+  }
+}
