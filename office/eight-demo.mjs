@@ -102,7 +102,9 @@ async function demonstrate(project,version) {
  })
  await answer(id,'critique','critique',req=>{
   assert.equal(hash(req.previous),sourceHash)
-  return {verdict:'pass',finding:'Προσομοίωση ανασκόπησης πηγαίου κώδικα. Απαιτείται λειτουργικός έλεγχος.',reproduce:evidence}
+  return {verdict:'pass',finding:'Προσομοίωση ανασκόπησης πηγαίου κώδικα. Απαιτείται λειτουργικός έλεγχος.',
+   reproduce:evidence,anchor:req.previous.trim().slice(0,40),expected:'demo',predicted:'demo',
+   control:'Χωρίς ενέργεια διατηρείται η αρχική κατάσταση.'}
  })
  const job=await take(id,'quality')
  const x=job.context

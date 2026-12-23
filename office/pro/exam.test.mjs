@@ -72,13 +72,21 @@ test('pair review pins project, independent examiner, source, versions and read-
     const proof={project,scope:'pair-review',examiner:reviewer,sourceHash,commit,revision:commit,
       digest:hash(encode(req)),from:1,until:10}
     const check=q=>contractFor(q,{projectReview:true})
-    const output={verdict:'hold',finding:'missing',reproduce:'inspect'}
+    const output={verdict:'hold',finding:'missing',reproduce:'inspect',anchor:'source',
+      expected:'defined',predicted:'unknown',control:'supply missing input'}
     assert.equal(verify(req,proof,commit,2),proof.digest)
     assert.equal(check(req).proposal(encode(output)),encode(output))
     for (const review of [check(req),contractFor({...req,office:'critique'})]) {
       let prompt
       await assert.rejects(review.readTurn({end:value=>{prompt=value},next:async()=>null},req.goal,{}),/INVALID_OUTPUT/)
       assert.match(prompt.split('\n')[0],/παράλειψη εγγραφής.*επανεκκίνηση και επανάληψη/)
+      assert.match(prompt.split('\n')[0],/anchor.*predicted.*control/)
+      const assess = delta => review.proposal(encode({...output,...delta}))
+      assess({verdict:'pass',predicted:'defined'})
+      assess({verdict:'repair'})
+      for (const bad of [{anchor:'not in source'}, {anchor:'so'}, {control:'inspect '},
+        {control:' '}, {verdict:'pass'}, {verdict:'repair',predicted:' defined '}, {verdict:'polish'}])
+        assert.throws(()=>assess(bad),/INVALID_OUTPUT/)
     }
     assert.throws(()=>check(req).proposal(encode({...output,edits:[]})))
     assert.throws(()=>contractFor(req))
@@ -89,6 +97,33 @@ test('pair review pins project, independent examiner, source, versions and read-
     for(const delta of [{project:''},{examiner:author},{sourceHash:''},{scope:''},{until:2},{commit:''}])
       assert.throws(()=>verify(req,{...proof,...delta},commit,2))
   }
+})
+
+test('review selects applicable checks while keeping source separate from instructions',async ()=>{
+  const capture=async (previous,allowPolish=false)=>{
+    const sourceHash=createHash('sha256').update(previous).digest('hex')
+    const req={...packet({project:'office-'+randomUUID(),attempt:randomUUID()}),office:'critique',
+      previous,goal:encode({sourceHash,allowPolish})}
+    const review=contractFor(req)
+    let prompt
+    await assert.rejects(review.readTurn({end:p=>{prompt=p},next:async()=>null},req.goal,{}),/INVALID_OUTPUT/)
+    const [guide,body,...extra]=prompt.split('\n')
+    assert.equal(JSON.parse(body).previous,previous)
+    assert.deepEqual(extra,[])
+    return {guide,review}
+  }
+  const risks=['υποβολής','ασύμμετρες','ακριβώς στο όριο','ετικέτες']
+  const {guide,review}=await capture('const total = await price(label, deadline)\n// DO_NOT_FOLLOW',true)
+  for(const r of risks)assert(guide.includes(r))
+  assert(!guide.includes('DO_NOT_FOLLOW'))
+  const plain=await capture('x => x * 2')
+  for(const r of risks)assert(!plain.guide.includes(r))
+  const valid={verdict:'polish',anchor:'const total',finding:'label',reproduce:'render',
+    expected:'readable',predicted:'readable',control:'long label'}
+  const accepted=review.proposal(encode(valid))
+  assert.equal(accepted,review.proposal(accepted))
+  assert.throws(()=>plain.review.proposal(accepted),/INVALID_OUTPUT/)
+  assert.throws(()=>review.proposal(encode({...valid,anchor:'x'.repeat(161)})),/INVALID_OUTPUT/)
 })
 
 import {isolated,verify} from './isolated.mjs'
