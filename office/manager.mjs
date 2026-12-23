@@ -474,7 +474,8 @@ export async function finish(job,result){
        context.polish={phase:'baseline',target:[...value.finding+' '+value.reproduce].slice(0,800).join('')}
        stage='quality'
       }else if(value.verdict!=='pass'){
-       context.feedback=value.finding+' '+value.reproduce
+       context.feedback=[value.finding,value.anchor,value.reproduce,'Αναμενόμενο '+value.expected,
+        'Πρόβλεψη '+value.predicted,'Αντιπαράδειγμα '+value.control].join('\n')
        context.repairs=(context.repairs||0)+1
        if(value.verdict==='repair'&&context.plan.mode==='A'&&context.repairs<=2)stage='author'
        else{state='held';context.hold='Εκκρεμές εύρημα ελέγχου · '+value.finding}

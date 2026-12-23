@@ -88,6 +88,8 @@ const answer=async(stage,data)=>{
  if(stage==='manager')assert.equal(req.office,'director')
  if(stage==='lead1')assert(!req.goal.includes('lead0-only'))
  if(stage==='synthesis')assert(!req.goal.includes('"role"'))
+ if(stage==='critique')data={anchor:req.previous.trim().slice(0,40),expected:'1',
+  predicted:data.verdict==='repair'?'0':'1',control:'Χωρίς κλικ η τιμή μένει 0.',...data}
  const source=contractFor(req).proposal(JSON.stringify(data))
  await finish(j,{allowed:true,started:true,source,thread:randomUUID(),after:{allowed:true,reasons:[]}})
  assert.equal((await one(pool,'SELECT active_ai FROM control')).active_ai,null)

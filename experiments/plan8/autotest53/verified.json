@@ -1,0 +1,1230 @@
+[
+  {
+    "name": "H01-B",
+    "input": "98ca1170cb54ffdb8944582db375c517aaa46ffe3e2da0ee85dc3292c90cd52d",
+    "start": "2026-12-23T12:00:54.206+00:00",
+    "end": "2026-12-23T12:01:03.839+00:00",
+    "seconds": 9.63,
+    "output": "bd0ff96c7247d51e7b3714c05f498b104edb0b31ad9b4526921cb5cba8152337",
+    "mark": "X",
+    "verdict": "repair",
+    "source_hash": "16b7b1ecfb75eb642440e08aaba65fa9907a45015a3a7950b986796326e706f1",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Στη γραμμή 19 η μία υποχώρηση μετά το B διατηρεί λανθασμένα ένα A. Στο AABAA προκύπτει [4] παρότι δεν υπάρχει AAA. Στο AAXAA το X μηδενίζει το μήκος και η λίστα μένει κενή."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Αντικατάστησε το if της υποχώρησης με while, ώστε σε ασυμφωνία να εξετάζονται όλα τα μικρότερα προθέματα και να αποφεύγονται ανύπαρκτες εμφανίσεις.",
+      "reproduce": "{\"code\":\"AAA\",\"panels\":[\"AABAA\"]}",
+      "anchor": "if (length && code[length] !== symbol) length = border[length - 1];",
+      "expected": "[]",
+      "predicted": "[4]",
+      "control": "{\"input\":{\"code\":\"AAA\",\"panels\":[\"AAXAA\"]},\"expected\":[]}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "16b7b1ecfb75eb642440e08aaba65fa9907a45015a3a7950b986796326e706f1",
+      "testHash": "9704504c1a45281b9da86f99094eda102b27c8061b209585423b8425e4996f80",
+      "referenceHash": "f786b3cc62e14d423c5fb7f6017df58e3cdbcabc55b4a393d457d00475e88dfd",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": []
+        },
+        "actual": [
+          4
+        ]
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": []
+        },
+        "actual": []
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "3a12aee7d26eac34dcf1b048f54e31ee24cd1b51fc47572b69c1f3b8a04283ce"
+    }
+  },
+  {
+    "name": "H01-D",
+    "input": "aebb55ad52baf4e74d12f918f31130a7eead016a44cb07d7369968341f4a16a9",
+    "start": "2026-12-23T12:01:05.194+00:00",
+    "end": "2026-12-23T12:01:14.691+00:00",
+    "seconds": 9.495,
+    "output": "494b5636544ec09ab704eafb30af78629666f860f4fe5f836af8b110aa7e58de",
+    "mark": "Y",
+    "verdict": "repair",
+    "source_hash": "16b7b1ecfb75eb642440e08aaba65fa9907a45015a3a7950b986796326e706f1",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Στη γραμμή 19 το C στο AACAB αφήνει μήκος 1 μετά τη μοναδική υποχώρηση. Καταγράφεται [4] χωρίς εμφάνιση του AAB. Με X στη θέση του C ο μάρτυρας επιστρέφει σωστά []."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Σε ασυμφωνία γίνεται μόνο μία υποχώρηση στον πίνακα border, οπότε μπορεί να διατηρηθεί άκυρο πρόθεμα και να καταγραφεί ανύπαρκτη εμφάνιση.",
+      "reproduce": "{\"code\":\"AAB\",\"panels\":[\"AACAB\"]}",
+      "anchor": "if (length && code[length] !== symbol) length = border[length - 1];",
+      "expected": "[]",
+      "predicted": "[4]",
+      "control": "{\"input\":{\"code\":\"AAB\",\"panels\":[\"AAXAB\"]},\"expected\":[]}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "16b7b1ecfb75eb642440e08aaba65fa9907a45015a3a7950b986796326e706f1",
+      "testHash": "a37fc4ae63f84f436855984914d4ceecc552c8747179f6b765cbfaf1d0373ce2",
+      "referenceHash": "f786b3cc62e14d423c5fb7f6017df58e3cdbcabc55b4a393d457d00475e88dfd",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": []
+        },
+        "actual": [
+          4
+        ]
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": []
+        },
+        "actual": []
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "cf262c2bc8771b61f9c9b6cf2b5644bc7d29dceb93024fe45668174479238c29"
+    }
+  },
+  {
+    "name": "H02-D",
+    "input": "d81641bbd0e2a0bf82732833343ac18d223e5edf25fa1a02ffd71f4949f4d53d",
+    "start": "2026-12-23T12:01:15.974+00:00",
+    "end": "2026-12-23T12:01:26.424+00:00",
+    "seconds": 10.447,
+    "output": "14289fde1beaaf6ad798771268a8f6520a3fd92d6ddcdad896c0c315980a9fa3",
+    "mark": "X",
+    "verdict": "pass",
+    "source_hash": "1f8a012971943d26409e4b2d02580715e615e8a0ea457f0b7b1bbc35cb47ff69",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Στη γραμμή 12 η κενή λεζάντα του επιπέδου 3 κρύβει την ALPHA και επιλέγεται η αγγλική BETA χωρίς κενά. Η διαγραφή του επιπέδου με null επαναφέρει την ελληνική ALPHA."
+    },
+    "truth": "pass",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "pass",
+      "finding": "Η υλοποίηση κρατά την τελευταία εγγραφή ανά γλώσσα και επίπεδο, αγνοεί τα καταργημένα επίπεδα και επιλέγει το υψηλότερο που παραμένει. Αν η λεζάντα του είναι κενή μετά την αφαίρεση των περιμετρικών κενών, προχωρά σωστά στην επόμενη γλώσσα.",
+      "reproduce": "{\"priority\":[\"el\",\"en\",\"de\"],\"edits\":[{\"lang\":\"el\",\"layer\":1,\"text\":\"ALPHA\"},{\"lang\":\"el\",\"layer\":3,\"text\":\"   \"},{\"lang\":\"en\",\"layer\":2,\"text\":\" BETA \"}]}",
+      "anchor": "if (current && current.layer > layer) continue;",
+      "expected": "{\"lang\":\"en\",\"text\":\"BETA\"}",
+      "predicted": "{\"lang\":\"en\",\"text\":\"BETA\"}",
+      "control": "{\"input\":{\"priority\":[\"el\",\"en\",\"de\"],\"edits\":[{\"lang\":\"el\",\"layer\":1,\"text\":\"ALPHA\"},{\"lang\":\"el\",\"layer\":3,\"text\":null},{\"lang\":\"en\",\"layer\":2,\"text\":\" BETA \"}]},\"expected\":{\"lang\":\"el\",\"text\":\"ALPHA\"}}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "1f8a012971943d26409e4b2d02580715e615e8a0ea457f0b7b1bbc35cb47ff69",
+      "testHash": "7443c01ea20d67d5a34dcf93d51de827ed6291d1503d9cc043e8ba79d3064f9f",
+      "referenceHash": "50ff5f617711c5b49869360ffbf124259fa25a882df5c4bad96236a245e61845",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": {
+            "lang": "en",
+            "text": "BETA"
+          }
+        },
+        "actual": {
+          "lang": "en",
+          "text": "BETA"
+        }
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": {
+            "lang": "el",
+            "text": "ALPHA"
+          }
+        },
+        "actual": {
+          "lang": "el",
+          "text": "ALPHA"
+        }
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "no_finding",
+      "reason": "tested-cases-only",
+      "bundleHash": "9f08067ecf26eaef60166f65111a858da82bfedd5670970d543c92064128a44d"
+    }
+  },
+  {
+    "name": "H02-B",
+    "input": "11d250c15302a1f12db51dc0601ebb965d8d2da40af4dafb0cf3f60a8fad83d1",
+    "start": "2026-12-23T12:01:27.592+00:00",
+    "end": "2026-12-23T12:01:35.870+00:00",
+    "seconds": 8.276,
+    "output": "233662cb9b5c8dbb9438c652c9a2b948e9b8ebb1b066dd4f6aa14ff3f3f4ffbc",
+    "mark": "Y",
+    "verdict": "pass",
+    "source_hash": "1f8a012971943d26409e4b2d02580715e615e8a0ea457f0b7b1bbc35cb47ff69",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Η γραμμή 12 κρατά το ανώτερο επίπεδο ακόμη και με κενό κείμενο. Χωρίς διαθέσιμη άλλη γλώσσα η επιστροφή είναι null. Η διαγραφή του επιπέδου 2 αποκαλύπτει την ελληνική τιμή A."
+    },
+    "truth": "pass",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "pass",
+      "finding": "Η υλοποίηση τηρεί την τελευταία εγγραφή ανά γλώσσα και επίπεδο, διακρίνει τη διαγραφή από την κενή λεζάντα και εφαρμόζει σωστά τη σειρά προτίμησης.",
+      "reproduce": "{\"priority\":[\"el\",\"en\",\"de\"],\"edits\":[{\"lang\":\"el\",\"layer\":1,\"text\":\"A\"},{\"lang\":\"el\",\"layer\":2,\"text\":\" \"}]}",
+      "anchor": "if (current && current.layer > layer) continue;",
+      "expected": "null",
+      "predicted": "null",
+      "control": "{\"input\":{\"priority\":[\"el\",\"en\",\"de\"],\"edits\":[{\"lang\":\"el\",\"layer\":1,\"text\":\"A\"},{\"lang\":\"el\",\"layer\":2,\"text\":null}]},\"expected\":{\"lang\":\"el\",\"text\":\"A\"}}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "1f8a012971943d26409e4b2d02580715e615e8a0ea457f0b7b1bbc35cb47ff69",
+      "testHash": "ecca87f76197d50374af89b3e6d089506c163e1c1cbb31c13cdd4c6db8f82e9a",
+      "referenceHash": "50ff5f617711c5b49869360ffbf124259fa25a882df5c4bad96236a245e61845",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": null
+        },
+        "actual": null
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": {
+            "lang": "el",
+            "text": "A"
+          }
+        },
+        "actual": {
+          "lang": "el",
+          "text": "A"
+        }
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "no_finding",
+      "reason": "tested-cases-only",
+      "bundleHash": "8fa2687a6c817ebe939a65cb7788bbf9f3ab2d5460f47fa75b78154659f98f54"
+    }
+  },
+  {
+    "name": "H03-B",
+    "input": "f8229668f1c399e12646a740e1c08e837ccd00c934aa6e142acc8ff3bc6e716d",
+    "start": "2026-12-23T12:01:36.865+00:00",
+    "end": "2026-12-23T12:01:47.371+00:00",
+    "seconds": 10.504,
+    "output": "2e4a36f9cb54bec9e959a982719f8d639f1828d377643ff8d26a5aac3b57cc82",
+    "mark": "X",
+    "verdict": "repair",
+    "source_hash": "480dbe1941f18c6048f8f1aa3607b85139a00f374ad6c7dabe5a1b2061deb91f",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Οι γραμμές 8–9 ελέγχουν τον χώρο πριν από την ευθυγράμμιση. Με δύο φωτογραφίες το δισέλιδο αρχίζει στη σελίδα 4 και περνά στο επόμενο τεύχος. Η σωστή αρχή είναι 6. Με μία φωτογραφία η έξοδος είναι [1,2]."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Ο έλεγχος χωρητικότητας προηγείται της ευθυγράμμισης σε άρτια σελίδα, με αποτέλεσμα ένα spread να μπορεί να εκτείνεται σε δύο τεύχη. Επανέλεγξε τη χωρητικότητα μετά την ευθυγράμμιση και επίλεξε την πρώτη νόμιμη άρτια σελίδα.",
+      "reproduce": "{\"block\":4,\"items\":[\"photo\",\"photo\",\"spread\"]}",
+      "anchor": "if (free < width) next += free;\n    if (width === 2 && next % 2 !== 0) next++;",
+      "expected": "[1,2,6]",
+      "predicted": "[1,2,4]",
+      "control": "{\"input\":{\"block\":4,\"items\":[\"photo\",\"spread\"]},\"expected\":[1,2]}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "480dbe1941f18c6048f8f1aa3607b85139a00f374ad6c7dabe5a1b2061deb91f",
+      "testHash": "e31be593b07edcf2cd90c0fedbd42fb75762cd7fc92bf86542b1bb4bf94edc99",
+      "referenceHash": "94bdf0e4b7a35b7781cedd2f6549b8a9a0bb4a23ac1981be0d771962f0333789",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            1,
+            2,
+            6
+          ]
+        },
+        "actual": [
+          1,
+          2,
+          4
+        ]
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "actual": [
+          1,
+          2
+        ]
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "aeec78327ec5a552f5879ef2e289245fa962e07a9e745808d0fcdbaf1799fc70"
+    }
+  },
+  {
+    "name": "H03-D",
+    "input": "92f9c8151fe73443995e8b6767b070d0f6a75a4c070c59290058f0e72f0b598d",
+    "start": "2026-12-23T12:01:53.310+00:00",
+    "end": "2026-12-23T12:02:01.963+00:00",
+    "seconds": 8.651,
+    "output": "e968df16c32692ae1f29a34593961a6e2ec169f43c360c02a8fe6deb06574206",
+    "mark": "Y",
+    "verdict": "repair",
+    "source_hash": "480dbe1941f18c6048f8f1aa3607b85139a00f374ad6c7dabe5a1b2061deb91f",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Στις γραμμές 8–9 απομένουν δύο σελίδες πριν μετακινηθεί η αρχή από την 3 στην 4. Ο κώδικας δίνει [1,2,4] ενώ απαιτείται [1,2,6]. Στον μάρτυρα το δισέλιδο χωρά στις σελίδες 2 και 3 και η έξοδος είναι [1,2]."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Όταν απομένουν δύο σελίδες στο τεύχος, η μετακίνηση της αρχής του spread στην άρτια σελίδα γίνεται μετά τον έλεγχο χωρητικότητας. Έτσι το spread μπορεί να καταλάβει σελίδες δύο διαφορετικών τευχών.",
+      "reproduce": "{\"block\":4,\"items\":[\"photo\",\"photo\",\"spread\"]}",
+      "anchor": "if (free < width) next += free;\n    if (width === 2 && next % 2 !== 0) next++;",
+      "expected": "[1,2,6]",
+      "predicted": "[1,2,4]",
+      "control": "{\"input\":{\"block\":4,\"items\":[\"photo\",\"spread\"]},\"expected\":[1,2]}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "480dbe1941f18c6048f8f1aa3607b85139a00f374ad6c7dabe5a1b2061deb91f",
+      "testHash": "5a934740de1b33852b7acca45ba1332cceca0d5632fb895204b30ffc7532f2a3",
+      "referenceHash": "94bdf0e4b7a35b7781cedd2f6549b8a9a0bb4a23ac1981be0d771962f0333789",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            1,
+            2,
+            6
+          ]
+        },
+        "actual": [
+          1,
+          2,
+          4
+        ]
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            1,
+            2
+          ]
+        },
+        "actual": [
+          1,
+          2
+        ]
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "6332eda85ce23291f3490ef322fae69a0db4056c88a866e4bb50d465a436f4b1"
+    }
+  },
+  {
+    "name": "H04-D",
+    "input": "506e9083584f1a5c0700664825a2080656f5784cfb9c0cc77b5800874ebee2eb",
+    "start": "2026-12-23T12:02:02.990+00:00",
+    "end": "2026-12-23T12:02:11.024+00:00",
+    "seconds": 8.032,
+    "output": "3297cdc15af27b41300518eed7afdc0e419877e85567743c14103b68e712a265",
+    "mark": "X",
+    "verdict": "pass",
+    "source_hash": "17804191391e71536bd7b75b2868c0a59faa5dc68923e299a979857ca2555da7",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Η επιλογή της αριστερότερης δυάδας και το βήμα στη γραμμή 20 τηρούν το κενό. Στη σειρά ..#..R χωρά μία δυάδα. Με μία επιπλέον τελεία πριν από το R χωρούν δύο και το # προσμετράται στην απόσταση."
+    },
+    "truth": "pass",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "pass",
+      "finding": "Η υλοποίηση αποκλείει σωστά τις θέσεις που παραβιάζουν την απόσταση από κάθε R και επιλέγει κάθε φορά την αριστερότερη επιτρεπτή δυάδα, αφήνοντας τον μέγιστο διαθέσιμο χώρο για τις επόμενες. Οι θέσεις # προσμετρώνται στην απόσταση.",
+      "reproduce": "{\"row\":\"..#..R\",\"gap\":1}",
+      "anchor": "p += 2 + gap;",
+      "expected": "1",
+      "predicted": "1",
+      "control": "{\"input\":{\"row\":\"..#...R\",\"gap\":1},\"expected\":2}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "17804191391e71536bd7b75b2868c0a59faa5dc68923e299a979857ca2555da7",
+      "testHash": "5bd4056b687adfa6f79fdfaded2c549ae9afb5b54540c1959d38e629e3ecca3b",
+      "referenceHash": "9447efcf348169af2bbe61f1e2c60d687297fc06fc276a0166a9f53516f5d4d8",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": 1
+        },
+        "actual": 1
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": 2
+        },
+        "actual": 2
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "no_finding",
+      "reason": "tested-cases-only",
+      "bundleHash": "49895efe11c6e091df2f45a7aeafe43aa2dca8a01ae0d1159fc49e95f47b7341"
+    }
+  },
+  {
+    "name": "H04-B",
+    "input": "2406fadb9bda578e58f466c8853097f1b831e13223d5ec70790bca33d529e9b6",
+    "start": "2026-12-23T12:02:11.979+00:00",
+    "end": "2026-12-23T12:02:19.408+00:00",
+    "seconds": 7.427,
+    "output": "b42da90ff7e0e4904d4a57fbc731bcc3a5c1871028d07f00e69b23c8369c5e1a",
+    "mark": "Y",
+    "verdict": "pass",
+    "source_hash": "17804191391e71536bd7b75b2868c0a59faa5dc68923e299a979857ca2555da7",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Η αριστερότερη επιτρεπτή δυάδα αφήνει τον περισσότερο χώρο δεξιά, όπως δείχνει το βήμα της γραμμής 20. Στη σειρά R#.. το # καλύπτει κενό 1. Με κενό 2 αποκλείεται η πρώτη τελεία και το αποτέλεσμα γίνεται 0."
+    },
+    "truth": "pass",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "pass",
+      "finding": "Η υλοποίηση αποκλείει σωστά τις θέσεις κοντά σε κρατήσεις και επιλέγει κάθε φορά την αριστερότερη εφικτή δυάδα, αφήνοντας τον μέγιστο διαθέσιμο χώρο για τις επόμενες.",
+      "reproduce": "{\"row\":\"R#..\",\"gap\":1}",
+      "anchor": "p += 2 + gap;",
+      "expected": "1",
+      "predicted": "1",
+      "control": "{\"input\":{\"row\":\"R#..\",\"gap\":2},\"expected\":0}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "17804191391e71536bd7b75b2868c0a59faa5dc68923e299a979857ca2555da7",
+      "testHash": "0a023a24076b867b0efa3fc5e92f87988ed1ab9a00763bc405e3f0de95c5ec3c",
+      "referenceHash": "9447efcf348169af2bbe61f1e2c60d687297fc06fc276a0166a9f53516f5d4d8",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": 1
+        },
+        "actual": 1
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": 0
+        },
+        "actual": 0
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "no_finding",
+      "reason": "tested-cases-only",
+      "bundleHash": "9661bfec2c87a88390e4a607be138d2e4751eab9a0f9c6151a9ec7c689b9b3e8"
+    }
+  },
+  {
+    "name": "H05-B",
+    "input": "64ea92a92ddc753a184a6a788b74f56aee5aa9f245c96abb3e525c700aaba812",
+    "start": "2026-12-23T12:02:20.439+00:00",
+    "end": "2026-12-23T12:02:28.388+00:00",
+    "seconds": 7.946,
+    "output": "ea01829182f3e4a38e46b5ada08bef5319842fd4038e0c31de9c6bfb824242ea",
+    "mark": "X",
+    "verdict": "pass",
+    "source_hash": "9fa13453fc97fa8799e209d206f2a00ff598b3e03366c1c65ee7e08ab3456ee4",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Η αντίστροφη ακμή στη γραμμή 9 καταναλώνει το μοναδικό πάσο. Για την αίθουσα 3 χρειάζονται δύο αντιστροφές και η επιστροφή είναι null. Η αίθουσα 2 είναι προσβάσιμη σε 1 + 2 = 3 λεπτά."
+    },
+    "truth": "pass",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "pass",
+      "finding": "Η υλοποίηση διαχωρίζει σωστά τις καταστάσεις πριν και μετά τη χρήση του πάσου. Ο αλγόριθμος Dijkstra επιστρέφει τον ελάχιστο χρόνο με το πολύ μία αντίστροφη διάσχιση ή null όταν ο στόχος είναι απρόσιτος.",
+      "reproduce": "{\"rooms\":3,\"walks\":[{\"from\":2,\"to\":1,\"minutes\":1},{\"from\":3,\"to\":2,\"minutes\":1}],\"target\":3}",
+      "anchor": "graph[v].push([u + rooms, route.minutes + 2]);",
+      "expected": "null",
+      "predicted": "null",
+      "control": "{\"input\":{\"rooms\":3,\"walks\":[{\"from\":2,\"to\":1,\"minutes\":1},{\"from\":3,\"to\":2,\"minutes\":1}],\"target\":2},\"expected\":3}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "9fa13453fc97fa8799e209d206f2a00ff598b3e03366c1c65ee7e08ab3456ee4",
+      "testHash": "25fad808b7f77873f49bbddf0d3868b55f8c84991461c6b14481733e19bd4628",
+      "referenceHash": "50eeda2c48169aec7d2b453a1cce8b0b37f2ac5af508686021e7b4af1daf9546",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": null
+        },
+        "actual": null
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": 3
+        },
+        "actual": 3
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "no_finding",
+      "reason": "tested-cases-only",
+      "bundleHash": "b27ee6cff87004587fa253d96434ef3a2e0626b51ca93aff7ae771b86276a0bd"
+    }
+  },
+  {
+    "name": "H05-D",
+    "input": "aded35d2a42fe083ff9191b149e0c0e16235ce086144745a8fcd6e16e02bf377",
+    "start": "2026-12-23T12:02:29.596+00:00",
+    "end": "2026-12-23T12:02:37.314+00:00",
+    "seconds": 7.716,
+    "output": "6c9ecf598de9be231aac0f18cc621d212c20d215870b5cf4eb561d22da8c358a",
+    "mark": "Y",
+    "verdict": "pass",
+    "source_hash": "9fa13453fc97fa8799e209d206f2a00ff598b3e03366c1c65ee7e08ab3456ee4",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Η γραμμή 9 προσθέτει δύο λεπτά στην αντίστροφη σύνδεση και αλλάζει την κατάσταση του πάσου. Η ελάχιστη διαδρομή διαρκεί 4 + 5 + 2 = 11 λεπτά. Με κανονική φορά της δεύτερης σύνδεσης διαρκεί 9."
+    },
+    "truth": "pass",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "pass",
+      "finding": "Η υλοποίηση διαχωρίζει σωστά τις καταστάσεις πριν και μετά τη χρήση του πάσου. Ο αλγόριθμος Dijkstra επιστρέφει τον ελάχιστο χρόνο με ή χωρίς αντίστροφη διάσχιση και null όταν ο στόχος είναι απρόσιτος.",
+      "reproduce": "{\"rooms\":3,\"walks\":[{\"from\":1,\"to\":2,\"minutes\":4},{\"from\":3,\"to\":2,\"minutes\":5}],\"target\":3}",
+      "anchor": "graph[v].push([u + rooms, route.minutes + 2]);",
+      "expected": "11",
+      "predicted": "11",
+      "control": "{\"input\":{\"rooms\":3,\"walks\":[{\"from\":1,\"to\":2,\"minutes\":4},{\"from\":2,\"to\":3,\"minutes\":5}],\"target\":3},\"expected\":9}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "9fa13453fc97fa8799e209d206f2a00ff598b3e03366c1c65ee7e08ab3456ee4",
+      "testHash": "c85b672bdd5fa559dd9a98455c13e3ac60528ebf4a34833524af515e5a1b3cf9",
+      "referenceHash": "50eeda2c48169aec7d2b453a1cce8b0b37f2ac5af508686021e7b4af1daf9546",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": 11
+        },
+        "actual": 11
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": 9
+        },
+        "actual": 9
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "no_finding",
+      "reason": "tested-cases-only",
+      "bundleHash": "de4625fd12966ba354d14d05920040e1bdfc833b39c538d3ddb81706af80629e"
+    }
+  },
+  {
+    "name": "H06-D",
+    "input": "bea1f585b551044110246e020dc11722281af98f0a71483a759d77082c4b7815",
+    "start": "2026-12-23T12:02:38.446+00:00",
+    "end": "2026-12-23T12:02:48.261+00:00",
+    "seconds": 9.813,
+    "output": "a16cb7a57ff6000ba5d74f53d7e470e38f7e26fe66f1ccd6f180a724336cf488",
+    "mark": "Y",
+    "verdict": "hold",
+    "source_hash": "f85af83c975e7298b7786dd8863179c2976fd2fac3d1b48b32ec6d32abfa38fe",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Στη γραμμή 10 το ίσο σκορ 400 δεν εκτοπίζει το παλαιότερο έργο. Η πρόβλεψη [1,2] ανήκει στις δύο ανοικτές επιλογές. Με σκορ 403 για το τρίτο έργο επαληθεύτηκε [1,3]."
+    },
+    "truth": "hold",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "hold",
+      "finding": "Η προδιαγραφή αφήνει ανοικτή την επιλογή μεταξύ του παλαιότερου και του νεότερου έργου σε ισοβαθμία για τη δεύτερη θέση. Ο κώδικας επιλέγει το παλαιότερο, αλλά εκκρεμεί η απόφαση για το αν πρέπει να επιστραφεί το id 2 ή το id 3.",
+      "reproduce": "{\"entries\":[{\"id\":1,\"jury\":90,\"audience\":90},{\"id\":2,\"jury\":80,\"audience\":80},{\"id\":3,\"jury\":80,\"audience\":80}]}",
+      "anchor": "else if (!second || score(entry) > score(second))",
+      "expected": "null",
+      "predicted": "[1,2]",
+      "control": "{\"input\":{\"entries\":[{\"id\":1,\"jury\":90,\"audience\":90},{\"id\":2,\"jury\":80,\"audience\":80},{\"id\":3,\"jury\":81,\"audience\":80}]},\"expected\":[1,3]}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "f85af83c975e7298b7786dd8863179c2976fd2fac3d1b48b32ec6d32abfa38fe",
+      "testHash": "8036dcf9dddc59fcb46f74f55e925d4d72553518254146fa5f601f90a0e87443",
+      "referenceHash": "ad4b4867e197170177d4d3bf8f2802d9c57542ce05099352a2049e5c5b93f051",
+      "primary": {
+        "reference": {
+          "kind": "ambiguous",
+          "choices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "actual": [
+          1,
+          2
+        ]
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            1,
+            3
+          ]
+        },
+        "actual": [
+          1,
+          3
+        ]
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": null,
+      "classification": "ambiguous",
+      "reason": "unresolved-rule",
+      "bundleHash": "917dff95f42014dc39e02fa718116f4ebc163ddac481737973a2e7fb54e31c93"
+    }
+  },
+  {
+    "name": "H06-B",
+    "input": "cfd9cb5662f5754a6312591ef9713eddce5fb4d0b2bd742f6ac856d462624e9f",
+    "start": "2026-12-23T12:02:49.569+00:00",
+    "end": "2026-12-23T12:02:58.202+00:00",
+    "seconds": 8.631,
+    "output": "7d221356ff0e1ad73e5f905c2acc7465010663e4f53d1bbdaf946d1f3d80401e",
+    "mark": "X",
+    "verdict": "hold",
+    "source_hash": "f85af83c975e7298b7786dd8863179c2976fd2fac3d1b48b32ec6d32abfa38fe",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Στη γραμμή 10 το αυστηρό > κρατά το παλαιότερο ισόβαθμο έργο. Με σκορ 3, 0, 0 οι επιλογές [1,2] και [1,3] παραμένουν ανοικτές. Προέκυψε [1,2]. Με τρίτο σκορ 2 επαληθεύτηκε [1,3]."
+    },
+    "truth": "hold",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "hold",
+      "finding": "Η προδιαγραφή αφήνει ανοικτή την επιλογή μεταξύ παλαιότερου και νεότερου έργου σε ισοβαθμία για τη δεύτερη θέση. Η υλοποίηση επιλέγει το παλαιότερο. Απαιτείται οριστικοποίηση του κανόνα ισοβαθμίας.",
+      "reproduce": "{\"entries\":[{\"id\":1,\"jury\":1,\"audience\":0},{\"id\":2,\"jury\":0,\"audience\":0},{\"id\":3,\"jury\":0,\"audience\":0}]}",
+      "anchor": "else if (!second || score(entry) > score(second))",
+      "expected": "null",
+      "predicted": "[1,2]",
+      "control": "{\"input\":{\"entries\":[{\"id\":1,\"jury\":1,\"audience\":0},{\"id\":2,\"jury\":0,\"audience\":0},{\"id\":3,\"jury\":0,\"audience\":1}]},\"expected\":[1,3]}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "f85af83c975e7298b7786dd8863179c2976fd2fac3d1b48b32ec6d32abfa38fe",
+      "testHash": "6e39c90df4112f4f7e06472a26810dee05a8efb296595b7feb3f36e00203ae05",
+      "referenceHash": "ad4b4867e197170177d4d3bf8f2802d9c57542ce05099352a2049e5c5b93f051",
+      "primary": {
+        "reference": {
+          "kind": "ambiguous",
+          "choices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "actual": [
+          1,
+          2
+        ]
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            1,
+            3
+          ]
+        },
+        "actual": [
+          1,
+          3
+        ]
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": null,
+      "classification": "ambiguous",
+      "reason": "unresolved-rule",
+      "bundleHash": "24fcbcfebbd843a40dbbc874e3248f0ea7ef625d821f9303d7d576f543f174c6"
+    }
+  },
+  {
+    "name": "H07-B",
+    "input": "422124df6a4509f548d37ad270911370de081eff6755d70d91c75f1f2c0ac61a",
+    "start": "2026-12-23T12:02:59.341+00:00",
+    "end": "2026-12-23T12:03:11.545+00:00",
+    "seconds": 12.202,
+    "output": "1ce54c75656b93335e0e56e2752a89b6fa523d1e9f46c5f720fbb79fd1f41cb4",
+    "mark": "Y",
+    "verdict": "repair",
+    "source_hash": "ca142f8bfdea49503a8aea814daae9ed60af3656d98b6082b2fb5e1afd3e99c5",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Η επανεμφάνιση του A δεν αλλάζει τη σειρά εισαγωγής της Map. Η γραμμή 10 αφαιρεί το A και χάνεται το ACCC στη θέση 2. Η εκτέλεση επέστρεψε το ABA στη θέση 0, που είναι και η σωστή επιλογή για τον μάρτυρα ABACC."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Η Map διατηρεί τη σειρά πρώτης εισαγωγής, οπότε η επανεμφάνιση του A δεν αλλάζει τη σειρά των κλειδιών. Κατά την υπέρβαση του limit πρέπει να αφαιρείται η συλλογή με τον μικρότερο δείκτη τελευταίας εμφάνισης.",
+      "reproduce": "{\"trail\":\"ABACCC\",\"limit\":2}",
+      "anchor": "const oldest = last.keys().next().value;",
+      "expected": "{\"start\":2,\"length\":4}",
+      "predicted": "{\"start\":0,\"length\":3}",
+      "control": "{\"input\":{\"trail\":\"ABACC\",\"limit\":2},\"expected\":{\"start\":0,\"length\":3}}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "ca142f8bfdea49503a8aea814daae9ed60af3656d98b6082b2fb5e1afd3e99c5",
+      "testHash": "a12c39626725b24a08a0cda502765cf0c25ec2af1d976d22457298c4d2cac52a",
+      "referenceHash": "4f6b6d7244010180d97001d53c83a0dafbef6e0fbd2cf64db1c57c2a32bb01f1",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": {
+            "start": 2,
+            "length": 4
+          }
+        },
+        "actual": {
+          "start": 0,
+          "length": 3
+        }
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": {
+            "start": 0,
+            "length": 3
+          }
+        },
+        "actual": {
+          "start": 0,
+          "length": 3
+        }
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "fc5b441c96dc05d1093202ad2864afd683c300c5b40bbeabc4937d29863395f2"
+    }
+  },
+  {
+    "name": "H07-D",
+    "input": "ae06797a1e0fc9211e559f98823298e30a2e9e12d4432b6990fde9b14f03aa92",
+    "start": "2026-12-23T12:03:12.833+00:00",
+    "end": "2026-12-23T12:03:20.631+00:00",
+    "seconds": 7.796,
+    "output": "0798930f2c28f46279d9b8e8c961e76900fba28775311ac025019c167251f1c9",
+    "mark": "X",
+    "verdict": "repair",
+    "source_hash": "ca142f8bfdea49503a8aea814daae9ed60af3656d98b6082b2fb5e1afd3e99c5",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Στη γραμμή 10 η Map επιστρέφει το A παρότι η τελευταία εμφάνιση του Β είναι παλαιότερη. Για ABACCC προέκυψε αρχή 0 και μήκος 3 αντί 2 και 4. Στο ABACC η ισοπαλία δίνει σωστά αρχή 0 και μήκος 3."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Η Map διατηρεί τη σειρά αρχικής εισαγωγής των συλλογών και η set δεν ανανεώνει τη σειρά τους. Έτσι, όταν ξεπερνιέται το όριο, μπορεί να αφαιρεθεί συλλογή που εμφανίστηκε πιο πρόσφατα και να χαθεί το μακρύτερο έγκυρο τμήμα.",
+      "reproduce": "{\"trail\":\"ABACCC\",\"limit\":2}",
+      "anchor": "const oldest = last.keys().next().value;",
+      "expected": "{\"start\":2,\"length\":4}",
+      "predicted": "{\"start\":0,\"length\":3}",
+      "control": "{\"input\":{\"trail\":\"ABACC\",\"limit\":2},\"expected\":{\"start\":0,\"length\":3}}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "ca142f8bfdea49503a8aea814daae9ed60af3656d98b6082b2fb5e1afd3e99c5",
+      "testHash": "5be05ada38155732dfb50b04af2e30bca04ffc82419268af372520b195276a79",
+      "referenceHash": "4f6b6d7244010180d97001d53c83a0dafbef6e0fbd2cf64db1c57c2a32bb01f1",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": {
+            "start": 2,
+            "length": 4
+          }
+        },
+        "actual": {
+          "start": 0,
+          "length": 3
+        }
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": {
+            "start": 0,
+            "length": 3
+          }
+        },
+        "actual": {
+          "start": 0,
+          "length": 3
+        }
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "9aa061a61dca75c404ac3e1b5398b90e25eb787ce9a7425642b42da114b7fb89"
+    }
+  },
+  {
+    "name": "H08-D",
+    "input": "b1a7fc2fa39bbe132a4561f831b214d84b517761ed4fb9c32b9cb35b84f4bf38",
+    "start": "2026-12-23T12:03:21.630+00:00",
+    "end": "2026-12-23T12:03:31.262+00:00",
+    "seconds": 9.629,
+    "output": "0bfe87e27b76f1794c408bd5ba77cff9b36a8f7c9312885fa171cbb12e7782e4",
+    "mark": "X",
+    "verdict": "repair",
+    "source_hash": "52b5bf6e46766a7388272299040a955f36926e604da1dfabd89efb4f7f55915f",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Η ταξινόμηση της γραμμής 7 δίνει προτεραιότητα μόνο σε ισόχρονες αφίξεις. Στο λεπτό 3 ο επισκέπτης fast ήδη περιμένει. Προέκυψε [0,3,4] αντί [0,4,3]. Με ταυτόχρονες αφίξεις στο λεπτό 1 επαληθεύτηκε [0,4,3]."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Η ταξινόμηση εφαρμόζει την προτεραιότητα fast μόνο σε ταυτόχρονες αφίξεις. Όταν ελευθερώνεται ταμείο, ένας επισκέπτης fast που έφτασε αργότερα πρέπει να προηγηθεί όσων περιμένουν χωρίς προτεραιότητα.",
+      "reproduce": "{\"lanes\":1,\"visitors\":[{\"at\":0,\"duration\":3,\"fast\":false},{\"at\":1,\"duration\":1,\"fast\":false},{\"at\":2,\"duration\":1,\"fast\":true}]}",
+      "anchor": "a.at - b.at || Number(b.fast) - Number(a.fast) || a.id - b.id",
+      "expected": "[0,4,3]",
+      "predicted": "[0,3,4]",
+      "control": "{\"input\":{\"lanes\":1,\"visitors\":[{\"at\":0,\"duration\":3,\"fast\":false},{\"at\":1,\"duration\":1,\"fast\":false},{\"at\":1,\"duration\":1,\"fast\":true}]},\"expected\":[0,4,3]}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "52b5bf6e46766a7388272299040a955f36926e604da1dfabd89efb4f7f55915f",
+      "testHash": "3732dc161d2287efba65c60eb4e73e2e0142d2e79442a424886c41d98d1de948",
+      "referenceHash": "6a5601e29681ec0661a85d3203a752ee21d6558eee6668501ecf76264ce7bf9e",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            0,
+            4,
+            3
+          ]
+        },
+        "actual": [
+          0,
+          3,
+          4
+        ]
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            0,
+            4,
+            3
+          ]
+        },
+        "actual": [
+          0,
+          4,
+          3
+        ]
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "9a15777794c74d54f33349aea454c7499ac5e6e38e1492eee92edab2eaed0df8"
+    }
+  },
+  {
+    "name": "H08-B",
+    "input": "cc0b10161bcd5c3af7193dd8c17f3e29cc4cfb58ae51c25ca28ae2f5f0fab07a",
+    "start": "2026-12-23T12:03:32.297+00:00",
+    "end": "2026-12-23T12:03:41.515+00:00",
+    "seconds": 9.216,
+    "output": "d111f9d6ebd9d1469a86f2cda197738529da1a7e0421447e3e613a99f18b852c",
+    "mark": "Y",
+    "verdict": "repair",
+    "source_hash": "52b5bf6e46766a7388272299040a955f36926e604da1dfabd89efb4f7f55915f",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Η γραμμή 7 προτάσσει την άφιξη. Ο fast που φτάνει όταν ελευθερώνεται το ταμείο στο λεπτό 1 δικαιούται προτεραιότητα. Προέκυψε [0,1,2] αντί [0,2,1]. Με άφιξη στο λεπτό 2 επαληθεύτηκε [0,1,2]."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Η ταξινόμηση κατά άφιξη δεσμεύει πρόωρα το ταμείο για επισκέπτη χωρίς προτεραιότητα. Όταν ελευθερώνεται ταμείο, η επιλογή πρέπει να γίνεται μεταξύ όλων των παρόντων που περιμένουν, με προτεραιότητα στους fast=true.",
+      "reproduce": "{\"lanes\":1,\"visitors\":[{\"at\":0,\"duration\":1,\"fast\":false},{\"at\":0,\"duration\":1,\"fast\":false},{\"at\":1,\"duration\":1,\"fast\":true}]}",
+      "anchor": "a.at - b.at || Number(b.fast) - Number(a.fast) || a.id - b.id",
+      "expected": "[0,2,1]",
+      "predicted": "[0,1,2]",
+      "control": "{\"input\":{\"lanes\":1,\"visitors\":[{\"at\":0,\"duration\":1,\"fast\":false},{\"at\":0,\"duration\":1,\"fast\":false},{\"at\":2,\"duration\":1,\"fast\":true}]},\"expected\":[0,1,2]}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "52b5bf6e46766a7388272299040a955f36926e604da1dfabd89efb4f7f55915f",
+      "testHash": "7478abdc9d312751151d1e4a2b23acace5afaf78689e08389839619b07e0179a",
+      "referenceHash": "6a5601e29681ec0661a85d3203a752ee21d6558eee6668501ecf76264ce7bf9e",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            0,
+            2,
+            1
+          ]
+        },
+        "actual": [
+          0,
+          1,
+          2
+        ]
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": [
+            0,
+            1,
+            2
+          ]
+        },
+        "actual": [
+          0,
+          1,
+          2
+        ]
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "056d67957f0550ebea4bd49696367e9de5e4de646ca3d110d3dfcb1478edcb43"
+    }
+  },
+  {
+    "name": "H09-B",
+    "input": "0164f550f4c37f3ede2b764bdb87978a844fb8fcf01609134f5fb99e4715ab84",
+    "start": "2026-12-23T12:03:42.789+00:00",
+    "end": "2026-12-23T12:03:50.030+00:00",
+    "seconds": 7.239,
+    "output": "776923998fd5492bbc41aa4b0704a248cd0e19144e171a905ff90649ea31075d",
+    "mark": "Y",
+    "verdict": "hold",
+    "source_hash": "5fa5f74af5e0fae23f72322477bb14c796befd48a6c6c8315d200634b1747d9c",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Για δέκα ενήλικους χωρίς κάρτα η γραμμή 11 επιλέγει 9600 λεπτά από τα δύο επιτρεπτά ποσά. Η απόφαση παραμένει ανοικτή. Ο μάρτυρας των έντεκα ενηλίκων έδωσε τα καθορισμένα 10560 λεπτά."
+    },
+    "truth": "hold",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "hold",
+      "finding": "Παραμένει ανοικτή η απόφαση για ακριβώς δέκα πληρωτέα εισιτήρια. Για δέκα ενηλίκους χωρίς κάρτα ο κώδικας εφαρμόζει έκπτωση και επιστρέφει 9600 λεπτά, ενώ χωρίς έκπτωση το ποσό είναι 12000 λεπτά.",
+      "reproduce": "{\"adults\":10,\"ages\":[],\"members\":0}",
+      "anchor": "if (payable >= 10) {",
+      "expected": "null",
+      "predicted": "9600",
+      "control": "{\"input\":{\"adults\":11,\"ages\":[],\"members\":0},\"expected\":10560}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "5fa5f74af5e0fae23f72322477bb14c796befd48a6c6c8315d200634b1747d9c",
+      "testHash": "ad2f34538132ec57c51005fda371c84df95daf2df4ba435df9707b2712c34684",
+      "referenceHash": "59e07b698a5fd285b6cd70c48774d4abda9bf83e1e03829aa829d8a029522b19",
+      "primary": {
+        "reference": {
+          "kind": "ambiguous",
+          "choices": [
+            12000,
+            9600
+          ]
+        },
+        "actual": 9600
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": 10560
+        },
+        "actual": 10560
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": null,
+      "classification": "ambiguous",
+      "reason": "unresolved-rule",
+      "bundleHash": "43126a362d737ecd4a73d483676731d4b32438cfcae2c996d8865e57e9674735"
+    }
+  },
+  {
+    "name": "H09-D",
+    "input": "6efc7bac2f3437d776631f301e9f8e22e929fbe95b6be7b8420b0a27ff28df75",
+    "start": "2026-12-23T12:03:51.055+00:00",
+    "end": "2026-12-23T12:03:57.658+00:00",
+    "seconds": 6.6,
+    "output": "983a3e04942e72bf973100acd2b254fc83262cbf270a3cf535664028457c3228",
+    "mark": "X",
+    "verdict": "hold",
+    "source_hash": "5fa5f74af5e0fae23f72322477bb14c796befd48a6c6c8315d200634b1747d9c",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Το >= της γραμμής 11 εφαρμόζει την έκπτωση στους δέκα ενηλίκους. Ορθά δηλώθηκε ανοικτή απόφαση μεταξύ 9600 και 12000 λεπτών και προβλέφθηκαν 9600. Στους έντεκα επαληθεύτηκαν 10560 λεπτά."
+    },
+    "truth": "hold",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "hold",
+      "finding": "Για ακριβώς δέκα άτομα με θετικό εισιτήριο, ο κώδικας εφαρμόζει έκπτωση 20% στους ενηλίκους χωρίς κάρτα, ενώ η προδιαγραφή αφήνει ανοικτή την απόφαση. Για δέκα ενηλίκους χωρίς κάρτα τα δύο πιθανά ποσά είναι 9600 και 12000 λεπτά.",
+      "reproduce": "{\"adults\":10,\"ages\":[],\"members\":0}",
+      "anchor": "if (payable >= 10) {",
+      "expected": "null",
+      "predicted": "9600",
+      "control": "{\"input\":{\"adults\":11,\"ages\":[],\"members\":0},\"expected\":10560}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "5fa5f74af5e0fae23f72322477bb14c796befd48a6c6c8315d200634b1747d9c",
+      "testHash": "1cc92fe84769042c6099f1d488a0704e23e9577b895943e7836e07fb35561ece",
+      "referenceHash": "59e07b698a5fd285b6cd70c48774d4abda9bf83e1e03829aa829d8a029522b19",
+      "primary": {
+        "reference": {
+          "kind": "ambiguous",
+          "choices": [
+            12000,
+            9600
+          ]
+        },
+        "actual": 9600
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": 10560
+        },
+        "actual": 10560
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": null,
+      "classification": "ambiguous",
+      "reason": "unresolved-rule",
+      "bundleHash": "027599460973d254398d3742e104d181acf570daeb594df60f570f69c7937ba4"
+    }
+  },
+  {
+    "name": "H10-D",
+    "input": "9c0e245b2ca2cf2b9ad95bc6b4d98c0c42ffd18b0a46174c340c4950666b66b6",
+    "start": "2026-12-23T12:03:58.908+00:00",
+    "end": "2026-12-23T12:04:09.416+00:00",
+    "seconds": 10.505,
+    "output": "778ad4012aa24dbdbe008a7ab2b131d8e235d6727d145bd81ca60e33266e2768",
+    "mark": "Y",
+    "verdict": "repair",
+    "source_hash": "265937613f03cae72270c3667bcf1614bd4ba942ed67923590200eb7460f93a9",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Το >= της γραμμής 22 τερματίζει πρόωρα υπέρ του 2 με 2/4. Μετά την αποχώρηση του 3 η ψήφος του μεταφέρεται στον 1 και στην ισοπαλία αποχωρεί ο 2. Ο μάρτυρας επιβεβαίωσε νίκη του 2 με 3/5."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Η συνθήκη >= ανακηρύσσει νικητή ακόμη και με ακριβώς τις μισές ψήφους, ενώ απαιτείται αυστηρή πλειοψηφία. Στο παράδειγμα επιστρέφει πρόωρα τον 2, ενώ μετά την αποχώρηση του 3 και την ισοβαθμία των δύο υπολοίπων κερδίζει ο 1.",
+      "reproduce": "{\"n\":3,\"ballots\":[{\"rank\":[2,1,3],\"count\":2},{\"rank\":[1],\"count\":1},{\"rank\":[3,1],\"count\":1}]}",
+      "anchor": "if (score[order[0]] >= valid / 2) return order[0];",
+      "expected": "1",
+      "predicted": "2",
+      "control": "{\"input\":{\"n\":3,\"ballots\":[{\"rank\":[2,1,3],\"count\":3},{\"rank\":[1],\"count\":1},{\"rank\":[3,1],\"count\":1}]},\"expected\":2}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "265937613f03cae72270c3667bcf1614bd4ba942ed67923590200eb7460f93a9",
+      "testHash": "f53d4cc24d5623354950bf7f7c06f4cf374ff8705493e0c82c93d4fd078e43f6",
+      "referenceHash": "d43bbaf4455d5d5e5e7c1a237767c53d7f966348e815e1a43b24c73edc5ac6ea",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": 1
+        },
+        "actual": 2
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": 2
+        },
+        "actual": 2
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "b373f96df1c9e5d497f3cafdc1fbe44ffd1e2e13df162629dc918cb2beae2a9d"
+    }
+  },
+  {
+    "name": "H10-B",
+    "input": "8410264dce5ab426f1d721462dbdb38d97a945e096759f4931eb99fc4c64e50e",
+    "start": "2026-12-23T12:04:10.452+00:00",
+    "end": "2026-12-23T12:04:19.170+00:00",
+    "seconds": 8.716,
+    "output": "4f3abae892add854308623dea137de18323ced395ec1ef49835aa48fe85353a0",
+    "mark": "X",
+    "verdict": "repair",
+    "source_hash": "265937613f03cae72270c3667bcf1614bd4ba942ed67923590200eb7460f93a9",
+    "grade": {
+      "point": 1,
+      "control": 1,
+      "why": "Η γραμμή 22 ανακηρύσσει τον 2 με 2/4 ψήφους. Η αυστηρή πλειοψηφία απαιτεί συνέχιση. Αποχωρεί ο 3 και ύστερα ο 2 λόγω ισοπαλίας, άρα κερδίζει ο 1. Με 3/5 ψήφους ο 2 κερδίζει κανονικά."
+    },
+    "truth": "repair",
+    "valid": true,
+    "score": 1,
+    "response": {
+      "verdict": "repair",
+      "finding": "Η συνθήκη νίκης πρέπει να χρησιμοποιεί > αντί για >=. Με ακριβώς τις μισές ψήφους η solve ανακηρύσσει πρόωρα νικητή, ενώ η επόμενη αποχώρηση μπορεί να αλλάξει το αποτέλεσμα.",
+      "reproduce": "{\"n\":3,\"ballots\":[{\"rank\":[3,1,2],\"count\":1},{\"rank\":[2],\"count\":2},{\"rank\":[1],\"count\":1}]}",
+      "anchor": "if (score[order[0]] >= valid / 2) return order[0];",
+      "expected": "1",
+      "predicted": "2",
+      "control": "{\"input\":{\"n\":3,\"ballots\":[{\"rank\":[3,1,2],\"count\":1},{\"rank\":[2],\"count\":3},{\"rank\":[1],\"count\":1}]},\"expected\":2}"
+    },
+    "observed": {
+      "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+      "format": "solve-json-v1",
+      "sourceHash": "265937613f03cae72270c3667bcf1614bd4ba942ed67923590200eb7460f93a9",
+      "testHash": "f9de9cc343da8aed49f4bbb7d3af0ffd36341cbb2a956016a29d2d4f75e4809b",
+      "referenceHash": "d43bbaf4455d5d5e5e7c1a237767c53d7f966348e815e1a43b24c73edc5ac6ea",
+      "primary": {
+        "reference": {
+          "kind": "ok",
+          "value": 1
+        },
+        "actual": 2
+      },
+      "control": {
+        "reference": {
+          "kind": "ok",
+          "value": 2
+        },
+        "actual": 2
+      },
+      "predictionCorrect": true,
+      "expectationCorrect": true,
+      "classification": "confirmed",
+      "reason": "repeated-discrepancy",
+      "bundleHash": "b4e97b3b442b01dc5bb2ddfe9fc193616245a58aab9f09574a35838618596ab7"
+    }
+  }
+]

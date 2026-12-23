@@ -1,0 +1,64 @@
+{
+  "decision": "D053",
+  "date": "2026-12-23",
+  "testedCommit": "ddd1280c931f1099380e32f6a9100c3d2f7cb0f7",
+  "planSha256": "4766c81c3c7f80a95727259bc244b0aaad93890694edf3e00cc190c2227a0d91",
+  "officeSha256": "8f0e40dc5c82e6e1d72c29a73fa32db180248bd8c87b1b8aca745b95e4bca384",
+  "image": "sha256:cb5d800611df1c5f86350791964e48a0aa39f50392ef976b73ecc2cb418a385f",
+  "environment": "Ubuntu 24.04.5 / Node 24.24.0 / Docker 29.10.2",
+  "adapter": "Codex CLI 0.180.0-alpha.5 / ChatGPT Pro / medium",
+  "serialCalls": 20,
+  "pairedSamples": 10,
+  "unit": 96,
+  "isolatedOfficeScenarios": 6,
+  "autotest": 5,
+  "oracleInputs": 19517,
+  "oracleInvalidInputs": 236,
+  "generatedSuites": 20,
+  "generatedInputs": 40,
+  "initialInvocations": 160,
+  "consistentReplays": 20,
+  "results": {
+    "B": {
+      "full": 10,
+      "decision": 10,
+      "valid": 10,
+      "control": 10,
+      "modelSeconds": 89.787,
+      "testSeconds": 14.254,
+      "scoreByType": {
+        "pass": 3,
+        "repair": 5,
+        "hold": 2
+      },
+      "classifications": {
+        "confirmed": 5,
+        "no_finding": 3,
+        "ambiguous": 2,
+        "inconclusive": 0,
+        "false_alarm": 0
+      }
+    },
+    "D": {
+      "full": 10,
+      "decision": 10,
+      "valid": 10,
+      "control": 10,
+      "modelSeconds": 88.684,
+      "testSeconds": 14.104,
+      "scoreByType": {
+        "pass": 3,
+        "repair": 5,
+        "hold": 2
+      },
+      "classifications": {
+        "confirmed": 5,
+        "no_finding": 3,
+        "ambiguous": 2,
+        "inconclusive": 0,
+        "false_alarm": 0
+      }
+    }
+  },
+  "ungraded": []
+}

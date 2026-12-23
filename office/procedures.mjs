@@ -19,7 +19,7 @@ export const platforms={
  ios:'iOS · Safari, VoiceOver, περιστροφή, ασφαλείς περιοχές'
 }
 export const handbook={
- version:'D047.1', catalog:hash(JSON.stringify(registry)),
+ version:'D052.1', catalog:hash(JSON.stringify(registry)),
  hierarchy:['Ιδιοκτήτης · στόχος και όρια','GM · κριτήρια, συντονισμός και απόφαση',
  'Επικεφαλής · χωριστό ερώτημα','Ειδικός · αναπαραγωγή και παραδοτέο'],
  rules:[
