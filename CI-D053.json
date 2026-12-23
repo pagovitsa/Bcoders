@@ -1,0 +1,103 @@
+{
+  "project": "Bcoders",
+  "comparison": "D052-D053",
+  "pull_request": 2,
+  "base": "166d269886774ac18d3b28679b2ecb85d083f2b4",
+  "revision": "b6e8562e49b86c9782bb57e3149161bb78ab28a0",
+  "tree": "fccbf2822fd8ec85df2c730be21e16abf936b353",
+  "started_utc": "2026-12-23T12:29:29Z",
+  "finished_utc": "2026-12-23T12:38:48Z",
+  "environment": "Ubuntu VM, temporary isolated databases, simulated model, no deployment",
+  "scheduler": "QA ran separately from the other lab groups. The fullstack and garden suites ran sequentially. Internal concurrency and acceptance limits were unchanged.",
+  "earlier_runs": [
+    "Insufficient headroom for capacity while other labs ran",
+    "Earlier overlapping run stopped following a queue failure",
+    "Concurrent large builds exhausted VM memory"
+  ],
+  "ci_script": "runtime/ops/ci.sh",
+  "ci_exit": 0,
+  "scope": "Isolated. Simulated Pro. T12 guest reboot BLOCKED.",
+  "case_status": {
+    "T01": "PASS",
+    "T02": "PASS",
+    "T03": "PASS",
+    "T04": "PASS",
+    "T05": "PASS",
+    "T06": "PASS",
+    "T07": "PASS",
+    "T08": "PASS",
+    "T09": "PASS",
+    "T10": "PASS",
+    "T11": "PASS",
+    "T12": "PARTIAL - guest reboot not tested",
+    "T13": "PASS",
+    "T14": "PASS",
+    "T15": "PASS",
+    "T16": "PASS",
+    "T17": "PASS",
+    "T18": "PASS",
+    "T19": "PASS",
+    "T20": "PASS",
+    "T21": "PASS",
+    "T22": "PASS",
+    "T23": "PASS",
+    "T24": "PASS"
+  },
+  "T12": "SIGKILL συντονιστή και άμεση διακοπή PostgreSQL. Βάση ξανά διαθέσιμη σε 277 ms, νέα ανάθεση σε 62.5 s χωρίς επανυποβολή. Εκκρεμεί επανεκκίνηση guest.",
+  "capacity": [
+    {
+      "workers": 3,
+      "accepted": 3,
+      "peakOverlap": 3
+    },
+    {
+      "workers": 6,
+      "accepted": 6,
+      "peakOverlap": 6
+    },
+    {
+      "workers": 12,
+      "accepted": 12,
+      "peakOverlap": 12
+    },
+    {
+      "workers": 30,
+      "accepted": 30,
+      "peakOverlap": 27
+    }
+  ],
+  "qa": 30,
+  "office": 51,
+  "fullstack": {
+    "clients": {
+      "sha256": "60c6b2a45478982c9fc079fc5a0ff09e3b4ec9ae8720aa1262c0fdbc33c61c19",
+      "result": "PASS"
+    },
+    "maintenance": {
+      "sha256": "46ef0b37511e29e4d74569b63ada588240956d884f06e5461b011528adc73744",
+      "result": "PASS"
+    },
+    "pair": {
+      "sha256": "61ed6c892d8d119e7ccc60a52261880bd196b3fcd119a8716db5af5ed88f2e6f",
+      "result": "PASS"
+    },
+    "stock": {
+      "sha256": "9310cb7ce8231f4ce52728aff240c0b5528203cae08afe63a3694faff492acd0",
+      "result": "PASS"
+    },
+    "transfer": {
+      "sha256": "0248bbcb53a6540a90d1482e340ea035c96c21310925b8f09523d702178c2379",
+      "result": "PASS"
+    }
+  },
+  "local_evidence_sha256": "482d7b50596c0af5ff772141c8509b6dc8589edda825e52c9ccbc9d0c8b61f89",
+  "log_digests_normalized_text": {
+    "eight-demo": "db404713150543d79f72787f99e6e65d275e27de588db4679377379dfb2bab34",
+    "hotel": "4de723d24eca108bf7336efbe106af096215fad0dad47afa892f67119e86ae38",
+    "hotel-browser": "61a031f86855c442ba68715c92a818a5c30c5ba06a93afaadb4d4a5b21bc73d4",
+    "lab": "7a83e3b7019b6b98949b52404d1f223674da9e09d02ea3120700d69f75061e44",
+    "qa": "1191e8de5162c418264cdeb26a073670bdb539bc12c6196c6e014658f2375952",
+    "queue": "050ae16ee6ca9635638b0152a82c127e4daf0f9ed89a40e52ca801ec0b1f821b",
+    "unit": "e5573732cc4ab17596d5fe965c7f8d3235049ba698ec747f4eb9f6c11a8bf866"
+  }
+}
