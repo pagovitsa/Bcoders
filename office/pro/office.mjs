@@ -66,6 +66,8 @@ function reviewGuide(data) {
     'Εφάρμοσε μόνο τους δοσμένους κανόνες σε εφικτές εισόδους. Αναζήτησε το μικρότερο αντιπαράδειγμα και δοκίμασε νοητά να το διαψεύσεις. Ξεχώρισε πρόβλημα εντός σύμβασης από υπόθεση για ελλιπή δεδομένα.',
     'Στο anchor αντέγραψε αυτούσιο ένα σχετικό τμήμα του previous (6 έως 160 χαρακτήρες, χωρίς εισαγωγικά περιτυλίγματος). Στο reproduce δώσε ακριβείς εισόδους και σειρά ενεργειών. Στο expected το απαιτούμενο αποτέλεσμα, στο predicted την πρόβλεψη του κώδικα. Για pass βάλε ίδια τιμή σε αυτά τα δύο πεδία. Στο control άλλαξε μία συνθήκη και δώσε το αποτέλεσμα που ελέγχει την εξήγησή σου.',
   ]
+  if(data.testFormat==='solve-json-v1')checks.push(
+    'Σχεδιάζεις δύο αυτόματες δοκιμές solve. Εξέτασε πρώτα αν η προδιαγραφή επιτρέπει το παράδειγμα. Για hold επίλεξε ακριβώς το ανοικτό όριο και για δεύτερη δοκιμή ορισμένη γειτονική τιμή. Για repair κράτησε τις συνθήκες του σφάλματος στην πρώτη δοκιμή και δώσε έγκυρο παράδειγμα χωρίς το πρόβλημα στη δεύτερη. Υπολόγισε και τις δύο κλήσεις πριν συμπληρώσεις τα πεδία JSON.')
   if (/version|revision|stamp|etag|refresh|await|cache|pending|retry|sequence|token/i.test(source))
     checks.push('Δοκίμασε αλλαγή μεταξύ ανάγνωσης και υποβολής, καθυστερημένη απάντηση, απώλεια και επανάληψη. Έλεγξε ποια έκδοση υπερισχύει στην οθόνη και στην αποθήκευση.')
   if (/total|amount|price|cost|share|split|balance|cents|quantity|capacity|stock|limit|sum\b|reduce\(/i.test(source))
@@ -311,6 +313,8 @@ export function contractFor(request, {workSample=false,projectReview=false,patch
       'INVALID_REQUEST')
   }
   const review = office === 'critique' || office === 'projectReview'
+  if(office==='critique' && Object.hasOwn(data,'testFormat'))
+    requireSafe(data.testFormat==='solve-json-v1' && data.allowPolish===false,'INVALID_REQUEST')
   const guide = review ? reviewGuide(data) + ' ' : ''
   const prompt = instructions[office].join(' ') + ' ' + guide + boundary + '\n' + JSON.stringify(data)
   const proposal = text => {
